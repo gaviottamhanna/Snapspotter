@@ -1,11 +1,15 @@
+import { Platform } from 'react-native';
 import type { Creator, Photographer, Place, Region, Studio, Coords } from '../types';
 
 /**
  * Sample content so every screen works before the backend is connected.
  * Images are placeholders; real photos will come from uploads.
  */
-const img = (seed: string, w = 900, h = 1100) => `https://picsum.photos/seed/ss-${seed}/${w}/${h}`;
-const avatar = (seed: string) => `https://i.pravatar.cc/300?u=snapspotter-${seed}`;
+// The web preview can't load photos from other sites, so it uses drawings from public/preview.
+const WEB = Platform.OS === 'web';
+const img = (seed: string, w = 900, h = 1100) =>
+  WEB ? `/preview/ss-${seed}.jpg` : `https://picsum.photos/seed/ss-${seed}/${w}/${h}`;
+const avatar = (seed: string) => (WEB ? `/preview/av-${seed}.jpg` : `https://i.pravatar.cc/300?u=snapspotter-${seed}`);
 
 export const REGION_CENTERS: Record<Region, Coords> = {
   Beirut: { latitude: 33.8938, longitude: 35.5018 },
