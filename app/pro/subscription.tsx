@@ -94,9 +94,10 @@ export default function Subscription() {
             title="Start free trial"
             style={{ marginTop: spacing.lg }}
             disabled={!isPublished}
-            onPress={() => {
-              store.startTrial(kind);
-              Alert.alert('Trial started', `Enjoy 2 months of paid features until ${formatDate(end)}.`);
+            onPress={async () => {
+              const res = await store.startTrial(kind);
+              if (res.ok) Alert.alert('Trial started', `Enjoy 2 months of paid features until ${formatDate(end)}.`);
+              else Alert.alert('Trial not started', res.error);
             }}
           />
           {!isPublished ? <Muted style={{ marginTop: spacing.sm }}>Your page must be published before starting the trial, so it counts while clients can see you.</Muted> : null}

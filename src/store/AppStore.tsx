@@ -1,7 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
+import { Alert, AppState, Platform } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
+import { newId } from '../lib/ids';
+import * as remote from '../lib/remote';
+import { backendEnabled, supabase } from '../lib/supabase';
+import { outbox, type Job } from '../lib/sync';
 import type {
   BookingRequest,
   Conversation,
@@ -23,17 +27,19 @@ import type {
 } from '../types';
 
 /* ----------------------------- business rules ----------------------------- */
+// The same rules are enforced by the database (supabase/migrations); these copies
+// let the app explain a limit before the server refuses it.
 
 export const BASIC_PHOTO_LIMIT = 5;
 export const PAID_PHOTO_LIMIT = 60;
 export const TRIAL_DAYS = 60; // 2-month free trial
 export const PRICE_PHOTOGRAPHER = 15; // USD / month
 export const PRICE_STUDIO = 25; // USD / month
-/** Emails that see the Admin Dashboard. Development builds always see it. */
-export const ADMIN_EMAILS = ['admin@snapspotter.app'];
-/** Demo verification code until the email backend is connected. */
+/** Demo mode only (no Supabase keys): the code that "verifies" an email. */
 export const DEMO_CODE = '123456';
+export { backendEnabled };
 
+// Ids of my own pages as the app refers to them. The server ids are remote.pageId(kind, uid).
 export const MY_PHOTOGRAPHER_ID = 'me-photographer';
 export const MY_STUDIO_ID = 'me-studio';
 export const MY_CREATOR_ID = 'me-creator';
@@ -42,11 +48,15 @@ export const photoLimit = (p: ProPage) => (p.subscription.plan === 'basic' ? BAS
 export const publishedCount = (p: ProPage) => p.photos.filter((x) => x.published).length;
 
 export type ProKind = 'photographer' | 'studio';
+export type ConversationTarget = { kind: 'photographer' | 'studio' | 'creator' | 'place'; id: string };
 
 /* --------------------------------- state ---------------------------------- */
 
 type State = {
   user: User | null;
+  /** Supabase user id once signed in (live mode). */
+  authUid: string | null;
+  serverAdmin: boolean;
   saved: SavedItem[];
   requests: BookingRequest[];
   conversations: Conversation[];
@@ -54,8 +64,11 @@ type State = {
   studio: MyStudioProfile | null;
   creator: MyCreatorProfile | null;
   myLocations: Place[];
-  /** Admin overrides */
+  /** Demo mode: admin overrides for Hidden Gems. */
   hiddenGemOverrides: Record<string, boolean>;
+  /** Live mode: last listings fetched from the server, kept for offline browsing. */
+  catalog: remote.Catalog | null;
+  billingIssue: Partial<Record<ProKind, boolean>>;
 };
 
 const emptyPro = (): ProPage => ({
@@ -66,14 +79,30 @@ const emptyPro = (): ProPage => ({
   inquiriesDuringTrial: 0,
 });
 
-const uid = () => Math.random().toString(36).slice(2, 10);
 const now = () => Date.now();
 
+const blankState = (): State => ({
+  user: null,
+  authUid: null,
+  serverAdmin: false,
+  saved: [],
+  conversations: [],
+  requests: [],
+  photographer: null,
+  studio: null,
+  creator: null,
+  myLocations: [],
+  hiddenGemOverrides: {},
+  catalog: null,
+  billingIssue: {},
+});
+
+/** Demo mode starts with one sample conversation so Messages and My Requests aren't empty. */
 const seedState = (): State => {
+  if (backendEnabled) return blankState();
   const convId = 'conv-seed';
   return {
-    user: null,
-    saved: [],
+    ...blankState(),
     conversations: [
       {
         id: convId,
@@ -81,8 +110,8 @@ const seedState = (): State => {
         withAvatar: STUDIOS[0].images[0],
         context: 'Request: Studio rental',
         messages: [
-          { id: uid(), fromMe: true, text: 'Hi! Is the white cyclorama free next Saturday morning?', at: now() - 86400000 },
-          { id: uid(), fromMe: false, text: 'Yes it is. I sent you an offer for 3 hours.', at: now() - 80000000 },
+          { id: 'm1', fromMe: true, text: 'Hi! Is the white cyclorama free next Saturday morning?', at: now() - 86400000 },
+          { id: 'm2', fromMe: false, text: 'Yes it is. I sent you an offer for 3 hours.', at: now() - 80000000 },
         ],
       },
     ],
@@ -106,18 +135,13 @@ const seedState = (): State => {
         conversationId: convId,
       },
     ],
-    photographer: null,
-    studio: null,
-    creator: null,
-    myLocations: [],
-    hiddenGemOverrides: {},
   };
 };
 
-/** Demo inquiries a pro receives once their page is published. */
+/** Demo mode: inquiries a pro receives once their page is published. */
 const demoInquiries = (kind: ProKind, targetName: string): BookingRequest[] => [
   {
-    id: uid(),
+    id: newId(),
     kind: kind === 'photographer' ? 'photographer' : 'studio_session',
     targetId: kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID,
     targetName,
@@ -137,16 +161,24 @@ const demoInquiries = (kind: ProKind, targetName: string): BookingRequest[] => [
   },
 ];
 
+const targetKindOf = (k: BookingRequest['kind']): ConversationTarget['kind'] =>
+  k === 'photographer' ? 'photographer' : k === 'collaboration' ? 'creator' : k === 'location' ? 'place' : 'studio';
+
 /* --------------------------------- context -------------------------------- */
+
+export type AuthResult = { ok: true } | { ok: false; error: string };
 
 type Store = State & {
   ready: boolean;
   isAdmin: boolean;
+  /** Writes waiting to reach the server. */
+  pendingWrites: number;
   // auth
-  signUp: (u: Pick<User, 'fullName' | 'email' | 'countryCode' | 'phone'>) => void;
-  verify: (code: string) => boolean;
-  changeEmail: (email: string) => void;
-  logIn: (email: string) => void;
+  signUp: (u: Pick<User, 'fullName' | 'email' | 'countryCode' | 'phone'>) => Promise<AuthResult>;
+  verify: (code: string) => Promise<boolean>;
+  resendCode: () => Promise<AuthResult>;
+  changeEmail: (email: string) => Promise<AuthResult>;
+  logIn: (email: string) => Promise<AuthResult>;
   logOut: () => void;
   setRoles: (roles: Role[]) => void;
   addRole: (role: Role) => void;
@@ -157,13 +189,15 @@ type Store = State & {
   photographers: Photographer[];
   studios: Studio[];
   creators: Creator[];
+  refresh: () => Promise<void>;
   isSaved: (kind: SavedKind, id: string) => boolean;
   toggleSave: (kind: SavedKind, id: string) => void;
+  recordView: (kind: ProKind, id: string) => void;
   // requests & messages
   createRequest: (r: Omit<BookingRequest, 'id' | 'status' | 'createdAt' | 'direction' | 'fromName'>) => string;
   setRequestStatus: (id: string, status: BookingRequest['status']) => void;
   sendOffer: (id: string, offer: Offer) => void;
-  openConversation: (withName: string, withAvatar: string, context: string, isCollaboration?: boolean) => string;
+  openConversation: (withName: string, withAvatar: string, context: string, isCollaboration?: boolean, target?: ConversationTarget) => string;
   sendMessage: (conversationId: string, text: string) => void;
   // pro pages
   savePhotographer: (patch: Partial<MyPhotographerProfile>) => void;
@@ -175,24 +209,27 @@ type Store = State & {
   removePhoto: (kind: ProKind, photoId: string) => void;
   movePhoto: (kind: ProKind, photoId: string, dir: -1 | 1) => void;
   setCover: (kind: ProKind, photoId: string) => void;
-  startTrial: (kind: ProKind) => void;
+  startTrial: (kind: ProKind) => Promise<AuthResult>;
   subscribe: (kind: ProKind) => void;
-  /** Dev helper: simulate the trial ending without subscribing. */
+  /** Demo helper: simulate the trial ending without subscribing. */
   expireTrial: (kind: ProKind) => void;
   // locations
   saveLocation: (place: Place) => void;
   setLocationStatus: (id: string, status: ListingStatus) => void;
   // admin
+  reviewQueue: remote.ReviewItem[];
+  adminStats: remote.AdminStats | null;
+  loadAdmin: () => Promise<void>;
   approve: (what: 'photographer' | 'studio' | 'location', id?: string) => void;
   reject: (what: 'photographer' | 'studio' | 'location', id?: string) => void;
   toggleHiddenGem: (placeId: string) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
-const STORAGE_KEY = 'snapspotter-state-v1';
+const STORAGE_KEY = `snapspotter-state-v2-${backendEnabled ? 'live' : 'demo'}`;
 
 /** When a trial ends without a subscription, keep the first 5 published photos; the rest become drafts. */
-function enforceBasic(p: ProPage): ProPage {
+export function enforceBasic(p: ProPage): ProPage {
   let kept = 0;
   return {
     ...p,
@@ -212,10 +249,82 @@ function checkTrialExpiry<T extends ProPage | null>(p: T): T {
   return p;
 }
 
+const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** Turn a server refusal into a sentence for people. */
+function refusalMessage(job: Pick<Job, 'type'>, err: unknown): string {
+  const msg = errorText(err);
+  if (msg.includes('PHOTO_LIMIT')) return `Your Basic profile includes up to ${BASIC_PHOTO_LIMIT} published photos. Start your 2-month free trial to publish more.`;
+  if (msg.includes('TRIAL_USED')) return 'This page already used its free trial.';
+  if (msg.includes('TRIAL_NOT_PUBLISHED')) return 'Publish your page before starting the free trial.';
+  if (msg.includes('admin approval') || msg.includes('Only an admin')) return 'This change needs approval from the SnapSpotter team.';
+  return `We couldn't save a change (${job.type}). ${msg}`;
+}
+
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>(seedState);
   const [ready, setReady] = useState(false);
+  const [pendingWrites, setPendingWrites] = useState(0);
+  const [reviewQueue, setReviewQueue] = useState<remote.ReviewItem[]>([]);
+  const [adminStats, setAdminStats] = useState<remote.AdminStats | null>(null);
   const hydrated = useRef(false);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  /** The email waiting for its code (live mode), and whether it is a new sign-up. */
+  const pendingAuth = useRef<{ email: string; signup: boolean; meta?: Record<string, string> } | null>(null);
+
+  const update = useCallback((fn: (s: State) => State) => setState(fn), []);
+  const uidOrThrow = () => {
+    const id = stateRef.current.authUid;
+    if (!id) throw new Error('Not signed in');
+    return id;
+  };
+
+  /* ------------------------------ loading data ----------------------------- */
+
+  const refreshCatalog = useCallback(async () => {
+    if (!backendEnabled) return;
+    try {
+      const catalog = await remote.fetchCatalog(stateRef.current.authUid ?? undefined);
+      update((x) => ({ ...x, catalog }));
+    } catch {
+      // Keep showing the saved catalog; the offline bar tells people why.
+    }
+  }, [update]);
+
+  const refreshMine = useCallback(async () => {
+    const uid = stateRef.current.authUid;
+    if (!backendEnabled || !uid) return;
+    // Local changes still on their way would be overwritten by an older server copy.
+    if (outbox.pending > 0) {
+      await outbox.flush();
+      if (outbox.pending > 0) return;
+    }
+    try {
+      const mine = await remote.fetchMine(uid);
+      update((x) => ({
+        ...x,
+        user: mine.user,
+        serverAdmin: mine.isAdmin,
+        photographer: mine.photographer,
+        studio: mine.studio,
+        creator: mine.creator,
+        myLocations: mine.myLocations,
+        saved: mine.saved,
+        requests: mine.requests,
+        conversations: mine.conversations,
+        billingIssue: mine.billingIssue,
+      }));
+    } catch {
+      // Offline: keep the saved copy.
+    }
+  }, [update]);
+
+  const refresh = useCallback(async () => {
+    await Promise.all([refreshCatalog(), refreshMine()]);
+  }, [refreshCatalog, refreshMine]);
+
+  /* ------------------------------ persistence ------------------------------ */
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
@@ -225,19 +334,154 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           s.photographer = checkTrialExpiry(s.photographer);
           s.studio = checkTrialExpiry(s.studio);
           setState(s);
+          stateRef.current = s;
         }
       })
-      .finally(() => {
+      .catch(() => {})
+      .finally(async () => {
+        if (supabase) {
+          const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+          const uid = data.session?.user.id ?? null;
+          if (uid !== stateRef.current.authUid) {
+            // Signed out elsewhere, or the saved state belongs to someone else.
+            const s = { ...blankState(), catalog: stateRef.current.catalog, authUid: uid };
+            setState(s);
+            stateRef.current = s;
+          }
+        }
         hydrated.current = true;
         setReady(true);
+        void refresh();
       });
-  }, []);
+  }, [refresh]);
 
   useEffect(() => {
     if (hydrated.current) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => {});
   }, [state]);
 
-  const update = useCallback((fn: (s: State) => State) => setState(fn), []);
+  /* --------------------------- sync queue handlers -------------------------- */
+
+  useEffect(() => {
+    if (!backendEnabled) return;
+    const s = () => stateRef.current;
+    outbox.register(
+      {
+        profile: (patch: Partial<User>) => remote.updateProfile(uidOrThrow(), patch),
+        'photographer.save': async () => {
+          const p = s().photographer;
+          if (p) await remote.upsertPhotographer(uidOrThrow(), p, !!s().studio?.linkPhotographer);
+        },
+        'studio.save': async () => {
+          const st = s().studio;
+          if (st) await remote.upsertStudio(uidOrThrow(), st);
+        },
+        'creator.save': async () => {
+          const c = s().creator;
+          if (c) await remote.upsertCreator(uidOrThrow(), s().user?.fullName ?? '', c);
+        },
+        'page.status': ({ kind, status }) => remote.setPageStatus(uidOrThrow(), kind, status),
+        'photo.save': async ({ kind, photoId }: { kind: ProKind; photoId: string }) => {
+          const page = s()[kind];
+          const index = page?.photos.findIndex((p) => p.id === photoId) ?? -1;
+          if (!page || index < 0) return; // removed before it was uploaded
+          const { url, path } = await remote.savePortfolioPhoto(uidOrThrow(), kind, page.photos[index], index);
+          // Point the local copy at the uploaded file.
+          update((x) => {
+            const cur = x[kind];
+            if (!cur) return x;
+            const next = { ...cur, photos: cur.photos.map((p) => (p.id === photoId ? { ...p, uri: url, storagePath: path ?? undefined } : p)) };
+            return { ...x, [kind]: next };
+          });
+        },
+        'photo.publish': ({ photoId, published }) => remote.updatePortfolioPhoto(photoId, { published }),
+        'photo.order': ({ kind }: { kind: ProKind }) => remote.reorderPortfolio(s()[kind]?.photos.map((p) => p.id) ?? []),
+        'photo.delete': ({ photoId, storagePath }) => remote.deletePortfolioPhoto(photoId, storagePath),
+        'photo.cover': ({ kind, photoId }) => remote.setCover(uidOrThrow(), kind, photoId),
+        'place.save': async ({ id }: { id: string }) => {
+          const place = s().myLocations.find((l) => l.id === id);
+          if (!place) return;
+          const images = await remote.upsertPlace(uidOrThrow(), place);
+          update((x) => ({ ...x, myLocations: x.myLocations.map((l) => (l.id === id ? { ...l, images } : l)) }));
+        },
+        'place.status': ({ id, status }) => remote.setPlaceStatus(id, status),
+        saved: ({ kind, id, saved }) => remote.setSaved(uidOrThrow(), kind, id, saved),
+        'conversation.create': (c: remote.NewConversation) => remote.createConversation(c),
+        message: ({ id, conversationId, text }) => remote.sendMessage(id, conversationId, text),
+        'request.create': (r: BookingRequest) => remote.createRequest(r),
+        'request.update': ({ kind, id, patch }) => remote.updateRequest(kind, id, patch),
+      },
+      () => backendEnabled && !!stateRef.current.authUid,
+    );
+    outbox.onRefused = (job, err) => {
+      Alert.alert('Not saved', refusalMessage(job, err));
+      void refreshMine(); // put back what the server actually has
+    };
+    const unsub = outbox.subscribe(setPendingWrites);
+    const appState = AppState.addEventListener('change', (st) => {
+      if (st === 'active') {
+        outbox.retryNow();
+        void refresh();
+      }
+    });
+    return () => {
+      unsub();
+      appState.remove();
+    };
+  }, [update, refresh, refreshMine]);
+
+  /* ------------------------------- realtime -------------------------------- */
+
+  useEffect(() => {
+    const uid = state.authUid;
+    if (!supabase || !uid) return;
+    const channel = supabase
+      .channel(`inbox-${uid}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (payload) => {
+        const m = payload.new as { id: string; conversation_id: string; sender_id: string; text: string; created_at: string };
+        const known = stateRef.current.conversations.some((c) => c.id === m.conversation_id);
+        if (!known) return void refreshMine();
+        update((x) => ({
+          ...x,
+          conversations: x.conversations.map((c) =>
+            c.id !== m.conversation_id || c.messages.some((msg) => msg.id === m.id)
+              ? c
+              : { ...c, messages: [...c.messages, { id: m.id, fromMe: m.sender_id === uid, text: m.text, at: new Date(m.created_at).getTime() }] },
+          ),
+        }));
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'booking_requests' }, () => void refreshMine())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'collaboration_requests' }, () => void refreshMine())
+      .subscribe();
+    return () => {
+      void supabase?.removeChannel(channel);
+    };
+  }, [state.authUid, update, refreshMine]);
+
+  /* --------------------------------- auth ---------------------------------- */
+
+  useEffect(() => {
+    if (!supabase) return;
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') {
+        outbox.clear();
+        update((x) => ({ ...blankState(), catalog: x.catalog }));
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, [update]);
+
+  const sendCode = useCallback(async (email: string, signup: boolean, meta?: Record<string, string>): Promise<AuthResult> => {
+    pendingAuth.current = { email, signup, meta };
+    if (!supabase) return { ok: true };
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: signup, data: meta } });
+    if (error) {
+      if (!signup && /signups? not allowed|not found/i.test(error.message)) return { ok: false, error: 'No account uses this email. Create an account instead.' };
+      return { ok: false, error: error.message };
+    }
+    return { ok: true };
+  }, []);
+
+  /* --------------------------------- store --------------------------------- */
 
   const updatePro = useCallback(
     (kind: ProKind, fn: (p: ProPage) => ProPage) =>
@@ -245,19 +489,22 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         const cur = kind === 'photographer' ? s.photographer : s.studio;
         if (!cur) return s;
         const next = { ...cur, ...fn(cur) };
-        return kind === 'photographer'
-          ? { ...s, photographer: next as MyPhotographerProfile }
-          : { ...s, studio: next as MyStudioProfile };
+        return kind === 'photographer' ? { ...s, photographer: next as MyPhotographerProfile } : { ...s, studio: next as MyStudioProfile };
       }),
     [update],
   );
 
   const store = useMemo<Store>(() => {
     const s = state;
-    const isAdmin = !!s.user && (__DEV__ || ADMIN_EMAILS.includes(s.user.email.toLowerCase()));
+    const isLive = backendEnabled && !!s.authUid;
+    const send = (type: string, payload: unknown = {}) => {
+      if (isLive) outbox.enqueue(type, payload);
+    };
+    const isAdmin = !!s.user && (backendEnabled ? s.serverAdmin : __DEV__);
 
-    /* ---- derived listings: mock data + my own published pages ---- */
-    const places = [...PLACES, ...s.myLocations.filter((l) => l.status === 'live')].map((p) =>
+    /* ---- listings: server (live) or sample data (demo), plus my own published pages ---- */
+    const basePlaces = backendEnabled ? s.catalog?.places ?? [] : PLACES;
+    const places = [...basePlaces, ...s.myLocations.filter((l) => l.status === 'live')].map((p) =>
       p.id in s.hiddenGemOverrides ? { ...p, hiddenGem: s.hiddenGemOverrides[p.id] } : p,
     );
 
@@ -267,7 +514,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       return c ? [c, ...pub.filter((x) => x !== c)] : pub;
     };
 
-    const photographers = [...PHOTOGRAPHERS];
+    const photographers = [...(backendEnabled ? s.catalog?.photographers ?? [] : PHOTOGRAPHERS)];
     if (s.photographer?.status === 'published') {
       const p = s.photographer;
       photographers.unshift({
@@ -285,7 +532,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    const studios = [...STUDIOS];
+    const studios = [...(backendEnabled ? s.catalog?.studios ?? [] : STUDIOS)];
     if (s.studio?.status === 'published' && s.studio.region) {
       const st = s.studio;
       studios.unshift({
@@ -306,7 +553,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    const creators = [...CREATORS];
+    const creators = [...(backendEnabled ? s.catalog?.creators ?? [] : CREATORS)];
     if (s.creator?.openToCollab && s.creator.region && s.user) {
       const c = s.creator;
       creators.unshift({
@@ -324,114 +571,209 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     }
 
     const proOf = (kind: ProKind) => (kind === 'photographer' ? s.photographer : s.studio);
+    /** The id the server knows a page by (my own pages have a local alias). */
+    const serverId = (_kind: ConversationTarget['kind'] | SavedKind, id: string) =>
+      s.authUid && id === MY_PHOTOGRAPHER_ID
+        ? remote.pageId('photographer', s.authUid)
+        : s.authUid && id === MY_STUDIO_ID
+          ? remote.pageId('studio', s.authUid)
+          : s.authUid && id === MY_CREATOR_ID
+            ? remote.pageId('creator', s.authUid)
+            : id;
+
+    const setUser = (patch: Partial<User>) => {
+      update((x) => (x.user ? { ...x, user: { ...x.user, ...patch } } : x));
+      send('profile', patch);
+    };
+
+    const newConversation = (
+      withName: string,
+      withAvatar: string,
+      context: string,
+      isCollaboration?: boolean,
+      target?: ConversationTarget,
+    ): Conversation => {
+      const id = newId();
+      send('conversation.create', {
+        id,
+        targetKind: target?.kind,
+        targetId: target ? serverId(target.kind, target.id) : undefined,
+        context,
+        isCollaboration,
+        creatorName: s.user?.fullName ?? '',
+        creatorAvatar: s.photographer?.avatar ?? s.creator?.avatar ?? '',
+        targetName: withName,
+        targetAvatar: withAvatar,
+      } satisfies remote.NewConversation);
+      return { id, withName, withAvatar, context, isCollaboration, messages: [] };
+    };
 
     return {
       ...s,
       ready,
       isAdmin,
+      pendingWrites,
       places,
       photographers,
       studios,
       creators,
+      refresh,
+      reviewQueue,
+      adminStats,
 
-      signUp: (u) => update((x) => ({ ...x, user: { ...u, verified: false, roles: [], language: 'en' } })),
-      verify: (code) => {
-        if (code.trim() !== DEMO_CODE) return false;
+      /* ---------------------------------- auth ---------------------------------- */
+
+      signUp: async (u) => {
+        const res = await sendCode(u.email, true, { full_name: u.fullName, country_code: u.countryCode, phone: u.phone });
+        if (res.ok) update((x) => ({ ...x, user: { ...u, verified: false, roles: [], language: x.user?.language ?? 'en' } }));
+        return res;
+      },
+      verify: async (code) => {
+        const token = code.trim();
+        if (!supabase) {
+          if (token !== DEMO_CODE) return false;
+          update((x) => (x.user ? { ...x, user: { ...x.user, verified: true } } : x));
+          return true;
+        }
+        const email = pendingAuth.current?.email ?? s.user?.email;
+        if (!email) return false;
+        const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
+        if (error || !data.user) return false;
+        pendingAuth.current = null;
+        const authUid = data.user.id;
+        stateRef.current = { ...stateRef.current, authUid };
+        update((x) => ({ ...x, authUid }));
+        await refreshMine();
         update((x) => (x.user ? { ...x, user: { ...x.user, verified: true } } : x));
+        void refreshCatalog();
         return true;
       },
-      changeEmail: (email) => update((x) => (x.user ? { ...x, user: { ...x.user, email } } : x)),
-      logIn: (email) =>
-        update((x) => {
-          if (x.user && x.user.email.toLowerCase() === email.toLowerCase()) {
-            return { ...x, user: { ...x.user, verified: true } };
-          }
-          return {
+      resendCode: async () => {
+        const p = pendingAuth.current ?? (s.user ? { email: s.user.email, signup: true } : null);
+        if (!p) return { ok: false, error: 'Enter your email first.' };
+        return sendCode(p.email, p.signup, 'meta' in p ? p.meta : undefined);
+      },
+      changeEmail: async (email) => {
+        const p = pendingAuth.current;
+        const res = await sendCode(email, p?.signup ?? true, p?.meta);
+        if (res.ok) update((x) => (x.user ? { ...x, user: { ...x.user, email } } : x));
+        return res;
+      },
+      logIn: async (email) => {
+        if (!supabase) {
+          // Demo mode: sign straight in (keeps this device's data if it's the same email).
+          update((x) => {
+            if (x.user && x.user.email.toLowerCase() === email.toLowerCase()) return { ...x, user: { ...x.user, verified: true } };
+            return {
+              ...x,
+              user: { fullName: email.split('@')[0], email, countryCode: '+961', phone: '', verified: true, roles: ['explorer'], language: x.user?.language ?? 'en' },
+            };
+          });
+          return { ok: true };
+        }
+        const res = await sendCode(email, false);
+        if (res.ok) {
+          update((x) => ({
             ...x,
-            user: {
-              fullName: email.split('@')[0],
-              email,
-              countryCode: '+961',
-              phone: '',
-              verified: true,
-              roles: ['explorer'],
-              language: 'en',
-            },
-          };
-        }),
-      logOut: () => update((x) => ({ ...x, user: x.user ? { ...x.user, verified: false } : null })),
-      setRoles: (roles) => update((x) => (x.user ? { ...x, user: { ...x.user, roles } } : x)),
-      addRole: (role) =>
-        update((x) =>
-          x.user && !x.user.roles.includes(role) ? { ...x, user: { ...x.user, roles: [...x.user.roles, role] } } : x,
-        ),
-      setLanguage: (language) => update((x) => (x.user ? { ...x, user: { ...x.user, language } } : x)),
-      updateUser: (patch) => update((x) => (x.user ? { ...x, user: { ...x.user, ...patch } } : x)),
+            user: { fullName: '', email, countryCode: '+961', phone: '', verified: false, roles: [], language: x.user?.language ?? 'en' },
+          }));
+        }
+        return res;
+      },
+      logOut: () => {
+        if (supabase) {
+          outbox.clear();
+          void supabase.auth.signOut();
+          update((x) => ({ ...blankState(), catalog: x.catalog }));
+        } else {
+          update((x) => ({ ...x, user: x.user ? { ...x.user, verified: false } : null }));
+        }
+      },
+      setRoles: (roles) => setUser({ roles }),
+      addRole: (role) => {
+        if (s.user && !s.user.roles.includes(role)) setUser({ roles: [...s.user.roles, role] });
+      },
+      setLanguage: (language) => setUser({ language }),
+      updateUser: (patch) => setUser(patch),
+
+      /* -------------------------------- discovery -------------------------------- */
 
       isSaved: (kind, id) => s.saved.some((i) => i.kind === kind && i.id === id),
-      toggleSave: (kind, id) =>
+      toggleSave: (kind, id) => {
+        const was = s.saved.some((i) => i.kind === kind && i.id === id);
         update((x) => ({
           ...x,
-          saved: x.saved.some((i) => i.kind === kind && i.id === id)
-            ? x.saved.filter((i) => !(i.kind === kind && i.id === id))
-            : [{ kind, id }, ...x.saved],
-        })),
+          saved: was ? x.saved.filter((i) => !(i.kind === kind && i.id === id)) : [{ kind, id }, ...x.saved],
+        }));
+        send('saved', { kind, id: serverId(kind, id), saved: !was });
+      },
+      recordView: (kind, id) => {
+        if (isLive && id !== MY_PHOTOGRAPHER_ID && id !== MY_STUDIO_ID) void remote.recordView(kind, id).catch(() => {});
+      },
+
+      /* ---------------------------- requests & messages ---------------------------- */
 
       createRequest: (r) => {
-        const id = uid();
-        const convId = uid();
+        const id = newId();
         const isCollab = r.kind === 'collaboration';
+        const conv = newConversation(r.targetName, r.targetImage, isCollab ? 'Collaboration inquiry' : `Request: ${r.serviceType}`, isCollab, {
+          kind: targetKindOf(r.kind),
+          id: r.targetId,
+        });
         const firstMsg = isCollab
           ? `Collaboration invite: ${r.serviceType}. ${r.notes ?? ''}`.trim()
-          : `New request: ${r.serviceType} on ${r.date} at ${r.time}, ${r.durationHours}h, ${r.people} people.${
-              r.notes ? ` ${r.notes}` : ''
-            }`;
+          : `New request: ${r.serviceType} on ${r.date} at ${r.time}, ${r.durationHours}h, ${r.people} people.${r.notes ? ` ${r.notes}` : ''}`;
+        const msgId = newId();
+        const request: BookingRequest = {
+          ...r,
+          targetId: serverId(targetKindOf(r.kind), r.targetId),
+          id,
+          direction: 'sent',
+          fromName: s.user?.fullName ?? 'You',
+          status: 'pending',
+          createdAt: now(),
+          conversationId: conv.id,
+        };
         update((x) => ({
           ...x,
-          requests: [
-            { ...r, id, direction: 'sent', fromName: x.user?.fullName ?? 'You', status: 'pending', createdAt: now(), conversationId: convId },
-            ...x.requests,
-          ],
-          conversations: [
-            {
-              id: convId,
-              withName: r.targetName,
-              withAvatar: r.targetImage,
-              context: isCollab ? 'Collaboration inquiry' : `Request: ${r.serviceType}`,
-              isCollaboration: isCollab,
-              messages: [{ id: uid(), fromMe: true, text: firstMsg, at: now() }],
-            },
-            ...x.conversations,
-          ],
+          requests: [request, ...x.requests],
+          conversations: [{ ...conv, messages: [{ id: msgId, fromMe: true, text: firstMsg, at: now() }] }, ...x.conversations],
         }));
+        send('request.create', request);
+        send('message', { id: msgId, conversationId: conv.id, text: firstMsg });
         return id;
       },
-      setRequestStatus: (id, status) =>
-        update((x) => ({ ...x, requests: x.requests.map((r) => (r.id === id ? { ...r, status } : r)) })),
-      sendOffer: (id, offer) =>
-        update((x) => ({
-          ...x,
-          requests: x.requests.map((r) => (r.id === id ? { ...r, offer, status: 'offer_received' } : r)),
-        })),
-      openConversation: (withName, withAvatar, context, isCollaboration) => {
+      setRequestStatus: (id, status) => {
+        const r = s.requests.find((x) => x.id === id);
+        update((x) => ({ ...x, requests: x.requests.map((q) => (q.id === id ? { ...q, status } : q)) }));
+        if (r) send('request.update', { kind: r.kind, id, patch: { status } });
+      },
+      sendOffer: (id, offer) => {
+        const r = s.requests.find((x) => x.id === id);
+        update((x) => ({ ...x, requests: x.requests.map((q) => (q.id === id ? { ...q, offer, status: 'offer_received' } : q)) }));
+        if (r) send('request.update', { kind: r.kind, id, patch: { offer } });
+      },
+      openConversation: (withName, withAvatar, context, isCollaboration, target) => {
         const existing = s.conversations.find((c) => c.withName === withName && c.context === context);
         if (existing) return existing.id;
-        const id = uid();
-        update((x) => ({
-          ...x,
-          conversations: [{ id, withName, withAvatar, context, isCollaboration, messages: [] }, ...x.conversations],
-        }));
-        return id;
+        const conv = newConversation(withName, withAvatar, context, isCollaboration, target);
+        update((x) => ({ ...x, conversations: [conv, ...x.conversations] }));
+        return conv.id;
       },
-      sendMessage: (conversationId, text) =>
+      sendMessage: (conversationId, text) => {
+        const id = newId();
         update((x) => ({
           ...x,
           conversations: x.conversations.map((c) =>
-            c.id === conversationId ? { ...c, messages: [...c.messages, { id: uid(), fromMe: true, text, at: now() }] } : c,
+            c.id === conversationId ? { ...c, messages: [...c.messages, { id, fromMe: true, text, at: now() }] } : c,
           ),
-        })),
+        }));
+        send('message', { id, conversationId, text });
+      },
 
-      savePhotographer: (patch) =>
+      /* -------------------------------- pro pages -------------------------------- */
+
+      savePhotographer: (patch) => {
         update((x) => ({
           ...x,
           photographer: {
@@ -445,8 +787,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
             ...x.photographer,
             ...patch,
           },
-        })),
-      saveStudio: (patch) =>
+        }));
+        send('photographer.save');
+      },
+      saveStudio: (patch) => {
         update((x) => ({
           ...x,
           studio: {
@@ -465,48 +809,50 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
             ...x.studio,
             ...patch,
           },
-        })),
-      saveCreator: (patch) =>
+        }));
+        send('studio.save');
+      },
+      saveCreator: (patch) => {
         update((x) => ({
           ...x,
-          creator: {
-            region: null,
-            contentTypes: [],
-            instagram: '',
-            tiktok: '',
-            bio: '',
-            samples: [],
-            openToCollab: true,
-            ...x.creator,
-            ...patch,
-          },
-        })),
-      submitForReview: (kind) => updatePro(kind, (p) => ({ ...p, status: 'under_review' })),
+          creator: { region: null, contentTypes: [], instagram: '', tiktok: '', bio: '', samples: [], openToCollab: true, ...x.creator, ...patch },
+        }));
+        send('creator.save');
+      },
+      submitForReview: (kind) => {
+        updatePro(kind, (p) => ({ ...p, status: 'under_review' }));
+        send(`${kind}.save`);
+        send('page.status', { kind, status: 'under_review' });
+      },
 
-      addPhoto: (kind, uri) =>
-        updatePro(kind, (p) => {
-          const photo: PortfolioPhoto = { id: uid(), uri, published: publishedCount(p) < photoLimit(p) };
-          return { ...p, photos: [...p.photos, photo], coverId: p.coverId ?? photo.id };
-        }),
+      addPhoto: (kind, uri) => {
+        const p = proOf(kind);
+        if (!p) return;
+        const photo: PortfolioPhoto = { id: newId(), uri, published: publishedCount(p) < photoLimit(p) };
+        updatePro(kind, (q) => ({ ...q, photos: [...q.photos, photo], coverId: q.coverId ?? photo.id }));
+        send('photo.save', { kind, photoId: photo.id });
+        if (!p.coverId) send('photo.cover', { kind, photoId: photo.id });
+      },
       togglePublish: (kind, photoId) => {
         const p = proOf(kind);
         if (!p) return { ok: false };
         const photo = p.photos.find((x) => x.id === photoId);
         if (!photo) return { ok: false };
         if (!photo.published && publishedCount(p) >= photoLimit(p)) return { ok: false, limitReached: true };
-        updatePro(kind, (q) => ({
-          ...q,
-          photos: q.photos.map((x) => (x.id === photoId ? { ...x, published: !x.published } : x)),
-        }));
+        updatePro(kind, (q) => ({ ...q, photos: q.photos.map((x) => (x.id === photoId ? { ...x, published: !x.published } : x)) }));
+        send('photo.publish', { photoId, published: !photo.published });
         return { ok: true };
       },
-      removePhoto: (kind, photoId) =>
+      removePhoto: (kind, photoId) => {
+        const photo = proOf(kind)?.photos.find((x) => x.id === photoId);
         updatePro(kind, (p) => ({
           ...p,
           photos: p.photos.filter((x) => x.id !== photoId),
           coverId: p.coverId === photoId ? p.photos.find((x) => x.id !== photoId)?.id : p.coverId,
-        })),
-      movePhoto: (kind, photoId, dir) =>
+        }));
+        send('photo.delete', { photoId, storagePath: photo?.storagePath });
+      },
+      movePhoto: (kind, photoId, dir) => {
         updatePro(kind, (p) => {
           const i = p.photos.findIndex((x) => x.id === photoId);
           const j = i + dir;
@@ -514,47 +860,95 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           const photos = [...p.photos];
           [photos[i], photos[j]] = [photos[j], photos[i]];
           return { ...p, photos };
-        }),
-      setCover: (kind, photoId) => updatePro(kind, (p) => ({ ...p, coverId: photoId })),
-      startTrial: (kind) =>
-        updatePro(kind, (p) =>
-          p.subscription.trialUsed
-            ? p
-            : {
-                ...p,
-                subscription: {
-                  plan: 'trial',
-                  trialUsed: true,
-                  trialStart: now(),
-                  trialEnd: now() + TRIAL_DAYS * 86400000,
-                },
-                inquiriesDuringTrial: 0,
-              },
-        ),
+        });
+        send('photo.order', { kind });
+      },
+      setCover: (kind, photoId) => {
+        updatePro(kind, (p) => ({ ...p, coverId: photoId }));
+        send('photo.cover', { kind, photoId });
+      },
+      startTrial: async (kind) => {
+        const p = proOf(kind);
+        if (!p) return { ok: false, error: 'Create your page first.' };
+        if (p.subscription.trialUsed) return { ok: false, error: 'This page already used its free trial.' };
+        if (p.status !== 'published') return { ok: false, error: 'Publish your page before starting the free trial.' };
+        if (isLive) {
+          // The server checks the rules again; this needs a connection.
+          try {
+            await remote.startTrial(uidOrThrow(), kind);
+          } catch (e) {
+            return { ok: false, error: refusalMessage({ type: 'trial' }, e) };
+          }
+        }
+        updatePro(kind, (q) => ({
+          ...q,
+          subscription: { plan: 'trial', trialUsed: true, trialStart: now(), trialEnd: now() + TRIAL_DAYS * 86400000 },
+          inquiriesDuringTrial: 0,
+        }));
+        return { ok: true };
+      },
       subscribe: (kind) => updatePro(kind, (p) => ({ ...p, subscription: { ...p.subscription, plan: 'paid' } })),
       expireTrial: (kind) => updatePro(kind, (p) => enforceBasic(p)),
 
-      saveLocation: (place) =>
+      /* -------------------------------- locations -------------------------------- */
+
+      saveLocation: (place) => {
         update((x) => ({
           ...x,
           myLocations: x.myLocations.some((l) => l.id === place.id)
             ? x.myLocations.map((l) => (l.id === place.id ? place : l))
             : [place, ...x.myLocations],
-        })),
-      setLocationStatus: (id, status) =>
-        update((x) => ({ ...x, myLocations: x.myLocations.map((l) => (l.id === id ? { ...l, status } : l)) })),
+        }));
+        send('place.save', { id: place.id });
+      },
+      setLocationStatus: (id, status) => {
+        update((x) => ({ ...x, myLocations: x.myLocations.map((l) => (l.id === id ? { ...l, status } : l)) }));
+        send('place.status', { id, status });
+      },
 
+      /* ---------------------------------- admin ---------------------------------- */
+
+      loadAdmin: async () => {
+        if (!isLive) {
+          const queue: remote.ReviewItem[] = [];
+          if (s.photographer?.status === 'under_review')
+            queue.push({ kind: 'photographer', id: MY_PHOTOGRAPHER_ID, name: s.photographer.displayName, subtitle: s.photographer.regions.join(' · ') });
+          if (s.studio?.status === 'under_review') queue.push({ kind: 'studio', id: MY_STUDIO_ID, name: s.studio.name, subtitle: s.studio.region ?? '' });
+          s.myLocations
+            .filter((l) => l.status === 'under_review')
+            .forEach((l) => queue.push({ kind: 'location', id: l.id, name: l.name, image: l.images[0], subtitle: `${l.region} · ${l.type}` }));
+          setReviewQueue(queue);
+          setAdminStats({
+            users: 1,
+            places: places.length,
+            photographers: photographers.length,
+            studios: studios.length,
+            requests: s.requests.length,
+            trials: [s.photographer, s.studio].filter((p) => p?.subscription.plan === 'trial').length,
+            paid: [s.photographer, s.studio].filter((p) => p?.subscription.plan === 'paid').length,
+          });
+          return;
+        }
+        const [queue, stats] = await Promise.all([remote.fetchReviewQueue(), remote.adminStats()]);
+        setReviewQueue(queue);
+        setAdminStats(stats);
+      },
       approve: (what, id) => {
+        setReviewQueue((q) => q.filter((x) => !(x.kind === what && (!id || x.id === id))));
+        if (isLive && id) {
+          void remote
+            .adminReview(what, id, true)
+            .then(refresh)
+            .catch((e) => Alert.alert('Not approved', errorText(e)));
+          return;
+        }
         if (what === 'location' && id) {
           update((x) => ({ ...x, myLocations: x.myLocations.map((l) => (l.id === id ? { ...l, status: 'live' } : l)) }));
           return;
         }
         const kind = what as ProKind;
         const name = kind === 'photographer' ? s.photographer?.displayName : s.studio?.name;
-        update((x) => ({
-          ...x,
-          requests: [...demoInquiries(kind, name ?? ''), ...x.requests],
-        }));
+        update((x) => ({ ...x, requests: [...demoInquiries(kind, name ?? ''), ...x.requests] }));
         updatePro(kind, (p) => ({
           ...p,
           status: 'published',
@@ -563,6 +957,14 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }));
       },
       reject: (what, id) => {
+        setReviewQueue((q) => q.filter((x) => !(x.kind === what && (!id || x.id === id))));
+        if (isLive && id) {
+          void remote
+            .adminReview(what, id, false)
+            .then(refresh)
+            .catch((e) => Alert.alert('Not rejected', errorText(e)));
+          return;
+        }
         if (what === 'location' && id) {
           update((x) => ({ ...x, myLocations: x.myLocations.map((l) => (l.id === id ? { ...l, status: 'draft' } : l)) }));
           return;
@@ -572,9 +974,21 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       toggleHiddenGem: (placeId) => {
         const current = places.find((p) => p.id === placeId)?.hiddenGem ?? false;
         update((x) => ({ ...x, hiddenGemOverrides: { ...x.hiddenGemOverrides, [placeId]: !current } }));
+        if (isLive) {
+          void remote
+            .adminSetHiddenGem(placeId, !current)
+            .then(async () => {
+              await refreshCatalog();
+              update((x) => {
+                const { [placeId]: _drop, ...rest } = x.hiddenGemOverrides;
+                return { ...x, hiddenGemOverrides: rest };
+              });
+            })
+            .catch((e) => Alert.alert('Not saved', errorText(e)));
+        }
       },
     };
-  }, [state, ready, update, updatePro]);
+  }, [state, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

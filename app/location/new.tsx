@@ -2,11 +2,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
 import { Button, Chip, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
+import * as Location from 'expo-location';
 import { REGION_CENTERS } from '../../src/data/mock';
+import { newId } from '../../src/lib/ids';
 import { pickImages } from '../../src/pickImages';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { REGIONS, type Place, type PlaceType, type Region } from '../../src/types';
+import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '../../src/types';
 
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
@@ -35,10 +37,26 @@ export default function ListLocation() {
     existing?.exactLocationVisible ? ADDRESS_SHARE[0] : ADDRESS_SHARE[1],
   );
 
+  const [pin, setPin] = useState<Coords | null>(existing?.coords ?? null);
+  const [locating, setLocating] = useState(false);
+  const useMyLocation = async () => {
+    setLocating(true);
+    try {
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted) return Alert.alert('Location needed', 'Allow location access to pin your place, or stand at the place and try again.');
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+      setPin({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+    } catch {
+      Alert.alert('Location unavailable', 'We could not read your location. Try again outside or with a better signal.');
+    } finally {
+      setLocating(false);
+    }
+  };
+
   const valid = name.trim() && type && region && images.length > 0;
 
   const build = (status: Place['status']): Place => ({
-    id: existing?.id ?? `loc-${Date.now()}`,
+    id: existing?.id ?? newId(),
     name: name.trim(),
     region: region!,
     type: type!,
@@ -50,7 +68,7 @@ export default function ListLocation() {
     parking,
     maxPeople: Number(maxPeople) || undefined,
     rules: rules.trim() || undefined,
-    coords: existing?.coords ?? REGION_CENTERS[region!],
+    coords: pin ?? REGION_CENTERS[region!],
     exactLocationVisible: addressShare === ADDRESS_SHARE[0],
     isRental: true,
     ownerId: 'me',
@@ -110,10 +128,20 @@ export default function ListLocation() {
         <Field label="Other rules" value={rules} onChangeText={setRules} multiline placeholder="e.g. No smoke bombs, shoes off inside" />
       </Section>
 
+      <Section title="Map pin">
+        <Muted style={{ marginBottom: spacing.sm }}>
+          {pin
+            ? `Pinned at ${pin.latitude.toFixed(4)}, ${pin.longitude.toFixed(4)}.`
+            : 'Stand at the place and tap below so clients find it. Without a pin we use the centre of the region.'}
+        </Muted>
+        <Button title={locating ? 'Finding you…' : pin ? 'Update pin to my location' : 'Use my current location'} icon="locate-outline" variant="secondary" disabled={locating} onPress={useMyLocation} />
+      </Section>
+
       <Section title="Address privacy">
         <ChipSelect options={ADDRESS_SHARE} value={addressShare} onChange={(v: (typeof ADDRESS_SHARE)[number] | null) => v && setAddressShare(v)} allowNone={false} />
         <Muted style={{ marginTop: spacing.sm }}>
-          With approximate area, people see the neighbourhood on the map and get the exact address after you accept their request.
+          With approximate area, other people only see a spot within about 1 km on the map (our server never sends them the exact pin). They get the
+          exact address after you accept their request.
         </Muted>
       </Section>
 

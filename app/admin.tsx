@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Image, Text, View } from 'react-native';
 import { Badge, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } from '../src/components/ui';
-import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, useStore } from '../src/store/AppStore';
+import { backendEnabled, useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 
 const Stat = ({ label, value }: { label: string; value: number }) => (
@@ -12,63 +12,66 @@ const Stat = ({ label, value }: { label: string; value: number }) => (
   </Card>
 );
 
-/**
- * Admin dashboard. In this version it acts on data stored on this device.
- * Once the backend is connected it will list submissions from all users.
- */
+/** Admin dashboard: approvals, Hidden Gems and stats. Admins are set on the server (public.admins). */
 export default function Admin() {
   const store = useStore();
+  const [error, setError] = useState<string>();
+  const [loading, setLoading] = useState(true);
+  const load = useCallback(() => {
+    setLoading(true);
+    setError(undefined);
+    store
+      .loadAdmin()
+      .catch((e) => setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [store.isAdmin]);
+  useEffect(load, [load]);
+
   if (!store.isAdmin) return <Empty icon="lock-closed-outline" title="Admins only" />;
-
-  const pendingPros = [
-    store.photographer?.status === 'under_review' && { kind: 'photographer' as const, name: store.photographer.displayName, href: `/photographer/${MY_PHOTOGRAPHER_ID}` },
-    store.studio?.status === 'under_review' && { kind: 'studio' as const, name: store.studio.name, href: `/studio/${MY_STUDIO_ID}` },
-  ].filter(Boolean) as { kind: 'photographer' | 'studio'; name: string; href: string }[];
-  const pendingLocations = store.myLocations.filter((l) => l.status === 'under_review');
-
-  const publishedPages = store.photographers.length + store.studios.length;
-  const trials = [store.photographer, store.studio].filter((p) => p?.subscription.trialUsed).length;
-  const inquiries = store.requests.filter((r) => r.direction === 'received').length + store.requests.filter((r) => r.direction === 'sent').length;
+  const stats = store.adminStats;
+  const hrefOf = (i: (typeof store.reviewQueue)[number]) =>
+    i.kind === 'photographer' ? `/photographer/${i.id}?preview=1` : i.kind === 'studio' ? `/studio/${i.id}` : `/place/${i.id}`;
 
   return (
     <Screen edges={[]}>
+      {error ? (
+        <Card style={{ marginBottom: spacing.md }}>
+          <Text style={[font.label, { color: colors.danger }]}>Could not load admin data</Text>
+          <Muted>{error}</Muted>
+          <Button title="Try again" small variant="secondary" style={{ marginTop: spacing.sm }} onPress={load} />
+        </Card>
+      ) : null}
       <Row>
-        <Stat label="Published pages" value={publishedPages} />
-        <Stat label="Free trials" value={trials} />
-        <Stat label="Inquiries" value={inquiries} />
+        <Stat label="Published pages" value={(stats?.photographers ?? 0) + (stats?.studios ?? 0)} />
+        <Stat label="Free trials" value={stats?.trials ?? 0} />
+        <Stat label="Paid" value={stats?.paid ?? 0} />
+      </Row>
+      <Row style={{ marginTop: spacing.sm }}>
+        <Stat label="Users" value={stats?.users ?? 0} />
+        <Stat label="Live places" value={stats?.places ?? 0} />
+        <Stat label="Requests" value={stats?.requests ?? 0} />
       </Row>
 
       <Section title="Waiting for approval">
-        {pendingPros.length === 0 && pendingLocations.length === 0 ? <Muted>Nothing to review.</Muted> : null}
-        {pendingPros.map((p) => (
-          <Card key={p.kind} style={{ marginBottom: spacing.sm }}>
-            <Row style={{ justifyContent: 'space-between' }}>
-              <View>
-                <Text style={font.h3}>{p.name || 'Untitled'}</Text>
-                <Badge label={p.kind === 'photographer' ? 'Photographer page' : 'Studio page'} color={colors.accent} />
-              </View>
-              <Button title="Open" small variant="ghost" onPress={() => router.push(p.href as never)} />
-            </Row>
-            <Row style={{ marginTop: spacing.md }}>
-              <Button title="Reject" small variant="secondary" style={{ flex: 1 }} onPress={() => store.reject(p.kind)} />
-              <Button title="Approve" small style={{ flex: 1 }} onPress={() => store.approve(p.kind)} />
-            </Row>
-          </Card>
-        ))}
-        {pendingLocations.map((l) => (
-          <Card key={l.id} style={{ marginBottom: spacing.sm }}>
+        {loading ? <Muted>Loading…</Muted> : store.reviewQueue.length === 0 ? <Muted>Nothing to review.</Muted> : null}
+        {store.reviewQueue.map((p) => (
+          <Card key={p.kind + p.id} style={{ marginBottom: spacing.sm }}>
             <Row>
-              <Image source={{ uri: l.images[0] }} style={{ width: 56, height: 56, borderRadius: radius.md }} />
+              {p.image ? <Image source={{ uri: p.image }} style={{ width: 56, height: 56, borderRadius: radius.md }} /> : null}
               <View style={{ flex: 1 }}>
-                <Text style={font.h3}>{l.name}</Text>
-                <Muted>
-                  {l.region} · {l.type} · Location listing
-                </Muted>
+                <Text style={font.h3}>{p.name || 'Untitled'}</Text>
+                <Muted>{p.subtitle}</Muted>
+                <Badge
+                  label={p.kind === 'photographer' ? 'Photographer page' : p.kind === 'studio' ? 'Studio page' : 'Location listing'}
+                  color={colors.accent}
+                />
               </View>
+              {!backendEnabled && p.kind !== 'location' ? <Button title="Open" small variant="ghost" onPress={() => router.push(hrefOf(p) as never)} /> : null}
             </Row>
             <Row style={{ marginTop: spacing.md }}>
-              <Button title="Reject" small variant="secondary" style={{ flex: 1 }} onPress={() => store.reject('location', l.id)} />
-              <Button title="Approve" small style={{ flex: 1 }} onPress={() => store.approve('location', l.id)} />
+              <Button title="Reject" small variant="secondary" style={{ flex: 1 }} onPress={() => store.reject(p.kind, p.id)} />
+              <Button title="Approve" small style={{ flex: 1 }} onPress={() => store.approve(p.kind, p.id)} />
             </Row>
           </Card>
         ))}
@@ -88,7 +91,7 @@ export default function Admin() {
       </Section>
 
       <Section title="Reports & categories">
-        <Muted>No reports yet. Reports and category editing will be available once the backend is connected.</Muted>
+        <Muted>No reports yet.</Muted>
       </Section>
     </Screen>
   );

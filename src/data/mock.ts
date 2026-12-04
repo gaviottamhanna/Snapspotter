@@ -1,16 +1,10 @@
-import { Platform } from 'react-native';
 import type { Creator, Photographer, Place, Region, Studio, Coords } from '../types';
+import { avatar, img } from './imageUrls';
 
 /**
- * Sample content so every screen works before the backend is connected.
- * Images are placeholders; real photos will come from uploads.
+ * Sample content: used in demo mode (no Supabase keys) and loaded into the database
+ * by scripts/seed.ts. Images are placeholders until real photos are imported.
  */
-// The web preview can't load photos from other sites, so it uses drawings from public/preview.
-const WEB = Platform.OS === 'web';
-const img = (seed: string, w = 900, h = 1100) =>
-  WEB ? `/preview/ss-${seed}.jpg` : `https://picsum.photos/seed/ss-${seed}/${w}/${h}`;
-const avatar = (seed: string) => (WEB ? `/preview/av-${seed}.jpg` : `https://i.pravatar.cc/300?u=snapspotter-${seed}`);
-
 export const REGION_CENTERS: Record<Region, Coords> = {
   Beirut: { latitude: 33.8938, longitude: 35.5018 },
   'Mount Lebanon': { latitude: 33.85, longitude: 35.6 },

@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { SaveButton } from '../../src/components/cards';
 import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section } from '../../src/components/ui';
@@ -32,6 +32,10 @@ export default function StudioProfile() {
       coords: REGION_CENTERS[me.region ?? 'Beirut'],
     };
   }
+  useEffect(() => {
+    if (s) store.recordView('studio', s.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s?.id]);
   if (!s) return <Empty icon="business-outline" title="Studio not found" />;
   const studio = s;
   const isPreview = id === MY_STUDIO_ID && store.studio?.status !== 'published';
@@ -113,7 +117,7 @@ export default function StudioProfile() {
           variant="ghost"
           disabled={isPreview}
           style={{ marginTop: spacing.lg }}
-          onPress={() => router.push(`/messages/${store.openConversation(studio.name, studio.images[0] ?? '', 'Studio profile')}`)}
+          onPress={() => router.push(`/messages/${store.openConversation(studio.name, studio.images[0] ?? '', 'Studio profile', false, { kind: 'studio', id: studio.id })}`)}
         />
       </View>
     </Screen>

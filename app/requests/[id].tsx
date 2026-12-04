@@ -18,7 +18,7 @@ export default function RequestDetail() {
   const otherName = received ? r.fromName : r.targetName;
 
   const message = () => {
-    const conv = r.conversationId ?? store.openConversation(otherName, received ? '' : r.targetImage, `Request: ${r.serviceType}`, r.kind === 'collaboration');
+    const conv = r.conversationId ?? store.openConversation(otherName, received ? '' : r.targetImage, `Request: ${r.serviceType}`, r.kind === 'collaboration', received ? undefined : { kind: r.kind === 'photographer' ? 'photographer' : r.kind === 'collaboration' ? 'creator' : r.kind === 'location' ? 'place' : 'studio', id: r.targetId });
     router.push(`/messages/${conv}`);
   };
 

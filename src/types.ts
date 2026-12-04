@@ -184,7 +184,7 @@ export type User = {
   isAdmin?: boolean;
 };
 
-export type PortfolioPhoto = { id: string; uri: string; published: boolean };
+export type PortfolioPhoto = { id: string; uri: string; published: boolean; /** Supabase Storage path once uploaded. */ storagePath?: string };
 
 export type ProStatus = 'draft' | 'under_review' | 'published';
 

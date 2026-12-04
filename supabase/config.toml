@@ -1,0 +1,22 @@
+# Supabase CLI settings for local development (`supabase start`) and `supabase db push`.
+project_id = "snapspotter"
+
+[auth]
+site_url = "snapspotter://"
+additional_redirect_urls = ["snapspotter://", "https://snapspotter.app"]
+
+[auth.email]
+enable_signup = true
+# 6-digit codes instead of magic links (the app has no web page to land on).
+otp_length = 6
+otp_expiry = 3600
+
+# The emails show the code. Copy the same HTML into the hosted project:
+# Dashboard → Authentication → Email Templates → "Magic Link" and "Confirm signup".
+[auth.email.template.magic_link]
+subject = "Your SnapSpotter code"
+content_path = "./supabase/templates/otp.html"
+
+[auth.email.template.confirmation]
+subject = "Your SnapSpotter code"
+content_path = "./supabase/templates/otp.html"

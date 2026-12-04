@@ -1,0 +1,694 @@
+/**
+ * Everything the app reads from and writes to Supabase, mapped to the app's own types.
+ * Screens never call this directly: the store calls it (reads) and the sync queue
+ * calls it (writes), so the app keeps working offline.
+ */
+import type {
+  BookingRequest,
+  Conversation,
+  Creator,
+  ListingStatus,
+  MyCreatorProfile,
+  MyPhotographerProfile,
+  MyStudioProfile,
+  Offer,
+  Photographer,
+  Place,
+  PortfolioPhoto,
+  ProStatus,
+  Region,
+  Role,
+  SavedItem,
+  SavedKind,
+  Studio,
+  Subscription,
+  User,
+} from '../types';
+import { REGION_CENTERS } from '../data/mock';
+import { sb } from './supabase';
+import { isLocalUri, removeStoredPhoto, uploadPhoto } from './upload';
+
+export type ProKind = 'photographer' | 'studio';
+
+/** Each user has at most one page of each kind; its id is derived from the user id. */
+export const pageId = (kind: ProKind | 'creator', uid: string) =>
+  `${kind === 'photographer' ? 'ph' : kind === 'studio' ? 'st' : 'cr'}-${uid}`;
+
+const ms = (t?: string | null) => (t ? new Date(t).getTime() : undefined);
+const num = (v: unknown) => (v === null || v === undefined || v === '' ? null : Number(v));
+const csv = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
+
+function check<T>(res: { data: T; error: { message: string; code?: string } | null }): T {
+  if (res.error) throw Object.assign(new Error(res.error.message), { code: res.error.code });
+  return res.data;
+}
+
+/* ------------------------------- row types -------------------------------- */
+
+type PlaceRow = {
+  id: string; owner_id: string | null; name: string; region: string; type: string; description: string;
+  access: Place['access']; price_kind: Place['price']['kind']; price_amount: number | null; hours: string | null;
+  parking: boolean | null; max_people: number | null; rules: string | null; lat: number; lng: number;
+  exact_location_visible: boolean; is_rental: boolean; hidden_gem: boolean; is_new: boolean; status: ListingStatus;
+  min_booking_hours: number | null; allows_commercial: boolean | null; allows_video: boolean | null; allows_crew: boolean | null;
+};
+type PlacePhotoRow = { id: string; place_id: string; url: string; thumb_url: string | null; is_owner_upload: boolean; position: number };
+type PortfolioRow = {
+  id: string; page_kind: ProKind; page_id: string; url: string; thumb_url: string | null;
+  storage_path: string | null; published: boolean; position: number;
+};
+type SubRow = {
+  page_kind: ProKind; page_id: string; plan: Subscription['plan']; trial_used: boolean;
+  trial_start: string | null; trial_end: string | null; billing_issue: boolean;
+};
+
+/* ------------------------------ row → app type ----------------------------- */
+
+const priceOf = (r: PlaceRow): Place['price'] =>
+  r.price_kind === 'hourly' || r.price_kind === 'daily'
+    ? { kind: r.price_kind, amount: Number(r.price_amount ?? 0) }
+    : { kind: r.price_kind };
+
+function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
+  const mine = photos
+    .filter((p) => p.place_id === r.id)
+    .sort((a, b) => Number(b.is_owner_upload) - Number(a.is_owner_upload) || a.position - b.position);
+  return {
+    id: r.id,
+    name: r.name,
+    region: r.region as Region,
+    type: r.type as Place['type'],
+    images: mine.map((p) => p.url),
+    description: r.description,
+    access: r.access,
+    price: priceOf(r),
+    hours: r.hours ?? undefined,
+    parking: r.parking ?? undefined,
+    maxPeople: r.max_people ?? undefined,
+    rules: r.rules ?? undefined,
+    coords: { latitude: r.lat, longitude: r.lng },
+    exactLocationVisible: r.exact_location_visible,
+    isRental: r.is_rental,
+    ownerId: r.owner_id ?? undefined,
+    hiddenGem: r.hidden_gem,
+    isNew: r.is_new,
+    status: r.status,
+    minBookingHours: r.min_booking_hours ?? undefined,
+    allowsCommercial: r.allows_commercial ?? undefined,
+    allowsVideo: r.allows_video ?? undefined,
+    allowsCrew: r.allows_crew ?? undefined,
+  };
+}
+
+const photosFor = (rows: PortfolioRow[], kind: ProKind, id: string, cover?: string | null) => {
+  const list = rows.filter((p) => p.page_kind === kind && p.page_id === id).sort((a, b) => a.position - b.position);
+  const c = list.find((p) => p.id === cover);
+  return (c ? [c, ...list.filter((p) => p !== c)] : list).map((p) => p.url);
+};
+
+/* -------------------------------- catalog --------------------------------- */
+
+export type Catalog = { places: Place[]; photographers: Photographer[]; studios: Studio[]; creators: Creator[]; fetchedAt: number };
+
+/** Public listings: live places, published pages and creators open to collaborations. */
+export async function fetchCatalog(myUid?: string): Promise<Catalog> {
+  const c = sb();
+  const [places, placePhotos, phs, sts, crs, portfolio] = await Promise.all([
+    c.from('places_public').select('*').eq('status', 'live').then(check),
+    c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position').then(check),
+    c.from('photographers').select('*').eq('status', 'published').then(check),
+    c.from('studios').select('*').eq('status', 'published').then(check),
+    c.from('creators').select('*').eq('open_to_collab', true).then(check),
+    c.from('portfolio_photos').select('id,page_kind,page_id,url,thumb_url,storage_path,published,position').eq('published', true).then(check),
+  ]);
+  const pf = portfolio as PortfolioRow[];
+  // My own pages are shown from local state (they update instantly), so skip them here.
+  const notMine = (r: { owner_id: string | null }) => !myUid || r.owner_id !== myUid;
+  return {
+    fetchedAt: Date.now(),
+    places: (places as PlaceRow[]).filter(notMine).map((r) => placeFromRow(r, placePhotos as PlacePhotoRow[])),
+    photographers: (phs as any[]).filter(notMine).map(
+      (r): Photographer => ({
+        id: r.id,
+        name: r.name,
+        avatar: r.avatar_url ?? '',
+        bio: r.bio,
+        regions: r.regions,
+        specialties: r.specialties,
+        portfolio: photosFor(pf, 'photographer', r.id, r.cover_photo_id),
+        startingPrice: num(r.starting_price),
+        packages: r.packages ?? [],
+        studioId: r.studio_id ?? undefined,
+        coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
+      }),
+    ),
+    studios: (sts as any[]).filter(notMine).map(
+      (r): Studio => ({
+        id: r.id,
+        name: r.name,
+        address: r.address,
+        region: (r.region ?? 'Beirut') as Region,
+        images: photosFor(pf, 'studio', r.id, r.cover_photo_id),
+        equipment: r.equipment,
+        backdrops: r.backdrops,
+        hours: r.hours,
+        offersRental: r.offers_rental,
+        offersSessions: r.offers_sessions,
+        rentalPricePerHour: num(r.rental_price_per_hour),
+        sessionPrice: num(r.session_price),
+        photographerId: r.photographer_id ?? undefined,
+        coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
+      }),
+    ),
+    creators: (crs as any[]).filter(notMine).map(
+      (r): Creator => ({
+        id: r.id,
+        name: r.name,
+        avatar: r.avatar_url ?? '',
+        region: (r.region ?? 'Beirut') as Region,
+        contentTypes: r.content_types,
+        instagram: r.instagram ?? undefined,
+        tiktok: r.tiktok ?? undefined,
+        samples: r.samples,
+        bio: r.bio,
+        openToCollab: r.open_to_collab,
+      }),
+    ),
+  };
+}
+
+/* ------------------------------ my own data ------------------------------- */
+
+export type Mine = {
+  user: User;
+  isAdmin: boolean;
+  photographer: MyPhotographerProfile | null;
+  studio: MyStudioProfile | null;
+  creator: MyCreatorProfile | null;
+  myLocations: Place[];
+  saved: SavedItem[];
+  requests: BookingRequest[];
+  conversations: Conversation[];
+  billingIssue: Partial<Record<ProKind, boolean>>;
+};
+
+const subOf = (s?: SubRow): Subscription => ({
+  plan: s?.plan ?? 'basic',
+  trialUsed: s?.trial_used ?? false,
+  trialStart: ms(s?.trial_start),
+  trialEnd: ms(s?.trial_end),
+});
+
+const portfolioOf = (rows: PortfolioRow[], kind: ProKind, id: string): PortfolioPhoto[] =>
+  rows
+    .filter((p) => p.page_kind === kind && p.page_id === id)
+    .sort((a, b) => a.position - b.position)
+    .map((p) => ({ id: p.id, uri: p.url, published: p.published, storagePath: p.storage_path ?? undefined }));
+
+export async function fetchMine(uid: string): Promise<Mine> {
+  const c = sb();
+  const [profile, admin, ph, st, cr, subs, portfolio, places, placePhotos, saved, bookings, collabs, convs, msgs] =
+    await Promise.all([
+      c.from('profiles').select('*').eq('id', uid).single().then(check),
+      c.from('admins').select('user_id').eq('user_id', uid).then(check),
+      c.from('photographers').select('*').eq('owner_id', uid).maybeSingle().then(check),
+      c.from('studios').select('*').eq('owner_id', uid).maybeSingle().then(check),
+      c.from('creators').select('*').eq('owner_id', uid).maybeSingle().then(check),
+      c.from('subscriptions').select('*').eq('owner_id', uid).then(check),
+      c.from('portfolio_photos').select('*').eq('owner_id', uid).then(check),
+      c.from('places').select('*').eq('owner_id', uid).then(check),
+      c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position').eq('uploaded_by', uid).then(check),
+      c.from('saved_items').select('kind,item_id').then(check),
+      c.from('booking_requests').select('*').order('created_at', { ascending: false }).then(check),
+      c.from('collaboration_requests').select('*').order('created_at', { ascending: false }).then(check),
+      c.from('conversations').select('*').order('created_at', { ascending: false }).then(check),
+      c.from('messages').select('*').order('created_at', { ascending: true }).limit(2000).then(check),
+    ]);
+  const p = profile as any;
+  const pf = portfolio as PortfolioRow[];
+  const sub = (kind: ProKind, id: string) => (subs as SubRow[]).find((s) => s.page_kind === kind && s.page_id === id);
+  const phr = ph as any;
+  const str = st as any;
+  const crr = cr as any;
+
+  const photographer: MyPhotographerProfile | null = phr && {
+    status: phr.status as ProStatus,
+    photos: portfolioOf(pf, 'photographer', phr.id),
+    coverId: phr.cover_photo_id ?? undefined,
+    subscription: subOf(sub('photographer', phr.id)),
+    views: phr.views,
+    inquiriesDuringTrial: 0,
+    displayName: phr.name,
+    avatar: phr.avatar_url ?? undefined,
+    bio: phr.bio,
+    regions: phr.regions,
+    specialties: phr.specialties,
+    startingPrice: phr.starting_price != null ? String(phr.starting_price) : '',
+    packages: phr.packages ?? [],
+  };
+  const studio: MyStudioProfile | null = str && {
+    status: str.status as ProStatus,
+    photos: portfolioOf(pf, 'studio', str.id),
+    coverId: str.cover_photo_id ?? undefined,
+    subscription: subOf(sub('studio', str.id)),
+    views: str.views,
+    inquiriesDuringTrial: 0,
+    name: str.name,
+    address: str.address,
+    region: str.region,
+    equipment: str.equipment.join(', '),
+    backdrops: str.backdrops.join(', '),
+    hours: str.hours,
+    offersRental: str.offers_rental,
+    offersSessions: str.offers_sessions,
+    rentalPricePerHour: str.rental_price_per_hour != null ? String(str.rental_price_per_hour) : '',
+    sessionPrice: str.session_price != null ? String(str.session_price) : '',
+    linkPhotographer: !!str.photographer_id,
+  };
+  const creator: MyCreatorProfile | null = crr && {
+    avatar: crr.avatar_url ?? undefined,
+    region: crr.region,
+    contentTypes: crr.content_types,
+    instagram: crr.instagram ?? '',
+    tiktok: crr.tiktok ?? '',
+    bio: crr.bio,
+    samples: crr.samples,
+    openToCollab: crr.open_to_collab,
+  };
+
+  // Inquiries received while the trial was running (shown on the dashboard).
+  const trialInquiries = (kind: ProKind, page: MyPhotographerProfile | MyStudioProfile | null, id?: string) => {
+    if (!page?.subscription.trialStart || !id) return 0;
+    const kinds = kind === 'photographer' ? ['photographer'] : ['studio_rental', 'studio_session'];
+    return (bookings as any[]).filter(
+      (b) => b.owner_id === uid && b.target_id === id && kinds.includes(b.kind) && ms(b.created_at)! >= page.subscription.trialStart!,
+    ).length;
+  };
+  if (photographer) photographer.inquiriesDuringTrial = trialInquiries('photographer', photographer, phr?.id);
+  if (studio) studio.inquiriesDuringTrial = trialInquiries('studio', studio, str?.id);
+
+  const requests: BookingRequest[] = [
+    ...(bookings as any[]).map(
+      (b): BookingRequest => ({
+        id: b.id,
+        kind: b.kind,
+        targetId: b.target_id,
+        targetName: b.target_name,
+        targetImage: b.target_image,
+        direction: b.requester_id === uid ? 'sent' : 'received',
+        fromName: b.requester_name,
+        serviceType: b.service_type,
+        date: b.date,
+        time: b.time,
+        durationHours: Number(b.duration_hours),
+        people: b.people,
+        shootLocation: b.shoot_location ?? undefined,
+        budget: b.budget ?? undefined,
+        notes: b.notes ?? undefined,
+        status: b.status,
+        offer: b.offer ?? undefined,
+        createdAt: ms(b.created_at)!,
+        conversationId: b.conversation_id ?? undefined,
+      }),
+    ),
+    ...(collabs as any[]).map(
+      (b): BookingRequest => ({
+        id: b.id,
+        kind: 'collaboration',
+        targetId: b.creator_id,
+        targetName: b.target_name,
+        targetImage: b.target_image,
+        direction: b.requester_id === uid ? 'sent' : 'received',
+        fromName: b.requester_name,
+        serviceType: b.title,
+        date: b.date ?? '',
+        time: '',
+        durationHours: 0,
+        people: 0,
+        budget: b.budget ?? undefined,
+        notes: b.notes ?? undefined,
+        compensation: b.compensation ?? undefined,
+        status: b.status,
+        createdAt: ms(b.created_at)!,
+        conversationId: b.conversation_id ?? undefined,
+      }),
+    ),
+  ].sort((a, b) => b.createdAt - a.createdAt);
+
+  const conversations: Conversation[] = (convs as any[]).map((cv) => {
+    const iStarted = cv.created_by === uid;
+    return {
+      id: cv.id,
+      withName: iStarted ? cv.target_name : cv.creator_name,
+      withAvatar: iStarted ? cv.target_avatar : cv.creator_avatar,
+      context: cv.context,
+      isCollaboration: cv.is_collaboration,
+      messages: (msgs as any[])
+        .filter((m) => m.conversation_id === cv.id)
+        .map((m) => ({ id: m.id, fromMe: m.sender_id === uid, text: m.text, at: ms(m.created_at)! })),
+    };
+  });
+
+  return {
+    user: {
+      fullName: p.full_name,
+      email: p.email,
+      countryCode: p.country_code,
+      phone: p.phone,
+      verified: true,
+      roles: p.roles as Role[],
+      language: p.language,
+    },
+    isAdmin: (admin as unknown[]).length > 0,
+    photographer,
+    studio,
+    creator,
+    myLocations: (places as PlaceRow[]).map((r) =>
+      placeFromRow(r, (placePhotos as PlacePhotoRow[]).map((x) => ({ ...x, is_owner_upload: true }))),
+    ),
+    saved: (saved as any[]).map((s) => ({ kind: s.kind as SavedKind, id: s.item_id })),
+    requests,
+    conversations,
+    billingIssue: {
+      photographer: phr ? !!sub('photographer', phr.id)?.billing_issue : false,
+      studio: str ? !!sub('studio', str.id)?.billing_issue : false,
+    },
+  };
+}
+
+/* --------------------------------- writes ---------------------------------- */
+// Every write is idempotent (upsert by id) so the sync queue can safely retry it.
+
+export async function updateProfile(uid: string, u: Partial<User>) {
+  const row: Record<string, unknown> = {};
+  if (u.fullName !== undefined) row.full_name = u.fullName;
+  if (u.countryCode !== undefined) row.country_code = u.countryCode;
+  if (u.phone !== undefined) row.phone = u.phone;
+  if (u.roles !== undefined) row.roles = u.roles;
+  if (u.language !== undefined) row.language = u.language;
+  if (Object.keys(row).length) check(await sb().from('profiles').update(row).eq('id', uid));
+}
+
+/** Upload a local image (avatar, creator sample) and return its public URL; remote URLs pass through. */
+async function ensureRemote(uid: string, uri: string): Promise<string> {
+  if (!isLocalUri(uri)) return uri;
+  const id = `img-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  return (await uploadPhoto('portfolio', uid, id, uri)).url;
+}
+
+// Page status is never sent with the page itself: an admin may have published the page
+// since this device last synced. Status changes go through setPageStatus.
+export async function upsertPhotographer(uid: string, p: MyPhotographerProfile, linkedStudio: boolean) {
+  const r = p.regions[0] ?? 'Beirut';
+  check(
+    await sb()
+      .from('photographers')
+      .upsert({
+        id: pageId('photographer', uid),
+        owner_id: uid,
+        name: p.displayName,
+        avatar_url: p.avatar ? await ensureRemote(uid, p.avatar) : null,
+        bio: p.bio,
+        regions: p.regions,
+        specialties: p.specialties,
+        starting_price: num(p.startingPrice),
+        packages: p.packages,
+        studio_id: linkedStudio ? pageId('studio', uid) : null,
+        lat: REGION_CENTERS[r].latitude,
+        lng: REGION_CENTERS[r].longitude,
+        cover_photo_id: p.coverId ?? null,
+      }),
+  );
+}
+
+export async function upsertStudio(uid: string, s: MyStudioProfile) {
+  const r = s.region ?? 'Beirut';
+  check(
+    await sb()
+      .from('studios')
+      .upsert({
+        id: pageId('studio', uid),
+        owner_id: uid,
+        name: s.name,
+        address: s.address,
+        region: s.region,
+        equipment: csv(s.equipment),
+        backdrops: csv(s.backdrops),
+        hours: s.hours,
+        offers_rental: s.offersRental,
+        offers_sessions: s.offersSessions,
+        rental_price_per_hour: num(s.rentalPricePerHour),
+        session_price: num(s.sessionPrice),
+        photographer_id: s.linkPhotographer ? pageId('photographer', uid) : null,
+        lat: REGION_CENTERS[r].latitude,
+        lng: REGION_CENTERS[r].longitude,
+        cover_photo_id: s.coverId ?? null,
+      }),
+  );
+}
+
+export async function upsertCreator(uid: string, name: string, c: MyCreatorProfile) {
+  check(
+    await sb()
+      .from('creators')
+      .upsert({
+        id: pageId('creator', uid),
+        owner_id: uid,
+        name,
+        avatar_url: c.avatar ? await ensureRemote(uid, c.avatar) : null,
+        region: c.region,
+        content_types: c.contentTypes,
+        instagram: c.instagram || null,
+        tiktok: c.tiktok || null,
+        bio: c.bio,
+        samples: await Promise.all(c.samples.map((x) => ensureRemote(uid, x))),
+        open_to_collab: c.openToCollab,
+      }),
+  );
+}
+
+export async function setPageStatus(uid: string, kind: ProKind, status: ProStatus) {
+  check(await sb().from(kind === 'photographer' ? 'photographers' : 'studios').update({ status }).eq('id', pageId(kind, uid)));
+}
+
+/** Upload a portfolio photo (if still local) and save its row. Returns the public URL. */
+export async function savePortfolioPhoto(uid: string, kind: ProKind, photo: PortfolioPhoto, position: number) {
+  let url = photo.uri;
+  let thumb: string | null = null;
+  let path: string | null = photo.storagePath ?? null;
+  if (isLocalUri(photo.uri)) {
+    const up = await uploadPhoto('portfolio', uid, photo.id, photo.uri);
+    url = up.url;
+    thumb = up.thumbUrl;
+    path = up.path;
+  }
+  check(
+    await sb().from('portfolio_photos').upsert({
+      id: photo.id,
+      page_kind: kind,
+      page_id: pageId(kind, uid),
+      owner_id: uid,
+      url,
+      thumb_url: thumb,
+      storage_path: path,
+      published: photo.published,
+      position,
+    }),
+  );
+  return { url, path };
+}
+
+export async function updatePortfolioPhoto(id: string, patch: { published?: boolean; position?: number }) {
+  check(await sb().from('portfolio_photos').update(patch).eq('id', id));
+}
+
+export async function reorderPortfolio(ids: string[]) {
+  await Promise.all(ids.map((id, position) => updatePortfolioPhoto(id, { position })));
+}
+
+export async function deletePortfolioPhoto(id: string, storagePath?: string) {
+  check(await sb().from('portfolio_photos').delete().eq('id', id));
+  if (storagePath) await removeStoredPhoto('portfolio', storagePath).catch(() => {});
+}
+
+export async function setCover(uid: string, kind: ProKind, photoId: string) {
+  check(
+    await sb()
+      .from(kind === 'photographer' ? 'photographers' : 'studios')
+      .update({ cover_photo_id: photoId })
+      .eq('id', pageId(kind, uid)),
+  );
+}
+
+export async function startTrial(uid: string, kind: ProKind) {
+  check(await sb().rpc('start_trial', { kind, pid: pageId(kind, uid) }));
+}
+
+/** Save a location listing; local photos are uploaded first. Returns the stored image URLs. */
+export async function upsertPlace(uid: string, place: Place): Promise<string[]> {
+  const c = sb();
+  check(
+    await c.from('places').upsert({
+      id: place.id,
+      owner_id: uid,
+      name: place.name,
+      region: place.region,
+      type: place.type,
+      description: place.description,
+      access: place.access,
+      price_kind: place.price.kind,
+      price_amount: 'amount' in place.price ? place.price.amount : null,
+      hours: place.hours ?? null,
+      parking: place.parking ?? null,
+      max_people: place.maxPeople ?? null,
+      rules: place.rules ?? null,
+      lat: place.coords.latitude,
+      lng: place.coords.longitude,
+      exact_location_visible: place.exactLocationVisible,
+      is_rental: place.isRental,
+      is_new: place.isNew ?? false,
+      status: place.status,
+      min_booking_hours: place.minBookingHours ?? null,
+      allows_commercial: place.allowsCommercial ?? null,
+      allows_video: place.allowsVideo ?? null,
+      allows_crew: place.allowsCrew ?? null,
+    }),
+  );
+  // Replace the owner's photos with the current list, uploading new ones.
+  const existing = (check(await c.from('place_photos').select('id,url,storage_path').eq('place_id', place.id).eq('is_owner_upload', true)) ?? []) as {
+    id: string; url: string; storage_path: string | null;
+  }[];
+  const urls: string[] = [];
+  for (const [position, uri] of place.images.entries()) {
+    const found = existing.find((e) => e.url === uri);
+    if (found) {
+      check(await c.from('place_photos').update({ position }).eq('id', found.id));
+      urls.push(uri);
+      continue;
+    }
+    let row = { url: uri, thumb_url: null as string | null, storage_path: null as string | null };
+    if (isLocalUri(uri)) {
+      const photoId = `${place.id}-${position}-${Date.now().toString(36)}`;
+      const up = await uploadPhoto('places', uid, photoId, uri);
+      row = { url: up.url, thumb_url: up.thumbUrl, storage_path: up.path };
+    }
+    check(await c.from('place_photos').insert({ place_id: place.id, ...row, uploaded_by: uid, is_owner_upload: true, position }));
+    urls.push(row.url);
+  }
+  const removed = existing.filter((e) => !urls.includes(e.url));
+  if (removed.length) {
+    check(await c.from('place_photos').delete().in('id', removed.map((r) => r.id)));
+    for (const r of removed) if (r.storage_path) await removeStoredPhoto('places', r.storage_path).catch(() => {});
+  }
+  return urls;
+}
+
+export async function setPlaceStatus(id: string, status: ListingStatus) {
+  check(await sb().from('places').update({ status }).eq('id', id));
+}
+
+export async function setSaved(uid: string, kind: SavedKind, id: string, saved: boolean) {
+  const t = sb().from('saved_items');
+  if (saved) check(await t.upsert({ user_id: uid, kind, item_id: id }));
+  else check(await t.delete().eq('user_id', uid).eq('kind', kind).eq('item_id', id));
+}
+
+export type NewConversation = {
+  id: string; targetKind?: string; targetId?: string; context: string; isCollaboration?: boolean;
+  creatorName: string; creatorAvatar: string; targetName: string; targetAvatar: string;
+};
+
+export async function createConversation(c: NewConversation) {
+  const res = await sb().from('conversations').insert({
+    id: c.id,
+    target_kind: c.targetKind ?? null,
+    target_id: c.targetId ?? null,
+    context: c.context,
+    is_collaboration: !!c.isCollaboration,
+    creator_name: c.creatorName,
+    creator_avatar: c.creatorAvatar,
+    target_name: c.targetName,
+    target_avatar: c.targetAvatar,
+  });
+  if (res.error && res.error.code !== '23505') check(res); // 23505: already created on an earlier try
+}
+
+export async function sendMessage(id: string, conversationId: string, text: string) {
+  const res = await sb().from('messages').insert({ id, conversation_id: conversationId, text });
+  if (res.error && res.error.code !== '23505') check(res);
+}
+
+export async function createRequest(r: BookingRequest) {
+  const c = sb();
+  const res =
+    r.kind === 'collaboration'
+      ? await c.from('collaboration_requests').insert({
+          id: r.id,
+          creator_id: r.targetId,
+          target_name: r.targetName,
+          target_image: r.targetImage,
+          title: r.serviceType,
+          compensation: r.compensation ?? null,
+          budget: r.budget ?? null,
+          date: r.date || null,
+          notes: r.notes ?? null,
+          conversation_id: r.conversationId ?? null,
+        })
+      : await c.from('booking_requests').insert({
+          id: r.id,
+          kind: r.kind,
+          target_id: r.targetId,
+          target_name: r.targetName,
+          target_image: r.targetImage,
+          service_type: r.serviceType,
+          date: r.date,
+          time: r.time,
+          duration_hours: r.durationHours,
+          people: r.people,
+          shoot_location: r.shootLocation ?? null,
+          budget: r.budget ?? null,
+          notes: r.notes ?? null,
+          conversation_id: r.conversationId ?? null,
+        });
+  if (res.error && res.error.code !== '23505') check(res);
+}
+
+export async function updateRequest(kind: BookingRequest['kind'], id: string, patch: { status?: BookingRequest['status']; offer?: Offer }) {
+  check(await sb().from(kind === 'collaboration' ? 'collaboration_requests' : 'booking_requests').update(patch).eq('id', id));
+}
+
+export async function recordView(kind: ProKind, id: string) {
+  await sb().rpc('record_view', { kind, pid: id });
+}
+
+/* ---------------------------------- admin ---------------------------------- */
+
+export type ReviewItem = { kind: 'photographer' | 'studio' | 'location'; id: string; name: string; image?: string; subtitle: string };
+
+export async function fetchReviewQueue(): Promise<ReviewItem[]> {
+  const c = sb();
+  const [ph, st, pl] = await Promise.all([
+    c.from('photographers').select('id,name,avatar_url,regions').eq('status', 'under_review').then(check),
+    c.from('studios').select('id,name,region').eq('status', 'under_review').then(check),
+    c.from('places').select('id,name,region,type').eq('status', 'under_review').then(check),
+  ]);
+  return [
+    ...(ph as any[]).map((r) => ({ kind: 'photographer' as const, id: r.id, name: r.name, image: r.avatar_url, subtitle: r.regions.join(' · ') })),
+    ...(st as any[]).map((r) => ({ kind: 'studio' as const, id: r.id, name: r.name, subtitle: r.region ?? '' })),
+    ...(pl as any[]).map((r) => ({ kind: 'location' as const, id: r.id, name: r.name, subtitle: `${r.region} · ${r.type}` })),
+  ];
+}
+
+export async function adminReview(kind: ReviewItem['kind'], id: string, approve: boolean) {
+  check(await sb().rpc('admin_review', { what: kind, target: id, approve }));
+}
+
+export async function adminSetHiddenGem(placeId: string, value: boolean) {
+  check(await sb().rpc('admin_set_hidden_gem', { place: placeId, value }));
+}
+
+export type AdminStats = { users: number; places: number; photographers: number; studios: number; requests: number; trials: number; paid: number };
+
+export async function adminStats(): Promise<AdminStats> {
+  return check(await sb().rpc('admin_stats')) as AdminStats;
+}

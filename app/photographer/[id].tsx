@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { SaveButton, photographerPrice } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
@@ -31,6 +31,10 @@ export default function PhotographerProfile() {
       coords: REGION_CENTERS[me.regions[0] ?? 'Beirut'],
     };
   }
+  useEffect(() => {
+    if (p && preview !== '1') store.recordView('photographer', p.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p?.id]);
   if (!p) return <Empty icon="camera-outline" title="Photographer not found" />;
 
   const isPreview = preview === '1' || (id === MY_PHOTOGRAPHER_ID && store.photographer?.status !== 'published');
@@ -38,7 +42,7 @@ export default function PhotographerProfile() {
   const tile = (width - spacing.lg * 2 - spacing.xs * 2) / 3;
 
   const message = () => {
-    const conv = store.openConversation(p!.name, p!.avatar, 'Photographer profile');
+    const conv = store.openConversation(p!.name, p!.avatar, 'Photographer profile', false, { kind: 'photographer', id: p!.id });
     router.push(`/messages/${conv}`);
   };
 

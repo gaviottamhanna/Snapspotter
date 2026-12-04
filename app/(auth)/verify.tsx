@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { Body, Button, Field, Muted, Screen, Title, styles as ui } from '../../src/components/ui';
-import { DEMO_CODE, useStore } from '../../src/store/AppStore';
+import { DEMO_CODE, backendEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 
 export default function Verify() {
-  const { user, verify, changeEmail } = useStore();
+  const { user, verify, changeEmail, resendCode } = useStore();
+  const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string>();
   const [cooldown, setCooldown] = useState(30);
@@ -18,8 +19,11 @@ export default function Verify() {
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const submit = () => {
-    if (!verify(code)) setError('That code is not correct. Please try again.');
+  const submit = async () => {
+    setBusy(true);
+    const ok = await verify(code).catch(() => false);
+    setBusy(false);
+    if (!ok) setError('That code is not correct or has expired. Please try again.');
   };
 
   return (
@@ -30,8 +34,9 @@ export default function Verify() {
           <Field label="Email address" value={newEmail} onChangeText={setNewEmail} autoCapitalize="none" keyboardType="email-address" />
           <Button
             title="Save and send new code"
-            onPress={() => {
-              changeEmail(newEmail.trim());
+            onPress={async () => {
+              const res = await changeEmail(newEmail.trim());
+              if (!res.ok) return Alert.alert('Code not sent', res.error);
               setEditing(false);
               setCooldown(30);
             }}
@@ -59,15 +64,17 @@ export default function Verify() {
             style={[ui.input, { fontSize: 28, letterSpacing: 12, textAlign: 'center', marginTop: spacing.xl }]}
           />
           {error ? <Text style={[font.small, { color: colors.danger, marginTop: 6 }]}>{error}</Text> : null}
-          {__DEV__ ? <Muted style={{ marginTop: 6 }}>Demo code: {DEMO_CODE}</Muted> : null}
+          {!backendEnabled ? <Muted style={{ marginTop: 6 }}>Demo code: {DEMO_CODE}</Muted> : null}
 
-          <Button title="Verify" disabled={code.length !== 6} onPress={submit} style={{ marginTop: spacing.xl }} />
+          <Button title={busy ? 'Checking…' : 'Verify'} disabled={code.length !== 6 || busy} onPress={submit} style={{ marginTop: spacing.xl }} />
           <View style={{ alignItems: 'center', marginTop: spacing.lg }}>
             <Pressable
               disabled={cooldown > 0}
-              onPress={() => {
+              onPress={async () => {
                 setCooldown(30);
-                Alert.alert('Code sent', `A new code was sent to ${user?.email}.`);
+                const res = await resendCode();
+                if (res.ok) Alert.alert('Code sent', `A new code was sent to ${user?.email}.`);
+                else Alert.alert('Code not sent', res.error);
               }}
             >
               <Text style={[font.label, { color: cooldown > 0 ? colors.textMuted : colors.primary }]}>

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Field, Muted, PickerSheet, Screen, styles as ui } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -17,6 +17,7 @@ export default function SignUp() {
   const [phone, setPhone] = useState('');
   const [picker, setPicker] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const errors = {
     fullName: fullName.trim().length < 2 ? 'Enter your full name' : undefined,
@@ -25,10 +26,13 @@ export default function SignUp() {
   };
   const valid = !errors.fullName && !errors.email && !errors.phone;
 
-  const submit = () => {
+  const submit = async () => {
     setTouched(true);
     if (!valid) return;
-    signUp({ fullName: fullName.trim(), email: email.trim(), countryCode: code, phone: phone.trim() });
+    setBusy(true);
+    const res = await signUp({ fullName: fullName.trim(), email: email.trim().toLowerCase(), countryCode: code, phone: phone.trim() });
+    setBusy(false);
+    if (!res.ok) return Alert.alert('Code not sent', res.error);
     router.replace('/verify');
   };
 
@@ -72,7 +76,7 @@ export default function SignUp() {
           </View>
         </View>
 
-        <Button title="Create account" onPress={submit} style={{ marginTop: spacing.sm }} />
+        <Button title={busy ? 'Sending code…' : 'Create account'} disabled={busy} onPress={submit} style={{ marginTop: spacing.sm }} />
         <Pressable onPress={() => router.push('/login')} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
           <Text style={font.body}>
             Already have an account? <Text style={{ color: colors.primary, fontWeight: '700' }}>Log in</Text>

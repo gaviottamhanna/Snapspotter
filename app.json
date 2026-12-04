@@ -31,7 +31,10 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
       "config": {
         "googleMaps": {
           "apiKey": "YOUR_ANDROID_GOOGLE_MAPS_API_KEY"
@@ -55,7 +58,12 @@
         {
           "photosPermission": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing."
         }
-      ]
+      ],
+      "expo-image",
+      "expo-localization",
+      "expo-web-browser",
+      "expo-font",
+      "expo-secure-store"
     ]
   }
 }
