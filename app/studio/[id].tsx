@@ -41,7 +41,7 @@ export default function StudioProfile() {
     <Screen padded={false} edges={[]}>
       {studio.images.length ? <Carousel images={studio.images} height={380} rounded={false} /> : <View style={{ height: 100 }} />}
       <View style={{ padding: spacing.lg, paddingBottom: spacing.xxl * 2 }}>
-        {isPreview ? <Badge label="Preview — not published yet" color={colors.gold} /> : null}
+        {isPreview ? <Badge label="Preview — not published yet" color={colors.goldText} /> : null}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>
           <View style={{ flex: 1 }}>
             <Text style={font.h1}>{studio.name}</Text>

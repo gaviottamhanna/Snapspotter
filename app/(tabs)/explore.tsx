@@ -32,6 +32,7 @@ export default function Explore() {
       {/* Top bar: search, region, map */}
       <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+          <Image source={require('../../assets/logo.png')} style={{ width: 34, height: 40 }} resizeMode="contain" accessibilityLabel="SnapSpotter" />
           <Pressable
             onPress={() => router.push('/search')}
             style={{

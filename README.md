@@ -17,7 +17,7 @@ In development, the email verification code is **123456**.
 
 1. **Google Maps keys**: create keys in Google Cloud (Maps SDK for Android and Maps SDK for iOS) and put them in `app.json`
    (`ios.config.googleMapsApiKey`, `android.config.googleMaps.apiKey`).
-2. **Brand**: colors live in `src/theme.ts` (`brand`), the app icon and splash in `assets/`, and the sign-up logo in `app/(auth)/signup.tsx`.
+2. **Brand**: colors come from the SnapSpotter logo and live in `src/theme.ts`. Icons, splash and `assets/logo.png` are generated from the logo with `python3 scripts/make_assets.py <logo.jpg>`.
 3. **Admin**: add your email to `ADMIN_EMAILS` in `src/store/AppStore.ts`.
 4. **Builds**: `npx eas build -p ios` / `-p android` (needs an Expo account, an Apple Developer account and a Google Play account).
 

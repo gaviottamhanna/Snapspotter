@@ -32,7 +32,7 @@ const blur = (c: Coords): Coords => ({
 });
 
 const PIN_COLORS: Record<Layer, string> = {
-  Places: colors.primary,
+  Places: colors.green,
   Photographers: colors.gold,
   Studios: colors.accent,
 };

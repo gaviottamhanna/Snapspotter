@@ -1,13 +1,19 @@
 /**
- * SnapSpotter design tokens.
- * Brand colors are PLACEHOLDERS — replace the values in `brand` with the
- * official SnapSpotter palette; every screen reads from here.
+ * SnapSpotter design tokens, taken from the SnapSpotter logo
+ * (green pin, black shutter and bird, gold tip). Every screen reads from here.
  */
 const brand = {
-  primary: '#E2574C', // main buttons, active tab, links
-  primaryDark: '#B83F36',
-  accent: '#1F3A5F', // secondary accents, map pins for studios
-  gold: '#E8A33D', // Hidden Gems, trial badges
+  /** Buttons, links, active tab. A deeper shade of the logo green so white text stays readable (5:1). */
+  primary: '#2F7F33',
+  primaryDark: '#24622A',
+  /** Exact logo green: map pins, icons, large highlights. */
+  green: '#4CA549',
+  /** Logo black: specialty badges, studio pins. */
+  accent: '#111214',
+  /** Logo gold (pin tip): decorative fills only. Put dark text on it. */
+  gold: '#D8B758',
+  /** Gold dark enough for text on white. */
+  goldText: '#8A6A1F',
 };
 
 export const colors = {

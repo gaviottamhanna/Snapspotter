@@ -21,7 +21,7 @@ export default function Messages() {
             <Avatar uri={c.withAvatar || undefined} size={52} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={font.h3}>{c.withName}</Text>
-              {c.isCollaboration ? <Badge label="Collaboration inquiry" color={colors.gold} /> : <Muted>{c.context}</Muted>}
+              {c.isCollaboration ? <Badge label="Collaboration inquiry" color={colors.goldText} /> : <Muted>{c.context}</Muted>}
               <Muted numberOfLines={1}>{last ? `${last.fromMe ? 'You: ' : ''}${last.text}` : 'No messages yet'}</Muted>
             </View>
           </Pressable>

@@ -44,7 +44,7 @@ export function PlaceFeedCard({ place }: { place: Place }) {
         <SaveButton kind="place" id={place.id} light />
       </View>
       <View style={{ position: 'absolute', top: 12, left: 12, flexDirection: 'row', gap: 6 }}>
-        {place.hiddenGem ? <Tag label="Hidden Gem" icon="diamond" color={colors.gold} /> : null}
+        {place.hiddenGem ? <Tag label="Hidden Gem" icon="diamond" color={colors.gold} textColor={colors.accent} /> : null}
         {place.isNew ? <Tag label="New" icon="sparkles" color={colors.primary} /> : null}
       </View>
       <Pressable onPress={() => router.push(`/place/${place.id}`)} style={{ paddingTop: spacing.md, paddingHorizontal: spacing.xs }}>
@@ -65,7 +65,7 @@ export function PlaceFeedCard({ place }: { place: Place }) {
   );
 }
 
-function Tag({ label, icon, color }: { label: string; icon: keyof typeof Ionicons.glyphMap; color: string }) {
+function Tag({ label, icon, color, textColor = colors.white }: { label: string; icon: keyof typeof Ionicons.glyphMap; color: string; textColor?: string }) {
   return (
     <View
       style={{
@@ -78,8 +78,8 @@ function Tag({ label, icon, color }: { label: string; icon: keyof typeof Ionicon
         borderRadius: radius.pill,
       }}
     >
-      <Ionicons name={icon} size={12} color={colors.white} />
-      <Text style={[font.label, { color: colors.white, fontSize: 12 }]}>{label}</Text>
+      <Ionicons name={icon} size={12} color={textColor} />
+      <Text style={[font.label, { color: textColor, fontSize: 12 }]}>{label}</Text>
     </View>
   );
 }

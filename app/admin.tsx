@@ -82,7 +82,7 @@ export default function Admin() {
             title={p.name}
             subtitle={p.region}
             onPress={() => store.toggleHiddenGem(p.id)}
-            right={p.hiddenGem ? <Badge label="Hidden Gem" color={colors.gold} /> : <Muted>Add</Muted>}
+            right={p.hiddenGem ? <Badge label="Hidden Gem" color={colors.goldText} /> : <Muted>Add</Muted>}
           />
         ))}
       </Section>

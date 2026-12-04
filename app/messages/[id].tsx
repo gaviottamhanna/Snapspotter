@@ -31,7 +31,7 @@ export default function Thread() {
         onPress={() => request && router.push(`/requests/${request.id}`)}
         style={{ padding: spacing.md, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
       >
-        {c.isCollaboration ? <Badge label="Collaboration inquiry" color={colors.gold} /> : <Muted>Started from: {c.context}</Muted>}
+        {c.isCollaboration ? <Badge label="Collaboration inquiry" color={colors.goldText} /> : <Muted>Started from: {c.context}</Muted>}
         {request ? <Text style={[font.label, { color: colors.primary, marginLeft: 'auto' }]}>View request</Text> : null}
       </Pressable>
       <FlatList

@@ -57,7 +57,7 @@ export default function Subscription() {
         <Muted>Current plan</Muted>
         <Row>
           <Text style={font.h2}>{sub.plan === 'basic' ? 'Basic' : sub.plan === 'trial' ? 'Free trial' : 'Paid plan'}</Text>
-          {sub.plan === 'trial' ? <Badge label={`Ends ${formatDate(end)}`} color={colors.gold} /> : null}
+          {sub.plan === 'trial' ? <Badge label={`Ends ${formatDate(end)}`} color={colors.goldText} /> : null}
         </Row>
         {sub.plan === 'trial' ? <Muted>Started {formatDate(start)}. Inquiries during trial: {page.inquiriesDuringTrial}</Muted> : null}
       </Card>

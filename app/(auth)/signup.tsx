@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Field, Muted, PickerSheet, Screen, styles as ui } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -36,10 +36,7 @@ export default function SignUp() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen>
         <View style={{ alignItems: 'center', marginVertical: spacing.xxl }}>
-          {/* Replace with the SnapSpotter logo: <Image source={require('../../assets/logo.png')} /> */}
-          <View style={{ width: 72, height: 72, borderRadius: 20, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: colors.white, fontSize: 32, fontWeight: '800' }}>S</Text>
-          </View>
+          <Image source={require('../../assets/logo.png')} style={{ width: 96, height: 110 }} resizeMode="contain" accessibilityLabel="SnapSpotter logo" />
           <Text style={[font.h2, { marginTop: spacing.md }]}>SnapSpotter</Text>
           <Muted>Discover places to shoot in Lebanon</Muted>
         </View>

@@ -84,7 +84,7 @@ export default function ManagePortfolio() {
                   style={{ width: tile, height: tile * 1.2, borderRadius: radius.md, opacity: ph.published ? 1 : 0.45, backgroundColor: colors.surface }}
                 />
                 <View style={{ position: 'absolute', top: 8, left: 8, gap: 4 }}>
-                  {isCover ? <Badge label="Cover" color={colors.gold} /> : null}
+                  {isCover ? <Badge label="Cover" color={colors.goldText} /> : null}
                   {!ph.published ? <Badge label="Draft" color={colors.text} /> : null}
                 </View>
                 <Row style={{ justifyContent: 'space-between', marginTop: 6 }}>
@@ -92,7 +92,7 @@ export default function ManagePortfolio() {
                     <Ionicons name="chevron-back" size={20} color={i === 0 ? colors.border : colors.text} />
                   </Pressable>
                   <Pressable hitSlop={6} onPress={() => store.setCover(kind, ph.id)}>
-                    <Ionicons name={isCover ? 'star' : 'star-outline'} size={20} color={isCover ? colors.gold : colors.text} />
+                    <Ionicons name={isCover ? 'star' : 'star-outline'} size={20} color={isCover ? colors.goldText : colors.text} />
                   </Pressable>
                   <Pressable
                     hitSlop={6}

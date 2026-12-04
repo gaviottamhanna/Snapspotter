@@ -55,7 +55,7 @@ export default function PlaceDetails() {
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
           <Badge label={ACCESS[place.access].label} color={ACCESS[place.access].color} />
-          {place.hiddenGem ? <Badge label="Hidden Gem" color={colors.gold} /> : null}
+          {place.hiddenGem ? <Badge label="Hidden Gem" color={colors.goldText} /> : null}
         </Row>
 
         <Text style={[font.h2, { marginTop: spacing.lg, color: place.price.kind === 'free' ? colors.success : colors.text }]}>
