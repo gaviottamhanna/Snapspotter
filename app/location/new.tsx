@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 import { Button, Chip, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
 import * as Location from 'expo-location';
 import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
@@ -10,6 +10,7 @@ import { pickImages } from '../../src/pickImages';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '../../src/types';
+import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
 
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
@@ -100,7 +101,7 @@ export default function ListLocation() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {images.map((u, i) => (
           <Pressable key={u + i} onLongPress={() => setImages(images.filter((_, j) => j !== i))}>
-            <Image source={{ uri: u }} style={{ width: 96, height: 96, borderRadius: radius.md }} />
+            <Photo uri={u} thumb style={{ width: 96, height: 96, borderRadius: radius.md }} />
           </Pressable>
         ))}
       </View>

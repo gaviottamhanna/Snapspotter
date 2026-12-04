@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { colors, font, radius, spacing } from '../theme';
 import type { BookingRequest } from '../types';
 import { Muted, Row, StatusBadge } from './ui';
+import { Photo } from './Photo';
 import { tOpt } from '../i18n';
 
 export function RequestRow({ r }: { r: BookingRequest }) {
@@ -12,7 +13,7 @@ export function RequestRow({ r }: { r: BookingRequest }) {
       onPress={() => router.push(`/requests/${r.id}`)}
       style={{ flexDirection: 'row', gap: spacing.md, paddingVertical: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border }}
     >
-      <Image source={{ uri: r.targetImage }} style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: colors.surface }} />
+      <Photo uri={r.targetImage} thumb style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: colors.surface }} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={font.h3} numberOfLines={1}>
           {r.direction === 'received' ? r.fromName : r.targetName}

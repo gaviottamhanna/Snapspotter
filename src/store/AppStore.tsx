@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, AppState, Platform } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
 import { language as appLanguage, t } from '../i18n';
 import { newId } from '../lib/ids';
+import { onReconnect } from '../lib/network';
 import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
 import { backendEnabled, supabase } from '../lib/supabase';
@@ -68,8 +70,6 @@ type State = {
   myLocations: Place[];
   /** Demo mode: admin overrides for Hidden Gems. */
   hiddenGemOverrides: Record<string, boolean>;
-  /** Live mode: last listings fetched from the server, kept for offline browsing. */
-  catalog: remote.Catalog | null;
   billingIssue: Partial<Record<ProKind, boolean>>;
 };
 
@@ -95,7 +95,6 @@ const blankState = (): State => ({
   creator: null,
   myLocations: [],
   hiddenGemOverrides: {},
-  catalog: null,
   billingIssue: {},
 });
 
@@ -175,6 +174,8 @@ type Store = State & {
   isAdmin: boolean;
   /** Writes waiting to reach the server. */
   pendingWrites: number;
+  /** Live mode: loading state of the shared listings (cached on the phone for offline use). */
+  catalogStatus: { loading: boolean; error: string | null; retry: () => void };
   // auth
   signUp: (u: Pick<User, 'fullName' | 'email' | 'countryCode' | 'phone'>) => Promise<AuthResult>;
   verify: (code: string) => Promise<boolean>;
@@ -265,6 +266,8 @@ function refusalMessage(job: Pick<Job, 'type'>, err: unknown): string {
   return t('store.not_saved_detail', { type: job.type, message: msg });
 }
 
+const CATALOG_KEY = ['catalog'] as const;
+
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>(seedState);
   const [ready, setReady] = useState(false);
@@ -286,15 +289,21 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
   /* ------------------------------ loading data ----------------------------- */
 
+  // Listings shared by everyone: cached by TanStack Query and saved on the phone, so they
+  // show at once (also offline) and refresh in the background.
+  const queryClient = useQueryClient();
+  const catalogQuery = useQuery({
+    queryKey: CATALOG_KEY,
+    queryFn: () => remote.fetchCatalog(stateRef.current.authUid ?? undefined),
+    enabled: backendEnabled,
+  });
+  const catalog = catalogQuery.data ?? null;
+
   const refreshCatalog = useCallback(async () => {
     if (!backendEnabled) return;
-    try {
-      const catalog = await remote.fetchCatalog(stateRef.current.authUid ?? undefined);
-      update((x) => ({ ...x, catalog }));
-    } catch {
-      // Keep showing the saved catalog; the offline bar tells people why.
-    }
-  }, [update]);
+    // Errors stay on the query (catalogStatus); the saved copy keeps showing meanwhile.
+    await queryClient.refetchQueries({ queryKey: CATALOG_KEY }).catch(() => {});
+  }, [queryClient]);
 
   const refreshMine = useCallback(async () => {
     const uid = stateRef.current.authUid;
@@ -363,7 +372,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           const uid = data.session?.user.id ?? null;
           if (uid !== stateRef.current.authUid) {
             // Signed out elsewhere, or the saved state belongs to someone else.
-            const s = { ...blankState(), catalog: stateRef.current.catalog, authUid: uid };
+            const s = { ...blankState(), authUid: uid };
             setState(s);
             stateRef.current = s;
           }
@@ -442,9 +451,15 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         void refresh();
       }
     });
+    // Back online: send queued messages and inquiries first, then reload.
+    const stopNet = onReconnect(() => {
+      outbox.retryNow();
+      void refresh();
+    });
     return () => {
       unsub();
       appState.remove();
+      stopNet();
     };
   }, [update, refresh, refreshMine]);
 
@@ -534,7 +549,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT') {
         outbox.clear();
-        update((x) => ({ ...blankState(), catalog: x.catalog }));
+        update(() => blankState());
       }
     });
     return () => data.subscription.unsubscribe();
@@ -573,7 +588,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     const isAdmin = !!s.user && (backendEnabled ? s.serverAdmin : __DEV__);
 
     /* ---- listings: server (live) or sample data (demo), plus my own published pages ---- */
-    const basePlaces = backendEnabled ? s.catalog?.places ?? [] : PLACES;
+    const basePlaces = backendEnabled ? catalog?.places ?? [] : PLACES;
     const places = [...basePlaces, ...s.myLocations.filter((l) => l.status === 'live')].map((p) =>
       p.id in s.hiddenGemOverrides ? { ...p, hiddenGem: s.hiddenGemOverrides[p.id] } : p,
     );
@@ -584,7 +599,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       return c ? [c, ...pub.filter((x) => x !== c)] : pub;
     };
 
-    const photographers = [...(backendEnabled ? s.catalog?.photographers ?? [] : PHOTOGRAPHERS)];
+    const photographers = [...(backendEnabled ? catalog?.photographers ?? [] : PHOTOGRAPHERS)];
     if (s.photographer?.status === 'published') {
       const p = s.photographer;
       photographers.unshift({
@@ -604,7 +619,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    const studios = [...(backendEnabled ? s.catalog?.studios ?? [] : STUDIOS)];
+    const studios = [...(backendEnabled ? catalog?.studios ?? [] : STUDIOS)];
     if (s.studio?.status === 'published' && s.studio.region) {
       const st = s.studio;
       studios.unshift({
@@ -627,7 +642,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    const creators = [...(backendEnabled ? s.catalog?.creators ?? [] : CREATORS)];
+    const creators = [...(backendEnabled ? catalog?.creators ?? [] : CREATORS)];
     if (s.creator?.openToCollab && s.creator.region && s.user) {
       const c = s.creator;
       creators.unshift({
@@ -688,6 +703,11 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       ready,
       isAdmin,
       pendingWrites,
+      catalogStatus: {
+        loading: backendEnabled && catalogQuery.isPending && catalogQuery.fetchStatus === 'fetching',
+        error: catalogQuery.error && !catalog ? errorText(catalogQuery.error) : null,
+        retry: () => void catalogQuery.refetch(),
+      },
       places,
       photographers,
       studios,
@@ -759,7 +779,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         if (supabase) {
           outbox.clear();
           void supabase.auth.signOut();
-          update((x) => ({ ...blankState(), catalog: x.catalog }));
+          update(() => blankState());
         } else {
           update((x) => ({ ...x, user: x.user ? { ...x.user, verified: false } : null }));
         }
@@ -1064,7 +1084,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
       },
     };
-  }, [state, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode, applyEntitlements]);
+  }, [state, catalog, catalogQuery, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode, applyEntitlements]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

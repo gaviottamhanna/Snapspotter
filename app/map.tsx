@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import MapView, { Circle, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { photographerPrice } from '../src/components/cards';
@@ -11,6 +11,7 @@ import { LEBANON_REGION, REGION_CENTERS } from '../src/data/mock';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 import { REGIONS, type Coords, type Region } from '../src/types';
+import { Photo } from '../src/components/Photo';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 
 type Layer = 'Places' | 'Photographers' | 'Studios';
@@ -185,7 +186,7 @@ export default function MapScreen() {
               elevation: 6,
             }}
           >
-            <Image source={{ uri: selected.image }} style={{ width: 88, height: 88, borderRadius: radius.md, backgroundColor: colors.surface }} />
+            <Photo uri={selected.image} thumb style={{ width: 88, height: 88, borderRadius: radius.md, backgroundColor: colors.surface }} />
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={font.h3} numberOfLines={1}>
                 {selected.title}

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
-import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton, photographerPrice } from '../../src/components/cards';
@@ -9,6 +9,7 @@ import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Photographer } from '../../src/types';
 import { REGION_CENTERS } from '../../src/data/mock';
+import { Photo } from '../../src/components/Photo';
 import { t, tJoin, tOpt } from '../../src/i18n';
 
 export default function PhotographerProfile() {
@@ -93,7 +94,7 @@ export default function PhotographerProfile() {
       {studio ? (
         <Pressable onPress={() => router.push(`/studio/${studio.id}`)}>
           <Card style={{ marginTop: spacing.lg, flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
-            <Image source={{ uri: studio.images[0] }} style={{ width: 52, height: 52, borderRadius: radius.sm }} />
+            <Photo uri={studio.images[0]} thumb style={{ width: 52, height: 52, borderRadius: radius.sm }} />
             <View style={{ flex: 1 }}>
               <Muted>{t('photographer_id.works_at')}</Muted>
               <Text style={font.h3}>{studio.name}</Text>
@@ -123,7 +124,7 @@ export default function PhotographerProfile() {
       <Section title={t('photographer_id.portfolio')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           {p.portfolio.map((uri, i) => (
-            <Image key={uri + i} source={{ uri }} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+            <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
           ))}
         </View>
         {p.portfolio.length === 0 ? <Muted>{t('photographer_id.no_published_photos_yet')}</Muted> : null}

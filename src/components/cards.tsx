@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useStore } from '../store/AppStore';
 import { colors, font, radius, spacing } from '../theme';
 import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
 import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice } from './ui';
+import { Photo } from './Photo';
 import { t, tJoin, tOpt } from '../i18n';
 
 export function SaveButton({ kind, id, light }: { kind: SavedKind; id: string; light?: boolean }) {
@@ -115,7 +116,7 @@ export function CompactCard({
         opacity: pressed ? 0.8 : 1,
       })}
     >
-      <Image source={{ uri: image }} style={{ width: 84, height: 84, borderRadius: radius.md, backgroundColor: colors.surface }} />
+      <Photo uri={image} thumb style={{ width: 84, height: 84, borderRadius: radius.md, backgroundColor: colors.surface }} />
       <View style={{ flex: 1, justifyContent: 'center' }}>
         <Text style={font.h3} numberOfLines={1}>
           {title}

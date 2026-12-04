@@ -6,6 +6,7 @@ import { ChipSelect, Empty, Muted, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Region, type Specialty } from '../../src/types';
+import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t } from '../../src/i18n';
 
 const PRICE = ['Under $150', '$150 – $500', '$500+', 'Ask for quote'] as const;
@@ -50,7 +51,7 @@ export default function BookAPhotographer() {
           </View>
         }
         renderItem={({ item }) => <PhotographerCard p={item} />}
-        ListEmptyComponent={<Empty icon="camera-outline" title={t('tabs_photographers.no_photographers_match')} text={t('tabs_photographers.try_another_region_or_type')} />}
+        ListEmptyComponent={<CatalogEmpty empty={<Empty icon="camera-outline" title={t('tabs_photographers.no_photographers_match')} text={t('tabs_photographers.try_another_region_or_type')} />} />}
       />
     </SafeAreaView>
   );

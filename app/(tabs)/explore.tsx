@@ -8,6 +8,8 @@ import { Chip, IconButton, Muted, PickerSheet } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Place, type Region } from '../../src/types';
+import { CatalogEmpty } from '../../src/components/CatalogState';
+import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
@@ -68,7 +70,7 @@ export default function Explore() {
           feed === 'For you' && !region && gems.length ? <HiddenGems gems={gems} /> : undefined
         }
         renderItem={({ item }) => <PlaceFeedCard place={item} />}
-        ListEmptyComponent={<Muted style={{ textAlign: 'center', marginTop: 40 }}>{t('tabs_explore.no_places_here_yet')}</Muted>}
+        ListEmptyComponent={<CatalogEmpty empty={<Muted style={{ textAlign: 'center', marginTop: 40 }}>{t('tabs_explore.no_places_here_yet')}</Muted>} />}
       />
 
       <PickerSheet visible={picker} title={t('tabs_explore.choose_a_region')} options={REGIONS} onPick={setRegion} onClose={() => setPicker(false)} />
@@ -88,7 +90,7 @@ function HiddenGems({ gems }: { gems: Place[] }) {
         contentContainerStyle={{ gap: spacing.md }}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/place/${item.id}`)} style={{ width: 150 }}>
-            <Image source={{ uri: item.images[0] }} style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
+            <Photo uri={item.images[0]} thumb style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
             <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
               {item.name}
             </Text>

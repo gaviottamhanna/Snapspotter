@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { Image, KeyboardAvoidingView, Platform, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
 import { Button, ChipSelect, Empty, Field, Muted, Row, Screen } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { RequestKind } from '../../src/types';
+import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
 
 const TIMES = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', 'Sunset'] as const;
@@ -84,7 +85,7 @@ export default function NewRequest() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen edges={[]}>
         <Row style={{ marginBottom: spacing.xl }}>
-          <Image source={{ uri: target.image }} style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: colors.surface }} />
+          <Photo uri={target.image} thumb style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: colors.surface }} />
           <View style={{ flex: 1 }}>
             <Muted>
               {isCollab

@@ -19,6 +19,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, font, radius, spacing } from '../theme';
 import type { Price, RequestStatus } from '../types';
+import { Photo } from './Photo';
 import { dirIcon, locale, t, tOpt } from '../i18n';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
@@ -319,7 +320,7 @@ export function PickerSheet<T extends string>({
 
 export function Avatar({ uri, size = 48 }: { uri?: string; size?: number }) {
   return uri ? (
-    <Image source={{ uri }} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface }} />
+    <Photo uri={uri} thumb style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface }} />
   ) : (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
       <Ionicons name="person" size={size / 2} color={colors.textMuted} />
@@ -341,7 +342,7 @@ export function Carousel({ images, height, rounded = true }: { images: string[];
         showsHorizontalScrollIndicator={false}
         keyExtractor={(u, i) => u + i}
         onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.x / w))}
-        renderItem={({ item }) => <Image source={{ uri: item }} style={{ width: w, height, backgroundColor: colors.surface }} />}
+        renderItem={({ item }) => <Photo uri={item} style={{ width: w, height, backgroundColor: colors.surface }} />}
       />
       {images.length > 1 ? (
         <View style={styles.dots}>

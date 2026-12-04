@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Image, Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import { Body, Button, Card, Empty, Field, InfoRow, Muted, Row, Screen, Section, StatusBadge } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
+import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
 
 export default function RequestDetail() {
@@ -26,7 +27,7 @@ export default function RequestDetail() {
   return (
     <Screen edges={[]}>
       <Row>
-        <Image source={{ uri: r.targetImage }} style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: colors.surface }} />
+        <Photo uri={r.targetImage} thumb style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: colors.surface }} />
         <View style={{ flex: 1, gap: 4 }}>
           <Muted>{received ? t('requests_id.request_from') : t('requests_id.request_to')}</Muted>
           <Text style={font.h2}>{otherName}</Text>

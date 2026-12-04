@@ -794,5 +794,15 @@
     "studio": "Hi {{name}}, I found your studio on SnapSpotter and I'd like to book it.",
     "creator": "Hi {{name}}, I found you on SnapSpotter and I'd like to talk about a collaboration.",
     "place": "Hi, I found {{name}} on SnapSpotter and I'd like to book it for a shoot."
+  },
+  "offline": {
+    "bar": "Offline – showing saved data",
+    "waiting_one": "{{count}} change waiting to send",
+    "waiting_other": "{{count}} changes waiting to send",
+    "sending_one": "Sending {{count}} saved change…",
+    "sending_other": "Sending {{count}} saved changes…",
+    "load_failed": "Could not load the latest listings",
+    "check_connection": "Check your connection. We will keep trying.",
+    "retry": "Try again"
   }
 }

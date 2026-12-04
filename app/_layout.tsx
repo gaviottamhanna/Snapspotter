@@ -4,8 +4,11 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { OfflineBar } from '../src/components/OfflineBar';
+import { persistOptions, queryClient } from '../src/lib/query';
 import { AppStoreProvider, useStore } from '../src/store/AppStore';
 import { colors } from '../src/theme';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { I18nextProvider } from 'react-i18next';
 import i18n, { isRTL, t } from '../src/i18n';
 
@@ -80,12 +83,15 @@ export default function RootLayout() {
   if (isRTL && !fontsLoaded && !fontError) return null;
   return (
     <I18nextProvider i18n={i18n}>
-      <SafeAreaProvider>
-        <AppStoreProvider>
-          <StatusBar style="dark" />
-          <Gate />
-        </AppStoreProvider>
-      </SafeAreaProvider>
+      <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
+        <SafeAreaProvider>
+          <AppStoreProvider>
+            <StatusBar style="dark" />
+            <OfflineBar />
+            <Gate />
+          </AppStoreProvider>
+        </SafeAreaProvider>
+      </PersistQueryClientProvider>
     </I18nextProvider>
   );
 }

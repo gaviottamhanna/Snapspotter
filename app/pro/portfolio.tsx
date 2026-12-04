@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { Alert, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { Badge, Button, Empty, Muted, Row, Screen } from '../../src/components/ui';
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
+import { Photo } from '../../src/components/Photo';
 import { dirIcon, t } from '../../src/i18n';
 
 export const LIMIT_MESSAGE = `Your Basic profile includes up to ${BASIC_PHOTO_LIMIT} published photos. Start your 2-month free trial to publish more.`;
@@ -79,8 +80,7 @@ export default function ManagePortfolio() {
             const isCover = page.coverId === ph.id;
             return (
               <View key={ph.id} style={{ width: tile }}>
-                <Image
-                  source={{ uri: ph.uri }}
+                <Photo uri={ph.uri} thumb
                   style={{ width: tile, height: tile * 1.2, borderRadius: radius.md, opacity: ph.published ? 1 : 0.45, backgroundColor: colors.surface }}
                 />
                 <View style={{ position: 'absolute', top: 8, start: 8, gap: 4 }}>

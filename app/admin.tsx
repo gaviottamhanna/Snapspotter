@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Badge, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } from '../src/components/ui';
 import { backendEnabled, useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
+import { Photo } from '../src/components/Photo';
 import { t, tOpt } from '../src/i18n';
 
 const Stat = ({ label, value }: { label: string; value: number }) => (
@@ -59,7 +60,7 @@ export default function Admin() {
         {store.reviewQueue.map((p) => (
           <Card key={p.kind + p.id} style={{ marginBottom: spacing.sm }}>
             <Row>
-              {p.image ? <Image source={{ uri: p.image }} style={{ width: 56, height: 56, borderRadius: radius.md }} /> : null}
+              {p.image ? <Photo uri={p.image} thumb style={{ width: 56, height: 56, borderRadius: radius.md }} /> : null}
               <View style={{ flex: 1 }}>
                 <Text style={font.h3}>{p.name || t('admin.untitled')}</Text>
                 <Muted>{p.subtitle}</Muted>

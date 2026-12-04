@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { Image, Linking, Text, View, useWindowDimensions } from 'react-native';
+import { Linking, Text, View, useWindowDimensions } from 'react-native';
+import { Photo } from '../../src/components/Photo';
 import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
@@ -61,7 +62,7 @@ export default function CreatorProfile() {
       <Section title={t('creator_id.work_examples')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           {c.samples.map((uri, i) => (
-            <Image key={uri + i} source={{ uri }} style={{ width: tile, height: tile * 1.3, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+            <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.3, borderRadius: radius.sm, backgroundColor: colors.surface }} />
           ))}
         </View>
       </Section>

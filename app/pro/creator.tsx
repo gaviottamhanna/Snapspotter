@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { Avatar, Button, ChipSelect, Field, Muted, Screen, Section, Toggle } from '../../src/components/ui';
 import { pickImages } from '../../src/pickImages';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { CONTENT_TYPES, REGIONS, type ContentType, type Region } from '../../src/types';
+import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
 
 export default function CreatorSetup() {
@@ -63,7 +64,7 @@ export default function CreatorSetup() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {samples.map((u, i) => (
             <Pressable key={u + i} onLongPress={() => setSamples(samples.filter((_, j) => j !== i))}>
-              <Image source={{ uri: u }} style={{ width: 96, height: 120, borderRadius: radius.md }} />
+              <Photo uri={u} thumb style={{ width: 96, height: 120, borderRadius: radius.md }} />
             </Pressable>
           ))}
         </View>
