@@ -6,12 +6,13 @@ import { Badge, Button, Card, Empty, Muted, Row, Screen, Section, formatPrice } 
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { ListingStatus } from '../../src/types';
+import { t, tOpt } from '../../src/i18n';
 
 const STATUS: Record<ListingStatus, { label: string; color: string }> = {
-  draft: { label: 'Draft', color: colors.textMuted },
-  under_review: { label: 'Under review', color: colors.warning },
-  live: { label: 'Live', color: colors.success },
-  paused: { label: 'Paused', color: colors.info },
+  draft: { label: t('location_mine.draft'), color: colors.textMuted },
+  under_review: { label: t('location_mine.under_review'), color: colors.warning },
+  live: { label: t('location_mine.live'), color: colors.success },
+  paused: { label: t('location_mine.paused'), color: colors.info },
 };
 
 export default function MyLocations() {
@@ -22,9 +23,9 @@ export default function MyLocations() {
 
   return (
     <Screen edges={[]}>
-      <Button title="Add a location" icon="add" onPress={() => router.push('/location/new')} />
+      <Button title={t('location_mine.add_a_location')} icon="add" onPress={() => router.push('/location/new')} />
       {mine.length === 0 ? (
-        <Empty icon="home-outline" title="No locations yet" text="List your house, apartment, villa or yacht for photo shoots." />
+        <Empty icon="home-outline" title={t('location_mine.no_locations_yet')} text={t('location_mine.list_your_house_apartment_villa')} />
       ) : (
         <View style={{ gap: spacing.md, marginTop: spacing.lg }}>
           {mine.map((l) => (
@@ -34,27 +35,27 @@ export default function MyLocations() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={font.h3}>{l.name}</Text>
                   <Muted>
-                    {l.region} · {formatPrice(l.price)}
+                    {tOpt(l.region)} · {formatPrice(l.price)}
                   </Muted>
                   <Badge label={STATUS[l.status].label} color={STATUS[l.status].color} />
                 </View>
               </Row>
               <Row style={{ marginTop: spacing.md }}>
-                <Button title="Edit" small variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/location/new', params: { id: l.id } })} />
+                <Button title={t('location_mine.edit')} small variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/location/new', params: { id: l.id } })} />
                 {l.status === 'live' ? (
-                  <Button title="Pause" small variant="secondary" style={{ flex: 1 }} onPress={() => store.setLocationStatus(l.id, 'paused')} />
+                  <Button title={t('location_mine.pause')} small variant="secondary" style={{ flex: 1 }} onPress={() => store.setLocationStatus(l.id, 'paused')} />
                 ) : l.status === 'paused' ? (
-                  <Button title="Resume" small style={{ flex: 1 }} onPress={() => store.setLocationStatus(l.id, 'live')} />
+                  <Button title={t('location_mine.resume')} small style={{ flex: 1 }} onPress={() => store.setLocationStatus(l.id, 'live')} />
                 ) : null}
-                {l.status === 'live' ? <Button title="View" small variant="secondary" style={{ flex: 1 }} onPress={() => router.push(`/place/${l.id}`)} /> : null}
+                {l.status === 'live' ? <Button title={t('location_mine.view')} small variant="secondary" style={{ flex: 1 }} onPress={() => router.push(`/place/${l.id}`)} /> : null}
               </Row>
             </Card>
           ))}
         </View>
       )}
 
-      <Section title="Rental requests">
-        {requests.length ? requests.map((r) => <RequestRow key={r.id} r={r} />) : <Muted>Requests for your places will appear here.</Muted>}
+      <Section title={t('location_mine.rental_requests')}>
+        {requests.length ? requests.map((r) => <RequestRow key={r.id} r={r} />) : <Muted>{t('location_mine.requests_for_your_places_will')}</Muted>}
       </Section>
     </Screen>
   );

@@ -11,6 +11,7 @@ import { LEBANON_REGION, REGION_CENTERS } from '../src/data/mock';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 import { REGIONS, type Coords, type Region } from '../src/types';
+import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 
 type Layer = 'Places' | 'Photographers' | 'Studios';
 type Pin = {
@@ -77,7 +78,7 @@ export default function MapScreen() {
         coords: p.exactLocationVisible ? p.coords : blur(p.coords),
         approximate: !p.exactLocationVisible,
         title: p.name,
-        subtitle: `${p.region} · ${p.type}`,
+        subtitle: t('map.text', { region: tOpt(p.region), type: tOpt(p.type) }),
         price: formatPrice(p.price),
         image: p.images[0],
         href: `/place/${p.id}`,
@@ -89,7 +90,7 @@ export default function MapScreen() {
         coords: p.coords,
         approximate: true,
         title: p.name,
-        subtitle: `Covers ${p.regions.join(', ')}`,
+        subtitle: t('map.covers', { join: tJoin(p.regions, ', ') }),
         price: photographerPrice(p),
         image: p.portfolio[0],
         href: `/photographer/${p.id}`,
@@ -100,8 +101,8 @@ export default function MapScreen() {
       coords: s.coords,
       approximate: false,
       title: s.name,
-      subtitle: `${s.region} · ${s.address}`,
-      price: s.rentalPricePerHour ? `From $${s.rentalPricePerHour}/hour` : s.sessionPrice ? `From $${s.sessionPrice}` : 'Ask for price',
+      subtitle: t('map.text_2', { region: tOpt(s.region), address: s.address }),
+      price: s.rentalPricePerHour ? t('price.from_hour', { amount: s.rentalPricePerHour }) : s.sessionPrice ? t('price.from', { amount: s.sessionPrice }) : t('price.ask'),
       image: s.images[0],
       href: `/studio/${s.id}`,
     }));
@@ -141,14 +142,14 @@ export default function MapScreen() {
 
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
         <View style={{ flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}>
-          <IconButton icon="arrow-back" label="Back" bg={colors.white} onPress={() => router.back()} />
+          <IconButton icon={dirIcon('arrow-back')} label={t('map.back')} bg={colors.white} onPress={() => router.back()} />
           <Pressable
             onPress={() => setPicker(true)}
             style={{ flex: 1, height: 40, borderRadius: 20, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg, gap: spacing.sm }}
           >
             <Ionicons name="location-outline" size={18} color={colors.text} />
-            <Text style={font.label}>{region ?? (hasLocation ? 'Near me' : 'All of Lebanon')}</Text>
-            <Ionicons name="chevron-down" size={16} color={colors.textMuted} style={{ marginLeft: 'auto' }} />
+            <Text style={font.label}>{region ?? (hasLocation ? t('map.near_me') : t('map.all_of_lebanon'))}</Text>
+            <Ionicons name="chevron-down" size={16} color={colors.textMuted} style={{ marginStart: 'auto' }} />
           </Pressable>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm }}>
@@ -192,15 +193,15 @@ export default function MapScreen() {
               <Muted>{selected.subtitle}</Muted>
               <Text style={[font.label, { marginTop: 4 }]}>{selected.price}</Text>
               {selected.approximate ? (
-                <Muted>{selected.layer === 'Photographers' ? 'Service area' : 'Approximate area — exact address after booking'}</Muted>
+                <Muted>{selected.layer === 'Photographers' ? t('map.service_area') : t('map.approximate_area_exact_address_after')}</Muted>
               ) : null}
             </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />
+            <Ionicons name={dirIcon('chevron-forward')} size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />
           </Pressable>
         </SafeAreaView>
       ) : null}
 
-      <PickerSheet visible={picker} title="Show region" options={REGIONS} onPick={goToRegion} onClose={() => setPicker(false)} />
+      <PickerSheet visible={picker} title={t('map.show_region')} options={REGIONS} onPick={goToRegion} onClose={() => setPicker(false)} />
     </View>
   );
 }

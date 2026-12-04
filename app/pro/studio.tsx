@@ -7,6 +7,7 @@ import { Button, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '
 import { BASIC_PHOTO_LIMIT, MY_STUDIO_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { font, spacing } from '../../src/theme';
 import { REGIONS, type Region } from '../../src/types';
+import { t } from '../../src/i18n';
 
 export default function CreateStudioProfile() {
   const store = useStore();
@@ -41,33 +42,31 @@ export default function CreateStudioProfile() {
     <Screen edges={[]}>
       <BillingIssueBanner visible={store.billingIssue.studio} />
       {s ? <ProStatusBanner status={s.status} /> : null}
-      <Field label="Studio name" value={name} onChangeText={setName} placeholder="e.g. Gaviotta Studios" />
-      <Field label="Address" value={address} onChangeText={setAddress} placeholder="Street, area" />
+      <Field label={t('pro_studio.studio_name')} value={name} onChangeText={setName} placeholder={t('pro_studio.e_g_gaviotta_studios')} />
+      <Field label={t('pro_studio.address')} value={address} onChangeText={setAddress} placeholder={t('pro_studio.street_area')} />
       <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
-      <Text style={[font.label, { marginBottom: 6 }]}>Region</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('pro_studio.region')}</Text>
       <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
       <View style={{ height: spacing.lg }} />
-      <Field label="Equipment" value={equipment} onChangeText={setEquipment} placeholder="Profoto B10, softboxes, fog machine" hint="Separate with commas." />
-      <Field label="Backdrops" value={backdrops} onChangeText={setBackdrops} placeholder="White cyclorama, black, sand" hint="Separate with commas." />
-      <Field label="Working hours" value={hours} onChangeText={setHours} placeholder="Mon–Sat 09:00 – 21:00" />
+      <Field label={t('pro_studio.equipment')} value={equipment} onChangeText={setEquipment} placeholder={t('pro_studio.profoto_b10_softboxes_fog_machine')} hint={t('pro_studio.separate_with_commas')} />
+      <Field label={t('pro_studio.backdrops')} value={backdrops} onChangeText={setBackdrops} placeholder={t('pro_studio.white_cyclorama_black_sand')} hint={t('pro_studio.separate_with_commas')} />
+      <Field label={t('pro_studio.working_hours')} value={hours} onChangeText={setHours} placeholder={t('pro_studio.mon_sat_09_00_21')} />
 
-      <Section title="Services">
-        <Toggle label="Space rental" hint="Clients rent the studio for their own shoot." value={offersRental} onChange={setOffersRental} />
-        {offersRental && <Field label="Rental price per hour (USD)" value={rentalPricePerHour} onChangeText={setRental} keyboardType="number-pad" hint="Leave empty for Ask for price." />}
-        <Toggle label="Photography sessions" hint="Your team photographs the client." value={offersSessions} onChange={setOffersSessions} />
-        {offersSessions && <Field label="Session price from (USD)" value={sessionPrice} onChangeText={setSession} keyboardType="number-pad" hint="Leave empty for Ask for price." />}
+      <Section title={t('pro_studio.services')}>
+        <Toggle label={t('pro_studio.space_rental')} hint={t('pro_studio.clients_rent_the_studio_for')} value={offersRental} onChange={setOffersRental} />
+        {offersRental && <Field label={t('pro_studio.rental_price_per_hour_usd')} value={rentalPricePerHour} onChangeText={setRental} keyboardType="number-pad" hint={t('pro_studio.leave_empty_for_ask_for')} />}
+        <Toggle label={t('pro_studio.photography_sessions')} hint={t('pro_studio.your_team_photographs_the_client')} value={offersSessions} onChange={setOffersSessions} />
+        {offersSessions && <Field label={t('pro_studio.session_price_from_usd')} value={sessionPrice} onChangeText={setSession} keyboardType="number-pad" hint={t('pro_studio.leave_empty_for_ask_for')} />}
         {store.photographer ? (
-          <Toggle label="Link my photographer portfolio" hint={`Shows a link to ${store.photographer.displayName}'s page.`} value={linkPhotographer} onChange={setLink} />
+          <Toggle label={t('pro_studio.link_my_photographer_portfolio')} hint={t('pro_studio.shows_a_link_to_s', { displayName: store.photographer.displayName })} value={linkPhotographer} onChange={setLink} />
         ) : null}
       </Section>
 
-      <Section title="Studio photos">
+      <Section title={t('pro_studio.studio_photos')}>
         <Muted>
-          {s ? `${publishedCount(s)} of ${photoLimit(s)} photos published.` : `Your Basic page includes up to ${BASIC_PHOTO_LIMIT} published photos.`} Show the
-          space, backdrops, lighting and equipment.
-        </Muted>
+          {s ? t('pro_studio.of_photos_published', { s: publishedCount(s), s2: photoLimit(s) }) : t('pro_studio.your_basic_page_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })} {t('pro_studio.show_the_space_backdrops_lighting')}</Muted>
         <Button
-          title="Manage photos"
+          title={t('pro_studio.manage_photos')}
           icon="images-outline"
           variant="secondary"
           style={{ marginTop: spacing.sm }}
@@ -81,16 +80,16 @@ export default function CreateStudioProfile() {
       <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
         <Row>
           <Button
-            title="Save draft"
+            title={t('pro_studio.save_draft')}
             variant="secondary"
             style={{ flex: 1 }}
             onPress={() => {
               save();
-              Alert.alert('Saved', 'Your draft is saved.');
+              Alert.alert(t('pro_studio.saved'), t('pro_studio.your_draft_is_saved'));
             }}
           />
           <Button
-            title="Preview"
+            title={t('pro_studio.preview')}
             variant="secondary"
             icon="eye-outline"
             style={{ flex: 1 }}
@@ -102,24 +101,24 @@ export default function CreateStudioProfile() {
         </Row>
         {s?.status !== 'published' ? (
           <Button
-            title={s?.status === 'under_review' ? 'Submitted for review' : 'Submit for review'}
+            title={s?.status === 'under_review' ? t('pro_studio.submitted_for_review') : t('pro_studio.submit_for_review')}
             disabled={missing.length > 0 || s?.status === 'under_review'}
             onPress={() => {
               save();
               store.submitForReview('studio');
-              Alert.alert('Submitted', 'We will review your studio page and notify you when it is live.');
+              Alert.alert(t('pro_studio.submitted'), t('pro_studio.we_will_review_your_studio'));
             }}
           />
         ) : (
           <Button
-            title="Save changes"
+            title={t('pro_studio.save_changes')}
             onPress={() => {
               save();
               router.back();
             }}
           />
         )}
-        {missing.length && s?.status !== 'published' ? <Muted>To submit, add: {missing.join(', ')}.</Muted> : null}
+        {missing.length && s?.status !== 'published' ? <Muted>{t('pro_studio.to_submit_add')}{' '}{missing.join(', ')}.</Muted> : null}
       </View>
     </Screen>
   );

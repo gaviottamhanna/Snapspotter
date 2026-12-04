@@ -4,17 +4,18 @@ import { manageSubscriptions, purchasesEnabled } from '../lib/purchases';
 import { colors, font, radius, spacing } from '../theme';
 import type { ProStatus } from '../types';
 import { Muted } from './ui';
+import { language, t } from '../i18n';
 
 const INFO: Record<ProStatus, { title: string; text: string; color: string }> = {
-  draft: { title: 'Draft', text: 'Only you can see this page. Submit it for review when it is ready.', color: colors.textMuted },
-  under_review: { title: 'Under review', text: 'Our team is reviewing your page. This usually takes less than 24 hours.', color: colors.warning },
-  published: { title: 'Published', text: 'Your page is live and clients can send you requests.', color: colors.success },
+  draft: { title: t('c_ProStatusBanner.draft'), text: t('c_ProStatusBanner.only_you_can_see_this'), color: colors.textMuted },
+  under_review: { title: t('c_ProStatusBanner.under_review'), text: t('c_ProStatusBanner.our_team_is_reviewing_your'), color: colors.warning },
+  published: { title: t('c_ProStatusBanner.published'), text: t('c_ProStatusBanner.your_page_is_live_and'), color: colors.success },
 };
 
 export function ProStatusBanner({ status }: { status: ProStatus }) {
   const i = INFO[status];
   return (
-    <View style={{ borderLeftWidth: 4, borderLeftColor: i.color, backgroundColor: colors.surface, borderRadius: radius.sm, padding: spacing.md, marginBottom: spacing.lg }}>
+    <View style={{ borderStartWidth: 4, borderStartColor: i.color, backgroundColor: colors.surface, borderRadius: radius.sm, padding: spacing.md, marginBottom: spacing.lg }}>
       <Text style={[font.label, { color: i.color }]}>{i.title}</Text>
       <Muted>{i.text}</Muted>
     </View>
@@ -33,13 +34,16 @@ export function BillingIssueBanner({ visible }: { visible?: boolean }) {
   return (
     <View
       accessibilityRole="alert"
-      style={{ borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: '#FDECEC', borderRadius: radius.sm, padding: spacing.md, marginBottom: spacing.lg }}
+      style={{ borderStartWidth: 4, borderStartColor: colors.danger, backgroundColor: '#FDECEC', borderRadius: radius.sm, padding: spacing.md, marginBottom: spacing.lg }}
     >
-      <Text style={[font.label, { color: colors.danger }]}>{BILLING_ISSUE_EN}</Text>
-      <Text style={[font.body, { color: colors.danger, writingDirection: 'rtl', textAlign: 'right', marginTop: 4 }]}>{BILLING_ISSUE_AR}</Text>
+      <Text style={[font.label, { color: colors.danger }]}>{t('billing.issue')}</Text>
+      {/* In English the Arabic line is shown too, since many Whish users read Arabic first. */}
+      {language === 'en' ? (
+        <Text style={[font.body, { color: colors.danger, writingDirection: 'rtl', textAlign: 'right', marginTop: 4 }]}>{BILLING_ISSUE_AR}</Text>
+      ) : null}
       {purchasesEnabled ? (
         <Pressable onPress={() => void manageSubscriptions()} style={{ marginTop: spacing.sm }}>
-          <Text style={[font.label, { color: colors.primary }]}>Check payment method</Text>
+          <Text style={[font.label, { color: colors.primary }]}>{t('c_ProStatusBanner.check_payment_method')}</Text>
         </Pressable>
       ) : null}
     </View>

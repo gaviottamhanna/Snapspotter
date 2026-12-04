@@ -6,6 +6,7 @@ import { Badge, Button, Empty, Muted, Row, Screen } from '../../src/components/u
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
+import { dirIcon, t } from '../../src/i18n';
 
 export const LIMIT_MESSAGE = `Your Basic profile includes up to ${BASIC_PHOTO_LIMIT} published photos. Start your 2-month free trial to publish more.`;
 
@@ -14,7 +15,7 @@ export default function ManagePortfolio() {
   const store = useStore();
   const page = kind === 'photographer' ? store.photographer : store.studio;
   const { width } = useWindowDimensions();
-  if (!page) return <Empty icon="images-outline" title="Create your page first" />;
+  if (!page) return <Empty icon="images-outline" title={t('pro_portfolio.create_your_page_first')} />;
 
   const used = publishedCount(page);
   const limit = photoLimit(page);
@@ -22,12 +23,12 @@ export default function ManagePortfolio() {
 
   const showLimit = () =>
     Alert.alert(
-      'Photo limit reached',
-      page.subscription.trialUsed ? `Your Basic profile includes up to ${BASIC_PHOTO_LIMIT} published photos. Subscribe to publish more.` : LIMIT_MESSAGE,
+      t('pro_portfolio.photo_limit_reached'),
+      page.subscription.trialUsed ? t('pro_portfolio.your_basic_profile_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT }) : LIMIT_MESSAGE,
       [
-        { text: 'Not now', style: 'cancel' },
+        { text: t('pro_portfolio.not_now'), style: 'cancel' },
         {
-          text: page.subscription.trialUsed ? 'See plans' : 'Start free trial',
+          text: page.subscription.trialUsed ? t('pro_portfolio.see_plans') : t('pro_portfolio.start_free_trial'),
           onPress: () => router.push({ pathname: '/pro/subscription', params: { kind } }),
         },
       ],
@@ -37,7 +38,7 @@ export default function ManagePortfolio() {
     const uris = await pickImages(true);
     uris.forEach((u) => store.addPhoto(kind, u));
     if (uris.length && used + uris.length > limit) {
-      Alert.alert('Saved as drafts', `${used + uris.length - limit} photo(s) were saved as drafts because you reached your limit of ${limit} published photos.`);
+      Alert.alert(t('pro_portfolio.saved_as_drafts'), t('pro_portfolio.photo_s_were_saved_as', { limit: used + uris.length - limit, limit2: limit }));
     }
   };
 
@@ -45,21 +46,20 @@ export default function ManagePortfolio() {
     <Screen edges={[]}>
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, marginBottom: spacing.lg }}>
         <Text style={font.h2}>
-          {used} of {limit} photos used
-        </Text>
+          {used} of {limit} {t('pro_portfolio.photos_used')}</Text>
         <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
           <View style={{ width: `${Math.min(100, (used / limit) * 100)}%`, height: 8, backgroundColor: used >= limit ? colors.warning : colors.primary }} />
         </View>
         <Muted style={{ marginTop: spacing.sm }}>
           {page.subscription.plan === 'basic'
-            ? 'Basic plan. Drafts stay saved and are only visible to you.'
+            ? t('pro_portfolio.basic_plan_drafts_stay_saved')
             : page.subscription.plan === 'trial'
-              ? 'Free trial active — publish more photos.'
-              : 'Paid plan.'}
+              ? t('pro_portfolio.free_trial_active_publish_more')
+              : t('pro_portfolio.paid_plan')}
         </Muted>
         {page.subscription.plan === 'basic' ? (
           <Button
-            title={page.subscription.trialUsed ? 'See plans' : 'Start 2-month free trial'}
+            title={page.subscription.trialUsed ? t('pro_portfolio.see_plans') : t('pro_portfolio.start_2_month_free_trial')}
             variant="ghost"
             small
             style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
@@ -68,11 +68,11 @@ export default function ManagePortfolio() {
         ) : null}
       </View>
 
-      <Button title="Upload photos" icon="cloud-upload-outline" onPress={upload} />
-      <Muted style={{ marginVertical: spacing.md }}>Tap ★ to choose the cover. Use the arrows to reorder.</Muted>
+      <Button title={t('pro_portfolio.upload_photos')} icon="cloud-upload-outline" onPress={upload} />
+      <Muted style={{ marginVertical: spacing.md }}>{t('pro_portfolio.tap_to_choose_the_cover')}</Muted>
 
       {page.photos.length === 0 ? (
-        <Empty icon="images-outline" title="No photos yet" text="Upload your best work. The first photo becomes your cover." />
+        <Empty icon="images-outline" title={t('pro_portfolio.no_photos_yet')} text={t('pro_portfolio.upload_your_best_work_the')} />
       ) : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {page.photos.map((ph, i) => {
@@ -83,13 +83,13 @@ export default function ManagePortfolio() {
                   source={{ uri: ph.uri }}
                   style={{ width: tile, height: tile * 1.2, borderRadius: radius.md, opacity: ph.published ? 1 : 0.45, backgroundColor: colors.surface }}
                 />
-                <View style={{ position: 'absolute', top: 8, left: 8, gap: 4 }}>
-                  {isCover ? <Badge label="Cover" color={colors.goldText} /> : null}
-                  {!ph.published ? <Badge label="Draft" color={colors.text} /> : null}
+                <View style={{ position: 'absolute', top: 8, start: 8, gap: 4 }}>
+                  {isCover ? <Badge label={t('pro_portfolio.cover')} color={colors.goldText} /> : null}
+                  {!ph.published ? <Badge label={t('pro_portfolio.draft')} color={colors.text} /> : null}
                 </View>
                 <Row style={{ justifyContent: 'space-between', marginTop: 6 }}>
                   <Pressable hitSlop={6} onPress={() => store.movePhoto(kind, ph.id, -1)} disabled={i === 0}>
-                    <Ionicons name="chevron-back" size={20} color={i === 0 ? colors.border : colors.text} />
+                    <Ionicons name={dirIcon('chevron-back')} size={20} color={i === 0 ? colors.border : colors.text} />
                   </Pressable>
                   <Pressable hitSlop={6} onPress={() => store.setCover(kind, ph.id)}>
                     <Ionicons name={isCover ? 'star' : 'star-outline'} size={20} color={isCover ? colors.goldText : colors.text} />
@@ -106,16 +106,16 @@ export default function ManagePortfolio() {
                   <Pressable
                     hitSlop={6}
                     onPress={() =>
-                      Alert.alert('Delete photo?', '', [
-                        { text: 'Cancel', style: 'cancel' },
-                        { text: 'Delete', style: 'destructive', onPress: () => store.removePhoto(kind, ph.id) },
+                      Alert.alert(t('pro_portfolio.delete_photo'), '', [
+                        { text: t('pro_portfolio.cancel'), style: 'cancel' },
+                        { text: t('pro_portfolio.delete'), style: 'destructive', onPress: () => store.removePhoto(kind, ph.id) },
                       ])
                     }
                   >
                     <Ionicons name="trash-outline" size={20} color={colors.danger} />
                   </Pressable>
                   <Pressable hitSlop={6} onPress={() => store.movePhoto(kind, ph.id, 1)} disabled={i === page.photos.length - 1}>
-                    <Ionicons name="chevron-forward" size={20} color={i === page.photos.length - 1 ? colors.border : colors.text} />
+                    <Ionicons name={dirIcon('chevron-forward')} size={20} color={i === page.photos.length - 1 ? colors.border : colors.text} />
                   </Pressable>
                 </Row>
               </View>

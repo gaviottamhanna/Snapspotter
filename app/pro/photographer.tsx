@@ -8,6 +8,7 @@ import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, MY_PHOTOGRAPHER_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Package, type Region, type Specialty } from '../../src/types';
+import { t } from '../../src/i18n';
 
 export default function CreatePhotographerProfile() {
   const store = useStore();
@@ -46,30 +47,30 @@ export default function CreatePhotographerProfile() {
         style={{ alignItems: 'center', marginBottom: spacing.lg }}
       >
         <Avatar uri={avatar} size={96} />
-        <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>{avatar ? 'Change photo' : 'Add profile photo'}</Text>
+        <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>{avatar ? t('pro_photographer.change_photo') : t('pro_photographer.add_profile_photo')}</Text>
       </Pressable>
 
-      <Field label="Professional name" value={displayName} onChangeText={setDisplayName} placeholder="e.g. Gaviotta" />
-      <Field label="About you" value={bio} onChangeText={setBio} multiline placeholder="Your style, experience and what clients can expect." />
+      <Field label={t('pro_photographer.professional_name')} value={displayName} onChangeText={setDisplayName} placeholder={t('pro_photographer.e_g_gaviotta')} />
+      <Field label={t('pro_photographer.about_you')} value={bio} onChangeText={setBio} multiline placeholder={t('pro_photographer.your_style_experience_and_what')} />
 
       <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
 
-      <Text style={[font.label, { marginBottom: 6 }]}>Regions you cover</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('pro_photographer.regions_you_cover')}</Text>
       <ChipSelect options={REGIONS} value={regions} onChange={setRegions} multi />
       <View style={{ height: spacing.lg }} />
-      <Text style={[font.label, { marginBottom: 6 }]}>Specialties</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('pro_photographer.specialties')}</Text>
       <ChipSelect options={SPECIALTIES} value={specialties} onChange={setSpecialties} multi />
       <View style={{ height: spacing.lg }} />
 
       <Field
-        label="Starting price in USD (optional)"
+        label={t('pro_photographer.starting_price_in_usd_optional')}
         value={startingPrice}
         onChangeText={setStartingPrice}
         keyboardType="number-pad"
-        hint='Leave empty to show "Ask for quote".'
+        hint={t('pro_photographer.leave_empty_to_show_ask')}
       />
 
-      <Section title="Packages (optional)">
+      <Section title={t('pro_photographer.packages_optional')}>
         {packages.map((x, i) => (
           <Card key={i} style={{ marginBottom: spacing.sm }}>
             <Row style={{ justifyContent: 'space-between' }}>
@@ -79,22 +80,22 @@ export default function CreatePhotographerProfile() {
             <Muted>
               {x.duration} · {x.includes}
             </Muted>
-            <Button title="Remove" variant="ghost" small onPress={() => setPackages(packages.filter((_, j) => j !== i))} />
+            <Button title={t('pro_photographer.remove')} variant="ghost" small onPress={() => setPackages(packages.filter((_, j) => j !== i))} />
           </Card>
         ))}
         <Card>
-          <Field label="Package name" value={pkg.name} onChangeText={(t) => setPkg({ ...pkg, name: t })} placeholder="e.g. Mini session" />
+          <Field label={t('pro_photographer.package_name')} value={pkg.name} onChangeText={(t) => setPkg({ ...pkg, name: t })} placeholder={t('pro_photographer.e_g_mini_session')} />
           <Row>
             <View style={{ flex: 1 }}>
-              <Field label="Price ($)" value={pkg.price} keyboardType="number-pad" onChangeText={(t) => setPkg({ ...pkg, price: t })} />
+              <Field label={t('pro_photographer.price')} value={pkg.price} keyboardType="number-pad" onChangeText={(t) => setPkg({ ...pkg, price: t })} />
             </View>
             <View style={{ flex: 1 }}>
-              <Field label="Duration" value={pkg.duration} onChangeText={(t) => setPkg({ ...pkg, duration: t })} placeholder="1 hour" />
+              <Field label={t('pro_photographer.duration')} value={pkg.duration} onChangeText={(t) => setPkg({ ...pkg, duration: t })} placeholder={t('pro_photographer.1_hour')} />
             </View>
           </Row>
-          <Field label="Client receives" value={pkg.includes} onChangeText={(t) => setPkg({ ...pkg, includes: t })} placeholder="20 edited photos" />
+          <Field label={t('pro_photographer.client_receives')} value={pkg.includes} onChangeText={(t) => setPkg({ ...pkg, includes: t })} placeholder={t('pro_photographer.20_edited_photos')} />
           <Button
-            title="Add package"
+            title={t('pro_photographer.add_package')}
             variant="secondary"
             icon="add"
             disabled={!pkg.name || !Number(pkg.price)}
@@ -106,12 +107,12 @@ export default function CreatePhotographerProfile() {
         </Card>
       </Section>
 
-      <Section title="Portfolio photos">
+      <Section title={t('pro_photographer.portfolio_photos')}>
         <Muted>
-          {p ? `${publishedCount(p)} of ${photoLimit(p)} photos published.` : `Your Basic page includes up to ${BASIC_PHOTO_LIMIT} published photos.`}
+          {p ? t('pro_photographer.of_photos_published', { p: publishedCount(p), p2: photoLimit(p) }) : t('pro_photographer.your_basic_page_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })}
         </Muted>
         <Button
-          title="Manage photos"
+          title={t('pro_photographer.manage_photos')}
           icon="images-outline"
           variant="secondary"
           style={{ marginTop: spacing.sm }}
@@ -124,15 +125,15 @@ export default function CreatePhotographerProfile() {
 
       <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
         <Button
-          title="Save draft"
+          title={t('pro_photographer.save_draft')}
           variant="secondary"
           onPress={() => {
             save();
-            Alert.alert('Saved', 'Your draft is saved.');
+            Alert.alert(t('pro_photographer.saved'), t('pro_photographer.your_draft_is_saved'));
           }}
         />
         <Button
-          title="Preview"
+          title={t('pro_photographer.preview')}
           variant="secondary"
           icon="eye-outline"
           onPress={() => {
@@ -142,24 +143,24 @@ export default function CreatePhotographerProfile() {
         />
         {p?.status !== 'published' ? (
           <Button
-            title={p?.status === 'under_review' ? 'Submitted for review' : 'Submit for review'}
+            title={p?.status === 'under_review' ? t('pro_photographer.submitted_for_review') : t('pro_photographer.submit_for_review')}
             disabled={missing.length > 0 || p?.status === 'under_review'}
             onPress={() => {
               save();
               store.submitForReview('photographer');
-              Alert.alert('Submitted', 'We will review your page and notify you when it is live.');
+              Alert.alert(t('pro_photographer.submitted'), t('pro_photographer.we_will_review_your_page'));
             }}
           />
         ) : (
           <Button
-            title="Save changes"
+            title={t('pro_photographer.save_changes')}
             onPress={() => {
               save();
               router.back();
             }}
           />
         )}
-        {missing.length && p?.status !== 'published' ? <Muted>To submit, add: {missing.join(', ')}.</Muted> : null}
+        {missing.length && p?.status !== 'published' ? <Muted>{t('pro_photographer.to_submit_add')}{' '}{missing.join(', ')}.</Muted> : null}
       </View>
     </Screen>
   );

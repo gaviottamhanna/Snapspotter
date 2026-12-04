@@ -5,6 +5,7 @@ import { Button, ChipSelect, Empty, Field, Muted, Row, Screen } from '../../src/
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { RequestKind } from '../../src/types';
+import { t } from '../../src/i18n';
 
 const TIMES = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', 'Sunset'] as const;
 const LOCATION_SHOOTS = ['Portrait', 'Fashion', 'Wedding', 'Commercial', 'Video', 'Product', 'Other'] as const;
@@ -52,7 +53,7 @@ export default function NewRequest() {
   const [notes, setNotes] = useState('');
   const [comp, setComp] = useState<'Paid' | 'Barter / content exchange' | null>(null);
 
-  if (!target || !kind) return <Empty icon="alert-circle-outline" title="Nothing to request" />;
+  if (!target || !kind) return <Empty icon="alert-circle-outline" title={t('request_new.nothing_to_request')} />;
 
   const isCollab = kind === 'collaboration';
   const isLocation = kind === 'location';
@@ -87,14 +88,14 @@ export default function NewRequest() {
           <View style={{ flex: 1 }}>
             <Muted>
               {isCollab
-                ? 'Invite to collaborate'
+                ? t('request_new.invite_to_collaborate')
                 : kind === 'location'
-                  ? 'Request this location'
+                  ? t('request_new.request_this_location')
                   : kind === 'studio_rental'
-                    ? 'Request studio rental'
+                    ? t('request_new.request_studio_rental')
                     : kind === 'studio_session'
-                      ? 'Request a photoshoot'
-                      : 'Request booking'}
+                      ? t('request_new.request_a_photoshoot')
+                      : t('request_new.request_booking')}
             </Muted>
             <Text style={font.h2}>{target.name}</Text>
           </View>
@@ -102,38 +103,38 @@ export default function NewRequest() {
 
         {isCollab ? (
           <>
-            <Field label="Collaboration idea" value={idea} onChangeText={setIdea} placeholder="e.g. Summer campaign for our studio" />
-            <Text style={[font.label, { marginBottom: 6 }]}>Offer</Text>
+            <Field label={t('request_new.collaboration_idea')} value={idea} onChangeText={setIdea} placeholder={t('request_new.e_g_summer_campaign_for')} />
+            <Text style={[font.label, { marginBottom: 6 }]}>{t('request_new.offer')}</Text>
             <ChipSelect options={['Paid', 'Barter / content exchange'] as const} value={comp} onChange={setComp} />
             <View style={{ height: spacing.lg }} />
           </>
         ) : target.services.length > 1 ? (
           <>
-            <Text style={[font.label, { marginBottom: 6 }]}>{isLocation ? 'Type of shoot' : 'Type of session or service'}</Text>
+            <Text style={[font.label, { marginBottom: 6 }]}>{isLocation ? t('request_new.type_of_shoot') : t('request_new.type_of_session_or_service')}</Text>
             <ChipSelect options={target.services} value={service} onChange={setService} />
             <View style={{ height: spacing.lg }} />
           </>
         ) : null}
 
-        <Text style={[font.label, { marginBottom: 6 }]}>{isCollab ? 'Proposed date' : 'Preferred date'}</Text>
+        <Text style={[font.label, { marginBottom: 6 }]}>{isCollab ? t('request_new.proposed_date') : t('request_new.preferred_date')}</Text>
         <ChipSelect options={days} value={date} onChange={setDate} />
         <View style={{ height: spacing.md }} />
-        <Text style={[font.label, { marginBottom: 6 }]}>Preferred time</Text>
+        <Text style={[font.label, { marginBottom: 6 }]}>{t('request_new.preferred_time')}</Text>
         <ChipSelect options={TIMES} value={time} onChange={setTime} />
         <View style={{ height: spacing.lg }} />
 
         {!isCollab && (
           <Row>
             <View style={{ flex: 1 }}>
-              <Field label="Duration (hours)" value={duration} onChangeText={setDuration} keyboardType="number-pad" />
+              <Field label={t('request_new.duration_hours')} value={duration} onChangeText={setDuration} keyboardType="number-pad" />
             </View>
             <View style={{ flex: 1 }}>
               <Field
-                label="Number of people"
+                label={t('request_new.number_of_people')}
                 value={people}
                 onChangeText={setPeople}
                 keyboardType="number-pad"
-                error={tooMany ? `Max ${maxPeople} people` : undefined}
+                error={tooMany ? t('request_new.max_people', { maxPeople: maxPeople }) : undefined}
               />
             </View>
           </Row>
@@ -141,25 +142,24 @@ export default function NewRequest() {
 
         {!isLocation && (
           <Field
-            label={isCollab ? 'Proposed location' : 'Shoot location (if known)'}
+            label={isCollab ? t('request_new.proposed_location') : t('request_new.shoot_location_if_known')}
             value={where}
             onChangeText={setWhere}
-            placeholder="e.g. Byblos old port"
+            placeholder={t('request_new.e_g_byblos_old_port')}
           />
         )}
-        {!isCollab && <Field label="Budget (optional)" value={budget} onChangeText={setBudget} placeholder="e.g. $200" />}
+        {!isCollab && <Field label={t('request_new.budget_optional')} value={budget} onChangeText={setBudget} placeholder={t('request_new.e_g_200')} />}
         <Field
-          label={isCollab ? "What's required and what you offer" : 'Notes (optional)'}
+          label={isCollab ? t('request_new.what_s_required_and_what') : t('request_new.notes_optional')}
           value={notes}
           onChangeText={setNotes}
           multiline
-          placeholder={isCollab ? 'e.g. 3 reels + 10 photos, we provide styling and edits' : 'Anything they should know'}
+          placeholder={isCollab ? t('request_new.e_g_3_reels_10') : t('request_new.anything_they_should_know')}
         />
 
-        <Button title="Send request" disabled={!valid} onPress={send} />
+        <Button title={t('request_new.send_request')} disabled={!valid} onPress={send} />
         <Muted style={{ textAlign: 'center', marginTop: spacing.md }}>
-          The booking is confirmed only after both sides agree on price and time.
-        </Muted>
+          {t('request_new.the_booking_is_confirmed_only')}</Muted>
       </Screen>
     </KeyboardAvoidingView>
   );

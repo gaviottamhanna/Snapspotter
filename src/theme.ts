@@ -1,3 +1,5 @@
+import { isRTL } from './i18n';
+
 /**
  * SnapSpotter design tokens, taken from the SnapSpotter logo
  * (green pin, black shutter and bird, gold tip). Every screen reads from here.
@@ -33,11 +35,26 @@ export const colors = {
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
 export const radius = { sm: 8, md: 12, lg: 18, pill: 999 };
+/**
+ * In Arabic the app uses Cairo (loaded in app/_layout.tsx), which has clear Arabic letters
+ * and matching Latin ones for names and prices. English keeps the system font.
+ */
+const arabicFamily = {
+  '400': 'Cairo_400Regular',
+  '600': 'Cairo_600SemiBold',
+  '700': 'Cairo_700Bold',
+  '800': 'Cairo_800ExtraBold',
+} as const;
+type Weight = keyof typeof arabicFamily;
+/** Use for any text style that sets its own weight: `{ ...weight('700') }`. */
+export const weight = (w: Weight) =>
+  isRTL ? { fontFamily: arabicFamily[w], fontWeight: 'normal' as const } : { fontWeight: w };
+
 export const font = {
-  h1: { fontSize: 28, fontWeight: '800' as const },
-  h2: { fontSize: 22, fontWeight: '700' as const },
-  h3: { fontSize: 17, fontWeight: '700' as const },
-  body: { fontSize: 15, fontWeight: '400' as const },
-  small: { fontSize: 13, fontWeight: '400' as const },
-  label: { fontSize: 13, fontWeight: '600' as const },
+  h1: { fontSize: 28, ...weight('800') },
+  h2: { fontSize: 22, ...weight('700') },
+  h3: { fontSize: 17, ...weight('700') },
+  body: { fontSize: 15, ...weight('400') },
+  small: { fontSize: 13, ...weight('400') },
+  label: { fontSize: 13, ...weight('600') },
 };

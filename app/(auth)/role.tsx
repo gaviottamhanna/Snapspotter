@@ -6,13 +6,14 @@ import { Button, IconName, Muted, Screen, Title } from '../../src/components/ui'
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Role } from '../../src/types';
+import { t } from '../../src/i18n';
 
 export const ROLE_OPTIONS: { role: Role; title: string; text: string; icon: IconName; setup?: string }[] = [
-  { role: 'explorer', title: 'Explore & Book', text: 'Browse places, save them, and contact or request bookings.', icon: 'compass-outline' },
-  { role: 'photographer', title: 'Photographer', text: 'Build a portfolio and receive shoot requests.', icon: 'camera-outline', setup: '/pro/photographer' },
-  { role: 'studio', title: 'Studio', text: 'Show your studio, equipment, prices and services.', icon: 'business-outline', setup: '/pro/studio' },
-  { role: 'creator', title: 'Influencer / Creator', text: 'Use the app for free and create a Creator page for collaborations.', icon: 'sparkles-outline', setup: '/pro/creator' },
-  { role: 'location_owner', title: 'Location Owner', text: 'List a house, apartment, yacht or any place available for shoots.', icon: 'home-outline', setup: '/location/new' },
+  { role: 'explorer', title: t('auth_role.explore_book'), text: t('auth_role.browse_places_save_them_and'), icon: 'compass-outline' },
+  { role: 'photographer', title: t('auth_role.photographer'), text: t('auth_role.build_a_portfolio_and_receive'), icon: 'camera-outline', setup: '/pro/photographer' },
+  { role: 'studio', title: t('auth_role.studio'), text: t('auth_role.show_your_studio_equipment_prices'), icon: 'business-outline', setup: '/pro/studio' },
+  { role: 'creator', title: t('auth_role.influencer_creator'), text: t('auth_role.use_the_app_for_free'), icon: 'sparkles-outline', setup: '/pro/creator' },
+  { role: 'location_owner', title: t('auth_role.location_owner'), text: t('auth_role.list_a_house_apartment_yacht'), icon: 'home-outline', setup: '/location/new' },
 ];
 
 export default function ChooseRole() {
@@ -31,9 +32,8 @@ export default function ChooseRole() {
 
   return (
     <Screen>
-      <Title sub="Everyone can browse the whole app. You can add another role later from your account.">
-        How will you use SnapSpotter?
-      </Title>
+      <Title sub={t('auth_role.everyone_can_browse_the_whole')}>
+        {t('auth_role.how_will_you_use_snapspotter')}</Title>
       <View style={{ gap: spacing.md }}>
         {ROLE_OPTIONS.map((o) => {
           const on = selected.includes(o.role);
@@ -61,7 +61,7 @@ export default function ChooseRole() {
           );
         })}
       </View>
-      <Button title="Continue" onPress={done} disabled={selected.length === 0} style={{ marginTop: spacing.xl }} />
+      <Button title={t('auth_role.continue')} onPress={done} disabled={selected.length === 0} style={{ marginTop: spacing.xl }} />
     </Screen>
   );
 }

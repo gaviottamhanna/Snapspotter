@@ -7,6 +7,7 @@ import { pickImages } from '../../src/pickImages';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { CONTENT_TYPES, REGIONS, type ContentType, type Region } from '../../src/types';
+import { t } from '../../src/i18n';
 
 export default function CreatorSetup() {
   const store = useStore();
@@ -28,8 +29,7 @@ export default function CreatorSetup() {
   return (
     <Screen edges={[]}>
       <Muted style={{ marginBottom: spacing.lg }}>
-        Your Creator page is free. Photographers and studios can find you and invite you to collaborate.
-      </Muted>
+        {t('pro_creator.your_creator_page_is_free')}</Muted>
       <Pressable
         onPress={async () => {
           const [uri] = await pickImages(false);
@@ -38,13 +38,13 @@ export default function CreatorSetup() {
         style={{ alignItems: 'center', marginBottom: spacing.lg }}
       >
         <Avatar uri={avatar} size={96} />
-        <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>{avatar ? 'Change photo' : 'Add your photo'}</Text>
+        <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>{avatar ? t('pro_creator.change_photo') : t('pro_creator.add_your_photo')}</Text>
       </Pressable>
 
-      <Text style={[font.label, { marginBottom: 6 }]}>Your region</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('pro_creator.your_region')}</Text>
       <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
       <View style={{ height: spacing.lg }} />
-      <Text style={[font.label, { marginBottom: 6 }]}>Content type</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('pro_creator.content_type')}</Text>
       <ChipSelect options={CONTENT_TYPES} value={contentTypes} onChange={setTypes} multi />
       <View style={{ height: spacing.lg }} />
 
@@ -56,10 +56,10 @@ export default function CreatorSetup() {
         }}
         errors={checked.errors}
       />
-      <Field label="TikTok" value={tiktok} onChangeText={setTiktok} autoCapitalize="none" placeholder="@yourhandle" />
-      <Field label="About you" value={bio} onChangeText={setBio} multiline placeholder="Audience, style, brands you've worked with" />
+      <Field label={t('pro_creator.tiktok')} value={tiktok} onChangeText={setTiktok} autoCapitalize="none" placeholder="@yourhandle" />
+      <Field label={t('pro_creator.about_you')} value={bio} onChangeText={setBio} multiline placeholder={t('pro_creator.audience_style_brands_you_ve')} />
 
-      <Section title="Examples of your work">
+      <Section title={t('pro_creator.examples_of_your_work')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {samples.map((u, i) => (
             <Pressable key={u + i} onLongPress={() => setSamples(samples.filter((_, j) => j !== i))}>
@@ -68,30 +68,30 @@ export default function CreatorSetup() {
           ))}
         </View>
         <Button
-          title="Add examples"
+          title={t('pro_creator.add_examples')}
           icon="add"
           variant="secondary"
           style={{ marginTop: spacing.sm }}
           onPress={async () => setSamples([...samples, ...(await pickImages(true))])}
         />
-        <Muted style={{ marginTop: 4 }}>Long-press an example to remove it.</Muted>
+        <Muted style={{ marginTop: 4 }}>{t('pro_creator.long_press_an_example_to')}</Muted>
       </Section>
 
-      <Toggle label="Open to collaborations" hint="Show my page in Find Creators." value={openToCollab} onChange={setOpen} />
+      <Toggle label={t('pro_creator.open_to_collaborations')} hint={t('pro_creator.show_my_page_in_find')} value={openToCollab} onChange={setOpen} />
 
       <Button
-        title="Save Creator page"
+        title={t('pro_creator.save_creator_page')}
         disabled={!ready}
         style={{ marginTop: spacing.lg }}
         onPress={() => {
           store.saveCreator({ avatar, region, contentTypes, instagram: checked.instagram ?? '', whatsapp: checked.whatsapp, tiktok, bio, samples, openToCollab });
-          Alert.alert('Saved', openToCollab ? 'Your Creator page is visible for collaborations.' : 'Your Creator page is saved.', [
-            { text: 'View page', onPress: () => openToCollab && router.push(`/creator/${MY_CREATOR_ID}`) },
-            { text: 'OK' },
+          Alert.alert(t('pro_creator.saved'), openToCollab ? t('pro_creator.your_creator_page_is_visible') : t('pro_creator.your_creator_page_is_saved'), [
+            { text: t('pro_creator.view_page'), onPress: () => openToCollab && router.push(`/creator/${MY_CREATOR_ID}`) },
+            { text: t('pro_creator.ok') },
           ]);
         }}
       />
-      {!ready ? <Muted style={{ marginTop: spacing.sm }}>Add your region, a content type and Instagram or TikTok (and check the WhatsApp number).</Muted> : null}
+      {!ready ? <Muted style={{ marginTop: spacing.sm }}>{t('pro_creator.add_your_region_a_content')}</Muted> : null}
     </Screen>
   );
 }

@@ -29,13 +29,6 @@ export function formatWhatsApp(n: string): string {
 
 export const whatsappUrl = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 
-export const whatsappMessage = {
-  photographer: (name: string) => `Hi ${name}, I found you on SnapSpotter and I'd like to book a photoshoot.`,
-  studio: (name: string) => `Hi ${name}, I found your studio on SnapSpotter and I'd like to book it.`,
-  creator: (name: string) => `Hi ${name}, I found you on SnapSpotter and I'd like to talk about a collaboration.`,
-  place: (name: string) => `Hi, I found ${name} on SnapSpotter and I'd like to book it for a shoot.`,
-};
-
 /* -------------------------------- Instagram ------------------------------- */
 
 const IG_USER = /^(?!.*\.\.)(?!\.)[a-z0-9._]{1,30}(?<!\.)$/;

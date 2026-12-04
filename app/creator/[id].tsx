@@ -7,13 +7,14 @@ import { SaveButton } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
+import { t, tOpt } from '../../src/i18n';
 
 export default function CreatorProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { creators, user } = useStore();
   const { width } = useWindowDimensions();
   const c = creators.find((x) => x.id === id);
-  if (!c) return <Empty icon="sparkles-outline" title="Creator not found" />;
+  if (!c) return <Empty icon="sparkles-outline" title={t('creator_id.creator_not_found')} />;
   const isMe = c.id === MY_CREATOR_ID;
   const canInvite = !isMe && !!user && (user.roles.includes('photographer') || user.roles.includes('studio'));
   const tile = (width - spacing.lg * 2 - spacing.xs) / 2;
@@ -25,39 +26,39 @@ export default function CreatorProfile() {
         <Avatar uri={c.avatar} size={80} />
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={font.h2}>{c.name}</Text>
-          <Muted>{c.region}</Muted>
-          {c.openToCollab ? <Badge label="Open to collaborations" color={colors.success} /> : null}
+          <Muted>{tOpt(c.region)}</Muted>
+          {c.openToCollab ? <Badge label={t('creator_id.open_to_collaborations')} color={colors.success} /> : null}
         </View>
         <SaveButton kind="creator" id={c.id} />
       </Row>
       <Row style={{ flexWrap: 'wrap', marginTop: spacing.md }}>
-        {c.contentTypes.map((t) => (
-          <Badge key={t} label={t} color={colors.accent} />
+        {c.contentTypes.map((ct) => (
+          <Badge key={ct} label={tOpt(ct)} color={colors.accent} />
         ))}
       </Row>
       <Body style={{ marginTop: spacing.md }}>{c.bio}</Body>
 
       <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
-        {!isMe ? <WhatsAppButton number={c.whatsapp} title="Chat on WhatsApp" message={whatsappMessage.creator(c.name)} /> : null}
+        {!isMe ? <WhatsAppButton number={c.whatsapp} title={t('creator_id.chat_on_whatsapp')} message={whatsappMessage.creator(c.name)} /> : null}
         <InstagramButton username={c.instagram ? handle(c.instagram) : undefined} />
       </View>
 
       {canInvite ? (
         <Button
-          title="Invite to Collaborate"
+          title={t('creator_id.invite_to_collaborate')}
           icon="sparkles-outline"
           style={{ marginTop: spacing.lg }}
           onPress={() => router.push({ pathname: '/request/new', params: { kind: 'collaboration', id: c.id } })}
         />
       ) : null}
 
-      <Section title="Social">
+      <Section title={t('creator_id.social')}>
         {c.tiktok ? (
           <ListItem icon="logo-tiktok" title={c.tiktok} onPress={() => Linking.openURL(`https://tiktok.com/@${handle(c.tiktok!)}`)} />
         ) : null}
       </Section>
 
-      <Section title="Work examples">
+      <Section title={t('creator_id.work_examples')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           {c.samples.map((uri, i) => (
             <Image key={uri + i} source={{ uri }} style={{ width: tile, height: tile * 1.3, borderRadius: radius.sm, backgroundColor: colors.surface }} />

@@ -6,6 +6,7 @@ import { RequestRow } from '../../src/components/RequestRow';
 import { Badge, Button, Card, Chip, Empty, ListItem, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
+import { t } from '../../src/i18n';
 
 const Stat = ({ label, value }: { label: string; value: string | number }) => (
   <Card style={{ flex: 1, padding: spacing.md }}>
@@ -24,11 +25,11 @@ export default function ProDashboard() {
     return (
       <Empty
         icon="speedometer-outline"
-        title="No professional page yet"
+        title={t('pro_dashboard.no_professional_page_yet')}
         action={
           <View style={{ gap: spacing.sm }}>
-            <Button title="Create photographer page" onPress={() => router.replace('/pro/photographer')} />
-            <Button title="Create studio page" variant="secondary" onPress={() => router.replace('/pro/studio')} />
+            <Button title={t('pro_dashboard.create_photographer_page')} onPress={() => router.replace('/pro/photographer')} />
+            <Button title={t('pro_dashboard.create_studio_page')} variant="secondary" onPress={() => router.replace('/pro/studio')} />
           </View>
         }
       />
@@ -45,47 +46,47 @@ export default function ProDashboard() {
       {available.length > 1 ? (
         <Row style={{ marginBottom: spacing.lg }}>
           {available.map((k) => (
-            <Chip key={k} label={k === 'photographer' ? 'Photographer' : 'Studio'} selected={k === kind} onPress={() => setKind(k)} />
+            <Chip key={k} label={k === 'photographer' ? t('pro_dashboard.photographer') : t('pro_dashboard.studio')} selected={k === kind} onPress={() => setKind(k)} />
           ))}
         </Row>
       ) : null}
 
       <BillingIssueBanner visible={store.billingIssue[kind]} />
       <Row style={{ justifyContent: 'space-between' }}>
-        <Text style={font.h2}>{name || 'Untitled page'}</Text>
+        <Text style={font.h2}>{name || t('pro_dashboard.untitled_page')}</Text>
         <Badge label={page.status.replace('_', ' ')} color={page.status === 'published' ? colors.success : colors.warning} />
       </Row>
 
       <Row style={{ marginTop: spacing.lg }}>
-        <Stat label="New requests" value={newCount} />
-        <Stat label="Messages" value={store.conversations.length} />
-        <Stat label="Page views" value={page.views} />
+        <Stat label={t('pro_dashboard.new_requests')} value={newCount} />
+        <Stat label={t('pro_dashboard.messages')} value={store.conversations.length} />
+        <Stat label={t('pro_dashboard.page_views')} value={page.views} />
       </Row>
 
       <Card style={{ marginTop: spacing.md }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <View>
-            <Muted>Subscription</Muted>
-            <Text style={font.h3}>{sub.plan === 'basic' ? 'Basic' : sub.plan === 'trial' ? 'Free trial' : 'Paid plan'}</Text>
-            {sub.plan === 'trial' && sub.trialEnd ? <Muted>Ends {formatDate(sub.trialEnd)}</Muted> : null}
-            {sub.trialUsed ? <Muted>Inquiries during free trial: {page.inquiriesDuringTrial}</Muted> : null}
+            <Muted>{t('pro_dashboard.subscription')}</Muted>
+            <Text style={font.h3}>{sub.plan === 'basic' ? t('pro_dashboard.basic') : sub.plan === 'trial' ? t('pro_dashboard.free_trial') : t('pro_dashboard.paid_plan')}</Text>
+            {sub.plan === 'trial' && sub.trialEnd ? <Muted>{t('pro_dashboard.ends')}{' '}{formatDate(sub.trialEnd)}</Muted> : null}
+            {sub.trialUsed ? <Muted>{t('pro_dashboard.inquiries_during_free_trial')}{' '}{page.inquiriesDuringTrial}</Muted> : null}
           </View>
-          <Button title="Manage" small variant="secondary" onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })} />
+          <Button title={t('pro_dashboard.manage')} small variant="secondary" onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })} />
         </Row>
         <Muted style={{ marginTop: spacing.sm }}>
-          Photos: {publishedCount(page)} of {photoLimit(page)} published
+          {t('pro_dashboard.photos')}{' '}{publishedCount(page)} of {photoLimit(page)} published
         </Muted>
       </Card>
 
-      <Section title="Requests">
-        {received.length ? received.map((r) => <RequestRow key={r.id} r={r} />) : <Muted>No requests yet. They'll appear here once your page is published.</Muted>}
+      <Section title={t('pro_dashboard.requests')}>
+        {received.length ? received.map((r) => <RequestRow key={r.id} r={r} />) : <Muted>{t('pro_dashboard.no_requests_yet_they_ll')}</Muted>}
       </Section>
 
-      <Section title="Tools">
-        <ListItem icon="create-outline" title="Edit page" onPress={() => router.push(kind === 'photographer' ? '/pro/photographer' : '/pro/studio')} />
-        <ListItem icon="images-outline" title="Manage photos" onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind } })} />
-        <ListItem icon="chatbubbles-outline" title="Messages" onPress={() => router.push('/messages')} />
-        <ListItem icon="people-outline" title="Find Creators" subtitle="Invite influencers to collaborate" onPress={() => router.push('/pro/creators')} />
+      <Section title={t('pro_dashboard.tools')}>
+        <ListItem icon="create-outline" title={t('pro_dashboard.edit_page')} onPress={() => router.push(kind === 'photographer' ? '/pro/photographer' : '/pro/studio')} />
+        <ListItem icon="images-outline" title={t('pro_dashboard.manage_photos')} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind } })} />
+        <ListItem icon="chatbubbles-outline" title={t('pro_dashboard.messages')} onPress={() => router.push('/messages')} />
+        <ListItem icon="people-outline" title={t('pro_dashboard.find_creators')} subtitle={t('pro_dashboard.invite_influencers_to_collaborate')} onPress={() => router.push('/pro/creators')} />
       </Section>
     </Screen>
   );

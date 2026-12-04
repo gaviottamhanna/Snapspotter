@@ -3,6 +3,7 @@ import { RequestRow } from '../../src/components/RequestRow';
 import { Chip, Empty, Row, Screen } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { spacing } from '../../src/theme';
+import { t } from '../../src/i18n';
 
 export default function MyRequests() {
   const { requests } = useStore();
@@ -14,10 +15,10 @@ export default function MyRequests() {
   return (
     <Screen edges={[]}>
       <Row style={{ marginBottom: spacing.sm }}>
-        <Chip label="Active" selected={filter === 'Active'} onPress={() => setFilter('Active')} />
-        <Chip label="Past" selected={filter === 'Past'} onPress={() => setFilter('Past')} />
+        <Chip label={t('requests_index.active')} selected={filter === 'Active'} onPress={() => setFilter('Active')} />
+        <Chip label={t('requests_index.past')} selected={filter === 'Past'} onPress={() => setFilter('Past')} />
       </Row>
-      {list.length ? list.map((r) => <RequestRow key={r.id} r={r} />) : <Empty icon="calendar-outline" title="No requests" text="Requests you send to photographers, studios and places appear here." />}
+      {list.length ? list.map((r) => <RequestRow key={r.id} r={r} />) : <Empty icon="calendar-outline" title={t('requests_index.no_requests')} text={t('requests_index.requests_you_send_to_photographers')} />}
     </Screen>
   );
 }

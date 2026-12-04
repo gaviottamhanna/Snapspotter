@@ -6,13 +6,14 @@ import { useStore } from '../store/AppStore';
 import { colors, font, radius, spacing } from '../theme';
 import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
 import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice } from './ui';
+import { t, tJoin, tOpt } from '../i18n';
 
 export function SaveButton({ kind, id, light }: { kind: SavedKind; id: string; light?: boolean }) {
   const { isSaved, toggleSave } = useStore();
   const saved = isSaved(kind, id);
   return (
     <Pressable
-      accessibilityLabel={saved ? 'Remove from saved' : 'Save'}
+      accessibilityLabel={saved ? t('c_cards.remove_from_saved') : t('c_cards.save')}
       hitSlop={10}
       onPress={() => toggleSave(kind, id)}
       style={{
@@ -40,12 +41,12 @@ export function PlaceFeedCard({ place }: { place: Place }) {
       <Pressable onPress={() => router.push(`/place/${place.id}`)}>
         <Carousel images={place.images} height={420} />
       </Pressable>
-      <View style={{ position: 'absolute', top: 12, right: 12 }}>
+      <View style={{ position: 'absolute', top: 12, end: 12 }}>
         <SaveButton kind="place" id={place.id} light />
       </View>
-      <View style={{ position: 'absolute', top: 12, left: 12, flexDirection: 'row', gap: 6 }}>
-        {place.hiddenGem ? <Tag label="Hidden Gem" icon="diamond" color={colors.gold} textColor={colors.accent} /> : null}
-        {place.isNew ? <Tag label="New" icon="sparkles" color={colors.primary} /> : null}
+      <View style={{ position: 'absolute', top: 12, start: 12, flexDirection: 'row', gap: 6 }}>
+        {place.hiddenGem ? <Tag label={t('c_cards.hidden_gem')} icon="diamond" color={colors.gold} textColor={colors.accent} /> : null}
+        {place.isNew ? <Tag label={t('c_cards.new')} icon="sparkles" color={colors.primary} /> : null}
       </View>
       <Pressable onPress={() => router.push(`/place/${place.id}`)} style={{ paddingTop: spacing.md, paddingHorizontal: spacing.xs }}>
         <Row style={{ justifyContent: 'space-between' }}>
@@ -57,8 +58,8 @@ export function PlaceFeedCard({ place }: { place: Place }) {
           </Text>
         </Row>
         <Muted>
-          {place.region} · {place.type}
-          {place.isRental ? ' · For rent' : ''}
+          {tJoin([place.region, place.type])}
+          {place.isRental ? t('c_cards.for_rent') : ''}
         </Muted>
       </Pressable>
     </View>
@@ -127,7 +128,7 @@ export function CompactCard({
   );
 }
 
-export const photographerPrice = (p: Photographer) => (p.startingPrice ? `From $${p.startingPrice}` : 'Ask for quote');
+export const photographerPrice = (p: Photographer) => (p.startingPrice ? t('price.from', { amount: p.startingPrice }) : t('price.ask_quote'));
 
 export function PhotographerCard({ p }: { p: Photographer }) {
   return (
@@ -140,20 +141,20 @@ export function PhotographerCard({ p }: { p: Photographer }) {
           <Avatar uri={p.avatar} size={40} />
           <View style={{ flex: 1 }}>
             <Text style={font.h3}>{p.name}</Text>
-            <Muted>{p.regions.join(' · ')}</Muted>
+            <Muted>{tJoin(p.regions, ' · ')}</Muted>
           </View>
           <SaveButton kind="photographer" id={p.id} />
         </Row>
         <Row style={{ flexWrap: 'wrap' }}>
           {p.specialties.map((s) => (
-            <Badge key={s} label={s} color={colors.accent} />
+            <Badge key={s} label={tOpt(s)} color={colors.accent} />
           ))}
         </Row>
         <Text style={font.label}>{photographerPrice(p)}</Text>
         <Row>
-          <Button title="View portfolio" variant="secondary" style={{ flex: 1 }} small onPress={() => router.push(`/photographer/${p.id}`)} />
+          <Button title={t('c_cards.view_portfolio')} variant="secondary" style={{ flex: 1 }} small onPress={() => router.push(`/photographer/${p.id}`)} />
           <Button
-            title="Send inquiry"
+            title={t('c_cards.send_inquiry')}
             style={{ flex: 1 }}
             small
             onPress={() => router.push({ pathname: '/request/new', params: { kind: 'photographer', id: p.id } })}
@@ -165,13 +166,17 @@ export function PhotographerCard({ p }: { p: Photographer }) {
 }
 
 export function StudioCompact({ s }: { s: Studio }) {
-  const services = [s.offersRental && 'Space rental', s.offersSessions && 'Photo sessions'].filter(Boolean).join(' · ');
-  const price = s.rentalPricePerHour ? `From $${s.rentalPricePerHour}/hour` : s.sessionPrice ? `Sessions from $${s.sessionPrice}` : 'Ask for price';
+  const services = [s.offersRental && t('c_cards.space_rental'), s.offersSessions && t('c_cards.photo_sessions')].filter(Boolean).join(' · ');
+  const price = s.rentalPricePerHour
+    ? t('price.from_hour', { amount: s.rentalPricePerHour })
+    : s.sessionPrice
+      ? t('c_cards.sessions_from', { amount: s.sessionPrice })
+      : t('price.ask');
   return (
     <CompactCard
       image={s.images[0]}
       title={s.name}
-      subtitle={`${s.region} · ${services}`}
+      subtitle={t('c_cards.text', { region: tOpt(s.region), services: services })}
       meta={price}
       onPress={() => router.push(`/studio/${s.id}`)}
       saveKind="studio"
@@ -185,8 +190,8 @@ export function CreatorCompact({ c }: { c: Creator }) {
     <CompactCard
       image={c.avatar || c.samples[0]}
       title={c.name}
-      subtitle={`${c.region} · ${c.contentTypes.join(', ')}`}
-      meta={c.openToCollab ? 'Open to collaborations' : undefined}
+      subtitle={t('c_cards.text_2', { region: tOpt(c.region), join: tJoin(c.contentTypes, ', ') })}
+      meta={c.openToCollab ? t('c_cards.open_to_collaborations') : undefined}
       onPress={() => router.push(`/creator/${c.id}`)}
       saveKind="creator"
       saveId={c.id}

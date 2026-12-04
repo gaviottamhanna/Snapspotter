@@ -9,6 +9,7 @@ import { REGION_CENTERS } from '../../src/data/mock';
 import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import type { Studio } from '../../src/types';
+import { t, tOpt } from '../../src/i18n';
 
 export default function StudioProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -38,7 +39,7 @@ export default function StudioProfile() {
     if (s) store.recordView('studio', s.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s?.id]);
-  if (!s) return <Empty icon="business-outline" title="Studio not found" />;
+  if (!s) return <Empty icon="business-outline" title={t('studio_id.studio_not_found')} />;
   const studio = s;
   const isPreview = id === MY_STUDIO_ID && store.studio?.status !== 'published';
   const photographer = studio.photographerId ? store.photographers.find((p) => p.id === studio.photographerId) : undefined;
@@ -47,12 +48,12 @@ export default function StudioProfile() {
     <Screen padded={false} edges={[]}>
       {studio.images.length ? <Carousel images={studio.images} height={380} rounded={false} /> : <View style={{ height: 100 }} />}
       <View style={{ padding: spacing.lg, paddingBottom: spacing.xxl * 2 }}>
-        {isPreview ? <Badge label="Preview — not published yet" color={colors.goldText} /> : null}
+        {isPreview ? <Badge label={t('studio_id.preview_not_published_yet')} color={colors.goldText} /> : null}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>
           <View style={{ flex: 1 }}>
             <Text style={font.h1}>{studio.name}</Text>
             <Muted>
-              {studio.address} · {studio.region}
+              {studio.address} · {tOpt(studio.region)}
             </Muted>
           </View>
           <SaveButton kind="studio" id={studio.id} />
@@ -64,21 +65,21 @@ export default function StudioProfile() {
         </View>
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
-          {studio.offersRental ? <Badge label="Space rental" color={colors.accent} /> : null}
-          {studio.offersSessions ? <Badge label="Photography sessions" color={colors.accent} /> : null}
+          {studio.offersRental ? <Badge label={t('studio_id.space_rental')} color={colors.accent} /> : null}
+          {studio.offersSessions ? <Badge label={t('studio_id.photography_sessions')} color={colors.accent} /> : null}
         </Row>
 
-        <Section title="Services">
+        <Section title={t('studio_id.services')}>
           <View style={{ gap: spacing.sm }}>
             {studio.offersRental ? (
               <Card>
-                <Text style={font.h3}>Studio rental</Text>
-                <Muted>Rent the space with lights and backdrops for your own shoot.</Muted>
+                <Text style={font.h3}>{t('studio_id.studio_rental')}</Text>
+                <Muted>{t('studio_id.rent_the_space_with_lights')}</Muted>
                 <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
-                  {studio.rentalPricePerHour ? `$${studio.rentalPricePerHour}/hour` : 'Ask for price'}
+                  {studio.rentalPricePerHour ? `$${studio.rentalPricePerHour}/hour` : t('studio_id.ask_for_price')}
                 </Text>
                 <Button
-                  title="Ask about studio rental"
+                  title={t('studio_id.ask_about_studio_rental')}
                   variant={studio.whatsapp ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_rental', id: studio.id } })}
@@ -87,13 +88,13 @@ export default function StudioProfile() {
             ) : null}
             {studio.offersSessions ? (
               <Card>
-                <Text style={font.h3}>Photoshoot at the studio</Text>
-                <Muted>The studio's team photographs you.</Muted>
+                <Text style={font.h3}>{t('studio_id.photoshoot_at_the_studio')}</Text>
+                <Muted>{t('studio_id.the_studio_s_team_photographs')}</Muted>
                 <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
-                  {studio.sessionPrice ? `From $${studio.sessionPrice}` : 'Ask for price'}
+                  {studio.sessionPrice ? t('studio_id.from', { sessionPrice: studio.sessionPrice }) : t('studio_id.ask_for_price')}
                 </Text>
                 <Button
-                  title="Ask about a photoshoot"
+                  title={t('studio_id.ask_about_a_photoshoot')}
                   variant={studio.whatsapp ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_session', id: studio.id } })}
@@ -103,16 +104,16 @@ export default function StudioProfile() {
           </View>
         </Section>
 
-        <Section title="Details">
-          <InfoRow icon="time-outline" label="Working hours" value={studio.hours} />
-          <InfoRow icon="flash-outline" label="Equipment" value={studio.equipment.join(', ')} />
-          <InfoRow icon="color-palette-outline" label="Backdrops" value={studio.backdrops.join(', ')} />
+        <Section title={t('studio_id.details')}>
+          <InfoRow icon="time-outline" label={t('studio_id.working_hours')} value={studio.hours} />
+          <InfoRow icon="flash-outline" label={t('studio_id.equipment')} value={studio.equipment.join(', ')} />
+          <InfoRow icon="color-palette-outline" label={t('studio_id.backdrops')} value={studio.backdrops.join(', ')} />
         </Section>
 
         {photographer ? (
-          <Section title="Photographer">
+          <Section title={t('studio_id.photographer')}>
             <Button
-              title={`View ${photographer.name}'s portfolio`}
+              title={t('studio_id.view_s_portfolio', { name: photographer.name })}
               variant="secondary"
               icon="camera-outline"
               onPress={() => router.push(`/photographer/${photographer.id}`)}
@@ -121,7 +122,7 @@ export default function StudioProfile() {
         ) : null}
 
         <Button
-          title="Message studio"
+          title={t('studio_id.message_studio')}
           icon="chatbubble-outline"
           variant="ghost"
           disabled={isPreview}

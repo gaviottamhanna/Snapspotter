@@ -6,6 +6,7 @@ import { Chip, ChipSelect, Empty, Muted, Screen, formatPrice, styles as ui } fro
 import { useStore } from '../src/store/AppStore';
 import { spacing } from '../src/theme';
 import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region } from '../src/types';
+import { t, tJoin, tOpt } from '../src/i18n';
 
 type Tab = 'Places' | 'Photographers' | 'Studios';
 const PRICE = ['Free', 'Paid', 'Ask for price'] as const;
@@ -43,6 +44,9 @@ const tokens = (q: string) =>
     .filter(Boolean)
     .map((t) => SYNONYMS[t] ?? t);
 
+/** Data values in English (what the synonyms map to) plus their labels in the app language. */
+const both = (values: string[]) => `${values.join(' ')} ${tJoin(values, ' ')}`;
+
 const matches = (haystack: string, q: string) => {
   const h = haystack.toLowerCase();
   return tokens(q).every((t) => h.includes(t) || t.startsWith('photographer') || t.startsWith('studio'));
@@ -61,7 +65,7 @@ export default function Search() {
     if (tab === 'Places')
       return places.filter(
         (p) =>
-          matches(`${p.name} ${p.region} ${p.type} ${p.description}`, q) &&
+          matches(`${p.name} ${both([p.region, p.type])} ${p.description}`, q) &&
           (!region || p.region === region) &&
           (!kind || p.type === kind) &&
           (!price ||
@@ -70,14 +74,14 @@ export default function Search() {
     if (tab === 'Photographers')
       return photographers.filter(
         (p) =>
-          matches(`${p.name} ${p.regions.join(' ')} ${p.specialties.join(' ')} ${p.bio}`, q) &&
+          matches(`${p.name} ${both([...p.regions, ...p.specialties])} ${p.bio}`, q) &&
           (!region || p.regions.includes(region)) &&
           (!kind || p.specialties.includes(kind as never)) &&
           (!price || (price === 'Ask for price' ? p.startingPrice == null : price === 'Paid' ? p.startingPrice != null : false)),
       );
     return studios.filter(
       (s) =>
-        matches(`${s.name} ${s.region} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
+        matches(`${s.name} ${both([s.region])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
         (!region || s.region === region) &&
         (!price || price !== 'Free'),
     );
@@ -93,18 +97,18 @@ export default function Search() {
           if (/photographer|مصور/i.test(t)) setTab('Photographers');
           else if (/studio|ستوديو/i.test(t)) setTab('Studios');
         }}
-        placeholder='Try "rooftop Beirut" or "newborn photographer Bekaa"'
+        placeholder={t('search.try_rooftop_beirut_or_newborn')}
         style={ui.input}
         returnKeyType="search"
       />
       <View style={{ flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.md }}>
-        {(['Places', 'Photographers', 'Studios'] as Tab[]).map((t) => (
+        {(['Places', 'Photographers', 'Studios'] as Tab[]).map((tb) => (
           <Chip
-            key={t}
-            label={t}
-            selected={tab === t}
+            key={tb}
+            label={tOpt(tb)}
+            selected={tab === tb}
             onPress={() => {
-              setTab(t);
+              setTab(tb);
               setKind(null);
             }}
           />
@@ -117,16 +121,16 @@ export default function Search() {
         )}
         <ChipSelect options={PRICE} value={price} onChange={setPrice} />
       </View>
-      <Muted>{results.length} results</Muted>
+      <Muted>{t('search.results', { count: results.length })}</Muted>
       {results.length === 0 ? (
-        <Empty icon="search" title="No results" text="Try fewer words or another region." />
+        <Empty icon="search" title={t('search.no_results')} text={t('search.try_fewer_words_or_another')} />
       ) : tab === 'Places' ? (
         (results as typeof places).map((p) => (
           <CompactCard
             key={p.id}
             image={p.images[0]}
             title={p.name}
-            subtitle={`${p.region} · ${p.type}`}
+            subtitle={t('search.text', { region: tOpt(p.region), type: tOpt(p.type) })}
             meta={formatPrice(p.price)}
             onPress={() => router.push(`/place/${p.id}`)}
             saveKind="place"
@@ -139,7 +143,7 @@ export default function Search() {
             key={p.id}
             image={p.portfolio[0]}
             title={p.name}
-            subtitle={`${p.regions.join(', ')} · ${p.specialties.join(', ')}`}
+            subtitle={t('search.text_2', { join: tJoin(p.regions, ', '), join2: tJoin(p.specialties, ', ') })}
             meta={photographerPrice(p)}
             onPress={() => router.push(`/photographer/${p.id}`)}
             saveKind="photographer"

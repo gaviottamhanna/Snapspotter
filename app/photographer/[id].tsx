@@ -9,6 +9,7 @@ import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Photographer } from '../../src/types';
 import { REGION_CENTERS } from '../../src/data/mock';
+import { t, tJoin, tOpt } from '../../src/i18n';
 
 export default function PhotographerProfile() {
   const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
@@ -37,7 +38,7 @@ export default function PhotographerProfile() {
     if (p && preview !== '1') store.recordView('photographer', p.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p?.id]);
-  if (!p) return <Empty icon="camera-outline" title="Photographer not found" />;
+  if (!p) return <Empty icon="camera-outline" title={t('photographer_id.photographer_not_found')} />;
 
   const isPreview = preview === '1' || (id === MY_PHOTOGRAPHER_ID && store.photographer?.status !== 'published');
   const studio = p.studioId ? store.studios.find((s) => s.id === p!.studioId) : undefined;
@@ -52,7 +53,7 @@ export default function PhotographerProfile() {
     <Screen edges={[]}>
       {isPreview ? (
         <View style={{ backgroundColor: colors.gold + '22', padding: spacing.md, borderRadius: radius.md, marginBottom: spacing.lg }}>
-          <Text style={font.label}>Preview — this is how clients will see your page.</Text>
+          <Text style={font.label}>{t('photographer_id.preview_this_is_how_clients')}</Text>
         </View>
       ) : null}
 
@@ -60,7 +61,7 @@ export default function PhotographerProfile() {
         <Avatar uri={p.avatar} size={80} />
         <View style={{ flex: 1 }}>
           <Text style={font.h2}>{p.name}</Text>
-          <Muted>{p.regions.join(' · ')}</Muted>
+          <Muted>{tJoin(p.regions, ' · ')}</Muted>
           <Text style={[font.label, { marginTop: 4 }]}>{photographerPrice(p)}</Text>
         </View>
         <SaveButton kind="photographer" id={p.id} />
@@ -68,7 +69,7 @@ export default function PhotographerProfile() {
 
       <Row style={{ flexWrap: 'wrap', marginTop: spacing.md }}>
         {p.specialties.map((s) => (
-          <Badge key={s} label={s} color={colors.accent} />
+          <Badge key={s} label={tOpt(s)} color={colors.accent} />
         ))}
       </Row>
 
@@ -77,9 +78,9 @@ export default function PhotographerProfile() {
       <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
         {!isPreview ? <WhatsAppButton number={p.whatsapp} message={whatsappMessage.photographer(p.name)} /> : null}
         <Row>
-          <Button title="Message" icon="chatbubble-outline" variant="secondary" style={{ flex: 1 }} onPress={message} disabled={isPreview} />
+          <Button title={t('photographer_id.message')} icon="chatbubble-outline" variant="secondary" style={{ flex: 1 }} onPress={message} disabled={isPreview} />
           <Button
-            title="Send inquiry"
+            title={t('photographer_id.send_inquiry')}
             variant={p.whatsapp ? 'secondary' : 'primary'}
             style={{ flex: 1.2 }}
             disabled={isPreview}
@@ -94,16 +95,16 @@ export default function PhotographerProfile() {
           <Card style={{ marginTop: spacing.lg, flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
             <Image source={{ uri: studio.images[0] }} style={{ width: 52, height: 52, borderRadius: radius.sm }} />
             <View style={{ flex: 1 }}>
-              <Muted>Works at</Muted>
+              <Muted>{t('photographer_id.works_at')}</Muted>
               <Text style={font.h3}>{studio.name}</Text>
             </View>
-            <Text style={[font.label, { color: colors.primary }]}>View studio</Text>
+            <Text style={[font.label, { color: colors.primary }]}>{t('photographer_id.view_studio')}</Text>
           </Card>
         </Pressable>
       ) : null}
 
       {p.packages.length ? (
-        <Section title="Packages">
+        <Section title={t('photographer_id.packages')}>
           <View style={{ gap: spacing.sm }}>
             {p.packages.map((pk) => (
               <Card key={pk.name}>
@@ -119,13 +120,13 @@ export default function PhotographerProfile() {
         </Section>
       ) : null}
 
-      <Section title="Portfolio">
+      <Section title={t('photographer_id.portfolio')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           {p.portfolio.map((uri, i) => (
             <Image key={uri + i} source={{ uri }} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
           ))}
         </View>
-        {p.portfolio.length === 0 ? <Muted>No published photos yet.</Muted> : null}
+        {p.portfolio.length === 0 ? <Muted>{t('photographer_id.no_published_photos_yet')}</Muted> : null}
       </Section>
     </Screen>
   );

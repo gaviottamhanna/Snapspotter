@@ -4,16 +4,17 @@ import { Pressable, Text, View } from 'react-native';
 import { formatWhatsApp, normalizeInstagram, normalizeWhatsApp, openInstagram, openWhatsApp } from '../lib/contact';
 import { colors, font, radius, spacing } from '../theme';
 import { Field } from './ui';
+import { t } from '../i18n';
 
 export const WHATSAPP_GREEN = '#1FAF38'; // 3:1+ with white bold text; WhatsApp's own #25D366 is too light
 
 /** Main call to action: booking and prices are agreed on WhatsApp, not in the app. */
-export function WhatsAppButton({ number, message, title = 'Book on WhatsApp', onOpened }: { number?: string; message: string; title?: string; onOpened?: () => void }) {
+export function WhatsAppButton({ number, message, title = t('c_contact.book_on_whatsapp'), onOpened }: { number?: string; message: string; title?: string; onOpened?: () => void }) {
   if (!number) return null;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${formatWhatsApp(number)}`}
+      accessibilityLabel={t('c_contact.text', { title: title, number: formatWhatsApp(number) })}
       onPress={async () => {
         onOpened?.();
         await openWhatsApp(number, message);
@@ -41,7 +42,7 @@ export function InstagramButton({ username, onOpened }: { username?: string; onO
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={`Instagram @${username}`}
+      accessibilityLabel={t('c_contact.instagram', { username: username })}
       onPress={async () => {
         onOpened?.();
         await openInstagram(username);
@@ -71,9 +72,9 @@ export type ContactValues = { whatsapp: string; instagram: string };
 export function checkContact(v: ContactValues): { whatsapp?: string; instagram?: string; errors: Partial<ContactValues> } {
   const errors: Partial<ContactValues> = {};
   const wa = v.whatsapp.trim() ? normalizeWhatsApp(v.whatsapp) : undefined;
-  if (wa === null) errors.whatsapp = 'Enter a Lebanese mobile number, e.g. 70 123 456 or 03 123 456';
+  if (wa === null) errors.whatsapp = t('c_contact.whatsapp_invalid');
   const ig = v.instagram.trim() ? normalizeInstagram(v.instagram) : undefined;
-  if (ig === null) errors.instagram = 'Enter your Instagram username, e.g. @yourname';
+  if (ig === null) errors.instagram = t('c_contact.instagram_invalid');
   return { whatsapp: wa ?? undefined, instagram: ig ?? undefined, errors };
 }
 
@@ -81,7 +82,7 @@ export function checkContact(v: ContactValues): { whatsapp?: string; instagram?:
 export function ContactFields({ value, onChange, errors }: { value: ContactValues; onChange: (v: ContactValues) => void; errors: Partial<ContactValues> }) {
   return (
     <View>
-      <Text style={[font.label, { marginBottom: 6 }]}>WhatsApp number (optional)</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('c_contact.whatsapp_number_optional')}</Text>
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         <View style={{ height: 50, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface }}>
           <Text style={font.body}>+961</Text>
@@ -93,12 +94,12 @@ export function ContactFields({ value, onChange, errors }: { value: ContactValue
             keyboardType="phone-pad"
             placeholder="70 123 456"
             error={errors.whatsapp}
-            hint="Clients tap “Book on WhatsApp” to message you. Prices and bookings are agreed there."
+            hint={t('c_contact.clients_tap_book_on_whatsapp')}
           />
         </View>
       </View>
       <Field
-        label="Instagram (optional)"
+        label={t('c_contact.instagram_optional')}
         value={value.instagram}
         onChangeText={(instagram) => onChange({ ...value, instagram })}
         autoCapitalize="none"

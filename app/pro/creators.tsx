@@ -5,6 +5,7 @@ import { ChipSelect, Empty, Muted, Screen } from '../../src/components/ui';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { spacing } from '../../src/theme';
 import { CONTENT_TYPES, REGIONS, type ContentType, type Region } from '../../src/types';
+import { t } from '../../src/i18n';
 
 export default function FindCreators() {
   const { creators } = useStore();
@@ -16,12 +17,12 @@ export default function FindCreators() {
   return (
     <Screen edges={[]}>
       <View style={{ gap: spacing.sm, marginBottom: spacing.md }}>
-        <Muted>Region</Muted>
+        <Muted>{t('pro_creators.region')}</Muted>
         <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
-        <Muted>Content type</Muted>
+        <Muted>{t('pro_creators.content_type')}</Muted>
         <ChipSelect options={CONTENT_TYPES} value={type} onChange={setType} />
       </View>
-      {list.length ? list.map((c) => <CreatorCompact key={c.id} c={c} />) : <Empty icon="people-outline" title="No creators match" />}
+      {list.length ? list.map((c) => <CreatorCompact key={c.id} c={c} />) : <Empty icon="people-outline" title={t('pro_creators.no_creators_match')} />}
     </Screen>
   );
 }

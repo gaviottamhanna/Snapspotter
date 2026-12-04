@@ -19,6 +19,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, font, radius, spacing } from '../theme';
 import type { Price, RequestStatus } from '../types';
+import { dirIcon, locale, t, tOpt } from '../i18n';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -27,18 +28,18 @@ export type IconName = keyof typeof Ionicons.glyphMap;
 export const formatPrice = (p: Price) => {
   switch (p.kind) {
     case 'free':
-      return 'Free';
+      return t('price.free');
     case 'hourly':
-      return `From $${p.amount}/hour`;
+      return t('price.from_hour', { amount: p.amount });
     case 'daily':
-      return `From $${p.amount}/day`;
+      return t('price.from_day', { amount: p.amount });
     default:
-      return 'Ask for price';
+      return t('price.ask');
   }
 };
 
 export const formatDate = (ms: number) =>
-  new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  new Date(ms).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 
 /* --------------------------------- layout --------------------------------- */
 
@@ -220,7 +221,7 @@ export function Chip({
       ]}
     >
       {icon ? <Ionicons name={icon} size={14} color={selected ? colors.white : colors.text} /> : null}
-      <Text style={[font.label, { color: selected ? colors.white : colors.text }]}>{label}</Text>
+      <Text style={[font.label, { color: selected ? colors.white : colors.text }]}>{tOpt(label)}</Text>
     </Pressable>
   );
 }
@@ -245,7 +246,7 @@ export function ChipSelect<T extends string>({
       {options.map((o) => (
         <Chip
           key={o}
-          label={o}
+          label={tOpt(o)}
           selected={isSel(o)}
           onPress={() => {
             if (multi) {
@@ -264,7 +265,7 @@ export function ChipSelect<T extends string>({
 export function Toggle({ label, value, onChange, hint }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string }) {
   return (
     <Pressable onPress={() => onChange(!value)} style={[styles.rowBetween, { paddingVertical: spacing.md }]}>
-      <View style={{ flex: 1, paddingRight: spacing.md }}>
+      <View style={{ flex: 1, paddingEnd: spacing.md }}>
         <Text style={[font.body, { color: colors.text }]}>{label}</Text>
         {hint ? <Muted>{hint}</Muted> : null}
       </View>
@@ -305,7 +306,7 @@ export function PickerSheet<T extends string>({
                 onClose();
               }}
             >
-              <Text style={font.body}>{item === 'All' ? 'All of Lebanon' : item}</Text>
+              <Text style={font.body}>{item === 'All' ? t('c_ui.all_of_lebanon') : tOpt(item)}</Text>
             </Pressable>
           )}
         />
@@ -354,12 +355,12 @@ export function Carousel({ images, height, rounded = true }: { images: string[];
 }
 
 const STATUS: Record<RequestStatus, { label: string; color: string }> = {
-  pending: { label: 'Pending', color: colors.warning },
-  offer_received: { label: 'Offer received', color: colors.info },
-  confirmed: { label: 'Confirmed', color: colors.success },
-  declined: { label: 'Declined', color: colors.danger },
-  cancelled: { label: 'Cancelled', color: colors.textMuted },
-  completed: { label: 'Completed', color: colors.accent },
+  pending: { label: t('c_ui.pending'), color: colors.warning },
+  offer_received: { label: t('c_ui.offer_received'), color: colors.info },
+  confirmed: { label: t('c_ui.confirmed'), color: colors.success },
+  declined: { label: t('c_ui.declined'), color: colors.danger },
+  cancelled: { label: t('c_ui.cancelled'), color: colors.textMuted },
+  completed: { label: t('c_ui.completed'), color: colors.accent },
 };
 
 export function Badge({ label, color = colors.primary }: { label: string; color?: string }) {
@@ -418,7 +419,7 @@ export function ListItem({
         <Text style={[font.body, { color: colors.text }]}>{title}</Text>
         {subtitle ? <Muted>{subtitle}</Muted> : null}
       </View>
-      {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color={colors.textMuted} /> : null)}
+      {right ?? (onPress ? <Ionicons name={dirIcon('chevron-forward')} size={18} color={colors.textMuted} /> : null)}
     </Pressable>
   );
 }

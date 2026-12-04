@@ -1,12 +1,28 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Platform, Text, View } from 'react-native';
 import { Avatar, Badge, Button, Card, Chip, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
+import { Language, language, setAppLanguage, t } from '../../src/i18n';
 
 export default function Account() {
   const store = useStore();
+
+  // Switching language restarts the app so the whole layout can flip to right-to-left.
+  const chooseLanguage = (next: Language) => {
+    if (next === language) return;
+    const apply = () => {
+      store.setLanguage(next);
+      // Give the profile write a moment to reach the outbox before the reload.
+      setTimeout(() => void setAppLanguage(next), 150);
+    };
+    if (Platform.OS === 'web') return apply();
+    Alert.alert(t('account_language.restart_title'), t('account_language.restart_text'), [
+      { text: t('tabs_account.cancel'), style: 'cancel' },
+      { text: t('account_language.restart'), onPress: apply },
+    ]);
+  };
   const { user, requests, conversations, photographer, studio, creator, myLocations, isAdmin } = store;
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ fullName: user?.fullName ?? '', email: user?.email ?? '', phone: user?.phone ?? '' });
@@ -30,13 +46,13 @@ export default function Account() {
 
       {editing ? (
         <Card>
-          <Field label="Full name" value={form.fullName} onChangeText={(t) => setForm({ ...form, fullName: t })} />
-          <Field label="Email" value={form.email} autoCapitalize="none" onChangeText={(t) => setForm({ ...form, email: t })} />
-          <Field label="Phone number" value={form.phone} keyboardType="phone-pad" onChangeText={(t) => setForm({ ...form, phone: t })} />
+          <Field label={t('tabs_account.full_name')} value={form.fullName} onChangeText={(t) => setForm({ ...form, fullName: t })} />
+          <Field label={t('tabs_account.email')} value={form.email} autoCapitalize="none" onChangeText={(t) => setForm({ ...form, email: t })} />
+          <Field label={t('tabs_account.phone_number')} value={form.phone} keyboardType="phone-pad" onChangeText={(t) => setForm({ ...form, phone: t })} />
           <Row>
-            <Button title="Cancel" variant="secondary" style={{ flex: 1 }} onPress={() => setEditing(false)} />
+            <Button title={t('tabs_account.cancel')} variant="secondary" style={{ flex: 1 }} onPress={() => setEditing(false)} />
             <Button
-              title="Save"
+              title={t('tabs_account.save')}
               style={{ flex: 1 }}
               onPress={() => {
                 store.updateUser(form);
@@ -46,33 +62,33 @@ export default function Account() {
           </Row>
         </Card>
       ) : (
-        <Button title="Edit personal details" variant="secondary" icon="create-outline" onPress={() => setEditing(true)} />
+        <Button title={t('tabs_account.edit_personal_details')} variant="secondary" icon="create-outline" onPress={() => setEditing(true)} />
       )}
 
-      <Section title="Activity">
-        <ListItem icon="chatbubbles-outline" title="Messages" subtitle={`${conversations.length} conversations`} onPress={() => router.push('/messages')} />
+      <Section title={t('tabs_account.activity')}>
+        <ListItem icon="chatbubbles-outline" title={t('tabs_account.messages')} subtitle={t('tabs_account.conversations', { length: conversations.length })} onPress={() => router.push('/messages')} />
         <ListItem
           icon="calendar-outline"
-          title="My Requests"
-          subtitle={openRequests ? `${openRequests} open` : 'Bookings and offers'}
+          title={t('tabs_account.my_requests')}
+          subtitle={openRequests ? t('tabs_account.open', { openRequests: openRequests }) : t('tabs_account.bookings_and_offers')}
           onPress={() => router.push('/requests')}
         />
-        <ListItem icon="bookmark-outline" title="Saved" onPress={() => router.push('/saved')} />
+        <ListItem icon="bookmark-outline" title={t('tabs_account.saved')} onPress={() => router.push('/saved')} />
       </Section>
 
       {(has('photographer') || has('studio')) && (
-        <Section title="Professional">
-          <ListItem icon="speedometer-outline" title="Professional dashboard" onPress={() => router.push('/pro/dashboard')} />
+        <Section title={t('tabs_account.professional')}>
+          <ListItem icon="speedometer-outline" title={t('tabs_account.professional_dashboard')} onPress={() => router.push('/pro/dashboard')} />
           {has('photographer') && (
             <>
               <ListItem
                 icon="camera-outline"
-                title="Photographer profile"
-                right={<Badge label={photographer ? photographer.status.replace('_', ' ') : 'not started'} color={colors.accent} />}
+                title={t('tabs_account.photographer_profile')}
+                right={<Badge label={photographer ? photographer.status.replace('_', ' ') : t('tabs_account.not_started')} color={colors.accent} />}
                 onPress={() => router.push('/pro/photographer')}
               />
               {photographer && (
-                <ListItem icon="images-outline" title="Manage portfolio" onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />
+                <ListItem icon="images-outline" title={t('tabs_account.manage_portfolio')} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />
               )}
             </>
           )}
@@ -80,71 +96,71 @@ export default function Account() {
             <>
               <ListItem
                 icon="business-outline"
-                title="Studio profile"
-                right={<Badge label={studio ? studio.status.replace('_', ' ') : 'not started'} color={colors.accent} />}
+                title={t('tabs_account.studio_profile')}
+                right={<Badge label={studio ? studio.status.replace('_', ' ') : t('tabs_account.not_started')} color={colors.accent} />}
                 onPress={() => router.push('/pro/studio')}
               />
-              {studio && <ListItem icon="images-outline" title="Studio photos" onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'studio' } })} />}
+              {studio && <ListItem icon="images-outline" title={t('tabs_account.studio_photos')} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'studio' } })} />}
             </>
           )}
-          <ListItem icon="star-outline" title="Subscription & free trial" onPress={() => router.push('/pro/subscription')} />
-          <ListItem icon="people-outline" title="Find Creators" onPress={() => router.push('/pro/creators')} />
+          <ListItem icon="star-outline" title={t('tabs_account.subscription_free_trial')} onPress={() => router.push('/pro/subscription')} />
+          <ListItem icon="people-outline" title={t('tabs_account.find_creators')} onPress={() => router.push('/pro/creators')} />
         </Section>
       )}
 
       {has('creator') && (
-        <Section title="Creator">
+        <Section title={t('tabs_account.creator')}>
           <ListItem
             icon="sparkles-outline"
-            title="Creator page"
-            subtitle={creator?.openToCollab ? 'Open to collaborations' : 'Not visible for collaborations'}
+            title={t('tabs_account.creator_page')}
+            subtitle={creator?.openToCollab ? t('tabs_account.open_to_collaborations') : t('tabs_account.not_visible_for_collaborations')}
             onPress={() => router.push('/pro/creator')}
           />
         </Section>
       )}
 
       {has('location_owner') && (
-        <Section title="Locations">
-          <ListItem icon="home-outline" title="My Locations" subtitle={`${myLocations.length} listings`} onPress={() => router.push('/location/mine')} />
-          <ListItem icon="add-circle-outline" title="Add a location" onPress={() => router.push('/location/new')} />
+        <Section title={t('tabs_account.locations')}>
+          <ListItem icon="home-outline" title={t('tabs_account.my_locations')} subtitle={t('tabs_account.listings', { length: myLocations.length })} onPress={() => router.push('/location/mine')} />
+          <ListItem icon="add-circle-outline" title={t('tabs_account.add_a_location')} onPress={() => router.push('/location/new')} />
         </Section>
       )}
 
-      <Section title="Add a role">
+      <Section title={t('tabs_account.add_a_role')}>
         <View style={{ gap: spacing.sm }}>
           {!has('photographer') && (
-            <Button title="Become a Photographer" variant="secondary" icon="camera-outline" onPress={() => { store.addRole('photographer'); router.push('/pro/photographer'); }} />
+            <Button title={t('tabs_account.become_a_photographer')} variant="secondary" icon="camera-outline" onPress={() => { store.addRole('photographer'); router.push('/pro/photographer'); }} />
           )}
           {!has('studio') && (
-            <Button title="List a Studio" variant="secondary" icon="business-outline" onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }} />
+            <Button title={t('tabs_account.list_a_studio')} variant="secondary" icon="business-outline" onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }} />
           )}
           {!has('location_owner') && (
-            <Button title="Add a Location" variant="secondary" icon="home-outline" onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }} />
+            <Button title={t('tabs_account.add_a_location_2')} variant="secondary" icon="home-outline" onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }} />
           )}
           {!has('creator') && (
-            <Button title="Create a Creator page" variant="secondary" icon="sparkles-outline" onPress={() => { store.addRole('creator'); router.push('/pro/creator'); }} />
+            <Button title={t('tabs_account.create_a_creator_page')} variant="secondary" icon="sparkles-outline" onPress={() => { store.addRole('creator'); router.push('/pro/creator'); }} />
           )}
         </View>
       </Section>
 
-      <Section title="Language">
+      <Section title={t('tabs_account.language')}>
         <Row>
-          <Chip label="English" selected={user.language === 'en'} onPress={() => store.setLanguage('en')} />
-          <Chip label="العربية" selected={user.language === 'ar'} onPress={() => store.setLanguage('ar')} />
+          <Chip label={t('account_language.english')} selected={language === 'en'} onPress={() => chooseLanguage('en')} />
+          <Chip label={t('account_language.arabic')} selected={language === 'ar'} onPress={() => chooseLanguage('ar')} />
         </Row>
       </Section>
 
       {isAdmin && (
-        <Section title="Admin">
-          <ListItem icon="shield-checkmark-outline" title="Admin dashboard" onPress={() => router.push('/admin')} />
+        <Section title={t('tabs_account.admin')}>
+          <ListItem icon="shield-checkmark-outline" title={t('tabs_account.admin_dashboard')} onPress={() => router.push('/admin')} />
         </Section>
       )}
 
       <Button
-        title="Log out"
+        title={t('tabs_account.log_out')}
         variant="ghost"
         style={{ marginTop: spacing.xl }}
-        onPress={() => Alert.alert('Log out?', '', [{ text: 'Cancel', style: 'cancel' }, { text: 'Log out', style: 'destructive', onPress: store.logOut }])}
+        onPress={() => Alert.alert(t('tabs_account.log_out_2'), '', [{ text: t('tabs_account.cancel'), style: 'cancel' }, { text: t('tabs_account.log_out'), style: 'destructive', onPress: store.logOut }])}
       />
     </Screen>
   );

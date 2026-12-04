@@ -60,7 +60,7 @@
         }
       ],
       "expo-image",
-      "expo-localization",
+      ["expo-localization", { "supportsRTL": true }],
       "expo-web-browser",
       "expo-font",
       "expo-secure-store"

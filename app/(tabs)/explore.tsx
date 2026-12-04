@@ -8,6 +8,7 @@ import { Chip, IconButton, Muted, PickerSheet } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Place, type Region } from '../../src/types';
+import { t, tOpt } from '../../src/i18n';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
@@ -32,7 +33,7 @@ export default function Explore() {
       {/* Top bar: search, region, map */}
       <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-          <Image source={require('../../assets/logo.png')} style={{ width: 34, height: 40 }} resizeMode="contain" accessibilityLabel="SnapSpotter" />
+          <Image source={require('../../assets/logo.png')} style={{ width: 34, height: 40 }} resizeMode="contain" accessibilityLabel={t('tabs_explore.snapspotter')} />
           <Pressable
             onPress={() => router.push('/search')}
             style={{
@@ -47,12 +48,12 @@ export default function Explore() {
             }}
           >
             <Ionicons name="search" size={18} color={colors.textMuted} />
-            <Text style={[font.body, { color: colors.textMuted }]}>Search places</Text>
+            <Text style={[font.body, { color: colors.textMuted }]}>{t('tabs_explore.search_places')}</Text>
           </Pressable>
-          <IconButton icon="map" label="Map" bg={colors.primary} color={colors.white} onPress={() => router.push('/map')} />
+          <IconButton icon="map" label={t('tabs_explore.map')} bg={colors.primary} color={colors.white} onPress={() => router.push('/map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
-          <Chip icon="location-outline" label={region ?? 'All of Lebanon'} selected={!!region} onPress={() => setPicker(true)} />
+          <Chip icon="location-outline" label={region ?? t('tabs_explore.all_of_lebanon')} selected={!!region} onPress={() => setPicker(true)} />
           {(['For you', 'New', 'Free', 'For rent'] as Feed[]).map((f) => (
             <Chip key={f} label={f} selected={feed === f} onPress={() => setFeed(f)} />
           ))}
@@ -67,10 +68,10 @@ export default function Explore() {
           feed === 'For you' && !region && gems.length ? <HiddenGems gems={gems} /> : undefined
         }
         renderItem={({ item }) => <PlaceFeedCard place={item} />}
-        ListEmptyComponent={<Muted style={{ textAlign: 'center', marginTop: 40 }}>No places here yet.</Muted>}
+        ListEmptyComponent={<Muted style={{ textAlign: 'center', marginTop: 40 }}>{t('tabs_explore.no_places_here_yet')}</Muted>}
       />
 
-      <PickerSheet visible={picker} title="Choose a region" options={REGIONS} onPick={setRegion} onClose={() => setPicker(false)} />
+      <PickerSheet visible={picker} title={t('tabs_explore.choose_a_region')} options={REGIONS} onPick={setRegion} onClose={() => setPicker(false)} />
     </SafeAreaView>
   );
 }
@@ -78,7 +79,7 @@ export default function Explore() {
 function HiddenGems({ gems }: { gems: Place[] }) {
   return (
     <View style={{ marginBottom: spacing.xl }}>
-      <Text style={[font.h3, { marginBottom: spacing.sm }]}>Hidden Gems in Lebanon</Text>
+      <Text style={[font.h3, { marginBottom: spacing.sm }]}>{t('tabs_explore.hidden_gems_in_lebanon')}</Text>
       <FlatList
         horizontal
         data={gems}
@@ -91,7 +92,7 @@ function HiddenGems({ gems }: { gems: Place[] }) {
             <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
               {item.name}
             </Text>
-            <Muted>{item.region}</Muted>
+            <Muted>{tOpt(item.region)}</Muted>
           </Pressable>
         )}
       />

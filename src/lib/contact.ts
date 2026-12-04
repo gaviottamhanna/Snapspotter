@@ -1,7 +1,16 @@
 import { Linking } from 'react-native';
+import { t } from '../i18n';
 import { whatsappUrl } from './contactFormat';
 
 export * from './contactFormat';
+
+/** Pre-filled first WhatsApp message, in the app language. */
+export const whatsappMessage = {
+  photographer: (name: string) => t('whatsapp.photographer', { name }),
+  studio: (name: string) => t('whatsapp.studio', { name }),
+  creator: (name: string) => t('whatsapp.creator', { name }),
+  place: (name: string) => t('whatsapp.place', { name }),
+};
 
 export async function openWhatsApp(number: string, text: string) {
   await Linking.openURL(whatsappUrl(number, text));

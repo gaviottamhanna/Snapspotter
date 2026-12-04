@@ -7,18 +7,19 @@ import { SaveButton } from '../../src/components/cards';
 import { Badge, Body, Button, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, formatPrice } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
+import { t, tJoin, tOpt } from '../../src/i18n';
 
 const ACCESS = {
-  public: { label: 'Public — open to everyone', color: colors.success },
-  private: { label: 'Private — book with the owner', color: colors.accent },
-  permission: { label: 'Needs permission in advance', color: colors.warning },
+  public: { label: t('place_id.public_open_to_everyone'), color: colors.success },
+  private: { label: t('place_id.private_book_with_the_owner'), color: colors.accent },
+  permission: { label: t('place_id.needs_permission_in_advance'), color: colors.warning },
 };
 
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { places, myLocations } = useStore();
   const place = places.find((p) => p.id === id) ?? myLocations.find((p) => p.id === id);
-  if (!place) return <Empty icon="image-outline" title="Place not found" />;
+  if (!place) return <Empty icon="image-outline" title={t('place_id.place_not_found')} />;
 
   const directions = () => {
     const { latitude, longitude } = place.coords;
@@ -49,7 +50,7 @@ export default function PlaceDetails() {
           <View style={{ flex: 1 }}>
             <Text style={font.h1}>{place.name}</Text>
             <Muted>
-              {place.region} · {place.type}
+              {tJoin([place.region, place.type])}
             </Muted>
           </View>
           <SaveButton kind="place" id={place.id} />
@@ -57,27 +58,27 @@ export default function PlaceDetails() {
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
           <Badge label={ACCESS[place.access].label} color={ACCESS[place.access].color} />
-          {place.hiddenGem ? <Badge label="Hidden Gem" color={colors.goldText} /> : null}
+          {place.hiddenGem ? <Badge label={t('place_id.hidden_gem')} color={colors.goldText} /> : null}
         </Row>
 
         <Text style={[font.h2, { marginTop: spacing.lg, color: place.price.kind === 'free' ? colors.success : colors.text }]}>
           {formatPrice(place.price)}
         </Text>
 
-        <Section title="About this place">
+        <Section title={t('place_id.about_this_place')}>
           <Body>{place.description}</Body>
         </Section>
 
-        <Section title="Practical details">
-          <InfoRow icon="time-outline" label="Opening hours" value={place.hours} />
-          <InfoRow icon="car-outline" label="Parking" value={place.parking == null ? null : place.parking ? 'Available' : 'No parking'} />
-          <InfoRow icon="people-outline" label="Max people" value={place.maxPeople ? String(place.maxPeople) : null} />
-          <InfoRow icon="document-text-outline" label="Shooting rules" value={place.rules} />
-          <InfoRow icon="checkbox-outline" label="Terms" value={terms || null} />
+        <Section title={t('place_id.practical_details')}>
+          <InfoRow icon="time-outline" label={t('place_id.opening_hours')} value={place.hours} />
+          <InfoRow icon="car-outline" label={t('place_id.parking')} value={place.parking == null ? null : place.parking ? t('place_id.available') : t('place_id.no_parking')} />
+          <InfoRow icon="people-outline" label={t('place_id.max_people')} value={place.maxPeople ? String(place.maxPeople) : null} />
+          <InfoRow icon="document-text-outline" label={t('place_id.shooting_rules')} value={place.rules} />
+          <InfoRow icon="checkbox-outline" label={t('place_id.terms')} value={terms || null} />
           <InfoRow
             icon="location-outline"
-            label="Location"
-            value={place.exactLocationVisible ? 'Exact location shown on map' : 'Approximate area — the owner shares the exact address after confirming'}
+            label={t('place_id.location')}
+            value={place.exactLocationVisible ? t('place_id.exact_location_shown_on_map') : t('place_id.approximate_area_the_owner_shares')}
           />
         </Section>
 
@@ -85,19 +86,19 @@ export default function PlaceDetails() {
           <WhatsAppButton number={place.whatsapp} message={whatsappMessage.place(place.name)} />
           {place.isRental ? (
             <Button
-              title="Send inquiry"
+              title={t('place_id.send_inquiry')}
               icon="mail-outline"
               variant={place.whatsapp ? 'secondary' : 'primary'}
               onPress={() => router.push({ pathname: '/request/new', params: { kind: 'location', id: place.id } })}
             />
           ) : null}
-          {place.exactLocationVisible ? <Button title="Get directions" icon="navigate-outline" variant={place.isRental ? 'secondary' : 'primary'} onPress={directions} /> : null}
+          {place.exactLocationVisible ? <Button title={t('place_id.get_directions')} icon="navigate-outline" variant={place.isRental ? 'secondary' : 'primary'} onPress={directions} /> : null}
           <InstagramButton username={place.instagram} />
           <Button
-            title="Share"
+            title={t('place_id.share')}
             icon="share-outline"
             variant="secondary"
-            onPress={() => Share.share({ message: `${place.name} (${place.region}) on SnapSpotter` })}
+            onPress={() => Share.share({ message: t('place_id.on_snapspotter', { name: place.name, region: tOpt(place.region) }) })}
           />
         </View>
       </View>

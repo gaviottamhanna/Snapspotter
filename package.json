@@ -59,7 +59,7 @@
     "typecheck": "tsc --noEmit",
     "seed": "tsx scripts/seed.ts",
     "test:db": "supabase/tests/run.sh",
-    "test": "tsx --test src/lib/__tests__/*.test.ts"
+    "test": "tsx --test src/lib/__tests__/*.test.ts src/i18n/__tests__/*.test.ts"
   },
   "private": true
 }

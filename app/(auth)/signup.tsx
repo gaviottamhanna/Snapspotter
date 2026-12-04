@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Field, Muted, PickerSheet, Screen, styles as ui } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
-import { colors, font, radius, spacing } from '../../src/theme';
+import { colors, font, radius, spacing, weight } from '../../src/theme';
+import { t } from '../../src/i18n';
 
 export const COUNTRY_CODES = ['+961', '+1', '+33', '+44', '+49', '+61', '+966', '+971', '+974', '+965', '+20', '+962', '+90'] as const;
 
@@ -20,9 +21,9 @@ export default function SignUp() {
   const [busy, setBusy] = useState(false);
 
   const errors = {
-    fullName: fullName.trim().length < 2 ? 'Enter your full name' : undefined,
-    email: !emailOk(email) ? 'Enter a valid email address' : undefined,
-    phone: phone.replace(/\D/g, '').length < 6 ? 'Enter a valid phone number' : undefined,
+    fullName: fullName.trim().length < 2 ? t('auth_signup.enter_full_name') : undefined,
+    email: !emailOk(email) ? t('auth_signup.enter_valid_email') : undefined,
+    phone: phone.replace(/\D/g, '').length < 6 ? t('auth_signup.enter_valid_phone') : undefined,
   };
   const valid = !errors.fullName && !errors.email && !errors.phone;
 
@@ -32,7 +33,7 @@ export default function SignUp() {
     setBusy(true);
     const res = await signUp({ fullName: fullName.trim(), email: email.trim().toLowerCase(), countryCode: code, phone: phone.trim() });
     setBusy(false);
-    if (!res.ok) return Alert.alert('Code not sent', res.error);
+    if (!res.ok) return Alert.alert(t('auth_signup.code_not_sent'), res.error);
     router.replace('/verify');
   };
 
@@ -40,16 +41,16 @@ export default function SignUp() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen>
         <View style={{ alignItems: 'center', marginVertical: spacing.xxl }}>
-          <Image source={require('../../assets/logo.png')} style={{ width: 96, height: 110 }} resizeMode="contain" accessibilityLabel="SnapSpotter logo" />
-          <Text style={[font.h2, { marginTop: spacing.md }]}>SnapSpotter</Text>
-          <Muted>Discover places to shoot in Lebanon</Muted>
+          <Image source={require('../../assets/logo.png')} style={{ width: 96, height: 110 }} resizeMode="contain" accessibilityLabel={t('auth_signup.snapspotter_logo')} />
+          <Text style={[font.h2, { marginTop: spacing.md }]}>{t('auth_signup.snapspotter')}</Text>
+          <Muted>{t('auth_signup.discover_places_to_shoot_in')}</Muted>
         </View>
 
-        <Text style={[font.h1, { marginBottom: spacing.xl }]}>Create your account</Text>
+        <Text style={[font.h1, { marginBottom: spacing.xl }]}>{t('auth_signup.create_your_account')}</Text>
 
-        <Field label="Full name" value={fullName} onChangeText={setFullName} autoComplete="name" placeholder="e.g. Lea Haddad" error={touched ? errors.fullName : undefined} />
+        <Field label={t('auth_signup.full_name')} value={fullName} onChangeText={setFullName} autoComplete="name" placeholder={t('auth_signup.e_g_lea_haddad')} error={touched ? errors.fullName : undefined} />
         <Field
-          label="Email address"
+          label={t('auth_signup.email_address')}
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
@@ -59,7 +60,7 @@ export default function SignUp() {
           error={touched ? errors.email : undefined}
         />
 
-        <Text style={[font.label, { marginBottom: 6 }]}>Phone number</Text>
+        <Text style={[font.label, { marginBottom: 6 }]}>{t('auth_signup.phone_number')}</Text>
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
           <Pressable onPress={() => setPicker(true)} style={[ui.input, { justifyContent: 'center', borderRadius: radius.md, height: 50 }]}>
             <Text style={font.body}>{code} ▾</Text>
@@ -76,16 +77,16 @@ export default function SignUp() {
           </View>
         </View>
 
-        <Button title={busy ? 'Sending code…' : 'Create account'} disabled={busy} onPress={submit} style={{ marginTop: spacing.sm }} />
+        <Button title={busy ? t('auth_signup.sending_code') : t('auth_signup.create_account')} disabled={busy} onPress={submit} style={{ marginTop: spacing.sm }} />
         <Pressable onPress={() => router.push('/login')} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
           <Text style={font.body}>
-            Already have an account? <Text style={{ color: colors.primary, fontWeight: '700' }}>Log in</Text>
+            {t('auth_signup.already_have_an_account')}{' '}<Text style={{ color: colors.primary, ...weight('700') }}>{t('auth_signup.log_in')}</Text>
           </Text>
         </Pressable>
 
         <PickerSheet
           visible={picker}
-          title="Country code"
+          title={t('auth_signup.country_code')}
           options={COUNTRY_CODES}
           onPick={(v) => v && setCode(v)}
           onClose={() => setPicker(false)}

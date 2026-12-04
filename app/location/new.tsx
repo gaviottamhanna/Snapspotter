@@ -10,6 +10,7 @@ import { pickImages } from '../../src/pickImages';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '../../src/types';
+import { t } from '../../src/i18n';
 
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
@@ -44,11 +45,11 @@ export default function ListLocation() {
     setLocating(true);
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
-      if (!perm.granted) return Alert.alert('Location needed', 'Allow location access to pin your place, or stand at the place and try again.');
+      if (!perm.granted) return Alert.alert(t('location_new.location_needed'), t('location_new.allow_location_access_to_pin'));
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       setPin({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
     } catch {
-      Alert.alert('Location unavailable', 'We could not read your location. Try again outside or with a better signal.');
+      Alert.alert(t('location_new.location_unavailable'), t('location_new.we_could_not_read_your'));
     } finally {
       setLocating(false);
     }
@@ -87,15 +88,15 @@ export default function ListLocation() {
 
   return (
     <Screen edges={[]}>
-      <Field label="Name of the place" value={name} onChangeText={setName} placeholder="e.g. Sunny loft in Achrafieh" />
-      <Text style={[font.label, { marginBottom: 6 }]}>Type</Text>
+      <Field label={t('location_new.name_of_the_place')} value={name} onChangeText={setName} placeholder={t('location_new.e_g_sunny_loft_in')} />
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('location_new.type')}</Text>
       <ChipSelect options={RENTAL_TYPES} value={type} onChange={setType} />
       <View style={{ height: spacing.lg }} />
-      <Text style={[font.label, { marginBottom: 6 }]}>Region</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('location_new.region')}</Text>
       <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
       <View style={{ height: spacing.lg }} />
 
-      <Text style={[font.label, { marginBottom: 6 }]}>Photos</Text>
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('location_new.photos')}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {images.map((u, i) => (
           <Pressable key={u + i} onLongPress={() => setImages(images.filter((_, j) => j !== i))}>
@@ -103,60 +104,58 @@ export default function ListLocation() {
           </Pressable>
         ))}
       </View>
-      <Button title="Add photos" icon="add" variant="secondary" style={{ marginTop: spacing.sm }} onPress={async () => setImages([...images, ...(await pickImages(true))])} />
-      <Muted style={{ marginTop: 4, marginBottom: spacing.lg }}>Long-press a photo to remove it.</Muted>
+      <Button title={t('location_new.add_photos')} icon="add" variant="secondary" style={{ marginTop: spacing.sm }} onPress={async () => setImages([...images, ...(await pickImages(true))])} />
+      <Muted style={{ marginTop: 4, marginBottom: spacing.lg }}>{t('location_new.long_press_a_photo_to')}</Muted>
 
-      <Field label="Description" value={description} onChangeText={setDescription} multiline placeholder="Light, views, rooms, what makes it special" />
+      <Field label={t('location_new.description')} value={description} onChangeText={setDescription} multiline placeholder={t('location_new.light_views_rooms_what_makes')} />
 
-      <Section title="Price">
+      <Section title={t('location_new.price')}>
         <Row style={{ marginBottom: spacing.sm }}>
-          <Chip label="Per hour" selected={priceUnit === 'hourly'} onPress={() => setPriceUnit('hourly')} />
-          <Chip label="Per day" selected={priceUnit === 'daily'} onPress={() => setPriceUnit('daily')} />
+          <Chip label={t('location_new.per_hour')} selected={priceUnit === 'hourly'} onPress={() => setPriceUnit('hourly')} />
+          <Chip label={t('location_new.per_day')} selected={priceUnit === 'daily'} onPress={() => setPriceUnit('daily')} />
         </Row>
-        <Field label="Price (USD)" value={amount} onChangeText={setAmount} keyboardType="number-pad" hint="Leave empty to show Ask for price." />
+        <Field label={t('location_new.price_usd')} value={amount} onChangeText={setAmount} keyboardType="number-pad" hint={t('location_new.leave_empty_to_show_ask')} />
         <Row>
           <View style={{ flex: 1 }}>
-            <Field label="Minimum booking (hours)" value={minHours} onChangeText={setMinHours} keyboardType="number-pad" />
+            <Field label={t('location_new.minimum_booking_hours')} value={minHours} onChangeText={setMinHours} keyboardType="number-pad" />
           </View>
           <View style={{ flex: 1 }}>
-            <Field label="Max people" value={maxPeople} onChangeText={setMaxPeople} keyboardType="number-pad" />
+            <Field label={t('location_new.max_people')} value={maxPeople} onChangeText={setMaxPeople} keyboardType="number-pad" />
           </View>
         </Row>
-        <Field label="Available hours" value={hours} onChangeText={setHours} placeholder="e.g. 09:00 – 19:00" />
-        <Toggle label="Parking available" value={parking} onChange={setParking} />
+        <Field label={t('location_new.available_hours')} value={hours} onChangeText={setHours} placeholder={t('location_new.e_g_09_00_19')} />
+        <Toggle label={t('location_new.parking_available')} value={parking} onChange={setParking} />
       </Section>
 
-      <Section title="Conditions">
-        <Toggle label="Commercial shoots allowed" value={commercial} onChange={setCommercial} />
-        <Toggle label="Video allowed" value={video} onChange={setVideo} />
-        <Toggle label="Production crews allowed" value={crew} onChange={setCrew} />
-        <Field label="Other rules" value={rules} onChangeText={setRules} multiline placeholder="e.g. No smoke bombs, shoes off inside" />
+      <Section title={t('location_new.conditions')}>
+        <Toggle label={t('location_new.commercial_shoots_allowed')} value={commercial} onChange={setCommercial} />
+        <Toggle label={t('location_new.video_allowed')} value={video} onChange={setVideo} />
+        <Toggle label={t('location_new.production_crews_allowed')} value={crew} onChange={setCrew} />
+        <Field label={t('location_new.other_rules')} value={rules} onChangeText={setRules} multiline placeholder={t('location_new.e_g_no_smoke_bombs')} />
       </Section>
 
-      <Section title="Contact">
+      <Section title={t('location_new.contact')}>
         <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
       </Section>
 
-      <Section title="Map pin">
+      <Section title={t('location_new.map_pin')}>
         <Muted style={{ marginBottom: spacing.sm }}>
           {pin
-            ? `Pinned at ${pin.latitude.toFixed(4)}, ${pin.longitude.toFixed(4)}.`
-            : 'Stand at the place and tap below so clients find it. Without a pin we use the centre of the region.'}
+            ? t('location_new.pinned_at', { value: pin.latitude.toFixed(4), value2: pin.longitude.toFixed(4) })
+            : t('location_new.stand_at_the_place_and')}
         </Muted>
-        <Button title={locating ? 'Finding you…' : pin ? 'Update pin to my location' : 'Use my current location'} icon="locate-outline" variant="secondary" disabled={locating} onPress={useMyLocation} />
+        <Button title={locating ? t('location_new.finding_you') : pin ? t('location_new.update_pin_to_my_location') : t('location_new.use_my_current_location')} icon="locate-outline" variant="secondary" disabled={locating} onPress={useMyLocation} />
       </Section>
 
-      <Section title="Address privacy">
+      <Section title={t('location_new.address_privacy')}>
         <ChipSelect options={ADDRESS_SHARE} value={addressShare} onChange={(v: (typeof ADDRESS_SHARE)[number] | null) => v && setAddressShare(v)} allowNone={false} />
         <Muted style={{ marginTop: spacing.sm }}>
-          With approximate area, other people only see a spot within about 1 km on the map (our server never sends them the exact pin). They get the
-          exact address after you accept their request.
-        </Muted>
+          {t('location_new.with_approximate_area_other_people')}</Muted>
       </Section>
 
       <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
         <Button
-          title="Save draft"
+          title={t('location_new.save_draft')}
           variant="secondary"
           disabled={!valid}
           onPress={() => {
@@ -166,16 +165,16 @@ export default function ListLocation() {
         />
         {existing?.status !== 'live' ? (
           <Button
-            title="Submit for review"
+            title={t('location_new.submit_for_review')}
             disabled={!valid}
             onPress={() => {
               store.saveLocation(build('under_review'));
-              Alert.alert('Submitted', 'Once approved, your place will appear in Places and on the Map.');
+              Alert.alert(t('location_new.submitted'), t('location_new.once_approved_your_place_will'));
               router.replace('/location/mine');
             }}
           />
         ) : null}
-        {!valid ? <Muted>Add a name, type, region and at least one photo, and check the contact details.</Muted> : null}
+        {!valid ? <Muted>{t('location_new.add_a_name_type_region')}</Muted> : null}
         <Text style={[font.small, { color: colors.textMuted }]}> </Text>
       </View>
     </Screen>

@@ -4,6 +4,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { colors, font, radius, spacing } from '../theme';
 import type { BookingRequest } from '../types';
 import { Muted, Row, StatusBadge } from './ui';
+import { tOpt } from '../i18n';
 
 export function RequestRow({ r }: { r: BookingRequest }) {
   return (
@@ -17,7 +18,7 @@ export function RequestRow({ r }: { r: BookingRequest }) {
           {r.direction === 'received' ? r.fromName : r.targetName}
         </Text>
         <Muted>
-          {r.serviceType} · {r.date}
+          {tOpt(r.serviceType)} · {r.date}
         </Muted>
         <Row>
           <StatusBadge status={r.status} />

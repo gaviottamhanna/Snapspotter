@@ -6,6 +6,7 @@ import { ChipSelect, Empty, Muted, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Region, type Specialty } from '../../src/types';
+import { t } from '../../src/i18n';
 
 const PRICE = ['Under $150', '$150 – $500', '$500+', 'Ask for quote'] as const;
 type PriceF = (typeof PRICE)[number];
@@ -39,17 +40,17 @@ export default function BookAPhotographer() {
         contentContainerStyle={{ padding: spacing.lg }}
         ListHeaderComponent={
           <View style={{ gap: spacing.sm, marginBottom: spacing.lg }}>
-            <Title sub="Compare work, then send a request.">Book a Photographer</Title>
-            <Muted>Region</Muted>
+            <Title sub={t('tabs_photographers.compare_work_then_send_a')}>{t('tabs_photographers.book_a_photographer')}</Title>
+            <Muted>{t('tabs_photographers.region')}</Muted>
             <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
-            <Muted>Type of shoot</Muted>
+            <Muted>{t('tabs_photographers.type_of_shoot')}</Muted>
             <ChipSelect options={SPECIALTIES} value={type} onChange={setType} />
-            <Muted>Price</Muted>
+            <Muted>{t('tabs_photographers.price')}</Muted>
             <ChipSelect options={PRICE} value={price} onChange={setPrice} />
           </View>
         }
         renderItem={({ item }) => <PhotographerCard p={item} />}
-        ListEmptyComponent={<Empty icon="camera-outline" title="No photographers match" text="Try another region or type of shoot." />}
+        ListEmptyComponent={<Empty icon="camera-outline" title={t('tabs_photographers.no_photographers_match')} text={t('tabs_photographers.try_another_region_or_type')} />}
       />
     </SafeAreaView>
   );

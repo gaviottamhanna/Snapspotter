@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 import { Alert, Pressable, Text } from 'react-native';
 import { Button, Field, Screen, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
-import { colors, font, spacing } from '../../src/theme';
+import { colors, font, spacing, weight } from '../../src/theme';
+import { t } from '../../src/i18n';
 
 export default function Login() {
   const { logIn } = useStore();
@@ -12,21 +13,21 @@ export default function Login() {
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   return (
     <Screen>
-      <Title sub="We'll send a code to your email to log you in.">Welcome back</Title>
-      <Field label="Email address" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" />
+      <Title sub={t('auth_login.we_ll_send_a_code')}>{t('auth_login.welcome_back')}</Title>
+      <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" />
       <Button
-        title={busy ? 'Sending code…' : 'Log in'}
+        title={busy ? t('auth_login.sending_code') : t('auth_login.log_in')}
         disabled={!ok || busy}
         onPress={async () => {
           setBusy(true);
           const res = await logIn(email.trim().toLowerCase());
           setBusy(false);
-          if (!res.ok) Alert.alert('Could not log in', res.error);
+          if (!res.ok) Alert.alert(t('auth_login.could_not_log_in'), res.error);
         }}
       />
       <Pressable onPress={() => router.replace('/signup')} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
         <Text style={font.body}>
-          New to SnapSpotter? <Text style={{ color: colors.primary, fontWeight: '700' }}>Create account</Text>
+          {t('auth_login.new_to_snapspotter')}{' '}<Text style={{ color: colors.primary, ...weight('700') }}>{t('auth_login.create_account')}</Text>
         </Text>
       </Pressable>
     </Screen>

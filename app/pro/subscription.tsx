@@ -15,7 +15,8 @@ import {
   purchasesEnabled,
   useStore,
 } from '../../src/store/AppStore';
-import { colors, font, spacing } from '../../src/theme';
+import { colors, font, spacing, weight } from '../../src/theme';
+import { language, t } from '../../src/i18n';
 
 const Feature = ({ on, text }: { on: boolean; text: string }) => (
   <Row style={{ paddingVertical: 4 }}>
@@ -49,9 +50,9 @@ export default function Subscription() {
     return (
       <Empty
         icon="star-outline"
-        title="No professional page yet"
-        text="Create a photographer or studio page to see plans."
-        action={<Button title="Become a Photographer" onPress={() => router.replace('/pro/photographer')} />}
+        title={t('pro_subscription.no_professional_page_yet')}
+        text={t('pro_subscription.create_a_photographer_or_studio')}
+        action={<Button title={t('pro_subscription.become_a_photographer')} onPress={() => router.replace('/pro/photographer')} />}
       />
     );
 
@@ -66,27 +67,27 @@ export default function Subscription() {
   const canTrial = sub.plan === 'basic' && !sub.trialUsed;
 
   const purchase = async (trial: boolean) => {
-    if (trial && !isPublished) return Alert.alert('Publish first', 'Your page must be published before starting the trial.');
+    if (trial && !isPublished) return Alert.alert(t('pro_subscription.publish_first'), t('pro_subscription.your_page_must_be_published'));
     if (!purchasesEnabled) {
       // Demo / web preview: no store. The trial still goes through the server's rules.
       if (trial) {
         const res = await store.startTrial(kind);
-        return res.ok ? Alert.alert('Trial started', `Enjoy 2 months of paid features until ${formatDate(end)}.`) : Alert.alert('Trial not started', res.error);
+        return res.ok ? Alert.alert(t('pro_subscription.trial_started'), t('pro_subscription.enjoy_2_months_of_paid', { end: formatDate(end) })) : Alert.alert(t('pro_subscription.trial_not_started'), res.error);
       }
-      return Alert.alert('Subscribe', `Subscribe for ${fallbackPrice}/month?`, [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Subscribe', onPress: () => store.subscribe(kind) },
+      return Alert.alert(t('pro_subscription.subscribe'), t('pro_subscription.subscribe_for_month', { fallbackPrice: fallbackPrice }), [
+        { text: t('pro_subscription.cancel'), style: 'cancel' },
+        { text: t('pro_subscription.subscribe'), onPress: () => store.subscribe(kind) },
       ]);
     }
-    if (!pkg) return Alert.alert('Not available', 'The subscription could not be loaded from the store. Check your connection and try again.');
+    if (!pkg) return Alert.alert(t('pro_subscription.not_available'), t('pro_subscription.the_subscription_could_not_be'));
     setBusy('buy');
     const res = await IAP.buy(pkg as Parameters<typeof IAP.buy>[0]);
     setBusy(null);
     if (res.ok) {
       store.applyEntitlements(res.entitlements);
-      Alert.alert(trial ? 'Trial started' : 'Subscribed', trial ? 'Enjoy 2 months of paid features.' : 'Thank you! Your page now has all paid features.');
+      Alert.alert(trial ? t('pro_subscription.trial_started') : t('pro_subscription.subscribed'), trial ? t('pro_subscription.enjoy_2_months_of_paid_2') : t('pro_subscription.thank_you_your_page_now'));
     } else if (!res.cancelled) {
-      Alert.alert('Payment not completed', `${res.error ?? 'Please try again.'}\n\nUsing a Whish card? Make sure it has enough balance.`);
+      Alert.alert(t('pro_subscription.payment_not_completed'), t('pro_subscription.using_a_whish_card_make', { again: res.error ?? 'Please try again.' }));
     }
   };
 
@@ -96,10 +97,10 @@ export default function Subscription() {
       const e = await IAP.restore();
       if (e) {
         store.applyEntitlements(e);
-        Alert.alert('Purchases restored', e[kind].active ? 'Your subscription is active on this page.' : 'No active subscription was found for this Apple ID / Google account.');
+        Alert.alert(t('pro_subscription.purchases_restored'), e[kind].active ? t('pro_subscription.your_subscription_is_active_on') : t('pro_subscription.no_active_subscription_was_found'));
       }
     } catch (err) {
-      Alert.alert('Could not restore', err instanceof Error ? err.message : String(err));
+      Alert.alert(t('pro_subscription.could_not_restore'), err instanceof Error ? err.message : String(err));
     } finally {
       setBusy(null);
     }
@@ -111,91 +112,88 @@ export default function Subscription() {
       {available.length > 1 ? (
         <Row style={{ marginBottom: spacing.lg }}>
           {available.map((k) => (
-            <Chip key={k} label={k === 'photographer' ? 'Photographer page' : 'Studio page'} selected={k === kind} onPress={() => setKind(k)} />
+            <Chip key={k} label={k === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page')} selected={k === kind} onPress={() => setKind(k)} />
           ))}
         </Row>
       ) : null}
 
       <Card style={{ backgroundColor: colors.surface, borderWidth: 0 }}>
-        <Muted>Current plan</Muted>
+        <Muted>{t('pro_subscription.current_plan')}</Muted>
         <Row>
-          <Text style={font.h2}>{sub.plan === 'basic' ? 'Basic' : sub.plan === 'trial' ? 'Free trial' : 'Paid plan'}</Text>
-          {sub.plan === 'trial' ? <Badge label={`Ends ${formatDate(end)}`} color={colors.goldText} /> : null}
+          <Text style={font.h2}>{sub.plan === 'basic' ? t('pro_subscription.basic') : sub.plan === 'trial' ? t('pro_subscription.free_trial') : t('pro_subscription.paid_plan')}</Text>
+          {sub.plan === 'trial' ? <Badge label={t('pro_subscription.ends', { end: formatDate(end) })} color={colors.goldText} /> : null}
         </Row>
-        {sub.plan === 'trial' ? <Muted>Started {formatDate(start)}. Inquiries during trial: {page.inquiriesDuringTrial}</Muted> : null}
+        {sub.plan === 'trial' ? <Muted>{t('pro_subscription.started')}{' '}{formatDate(start)}{t('pro_subscription.inquiries_during_trial')}{' '}{page.inquiriesDuringTrial}</Muted> : null}
       </Card>
 
-      <Section title="Basic — free">
+      <Section title={t('pro_subscription.basic_free')}>
         <Card>
-          <Feature on text="Public professional page" />
-          <Feature on text={`Up to ${BASIC_PHOTO_LIMIT} published photos`} />
-          <Feature on text="Receive inquiries and WhatsApp contacts" />
-          <Feature on={false} text="Publish more photos" />
+          <Feature on text={t('pro_subscription.public_professional_page')} />
+          <Feature on text={t('pro_subscription.up_to_published_photos', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })} />
+          <Feature on text={t('pro_subscription.receive_inquiries_and_whatsapp_contacts')} />
+          <Feature on={false} text={t('pro_subscription.publish_more_photos')} />
         </Card>
       </Section>
 
-      <Section title={`Paid — ${priceText}/month`}>
+      <Section title={t('pro_subscription.paid_month', { priceText: priceText })}>
         <Card style={{ borderColor: colors.primary, borderWidth: 2 }}>
-          <Feature on text="Everything in Basic" />
-          <Feature on text={`Up to ${PAID_PHOTO_LIMIT} published photos`} />
-          <Feature on text="More visibility in Explore and on the Map" />
-          <Feature on text="Find and invite Creators" />
+          <Feature on text={t('pro_subscription.everything_in_basic')} />
+          <Feature on text={t('pro_subscription.up_to_published_photos_2', { pAID_PHOTO_LIMIT: PAID_PHOTO_LIMIT })} />
+          <Feature on text={t('pro_subscription.more_visibility_in_explore_and')} />
+          <Feature on text={t('pro_subscription.find_and_invite_creators')} />
         </Card>
       </Section>
 
       {canTrial ? (
-        <Section title="2-month free trial">
+        <Section title={t('pro_subscription.2_month_free_trial')}>
           <Body>
-            Try the paid features free for 2 months. If you start today, your trial runs from{' '}
-            <Text style={{ fontWeight: '700' }}>{formatDate(start)}</Text> to <Text style={{ fontWeight: '700' }}>{formatDate(end)}</Text>
-            {purchasesEnabled ? `, then ${priceText}/month unless you cancel at least 24 hours before it ends.` : '.'}
+            {t('pro_subscription.try_the_paid_features_free')}{' '}
+            <Text style={{ ...weight('700') }}>{formatDate(start)}</Text>{t('pro_subscription.to')}<Text style={{ ...weight('700') }}>{formatDate(end)}</Text>
+            {purchasesEnabled ? t('pro_subscription.then_month_unless_you_cancel', { priceText: priceText }) : '.'}
           </Body>
           <Muted style={{ marginTop: spacing.sm }}>
-            One trial per professional page. If you don't subscribe after the trial, your page stays visible with your first 5 photos; the rest stay
-            saved as drafts.
-          </Muted>
-          <Button title={busy === 'buy' ? 'Opening store…' : 'Start free trial'} style={{ marginTop: spacing.lg }} disabled={!isPublished || !!busy} onPress={() => purchase(true)} />
-          {!isPublished ? <Muted style={{ marginTop: spacing.sm }}>Your page must be published before starting the trial, so it counts while clients can see you.</Muted> : null}
+            {t('pro_subscription.one_trial_per_professional_page')}</Muted>
+          <Button title={busy === 'buy' ? t('pro_subscription.opening_store') : t('pro_subscription.start_free_trial')} style={{ marginTop: spacing.lg }} disabled={!isPublished || !!busy} onPress={() => purchase(true)} />
+          {!isPublished ? <Muted style={{ marginTop: spacing.sm }}>{t('pro_subscription.your_page_must_be_published_2')}</Muted> : null}
         </Section>
       ) : null}
 
       {sub.plan === 'basic' && !canTrial ? (
         <Button
-          title={busy === 'buy' ? 'Opening store…' : `Subscribe — ${priceText}/month`}
+          title={busy === 'buy' ? t('pro_subscription.opening_store') : t('pro_subscription.subscribe_month', { priceText: priceText })}
           style={{ marginTop: spacing.xl }}
           disabled={!!busy}
           onPress={() => purchase(false)}
         />
       ) : null}
-      {sub.plan === 'paid' ? <Muted style={{ marginTop: spacing.xl, textAlign: 'center' }}>You're subscribed. Thank you!</Muted> : null}
+      {sub.plan === 'paid' ? <Muted style={{ marginTop: spacing.xl, textAlign: 'center' }}>{t('pro_subscription.you_re_subscribed_thank_you')}</Muted> : null}
 
       {purchasesEnabled ? (
         <View style={{ marginTop: spacing.xl, gap: spacing.sm }}>
           {loadError ? (
             <Card>
-              <Muted>Could not load prices from the store: {loadError}</Muted>
-              <Button title="Try again" small variant="secondary" style={{ marginTop: spacing.sm }} onPress={loadProducts} />
+              <Muted>{t('pro_subscription.could_not_load_prices_from')}{' '}{loadError}</Muted>
+              <Button title={t('pro_subscription.try_again')} small variant="secondary" style={{ marginTop: spacing.sm }} onPress={loadProducts} />
             </Card>
           ) : null}
-          <Button title={busy === 'restore' ? 'Restoring…' : 'Restore purchases'} variant="secondary" disabled={!!busy} onPress={restore} />
-          {sub.plan !== 'basic' ? <Button title="Manage subscription" variant="ghost" onPress={() => void IAP.manageSubscriptions()} /> : null}
+          <Button title={busy === 'restore' ? t('pro_subscription.restoring') : t('pro_subscription.restore_purchases')} variant="secondary" disabled={!!busy} onPress={restore} />
+          {sub.plan !== 'basic' ? <Button title={t('pro_subscription.manage_subscription')} variant="ghost" onPress={() => void IAP.manageSubscriptions()} /> : null}
         </View>
       ) : null}
 
       <Card style={{ marginTop: spacing.xl, backgroundColor: colors.surface, borderWidth: 0 }}>
-        <Text style={font.label}>Paying with Whish Money</Text>
+        <Text style={font.label}>{t('pro_subscription.paying_with_whish_money')}</Text>
         <Muted>
-          Add your Whish Money Visa card to your Apple ID (Settings → your name → Payment) or Google Play (Payment methods), then subscribe here. Whish cards
-          are prepaid: keep enough balance for the monthly renewal.
-        </Muted>
-        <Muted style={{ writingDirection: 'rtl', textAlign: 'right', marginTop: spacing.sm }}>
-          أضف بطاقة Whish Money Visa إلى Apple ID أو Google Play ثم اشترك من هنا. البطاقة مسبقة الدفع، فخلّي فيها رصيد كافي للتجديد الشهري.
-        </Muted>
+          {t('pro_subscription.add_your_whish_money_visa')}</Muted>
+        {/* The Arabic note is shown under the English one for Arabic readers using the app in English. */}
+        {language === 'en' ? (
+          <Muted style={{ writingDirection: 'rtl', textAlign: 'right', marginTop: spacing.sm }}>{t('pro_subscription.whish_money_visa_apple_id')}</Muted>
+        ) : null}
       </Card>
 
       {__DEV__ && !purchasesEnabled && sub.plan === 'trial' ? (
         <View style={{ marginTop: spacing.xl }}>
-          <Button title="[Dev] Simulate trial ending" variant="ghost" onPress={() => store.expireTrial(kind)} />
+          <Button title={t('pro_subscription.dev_simulate_trial_ending')} variant="ghost" onPress={() => store.expireTrial(kind)} />
         </View>
       ) : null}
     </Screen>

@@ -5,6 +5,7 @@ import { CompactCard, CreatorCompact, StudioCompact, photographerPrice } from '.
 import { Chip, Empty, Screen, Title, formatPrice } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { spacing } from '../../src/theme';
+import { t, tJoin, tOpt } from '../../src/i18n';
 
 const TABS = ['Places', 'Photographers', 'Studios', 'Creators'] as const;
 
@@ -20,7 +21,7 @@ export default function Saved() {
             key={p!.id}
             image={p!.images[0]}
             title={p!.name}
-            subtitle={`${p!.region} · ${p!.type}`}
+            subtitle={t('tabs_saved.text', { region: tOpt(p!.region), type: tOpt(p!.type) })}
             meta={formatPrice(p!.price)}
             onPress={() => router.push(`/place/${p!.id}`)}
             saveKind="place"
@@ -33,7 +34,7 @@ export default function Saved() {
               key={p!.id}
               image={p!.portfolio[0]}
               title={p!.name}
-              subtitle={`${p!.regions.join(', ')} · ${p!.specialties.join(', ')}`}
+              subtitle={t('tabs_saved.text_2', { join: tJoin(p!.regions, ', '), join2: tJoin(p!.specialties, ', ') })}
               meta={photographerPrice(p!)}
               onPress={() => router.push(`/photographer/${p!.id}`)}
               saveKind="photographer"
@@ -46,13 +47,13 @@ export default function Saved() {
 
   return (
     <Screen>
-      <Title>Saved</Title>
+      <Title>{t('tabs_saved.saved')}</Title>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.md }}>
         {TABS.map((t) => (
           <Chip key={t} label={t} selected={tab === t} onPress={() => setTab(t)} />
         ))}
       </View>
-      {items.length ? items : <Empty icon="bookmark-outline" title={`No saved ${tab.toLowerCase()} yet`} text="Tap the bookmark on anything you like to keep it here." />}
+      {items.length ? items : <Empty icon="bookmark-outline" title={t('tabs_saved.no_saved_yet', { what: tOpt(tab) })} text={t('tabs_saved.tap_the_bookmark_on_anything')} />}
     </Screen>
   );
 }

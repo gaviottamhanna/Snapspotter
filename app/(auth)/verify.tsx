@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { Body, Button, Field, Muted, Screen, Title, styles as ui } from '../../src/components/ui';
 import { DEMO_CODE, backendEnabled, useStore } from '../../src/store/AppStore';
-import { colors, font, spacing } from '../../src/theme';
+import { colors, font, spacing, weight } from '../../src/theme';
+import { t } from '../../src/i18n';
 
 export default function Verify() {
   const { user, verify, changeEmail, resendCode } = useStore();
@@ -23,20 +24,20 @@ export default function Verify() {
     setBusy(true);
     const ok = await verify(code).catch(() => false);
     setBusy(false);
-    if (!ok) setError('That code is not correct or has expired. Please try again.');
+    if (!ok) setError(t('auth_verify.wrong_code'));
   };
 
   return (
     <Screen>
-      <Title>Verify your account</Title>
+      <Title>{t('auth_verify.verify_your_account')}</Title>
       {editing ? (
         <>
-          <Field label="Email address" value={newEmail} onChangeText={setNewEmail} autoCapitalize="none" keyboardType="email-address" />
+          <Field label={t('auth_verify.email_address')} value={newEmail} onChangeText={setNewEmail} autoCapitalize="none" keyboardType="email-address" />
           <Button
-            title="Save and send new code"
+            title={t('auth_verify.save_and_send_new_code')}
             onPress={async () => {
               const res = await changeEmail(newEmail.trim());
-              if (!res.ok) return Alert.alert('Code not sent', res.error);
+              if (!res.ok) return Alert.alert(t('auth_verify.code_not_sent'), res.error);
               setEditing(false);
               setCooldown(30);
             }}
@@ -45,10 +46,10 @@ export default function Verify() {
       ) : (
         <>
           <Body>
-            We sent a 6-digit code to <Text style={{ fontWeight: '700' }}>{user?.email}</Text>.
+            {t('auth_verify.we_sent_a_6_digit')}{' '}<Text style={{ ...weight('700') }}>{user?.email}</Text>.
           </Body>
           <Pressable onPress={() => setEditing(true)}>
-            <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>Wrong email? Change it</Text>
+            <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>{t('auth_verify.wrong_email_change_it')}</Text>
           </Pressable>
 
           <TextInput
@@ -64,21 +65,21 @@ export default function Verify() {
             style={[ui.input, { fontSize: 28, letterSpacing: 12, textAlign: 'center', marginTop: spacing.xl }]}
           />
           {error ? <Text style={[font.small, { color: colors.danger, marginTop: 6 }]}>{error}</Text> : null}
-          {!backendEnabled ? <Muted style={{ marginTop: 6 }}>Demo code: {DEMO_CODE}</Muted> : null}
+          {!backendEnabled ? <Muted style={{ marginTop: 6 }}>{t('auth_verify.demo_code')}{' '}{DEMO_CODE}</Muted> : null}
 
-          <Button title={busy ? 'Checking…' : 'Verify'} disabled={code.length !== 6 || busy} onPress={submit} style={{ marginTop: spacing.xl }} />
+          <Button title={busy ? t('auth_verify.checking') : t('auth_verify.verify')} disabled={code.length !== 6 || busy} onPress={submit} style={{ marginTop: spacing.xl }} />
           <View style={{ alignItems: 'center', marginTop: spacing.lg }}>
             <Pressable
               disabled={cooldown > 0}
               onPress={async () => {
                 setCooldown(30);
                 const res = await resendCode();
-                if (res.ok) Alert.alert('Code sent', `A new code was sent to ${user?.email}.`);
-                else Alert.alert('Code not sent', res.error);
+                if (res.ok) Alert.alert(t('auth_verify.code_sent'), t('auth_verify.a_new_code_was_sent', { email: user?.email }));
+                else Alert.alert(t('auth_verify.code_not_sent'), res.error);
               }}
             >
               <Text style={[font.label, { color: cooldown > 0 ? colors.textMuted : colors.primary }]}>
-                {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
+                {cooldown > 0 ? t('auth_verify.resend_code_in_s', { cooldown: cooldown }) : t('auth_verify.resend_code')}
               </Text>
             </Pressable>
           </View>

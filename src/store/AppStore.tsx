@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert, AppState, Platform } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
+import { language as appLanguage, t } from '../i18n';
 import { newId } from '../lib/ids';
 import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
@@ -257,11 +258,11 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 /** Turn a server refusal into a sentence for people. */
 function refusalMessage(job: Pick<Job, 'type'>, err: unknown): string {
   const msg = errorText(err);
-  if (msg.includes('PHOTO_LIMIT')) return `Your Basic profile includes up to ${BASIC_PHOTO_LIMIT} published photos. Start your 2-month free trial to publish more.`;
-  if (msg.includes('TRIAL_USED')) return 'This page already used its free trial.';
-  if (msg.includes('TRIAL_NOT_PUBLISHED')) return 'Publish your page before starting the free trial.';
-  if (msg.includes('admin approval') || msg.includes('Only an admin')) return 'This change needs approval from the SnapSpotter team.';
-  return `We couldn't save a change (${job.type}). ${msg}`;
+  if (msg.includes('PHOTO_LIMIT')) return t('store.photo_limit', { count: BASIC_PHOTO_LIMIT });
+  if (msg.includes('TRIAL_USED')) return t('store.trial_used');
+  if (msg.includes('TRIAL_NOT_PUBLISHED')) return t('store.trial_not_published');
+  if (msg.includes('admin approval') || msg.includes('Only an admin')) return t('store.needs_approval');
+  return t('store.not_saved_detail', { type: job.type, message: msg });
 }
 
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
@@ -431,7 +432,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       () => backendEnabled && !!stateRef.current.authUid,
     );
     outbox.onRefused = (job, err) => {
-      Alert.alert('Not saved', refusalMessage(job, err));
+      Alert.alert(t('store.not_saved'), refusalMessage(job, err));
       void refreshMine(); // put back what the server actually has
     };
     const unsub = outbox.subscribe(setPendingWrites);
@@ -544,7 +545,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     if (!supabase) return { ok: true };
     const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: signup, data: meta } });
     if (error) {
-      if (!signup && /signups? not allowed|not found/i.test(error.message)) return { ok: false, error: 'No account uses this email. Create an account instead.' };
+      if (!signup && /signups? not allowed|not found/i.test(error.message)) return { ok: false, error: t('store.no_account') };
       return { ok: false, error: error.message };
     }
     return { ok: true };
@@ -699,7 +700,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
       signUp: async (u) => {
         const res = await sendCode(u.email, true, { full_name: u.fullName, country_code: u.countryCode, phone: u.phone });
-        if (res.ok) update((x) => ({ ...x, user: { ...u, verified: false, roles: [], language: x.user?.language ?? 'en' } }));
+        if (res.ok) update((x) => ({ ...x, user: { ...u, verified: false, roles: [], language: x.user?.language ?? appLanguage } }));
         return res;
       },
       verify: async (code) => {
@@ -724,7 +725,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       },
       resendCode: async () => {
         const p = pendingAuth.current ?? (s.user ? { email: s.user.email, signup: true } : null);
-        if (!p) return { ok: false, error: 'Enter your email first.' };
+        if (!p) return { ok: false, error: t('store.enter_email_first') };
         return sendCode(p.email, p.signup, 'meta' in p ? p.meta : undefined);
       },
       changeEmail: async (email) => {
@@ -740,7 +741,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
             if (x.user && x.user.email.toLowerCase() === email.toLowerCase()) return { ...x, user: { ...x.user, verified: true } };
             return {
               ...x,
-              user: { fullName: email.split('@')[0], email, countryCode: '+961', phone: '', verified: true, roles: ['explorer'], language: x.user?.language ?? 'en' },
+              user: { fullName: email.split('@')[0], email, countryCode: '+961', phone: '', verified: true, roles: ['explorer'], language: x.user?.language ?? appLanguage },
             };
           });
           return { ok: true };
@@ -749,7 +750,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         if (res.ok) {
           update((x) => ({
             ...x,
-            user: { fullName: '', email, countryCode: '+961', phone: '', verified: false, roles: [], language: x.user?.language ?? 'en' },
+            user: { fullName: '', email, countryCode: '+961', phone: '', verified: false, roles: [], language: x.user?.language ?? appLanguage },
           }));
         }
         return res;
@@ -943,9 +944,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       },
       startTrial: async (kind) => {
         const p = proOf(kind);
-        if (!p) return { ok: false, error: 'Create your page first.' };
-        if (p.subscription.trialUsed) return { ok: false, error: 'This page already used its free trial.' };
-        if (p.status !== 'published') return { ok: false, error: 'Publish your page before starting the free trial.' };
+        if (!p) return { ok: false, error: t('store.create_page_first') };
+        if (p.subscription.trialUsed) return { ok: false, error: t('store.trial_used') };
+        if (p.status !== 'published') return { ok: false, error: t('store.trial_not_published') };
         if (isLive) {
           // The server checks the rules again; this needs a connection.
           try {
@@ -1014,7 +1015,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           void remote
             .adminReview(what, id, true)
             .then(refresh)
-            .catch((e) => Alert.alert('Not approved', errorText(e)));
+            .catch((e) => Alert.alert(t('store.not_approved'), errorText(e)));
           return;
         }
         if (what === 'location' && id) {
@@ -1037,7 +1038,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           void remote
             .adminReview(what, id, false)
             .then(refresh)
-            .catch((e) => Alert.alert('Not rejected', errorText(e)));
+            .catch((e) => Alert.alert(t('store.not_rejected'), errorText(e)));
           return;
         }
         if (what === 'location' && id) {
@@ -1059,7 +1060,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
                 return { ...x, hiddenGemOverrides: rest };
               });
             })
-            .catch((e) => Alert.alert('Not saved', errorText(e)));
+            .catch((e) => Alert.alert(t('store.not_saved'), errorText(e)));
         }
       },
     };

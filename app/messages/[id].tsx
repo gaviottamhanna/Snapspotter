@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge, Empty, Muted } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
+import { contextLabel, t } from '../../src/i18n';
 
 export default function Thread() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -13,7 +14,7 @@ export default function Thread() {
   const [text, setText] = useState('');
   const listRef = useRef<FlatList>(null);
   const c = conversations.find((x) => x.id === id);
-  if (!c) return <Empty icon="chatbubbles-outline" title="Conversation not found" />;
+  if (!c) return <Empty icon="chatbubbles-outline" title={t('messages_id.conversation_not_found')} />;
   const request = requests.find((r) => r.conversationId === c.id);
 
   const send = () => {
@@ -31,8 +32,8 @@ export default function Thread() {
         onPress={() => request && router.push(`/requests/${request.id}`)}
         style={{ padding: spacing.md, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
       >
-        {c.isCollaboration ? <Badge label="Collaboration inquiry" color={colors.goldText} /> : <Muted>Started from: {c.context}</Muted>}
-        {request ? <Text style={[font.label, { color: colors.primary, marginLeft: 'auto' }]}>View request</Text> : null}
+        {c.isCollaboration ? <Badge label={t('messages_id.collaboration_inquiry')} color={colors.goldText} /> : <Muted>{t('messages_id.started_from')}{' '}{contextLabel(c.context)}</Muted>}
+        {request ? <Text style={[font.label, { color: colors.primary, marginStart: 'auto' }]}>{t('messages_id.view_request')}</Text> : null}
       </Pressable>
       <FlatList
         ref={listRef}
@@ -59,7 +60,7 @@ export default function Thread() {
         <TextInput
           value={text}
           onChangeText={setText}
-          placeholder="Write a message"
+          placeholder={t('messages_id.write_a_message')}
           placeholderTextColor={colors.textMuted}
           style={{ flex: 1, backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 10, fontSize: 15 }}
           onSubmitEditing={send}
