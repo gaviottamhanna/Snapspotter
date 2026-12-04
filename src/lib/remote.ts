@@ -51,6 +51,7 @@ type PlaceRow = {
   parking: boolean | null; max_people: number | null; rules: string | null; lat: number; lng: number;
   exact_location_visible: boolean; is_rental: boolean; hidden_gem: boolean; is_new: boolean; status: ListingStatus;
   min_booking_hours: number | null; allows_commercial: boolean | null; allows_video: boolean | null; allows_crew: boolean | null;
+  whatsapp?: string | null; instagram?: string | null;
 };
 type PlacePhotoRow = { id: string; place_id: string; url: string; thumb_url: string | null; is_owner_upload: boolean; position: number };
 type PortfolioRow = {
@@ -97,6 +98,8 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     allowsCommercial: r.allows_commercial ?? undefined,
     allowsVideo: r.allows_video ?? undefined,
     allowsCrew: r.allows_crew ?? undefined,
+    whatsapp: r.whatsapp ?? undefined,
+    instagram: r.instagram ?? undefined,
   };
 }
 
@@ -139,6 +142,8 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         startingPrice: num(r.starting_price),
         packages: r.packages ?? [],
         studioId: r.studio_id ?? undefined,
+        whatsapp: r.whatsapp ?? undefined,
+        instagram: r.instagram ?? undefined,
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
       }),
     ),
@@ -157,6 +162,8 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         rentalPricePerHour: num(r.rental_price_per_hour),
         sessionPrice: num(r.session_price),
         photographerId: r.photographer_id ?? undefined,
+        whatsapp: r.whatsapp ?? undefined,
+        instagram: r.instagram ?? undefined,
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
     ),
@@ -168,6 +175,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         region: (r.region ?? 'Beirut') as Region,
         contentTypes: r.content_types,
         instagram: r.instagram ?? undefined,
+        whatsapp: r.whatsapp ?? undefined,
         tiktok: r.tiktok ?? undefined,
         samples: r.samples,
         bio: r.bio,
@@ -245,6 +253,8 @@ export async function fetchMine(uid: string): Promise<Mine> {
     specialties: phr.specialties,
     startingPrice: phr.starting_price != null ? String(phr.starting_price) : '',
     packages: phr.packages ?? [],
+    whatsapp: phr.whatsapp ?? undefined,
+    instagram: phr.instagram ?? undefined,
   };
   const studio: MyStudioProfile | null = str && {
     status: str.status as ProStatus,
@@ -264,12 +274,15 @@ export async function fetchMine(uid: string): Promise<Mine> {
     rentalPricePerHour: str.rental_price_per_hour != null ? String(str.rental_price_per_hour) : '',
     sessionPrice: str.session_price != null ? String(str.session_price) : '',
     linkPhotographer: !!str.photographer_id,
+    whatsapp: str.whatsapp ?? undefined,
+    instagram: str.instagram ?? undefined,
   };
   const creator: MyCreatorProfile | null = crr && {
     avatar: crr.avatar_url ?? undefined,
     region: crr.region,
     contentTypes: crr.content_types,
     instagram: crr.instagram ?? '',
+    whatsapp: crr.whatsapp ?? undefined,
     tiktok: crr.tiktok ?? '',
     bio: crr.bio,
     samples: crr.samples,
@@ -414,6 +427,8 @@ export async function upsertPhotographer(uid: string, p: MyPhotographerProfile, 
         starting_price: num(p.startingPrice),
         packages: p.packages,
         studio_id: linkedStudio ? pageId('studio', uid) : null,
+        whatsapp: p.whatsapp || null,
+        instagram: p.instagram || null,
         lat: REGION_CENTERS[r].latitude,
         lng: REGION_CENTERS[r].longitude,
         cover_photo_id: p.coverId ?? null,
@@ -440,6 +455,8 @@ export async function upsertStudio(uid: string, s: MyStudioProfile) {
         rental_price_per_hour: num(s.rentalPricePerHour),
         session_price: num(s.sessionPrice),
         photographer_id: s.linkPhotographer ? pageId('photographer', uid) : null,
+        whatsapp: s.whatsapp || null,
+        instagram: s.instagram || null,
         lat: REGION_CENTERS[r].latitude,
         lng: REGION_CENTERS[r].longitude,
         cover_photo_id: s.coverId ?? null,
@@ -459,6 +476,7 @@ export async function upsertCreator(uid: string, name: string, c: MyCreatorProfi
         region: c.region,
         content_types: c.contentTypes,
         instagram: c.instagram || null,
+        whatsapp: c.whatsapp || null,
         tiktok: c.tiktok || null,
         bio: c.bio,
         samples: await Promise.all(c.samples.map((x) => ensureRemote(uid, x))),
@@ -552,6 +570,8 @@ export async function upsertPlace(uid: string, place: Place): Promise<string[]> 
       allows_commercial: place.allowsCommercial ?? null,
       allows_video: place.allowsVideo ?? null,
       allows_crew: place.allowsCrew ?? null,
+      whatsapp: place.whatsapp ?? null,
+      instagram: place.instagram ?? null,
     }),
   );
   // Replace the owner's photos with the current list, uploading new ones.

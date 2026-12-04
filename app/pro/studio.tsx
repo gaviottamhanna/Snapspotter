@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
+import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProStatusBanner';
 import { Button, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
 import { BASIC_PHOTO_LIMIT, MY_STUDIO_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
@@ -21,9 +22,11 @@ export default function CreateStudioProfile() {
   const [rentalPricePerHour, setRental] = useState(s?.rentalPricePerHour ?? '');
   const [sessionPrice, setSession] = useState(s?.sessionPrice ?? '');
   const [linkPhotographer, setLink] = useState(s?.linkPhotographer ?? !!store.photographer);
+  const [contact, setContact] = useState({ whatsapp: whatsappInput(s?.whatsapp), instagram: s?.instagram ?? '' });
+  const checked = checkContact(contact);
 
   const save = () =>
-    store.saveStudio({ name, address, region, equipment, backdrops, hours, offersRental, offersSessions, rentalPricePerHour, sessionPrice, linkPhotographer });
+    store.saveStudio({ name, address, region, equipment, backdrops, hours, offersRental, offersSessions, rentalPricePerHour, sessionPrice, linkPhotographer, whatsapp: checked.whatsapp, instagram: checked.instagram });
 
   const missing = [
     !name.trim() && 'studio name',
@@ -31,6 +34,7 @@ export default function CreateStudioProfile() {
     !address.trim() && 'address',
     !offersRental && !offersSessions && 'at least one service',
     (!s || publishedCount(s) === 0) && 'at least one published photo',
+    !!(checked.errors.whatsapp || checked.errors.instagram) && 'a valid WhatsApp number / Instagram username',
   ].filter(Boolean) as string[];
 
   return (
@@ -39,6 +43,7 @@ export default function CreateStudioProfile() {
       {s ? <ProStatusBanner status={s.status} /> : null}
       <Field label="Studio name" value={name} onChangeText={setName} placeholder="e.g. Gaviotta Studios" />
       <Field label="Address" value={address} onChangeText={setAddress} placeholder="Street, area" />
+      <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
       <Text style={[font.label, { marginBottom: 6 }]}>Region</Text>
       <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
       <View style={{ height: spacing.lg }} />

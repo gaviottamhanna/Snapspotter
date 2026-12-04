@@ -153,7 +153,7 @@ export function PhotographerCard({ p }: { p: Photographer }) {
         <Row>
           <Button title="View portfolio" variant="secondary" style={{ flex: 1 }} small onPress={() => router.push(`/photographer/${p.id}`)} />
           <Button
-            title="Request booking"
+            title="Send inquiry"
             style={{ flex: 1 }}
             small
             onPress={() => router.push({ pathname: '/request/new', params: { kind: 'photographer', id: p.id } })}

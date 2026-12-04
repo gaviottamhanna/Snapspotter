@@ -1,6 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { Linking, Platform, Share, Text, View } from 'react-native';
+import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
+import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Badge, Body, Button, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, formatPrice } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
@@ -80,14 +82,17 @@ export default function PlaceDetails() {
         </Section>
 
         <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
+          <WhatsAppButton number={place.whatsapp} message={whatsappMessage.place(place.name)} />
           {place.isRental ? (
             <Button
-              title="Request this location"
-              icon="calendar-outline"
+              title="Send inquiry"
+              icon="mail-outline"
+              variant={place.whatsapp ? 'secondary' : 'primary'}
               onPress={() => router.push({ pathname: '/request/new', params: { kind: 'location', id: place.id } })}
             />
           ) : null}
           {place.exactLocationVisible ? <Button title="Get directions" icon="navigate-outline" variant={place.isRental ? 'secondary' : 'primary'} onPress={directions} /> : null}
+          <InstagramButton username={place.instagram} />
           <Button
             title="Share"
             icon="share-outline"

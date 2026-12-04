@@ -598,6 +598,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         packages: p.packages,
         studioId: s.studio?.status === 'published' && s.studio.linkPhotographer ? MY_STUDIO_ID : undefined,
         coords: REGION_CENTERS[p.regions[0] ?? 'Beirut'],
+        whatsapp: p.whatsapp,
+        instagram: p.instagram,
       });
     }
 
@@ -619,6 +621,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         sessionPrice: st.sessionPrice ? Number(st.sessionPrice) : null,
         photographerId: st.linkPhotographer && s.photographer?.status === 'published' ? MY_PHOTOGRAPHER_ID : undefined,
         coords: REGION_CENTERS[st.region!],
+        whatsapp: st.whatsapp,
+        instagram: st.instagram,
       });
     }
 
@@ -632,6 +636,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         region: c.region!,
         contentTypes: c.contentTypes,
         instagram: c.instagram,
+        whatsapp: c.whatsapp,
         tiktok: c.tiktok,
         samples: c.samples,
         bio: c.bio,

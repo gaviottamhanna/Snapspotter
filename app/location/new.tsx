@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
 import { Button, Chip, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
 import * as Location from 'expo-location';
+import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { REGION_CENTERS } from '../../src/data/mock';
 import { newId } from '../../src/lib/ids';
 import { pickImages } from '../../src/pickImages';
@@ -53,7 +54,9 @@ export default function ListLocation() {
     }
   };
 
-  const valid = name.trim() && type && region && images.length > 0;
+  const [contact, setContact] = useState({ whatsapp: whatsappInput(existing?.whatsapp), instagram: existing?.instagram ?? '' });
+  const checked = checkContact(contact);
+  const valid = name.trim() && type && region && images.length > 0 && !checked.errors.whatsapp && !checked.errors.instagram;
 
   const build = (status: Place['status']): Place => ({
     id: existing?.id ?? newId(),
@@ -78,6 +81,8 @@ export default function ListLocation() {
     allowsCommercial: commercial,
     allowsVideo: video,
     allowsCrew: crew,
+    whatsapp: checked.whatsapp,
+    instagram: checked.instagram,
   });
 
   return (
@@ -128,6 +133,10 @@ export default function ListLocation() {
         <Field label="Other rules" value={rules} onChangeText={setRules} multiline placeholder="e.g. No smoke bombs, shoes off inside" />
       </Section>
 
+      <Section title="Contact">
+        <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
+      </Section>
+
       <Section title="Map pin">
         <Muted style={{ marginBottom: spacing.sm }}>
           {pin
@@ -166,7 +175,7 @@ export default function ListLocation() {
             }}
           />
         ) : null}
-        {!valid ? <Muted>Add a name, type, region and at least one photo.</Muted> : null}
+        {!valid ? <Muted>Add a name, type, region and at least one photo, and check the contact details.</Muted> : null}
         <Text style={[font.small, { color: colors.textMuted }]}> </Text>
       </View>
     </Screen>

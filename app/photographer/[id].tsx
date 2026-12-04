@@ -1,6 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
 import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
+import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton, photographerPrice } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
@@ -72,15 +74,20 @@ export default function PhotographerProfile() {
 
       {p.bio ? <Body style={{ marginTop: spacing.md }}>{p.bio}</Body> : null}
 
-      <Row style={{ marginTop: spacing.lg }}>
-        <Button title="Message" icon="chatbubble-outline" variant="secondary" style={{ flex: 1 }} onPress={message} disabled={isPreview} />
-        <Button
-          title="Request booking"
-          style={{ flex: 1.4 }}
-          disabled={isPreview}
-          onPress={() => router.push({ pathname: '/request/new', params: { kind: 'photographer', id: p!.id } })}
-        />
-      </Row>
+      <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
+        {!isPreview ? <WhatsAppButton number={p.whatsapp} message={whatsappMessage.photographer(p.name)} /> : null}
+        <Row>
+          <Button title="Message" icon="chatbubble-outline" variant="secondary" style={{ flex: 1 }} onPress={message} disabled={isPreview} />
+          <Button
+            title="Send inquiry"
+            variant={p.whatsapp ? 'secondary' : 'primary'}
+            style={{ flex: 1.2 }}
+            disabled={isPreview}
+            onPress={() => router.push({ pathname: '/request/new', params: { kind: 'photographer', id: p!.id } })}
+          />
+        </Row>
+        <InstagramButton username={p.instagram} />
+      </View>
 
       {studio ? (
         <Pressable onPress={() => router.push(`/studio/${studio.id}`)}>

@@ -80,6 +80,10 @@ export type Place = {
   allowsCommercial?: boolean;
   allowsVideo?: boolean;
   allowsCrew?: boolean;
+  /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
+  whatsapp?: string;
+  /** Instagram username without @. */
+  instagram?: string;
 };
 
 export type Package = { name: string; price: number; duration: string; includes: string };
@@ -96,6 +100,10 @@ export type Photographer = {
   packages: Package[];
   studioId?: string;
   coords: Coords;
+  /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
+  whatsapp?: string;
+  /** Instagram username without @. */
+  instagram?: string;
 };
 
 export type Studio = {
@@ -113,6 +121,10 @@ export type Studio = {
   sessionPrice: number | null;
   photographerId?: string;
   coords: Coords;
+  /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
+  whatsapp?: string;
+  /** Instagram username without @. */
+  instagram?: string;
 };
 
 export type Creator = {
@@ -122,6 +134,7 @@ export type Creator = {
   region: Region;
   contentTypes: ContentType[];
   instagram?: string;
+  whatsapp?: string;
   tiktok?: string;
   samples: string[];
   bio: string;
@@ -212,6 +225,8 @@ export type MyPhotographerProfile = ProPage & {
   specialties: Specialty[];
   startingPrice: string;
   packages: Package[];
+  whatsapp?: string;
+  instagram?: string;
 };
 
 export type MyStudioProfile = ProPage & {
@@ -226,6 +241,8 @@ export type MyStudioProfile = ProPage & {
   rentalPricePerHour: string;
   sessionPrice: string;
   linkPhotographer: boolean;
+  whatsapp?: string;
+  instagram?: string;
 };
 
 export type MyCreatorProfile = {
@@ -233,6 +250,7 @@ export type MyCreatorProfile = {
   region: Region | null;
   contentTypes: ContentType[];
   instagram: string;
+  whatsapp?: string;
   tiktok: string;
   bio: string;
   samples: string[];

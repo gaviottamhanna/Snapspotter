@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
+import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProStatusBanner';
 import { Avatar, Button, Card, ChipSelect, Field, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { pickImages } from '../../src/pickImages';
@@ -19,14 +20,17 @@ export default function CreatePhotographerProfile() {
   const [startingPrice, setStartingPrice] = useState(p?.startingPrice ?? '');
   const [packages, setPackages] = useState<Package[]>(p?.packages ?? []);
   const [pkg, setPkg] = useState({ name: '', price: '', duration: '', includes: '' });
+  const [contact, setContact] = useState({ whatsapp: whatsappInput(p?.whatsapp), instagram: p?.instagram ?? '' });
+  const checked = checkContact(contact);
 
-  const save = () => store.savePhotographer({ displayName, avatar, bio, regions, specialties, startingPrice, packages });
+  const save = () => store.savePhotographer({ displayName, avatar, bio, regions, specialties, startingPrice, packages, whatsapp: checked.whatsapp, instagram: checked.instagram });
 
   const missing = [
     !displayName.trim() && 'professional name',
     regions.length === 0 && 'at least one region',
     specialties.length === 0 && 'at least one specialty',
     (!p || publishedCount(p) === 0) && 'at least one published photo',
+    !!(checked.errors.whatsapp || checked.errors.instagram) && 'a valid WhatsApp number / Instagram username',
   ].filter(Boolean) as string[];
 
   return (
@@ -47,6 +51,8 @@ export default function CreatePhotographerProfile() {
 
       <Field label="Professional name" value={displayName} onChangeText={setDisplayName} placeholder="e.g. Gaviotta" />
       <Field label="About you" value={bio} onChangeText={setBio} multiline placeholder="Your style, experience and what clients can expect." />
+
+      <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
 
       <Text style={[font.label, { marginBottom: 6 }]}>Regions you cover</Text>
       <ChipSelect options={REGIONS} value={regions} onChange={setRegions} multi />

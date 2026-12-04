@@ -145,4 +145,10 @@ select pg_temp.check((select plan = 'basic' and not billing_issue from subscript
 select pg_temp.check((select count(*) = 5 from portfolio_photos where published), 'expiry keeps 5 published photos');
 select pg_temp.check(apply_store_event('00000000-0000-0000-0000-00000000000b', 'studio', 'RENEWAL', 'NORMAL', now(), 'APP_STORE', 'x') = 'no page', 'event for a user without that page is ignored');
 
+-- contact fields
+select pg_temp.expect_error($$update places set whatsapp = '96101123456' where id = 'loc-a'$$, 'whatsapp_format');
+select pg_temp.expect_error($$update places set instagram = 'Bad Name' where id = 'loc-a'$$, 'instagram_format');
+update places set whatsapp = '96170123456', instagram = 'villa.chouf' where id = 'loc-a';
+select pg_temp.check((select whatsapp = '96170123456' from places_public where id = 'loc-a'), 'whatsapp saved and readable');
+
 \echo ALL RULE TESTS PASSED

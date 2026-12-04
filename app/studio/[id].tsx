@@ -1,6 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
+import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
+import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { REGION_CENTERS } from '../../src/data/mock';
@@ -56,6 +58,11 @@ export default function StudioProfile() {
           <SaveButton kind="studio" id={studio.id} />
         </Row>
 
+        <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
+          {!isPreview ? <WhatsAppButton number={studio.whatsapp} message={whatsappMessage.studio(studio.name)} /> : null}
+          <InstagramButton username={studio.instagram} />
+        </View>
+
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
           {studio.offersRental ? <Badge label="Space rental" color={colors.accent} /> : null}
           {studio.offersSessions ? <Badge label="Photography sessions" color={colors.accent} /> : null}
@@ -71,7 +78,8 @@ export default function StudioProfile() {
                   {studio.rentalPricePerHour ? `$${studio.rentalPricePerHour}/hour` : 'Ask for price'}
                 </Text>
                 <Button
-                  title="Request studio rental"
+                  title="Ask about studio rental"
+                  variant={studio.whatsapp ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_rental', id: studio.id } })}
                 />
@@ -85,7 +93,8 @@ export default function StudioProfile() {
                   {studio.sessionPrice ? `From $${studio.sessionPrice}` : 'Ask for price'}
                 </Text>
                 <Button
-                  title="Request a photoshoot"
+                  title="Ask about a photoshoot"
+                  variant={studio.whatsapp ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_session', id: studio.id } })}
                 />

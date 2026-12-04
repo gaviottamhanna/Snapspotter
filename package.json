@@ -45,6 +45,7 @@
     "suncalc": "^2.1.4"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
     "@types/suncalc": "^1.9.2",
     "tsx": "^4.23.15",
@@ -57,7 +58,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "seed": "tsx scripts/seed.ts",
-    "test:db": "supabase/tests/run.sh"
+    "test:db": "supabase/tests/run.sh",
+    "test": "tsx --test src/lib/__tests__/*.test.ts"
   },
   "private": true
 }

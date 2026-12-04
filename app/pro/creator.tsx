@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { Avatar, Button, ChipSelect, Field, Muted, Screen, Section, Toggle } from '../../src/components/ui';
 import { pickImages } from '../../src/pickImages';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
@@ -18,8 +19,11 @@ export default function CreatorSetup() {
   const [bio, setBio] = useState(c?.bio ?? '');
   const [samples, setSamples] = useState<string[]>(c?.samples ?? []);
   const [openToCollab, setOpen] = useState(c?.openToCollab ?? true);
+  const [whatsapp, setWhatsapp] = useState(whatsappInput(c?.whatsapp));
+  const checked = checkContact({ whatsapp, instagram });
+  const contactOk = !checked.errors.whatsapp && !checked.errors.instagram;
 
-  const ready = !!region && contentTypes.length > 0 && (!!instagram.trim() || !!tiktok.trim());
+  const ready = !!region && contentTypes.length > 0 && (!!checked.instagram || !!tiktok.trim()) && contactOk;
 
   return (
     <Screen edges={[]}>
@@ -44,7 +48,14 @@ export default function CreatorSetup() {
       <ChipSelect options={CONTENT_TYPES} value={contentTypes} onChange={setTypes} multi />
       <View style={{ height: spacing.lg }} />
 
-      <Field label="Instagram" value={instagram} onChangeText={setInstagram} autoCapitalize="none" placeholder="@yourhandle" />
+      <ContactFields
+        value={{ whatsapp, instagram }}
+        onChange={(v) => {
+          setWhatsapp(v.whatsapp);
+          setInstagram(v.instagram);
+        }}
+        errors={checked.errors}
+      />
       <Field label="TikTok" value={tiktok} onChangeText={setTiktok} autoCapitalize="none" placeholder="@yourhandle" />
       <Field label="About you" value={bio} onChangeText={setBio} multiline placeholder="Audience, style, brands you've worked with" />
 
@@ -73,14 +84,14 @@ export default function CreatorSetup() {
         disabled={!ready}
         style={{ marginTop: spacing.lg }}
         onPress={() => {
-          store.saveCreator({ avatar, region, contentTypes, instagram, tiktok, bio, samples, openToCollab });
+          store.saveCreator({ avatar, region, contentTypes, instagram: checked.instagram ?? '', whatsapp: checked.whatsapp, tiktok, bio, samples, openToCollab });
           Alert.alert('Saved', openToCollab ? 'Your Creator page is visible for collaborations.' : 'Your Creator page is saved.', [
             { text: 'View page', onPress: () => openToCollab && router.push(`/creator/${MY_CREATOR_ID}`) },
             { text: 'OK' },
           ]);
         }}
       />
-      {!ready ? <Muted style={{ marginTop: spacing.sm }}>Add your region, a content type and Instagram or TikTok.</Muted> : null}
+      {!ready ? <Muted style={{ marginTop: spacing.sm }}>Add your region, a content type and Instagram or TikTok (and check the WhatsApp number).</Muted> : null}
     </Screen>
   );
 }

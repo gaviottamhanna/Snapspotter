@@ -1,6 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { Image, Linking, Text, View, useWindowDimensions } from 'react-native';
+import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
+import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
@@ -35,6 +37,11 @@ export default function CreatorProfile() {
       </Row>
       <Body style={{ marginTop: spacing.md }}>{c.bio}</Body>
 
+      <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
+        {!isMe ? <WhatsAppButton number={c.whatsapp} title="Chat on WhatsApp" message={whatsappMessage.creator(c.name)} /> : null}
+        <InstagramButton username={c.instagram ? handle(c.instagram) : undefined} />
+      </View>
+
       {canInvite ? (
         <Button
           title="Invite to Collaborate"
@@ -45,9 +52,6 @@ export default function CreatorProfile() {
       ) : null}
 
       <Section title="Social">
-        {c.instagram ? (
-          <ListItem icon="logo-instagram" title={c.instagram} onPress={() => Linking.openURL(`https://instagram.com/${handle(c.instagram!)}`)} />
-        ) : null}
         {c.tiktok ? (
           <ListItem icon="logo-tiktok" title={c.tiktok} onPress={() => Linking.openURL(`https://tiktok.com/@${handle(c.tiktok!)}`)} />
         ) : null}
