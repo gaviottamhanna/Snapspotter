@@ -126,4 +126,23 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 insert into storage.objects (bucket_id, name) values ('portfolio', '00000000-0000-0000-0000-00000000000b/a.jpg');
 select pg_temp.expect_error($$insert into storage.objects (bucket_id, name) values ('portfolio', '00000000-0000-0000-0000-00000000000a/a.jpg')$$, 'row-level security');
 reset role;
+-- store subscriptions (RevenueCat webhook → apply_store_event, service role only)
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_error($$select apply_store_event('00000000-0000-0000-0000-00000000000a', 'photographer', 'RENEWAL', 'NORMAL', now() + interval '30 days', 'APP_STORE', 'x')$$, 'permission denied');
+reset role;
+-- the app names a user's page 'ph-<user id>'; rename the test page to match
+update photographers set id = 'ph-00000000-0000-0000-0000-00000000000a' where id = 'ph-a';
+update subscriptions set page_id = 'ph-00000000-0000-0000-0000-00000000000a' where page_id = 'ph-a';
+update portfolio_photos set page_id = 'ph-00000000-0000-0000-0000-00000000000a' where page_id = 'ph-a';
+select pg_temp.check(apply_store_event('00000000-0000-0000-0000-00000000000a', 'photographer', 'INITIAL_PURCHASE', 'NORMAL', now() + interval '30 days', 'APP_STORE', 'photographer_monthly') = 'ok', 'purchase applied');
+select pg_temp.check((select plan = 'paid' from subscriptions where page_id like 'ph-0%'), 'purchase makes the plan paid');
+update portfolio_photos set published = true;
+select pg_temp.check((select count(*) = 7 from portfolio_photos where published), 'paid plan publishes more than 5');
+select apply_store_event('00000000-0000-0000-0000-00000000000a', 'photographer', 'BILLING_ISSUE', null, null, 'APP_STORE', 'photographer_monthly');
+select pg_temp.check((select billing_issue and plan = 'paid' from subscriptions where page_id like 'ph-0%'), 'billing issue flagged, plan kept during grace period');
+select apply_store_event('00000000-0000-0000-0000-00000000000a', 'photographer', 'EXPIRATION', null, now(), 'APP_STORE', 'photographer_monthly');
+select pg_temp.check((select plan = 'basic' and not billing_issue from subscriptions where page_id like 'ph-0%'), 'expiry returns to basic');
+select pg_temp.check((select count(*) = 5 from portfolio_photos where published), 'expiry keeps 5 published photos');
+select pg_temp.check(apply_store_event('00000000-0000-0000-0000-00000000000b', 'studio', 'RENEWAL', 'NORMAL', now(), 'APP_STORE', 'x') = 'no page', 'event for a user without that page is ignored');
+
 \echo ALL RULE TESTS PASSED

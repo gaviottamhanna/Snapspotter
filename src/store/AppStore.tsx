@@ -3,6 +3,7 @@ import { Alert, AppState, Platform } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
 import { newId } from '../lib/ids';
+import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
 import { backendEnabled, supabase } from '../lib/supabase';
 import { outbox, type Job } from '../lib/sync';
@@ -37,7 +38,7 @@ export const PRICE_PHOTOGRAPHER = 15; // USD / month
 export const PRICE_STUDIO = 25; // USD / month
 /** Demo mode only (no Supabase keys): the code that "verifies" an email. */
 export const DEMO_CODE = '123456';
-export { backendEnabled };
+export { backendEnabled, purchasesEnabled };
 
 // Ids of my own pages as the app refers to them. The server ids are remote.pageId(kind, uid).
 export const MY_PHOTOGRAPHER_ID = 'me-photographer';
@@ -211,6 +212,8 @@ type Store = State & {
   setCover: (kind: ProKind, photoId: string) => void;
   startTrial: (kind: ProKind) => Promise<AuthResult>;
   subscribe: (kind: ProKind) => void;
+  /** After a store purchase or restore. */
+  applyEntitlements: (e: Entitlements) => void;
   /** Demo helper: simulate the trial ending without subscribing. */
   expireTrial: (kind: ProKind) => void;
   // locations
@@ -311,7 +314,22 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         creator: mine.creator,
         myLocations: mine.myLocations,
         saved: mine.saved,
-        requests: mine.requests,
+        // Requests to my own pages use the same local ids as the rest of the app.
+        requests: mine.requests.map((r) =>
+          r.direction !== 'received'
+            ? r
+            : {
+                ...r,
+                targetId:
+                  r.targetId === remote.pageId('photographer', uid)
+                    ? MY_PHOTOGRAPHER_ID
+                    : r.targetId === remote.pageId('studio', uid)
+                      ? MY_STUDIO_ID
+                      : r.targetId === remote.pageId('creator', uid)
+                        ? MY_CREATOR_ID
+                        : r.targetId,
+              },
+        ),
         conversations: mine.conversations,
         billingIssue: mine.billingIssue,
       }));
@@ -428,6 +446,57 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       appState.remove();
     };
   }, [update, refresh, refreshMine]);
+
+  /* ------------------------- in-app subscriptions -------------------------- */
+
+  /**
+   * Store purchases decide the plan. Active → trial or paid; ended → Basic, keeping the
+   * first 5 published photos (the server does the same when RevenueCat reports expiry).
+   */
+  const applyEntitlements = useCallback(
+    (e: Entitlements) => {
+      update((x) => {
+        const next = { ...x, billingIssue: { photographer: e.photographer.billingIssue, studio: e.studio.billingIssue } };
+        for (const kind of ['photographer', 'studio'] as const) {
+          const page = x[kind];
+          if (!page) continue;
+          const ent = e[kind];
+          let p: ProPage = page;
+          if (ent.active) {
+            p = {
+              ...page,
+              subscription: ent.trial
+                ? { plan: 'trial', trialUsed: true, trialStart: page.subscription.trialStart ?? now(), trialEnd: ent.expiresAt ?? page.subscription.trialEnd }
+                : { ...page.subscription, plan: 'paid' },
+            };
+          } else if (page.subscription.plan !== 'basic') {
+            p = enforceBasic(page);
+          }
+          (next as Record<ProKind, ProPage | null>)[kind] = p;
+        }
+        return next;
+      });
+      // The webhook updates the server a few seconds after the store; fetch the result.
+      setTimeout(() => void refreshMine(), 4000);
+      setTimeout(() => void refreshMine(), 15000);
+    },
+    [update, refreshMine],
+  );
+
+  useEffect(() => {
+    if (!ready || !purchasesEnabled) return;
+    let unsub = () => {};
+    let cancelled = false;
+    initPurchases(state.authUid)
+      .then(() => {
+        if (!cancelled) unsub = onEntitlements(applyEntitlements);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      unsub();
+    };
+  }, [ready, state.authUid, applyEntitlements]);
 
   /* ------------------------------- realtime -------------------------------- */
 
@@ -887,6 +956,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }));
         return { ok: true };
       },
+      applyEntitlements,
       subscribe: (kind) => updatePro(kind, (p) => ({ ...p, subscription: { ...p.subscription, plan: 'paid' } })),
       expireTrial: (kind) => updatePro(kind, (p) => enforceBasic(p)),
 
@@ -988,7 +1058,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
       },
     };
-  }, [state, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode]);
+  }, [state, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode, applyEntitlements]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

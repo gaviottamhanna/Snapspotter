@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
+import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { RequestRow } from '../../src/components/RequestRow';
 import { Badge, Button, Card, Chip, Empty, ListItem, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
@@ -49,6 +50,7 @@ export default function ProDashboard() {
         </Row>
       ) : null}
 
+      <BillingIssueBanner visible={store.billingIssue[kind]} />
       <Row style={{ justifyContent: 'space-between' }}>
         <Text style={font.h2}>{name || 'Untitled page'}</Text>
         <Badge label={page.status.replace('_', ' ')} color={page.status === 'published' ? colors.success : colors.warning} />

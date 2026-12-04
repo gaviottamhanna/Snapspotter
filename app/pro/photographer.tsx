@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
-import { ProStatusBanner } from '../../src/components/ProStatusBanner';
+import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProStatusBanner';
 import { Avatar, Button, Card, ChipSelect, Field, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, MY_PHOTOGRAPHER_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
@@ -31,6 +31,7 @@ export default function CreatePhotographerProfile() {
 
   return (
     <Screen edges={[]}>
+      <BillingIssueBanner visible={store.billingIssue.photographer} />
       {p ? <ProStatusBanner status={p.status} /> : null}
 
       <Pressable

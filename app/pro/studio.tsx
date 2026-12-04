@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
-import { ProStatusBanner } from '../../src/components/ProStatusBanner';
+import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProStatusBanner';
 import { Button, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
 import { BASIC_PHOTO_LIMIT, MY_STUDIO_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { font, spacing } from '../../src/theme';
@@ -35,6 +35,7 @@ export default function CreateStudioProfile() {
 
   return (
     <Screen edges={[]}>
+      <BillingIssueBanner visible={store.billingIssue.studio} />
       {s ? <ProStatusBanner status={s.status} /> : null}
       <Field label="Studio name" value={name} onChangeText={setName} placeholder="e.g. Gaviotta Studios" />
       <Field label="Address" value={address} onChangeText={setAddress} placeholder="Street, area" />
