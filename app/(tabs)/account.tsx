@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Platform, Text, View } from 'react-native';
+import { Alert, Platform, Switch, Text, View } from 'react-native';
 import { Avatar, Badge, Button, Card, Chip, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
@@ -143,6 +143,14 @@ export default function Account() {
         </View>
       </Section>
 
+      <Section title={t('account_prices.title')}>
+        <Row style={{ justifyContent: 'space-between' }}>
+          <Text style={[font.body, { flex: 1 }]}>{t('account_prices.show_lbp')}</Text>
+          <Switch value={store.showLbp} onValueChange={store.setShowLbp} trackColor={{ true: colors.primary }} />
+        </Row>
+        {store.showLbp ? <Muted>{t('account_prices.rate', { rate: store.usdLbpRate.toLocaleString('en-US') })}</Muted> : null}
+      </Section>
+
       <Section title={t('tabs_account.language')}>
         <Row>
           <Chip label={t('account_language.english')} selected={language === 'en'} onPress={() => chooseLanguage('en')} />
@@ -155,6 +163,11 @@ export default function Account() {
           <ListItem icon="shield-checkmark-outline" title={t('tabs_account.admin_dashboard')} onPress={() => router.push('/admin')} />
         </Section>
       )}
+
+      <Section title={t('legal.about')}>
+        <ListItem icon="shield-checkmark-outline" title={t('legal.privacy')} onPress={() => router.push('/legal/privacy')} />
+        <ListItem icon="document-text-outline" title={t('legal.terms')} onPress={() => router.push('/legal/terms')} />
+      </Section>
 
       <Button
         title={t('tabs_account.log_out')}

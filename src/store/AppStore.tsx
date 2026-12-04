@@ -6,6 +6,8 @@ import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../dat
 import { language as appLanguage, t } from '../i18n';
 import { newId } from '../lib/ids';
 import { onReconnect } from '../lib/network';
+import { DEFAULT_USD_LBP_RATE, priceDisplay } from '../lib/price';
+import { registerForPush, unregisterPush } from '../lib/push';
 import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
 import { backendEnabled, supabase } from '../lib/supabase';
@@ -70,6 +72,8 @@ type State = {
   myLocations: Place[];
   /** Demo mode: admin overrides for Hidden Gems. */
   hiddenGemOverrides: Record<string, boolean>;
+  /** Show an approximate LBP amount next to USD prices (a setting on this phone). */
+  showLbp: boolean;
   billingIssue: Partial<Record<ProKind, boolean>>;
 };
 
@@ -95,6 +99,7 @@ const blankState = (): State => ({
   creator: null,
   myLocations: [],
   hiddenGemOverrides: {},
+  showLbp: false,
   billingIssue: {},
 });
 
@@ -186,6 +191,9 @@ type Store = State & {
   setRoles: (roles: Role[]) => void;
   addRole: (role: Role) => void;
   setLanguage: (lang: 'en' | 'ar') => void;
+  setShowLbp: (on: boolean) => void;
+  /** $1 in LBP, approximate (app_settings.usd_lbp_rate). */
+  usdLbpRate: number;
   updateUser: (patch: Partial<User>) => void;
   // discovery
   places: Place[];
@@ -298,6 +306,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     enabled: backendEnabled,
   });
   const catalog = catalogQuery.data ?? null;
+  const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: remote.fetchSettings, enabled: backendEnabled, staleTime: 6 * 60 * 60_000 });
+  const usdLbpRate = settingsQuery.data?.usdLbpRate ?? DEFAULT_USD_LBP_RATE;
+  // formatPrice reads this; it changes before the screens re-render with the new state.
+  priceDisplay.lbpRate = state.showLbp ? usdLbpRate : null;
 
   const refreshCatalog = useCallback(async () => {
     if (!backendEnabled) return;
@@ -542,6 +554,13 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     };
   }, [state.authUid, update, refreshMine]);
 
+  /* ------------------------------ push notifications ------------------------------ */
+
+  const signedInUid = state.user?.verified ? state.authUid : null;
+  useEffect(() => {
+    if (signedInUid) registerForPush().catch(() => {});
+  }, [signedInUid]);
+
   /* --------------------------------- auth ---------------------------------- */
 
   useEffect(() => {
@@ -778,7 +797,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       logOut: () => {
         if (supabase) {
           outbox.clear();
-          void supabase.auth.signOut();
+          void unregisterPush().finally(() => supabase!.auth.signOut());
           update(() => blankState());
         } else {
           update((x) => ({ ...x, user: x.user ? { ...x.user, verified: false } : null }));
@@ -789,6 +808,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         if (s.user && !s.user.roles.includes(role)) setUser({ roles: [...s.user.roles, role] });
       },
       setLanguage: (language) => setUser({ language }),
+      setShowLbp: (on) => update((x) => ({ ...x, showLbp: on })),
+      usdLbpRate,
       updateUser: (patch) => setUser(patch),
 
       /* -------------------------------- discovery -------------------------------- */
@@ -1084,7 +1105,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
       },
     };
-  }, [state, catalog, catalogQuery, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode, applyEntitlements]);
+  }, [state, catalog, catalogQuery, usdLbpRate, ready, pendingWrites, reviewQueue, adminStats, update, updatePro, refresh, refreshCatalog, refreshMine, sendCode, applyEntitlements]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

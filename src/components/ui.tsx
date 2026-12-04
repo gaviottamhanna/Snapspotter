@@ -20,20 +20,25 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, font, radius, spacing } from '../theme';
 import type { Price, RequestStatus } from '../types';
 import { Photo } from './Photo';
+import { approxLbp, priceDisplay } from '../lib/price';
 import { dirIcon, locale, t, tOpt } from '../i18n';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
 /* --------------------------------- helpers -------------------------------- */
 
+/** "From $80/hour" → "From $80/hour (≈ 7,160,000 LBP)" when the user turned LBP on in Account. */
+export const withLbp = (text: string, usd: number | null | undefined) =>
+  priceDisplay.lbpRate && usd ? `${text} (${t('price.lbp_approx', { amount: approxLbp(usd, priceDisplay.lbpRate) })})` : text;
+
 export const formatPrice = (p: Price) => {
   switch (p.kind) {
     case 'free':
       return t('price.free');
     case 'hourly':
-      return t('price.from_hour', { amount: p.amount });
+      return withLbp(t('price.from_hour', { amount: p.amount }), p.amount);
     case 'daily':
-      return t('price.from_day', { amount: p.amount });
+      return withLbp(t('price.from_day', { amount: p.amount }), p.amount);
     default:
       return t('price.ask');
   }

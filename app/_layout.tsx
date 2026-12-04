@@ -5,6 +5,7 @@ import React, { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OfflineBar } from '../src/components/OfflineBar';
+import { handleNotificationTaps } from '../src/lib/push';
 import { persistOptions, queryClient } from '../src/lib/query';
 import { AppStoreProvider, useStore } from '../src/store/AppStore';
 import { colors } from '../src/theme';
@@ -18,6 +19,8 @@ function Gate() {
 
   useEffect(() => {
     if (!ready) return;
+    // The privacy policy and terms are readable before signing up.
+    if (segments[0] === 'legal') return;
     const inAuth = segments[0] === '(auth)';
     const screen = segments[1];
     if (!user) {
@@ -30,6 +33,9 @@ function Gate() {
       router.replace('/explore');
     }
   }, [ready, user, segments]);
+
+  // Tapping a notification opens its screen once the app is ready to navigate.
+  useEffect(() => (ready && user?.verified ? handleNotificationTaps() : undefined), [ready, user?.verified]);
 
   if (!ready) {
     return (
@@ -73,6 +79,8 @@ function Gate() {
       <Stack.Screen name="location/new" options={{ title: t('_layout.list_a_location') }} />
       <Stack.Screen name="location/mine" options={{ title: t('_layout.my_locations') }} />
       <Stack.Screen name="admin" options={{ title: t('_layout.admin_dashboard') }} />
+      <Stack.Screen name="legal/privacy" options={{ title: t('legal.privacy') }} />
+      <Stack.Screen name="legal/terms" options={{ title: t('legal.terms') }} />
     </Stack>
   );
 }

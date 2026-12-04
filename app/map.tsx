@@ -6,7 +6,7 @@ import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import MapView, { Circle, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { photographerPrice } from '../src/components/cards';
-import { Chip, IconButton, Muted, PickerSheet, formatPrice } from '../src/components/ui';
+import { Chip, IconButton, Muted, PickerSheet, formatPrice, withLbp } from '../src/components/ui';
 import { LEBANON_REGION, REGION_CENTERS } from '../src/data/mock';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
@@ -103,7 +103,11 @@ export default function MapScreen() {
       approximate: false,
       title: s.name,
       subtitle: t('map.text_2', { region: tOpt(s.region), address: s.address }),
-      price: s.rentalPricePerHour ? t('price.from_hour', { amount: s.rentalPricePerHour }) : s.sessionPrice ? t('price.from', { amount: s.sessionPrice }) : t('price.ask'),
+      price: s.rentalPricePerHour
+        ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
+        : s.sessionPrice
+          ? withLbp(t('price.from', { amount: s.sessionPrice }), s.sessionPrice)
+          : t('price.ask'),
       image: s.images[0],
       href: `/studio/${s.id}`,
     }));

@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
-import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, withLbp } from '../../src/components/ui';
 import { REGION_CENTERS } from '../../src/data/mock';
 import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
@@ -76,7 +76,7 @@ export default function StudioProfile() {
                 <Text style={font.h3}>{t('studio_id.studio_rental')}</Text>
                 <Muted>{t('studio_id.rent_the_space_with_lights')}</Muted>
                 <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
-                  {studio.rentalPricePerHour ? `$${studio.rentalPricePerHour}/hour` : t('studio_id.ask_for_price')}
+                  {studio.rentalPricePerHour ? withLbp(t('price.per_hour', { amount: studio.rentalPricePerHour }), studio.rentalPricePerHour) : t('studio_id.ask_for_price')}
                 </Text>
                 <Button
                   title={t('studio_id.ask_about_studio_rental')}
@@ -91,7 +91,7 @@ export default function StudioProfile() {
                 <Text style={font.h3}>{t('studio_id.photoshoot_at_the_studio')}</Text>
                 <Muted>{t('studio_id.the_studio_s_team_photographs')}</Muted>
                 <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
-                  {studio.sessionPrice ? t('studio_id.from', { sessionPrice: studio.sessionPrice }) : t('studio_id.ask_for_price')}
+                  {studio.sessionPrice ? withLbp(t('studio_id.from', { sessionPrice: studio.sessionPrice }), studio.sessionPrice) : t('studio_id.ask_for_price')}
                 </Text>
                 <Button
                   title={t('studio_id.ask_about_a_photoshoot')}

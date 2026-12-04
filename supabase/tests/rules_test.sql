@@ -151,4 +151,20 @@ select pg_temp.expect_error($$update places set instagram = 'Bad Name' where id 
 update places set whatsapp = '96170123456', instagram = 'villa.chouf' where id = 'loc-a';
 select pg_temp.check((select whatsapp = '96170123456' from places_public where id = 'loc-a'), 'whatsapp saved and readable');
 
+-- notifications queued by triggers
+select pg_temp.check((select count(*) >= 1 from notifications where kind = 'approved' and user_id = '00000000-0000-0000-0000-00000000000a'), 'approval notifies the page owner');
+select pg_temp.check((select count(*) >= 1 from notifications where kind = 'message'), 'a message notifies the other person');
+select pg_temp.check((select count(*) >= 1 from notifications where kind = 'inquiry'), 'an inquiry notifies the owner');
+select pg_temp.check((select count(*) = 1 from notifications where kind = 'billing'), 'a billing issue notifies the owner');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select count(*) = 0 from notifications where user_id <> '00000000-0000-0000-0000-00000000000b'), 'people only see their own notifications');
+select pg_temp.expect_error($$select notify('00000000-0000-0000-0000-00000000000a', 'message', '{}')$$, 'permission denied');
+select register_push_token('ExponentPushToken[abc]', 'ios');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select register_push_token('ExponentPushToken[abc]', 'android');
+reset role;
+select pg_temp.check((select user_id = '00000000-0000-0000-0000-00000000000a' from push_tokens where token = 'ExponentPushToken[abc]'), 'a token moves to the account that registers it last');
+select pg_temp.check((select (value)::int > 0 from app_settings where key = 'usd_lbp_rate'), 'LBP rate setting exists');
+
 \echo ALL RULE TESTS PASSED

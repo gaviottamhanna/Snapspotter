@@ -1,0 +1,192 @@
+/**
+ * Privacy policy and terms of use, in English and Arabic.
+ * Keep these in step with what the app really does, and have them reviewed by a lawyer
+ * before launch. The same text should be published on the website (the stores ask for a
+ * privacy policy URL).
+ */
+export type LegalDoc = { title: string; updated: string; sections: { heading: string; body: string }[] };
+
+export const CONTACT_EMAIL = 'privacy@snapspotter.app';
+const UPDATED = '2026-12-05';
+
+export const privacy: Record<'en' | 'ar', LegalDoc> = {
+  en: {
+    title: 'Privacy policy',
+    updated: UPDATED,
+    sections: [
+      {
+        heading: 'Who we are',
+        body: 'SnapSpotter is an app for finding photo locations, photographers, studios and creators in Lebanon. This policy explains what we collect, why, and the choices you have. We follow Lebanese Law No. 81 of 2018 on electronic transactions and personal data.',
+      },
+      {
+        heading: 'What we collect',
+        body: '• Account: your name, email address, phone number and language.\n• What you publish: profile pages, photos, prices, regions, WhatsApp number and Instagram username you choose to add, place listings and their map pin.\n• Activity in the app: messages, inquiries, saved items, reviews and reports.\n• Identity verification (photographers and studios, optional for others): photos of your ID and a selfie. They are kept in a private store only our verification team can open, and deleted once a decision is made; we keep only the result, its date and who decided.\n• Your location, only when you tap "Use my current location" or "Near me". We do not track your location in the background.\n• A push notification token for your phone, if you allow notifications.',
+      },
+      {
+        heading: 'How we use it',
+        body: 'To run your account and show your pages, to deliver messages and inquiries, to send notifications you allowed, to verify professionals and keep the community safe (reviews, reports, blocking), to process subscriptions, and to understand how the app is used so we can improve it.',
+      },
+      {
+        heading: 'Analytics and crash reports',
+        body: 'We count how the app is used (for example page views, searches, taps on "Book on WhatsApp") to show professionals their statistics and to improve the app. These counts do not include your name, email, phone number or message content. If the app crashes, a technical report (device model, app version, error) is sent so we can fix it.',
+      },
+      {
+        heading: 'What other people see',
+        body: 'Published pages, photos, reviews and places are public inside the app. Private places show only an approximate area (about 1 km) until the owner shares the exact address. WhatsApp and Instagram details are shown only to signed-in users, and never to people you have blocked.',
+      },
+      {
+        heading: 'Services we use',
+        body: 'Supabase (database, sign-in and photo storage), Apple App Store and Google Play with RevenueCat (subscriptions; we never see your card details), Expo (push notifications), Google Maps (maps), Open-Meteo (weather), and a crash and analytics service. They process data only to provide their service to us. Bookings, prices and payments between users happen on WhatsApp, which has its own privacy policy.',
+      },
+      {
+        heading: 'How long we keep data',
+        body: 'As long as your account exists. When you delete your account in Account → Delete account, we delete your profile, pages, photos, messages, saved items and tokens. We keep only what the law or safety requires, such as anonymised reports of scams.',
+      },
+      {
+        heading: 'Your rights',
+        body: 'You can see and edit your data in the app, download a copy or ask for corrections by email, turn off notifications in your phone settings, and delete your account at any time.',
+      },
+      {
+        heading: 'Children',
+        body: 'SnapSpotter is not meant for children under 13, and we do not knowingly collect their data.',
+      },
+      {
+        heading: 'Contact',
+        body: `Questions or requests: ${CONTACT_EMAIL}`,
+      },
+    ],
+  },
+  ar: {
+    title: 'سياسة الخصوصية',
+    updated: UPDATED,
+    sections: [
+      {
+        heading: 'من نحن',
+        body: 'SnapSpotter تطبيق لإيجاد أماكن التصوير والمصوّرين والاستوديوهات وصنّاع المحتوى في لبنان. توضح هذه السياسة ما نجمعه ولماذا والخيارات المتاحة لك. نلتزم بالقانون اللبناني رقم 81 لعام 2018 المتعلق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي.',
+      },
+      {
+        heading: 'ما الذي نجمعه',
+        body: '• الحساب: اسمك وبريدك الإلكتروني ورقم هاتفك ولغتك.\n• ما تنشره: الصفحات المهنية والصور والأسعار والمناطق ورقم واتساب واسم Instagram إن أضفتهما، وإعلانات الأماكن ودبوسها على الخريطة.\n• نشاطك في التطبيق: الرسائل والاستفسارات والمحفوظات والتقييمات والبلاغات.\n• التحقق من الهوية (إلزامي للمصوّرين والاستوديوهات واختياري لغيرهم): صور بطاقة الهوية وصورة سيلفي. تُحفظ في مكان خاص لا يفتحه إلا فريق التحقق، وتُحذف بعد اتخاذ القرار، ونحتفظ فقط بالنتيجة وتاريخها ومن اتخذها.\n• موقعك، فقط عندما تضغط «استخدم موقعي الحالي» أو «بالقرب مني». لا نتتبع موقعك في الخلفية.\n• رمز الإشعارات لهاتفك، إذا سمحت بالإشعارات.',
+      },
+      {
+        heading: 'كيف نستخدمه',
+        body: 'لتشغيل حسابك وعرض صفحاتك، وإيصال الرسائل والاستفسارات، وإرسال الإشعارات التي سمحت بها، والتحقق من المحترفين والحفاظ على أمان المجتمع (التقييمات والبلاغات والحظر)، ومعالجة الاشتراكات، وفهم طريقة استخدام التطبيق لتحسينه.',
+      },
+      {
+        heading: 'الإحصاءات وتقارير الأعطال',
+        body: 'نحصي طريقة استخدام التطبيق (مثل مشاهدات الصفحات وعمليات البحث والضغط على «احجز عبر واتساب») لنعرض للمحترفين إحصاءاتهم ولتحسين التطبيق. لا تتضمن هذه الأرقام اسمك أو بريدك أو رقم هاتفك أو محتوى رسائلك. إذا تعطّل التطبيق، يُرسل تقرير تقني (نوع الجهاز، إصدار التطبيق، الخطأ) لنصلحه.',
+      },
+      {
+        heading: 'ما يراه الآخرون',
+        body: 'الصفحات والصور والتقييمات والأماكن المنشورة عامة داخل التطبيق. الأماكن الخاصة تُظهر منطقة تقريبية فقط (حوالي 1 كم) إلى أن يشارك المالك العنوان الدقيق. تظهر معلومات واتساب وInstagram للمستخدمين المسجّلين فقط، ولا تظهر أبداً لمن قمت بحظرهم.',
+      },
+      {
+        heading: 'الخدمات التي نستخدمها',
+        body: 'Supabase (قاعدة البيانات وتسجيل الدخول وتخزين الصور)، وApp Store وGoogle Play مع RevenueCat (الاشتراكات؛ لا نرى تفاصيل بطاقتك أبداً)، وExpo (الإشعارات)، وخرائط Google، وOpen-Meteo (الطقس)، وخدمة للأعطال والإحصاءات. تعالج هذه الجهات البيانات فقط لتقديم خدمتها لنا. الحجوزات والأسعار والدفع بين المستخدمين تتم عبر واتساب، وله سياسة خصوصية خاصة به.',
+      },
+      {
+        heading: 'مدة الاحتفاظ بالبيانات',
+        body: 'طالما حسابك موجود. عندما تحذف حسابك من الحساب ← حذف الحساب، نحذف ملفك وصفحاتك وصورك ورسائلك ومحفوظاتك ورموز الإشعارات. نحتفظ فقط بما يفرضه القانون أو الأمان، مثل بلاغات الاحتيال بعد إخفاء هوية أصحابها.',
+      },
+      {
+        heading: 'حقوقك',
+        body: 'يمكنك رؤية بياناتك وتعديلها في التطبيق، وطلب نسخة منها أو تصحيحها عبر البريد الإلكتروني، وإيقاف الإشعارات من إعدادات هاتفك، وحذف حسابك في أي وقت.',
+      },
+      {
+        heading: 'الأطفال',
+        body: 'SnapSpotter غير مخصص للأطفال دون 13 عاماً، ولا نجمع بياناتهم عن علم.',
+      },
+      {
+        heading: 'التواصل',
+        body: `للأسئلة أو الطلبات: ${CONTACT_EMAIL}`,
+      },
+    ],
+  },
+};
+
+export const terms: Record<'en' | 'ar', LegalDoc> = {
+  en: {
+    title: 'Terms of use',
+    updated: UPDATED,
+    sections: [
+      {
+        heading: 'What SnapSpotter does',
+        body: 'SnapSpotter helps you discover photo locations and contact photographers, studios, creators and place owners. Bookings, prices and payments are agreed directly between you and them, usually on WhatsApp. SnapSpotter is not a party to those agreements and does not take bookings or payments for them.',
+      },
+      {
+        heading: 'Your account',
+        body: 'Give true information and keep your sign-in codes to yourself. Photographers and studios must verify their identity before their page goes live. You are responsible for what happens on your account.',
+      },
+      {
+        heading: 'What you publish',
+        body: 'Only upload photos you took or have the right to use. You keep the rights to your photos and allow SnapSpotter to show them in the app and on its web pages. No nudity, violence, hate, scams, fake profiles or misleading listings. We may remove content or suspend accounts that break these rules, and uploads are checked automatically.',
+      },
+      {
+        heading: 'Places and safety',
+        body: 'Respect private property and ask the owner before shooting. Some places need a permit. Photographing military sites, checkpoints and army positions is not allowed in Lebanon. Follow the place warnings in the app and use your own judgement about safety and weather.',
+      },
+      {
+        heading: 'Reviews and reports',
+        body: 'Reviews must be honest and about a real contact with the professional. Report anything that looks wrong; we review reports and may hide content, warn, suspend or ban accounts.',
+      },
+      {
+        heading: 'Subscriptions for professionals',
+        body: 'Basic pages are free with up to 5 published photos. Paid plans (photographer $15/month, studio $25/month, prices may show in your currency) are billed by the App Store or Google Play and renew automatically until you cancel at least 24 hours before the end of the period. Each page can use one 2-month free trial, after it is published. When a plan ends, your page stays visible with 5 photos and the rest are kept as drafts. Refunds follow Apple\'s and Google\'s rules.',
+      },
+      {
+        heading: 'Liability',
+        body: 'SnapSpotter is provided as is. We are not responsible for the work, conduct, prices or no-shows of users, or for what happens at a place. Nothing in these terms limits rights you have under Lebanese law.',
+      },
+      {
+        heading: 'Changes and law',
+        body: 'We may update these terms and will tell you in the app about important changes. These terms are governed by the laws of Lebanon.',
+      },
+      {
+        heading: 'Contact',
+        body: `Questions: ${CONTACT_EMAIL}`,
+      },
+    ],
+  },
+  ar: {
+    title: 'شروط الاستخدام',
+    updated: UPDATED,
+    sections: [
+      {
+        heading: 'ما يقدّمه SnapSpotter',
+        body: 'يساعدك SnapSpotter على اكتشاف أماكن التصوير والتواصل مع المصوّرين والاستوديوهات وصنّاع المحتوى وأصحاب الأماكن. يتم الاتفاق على الحجز والسعر والدفع مباشرة بينك وبينهم، عادةً عبر واتساب. SnapSpotter ليس طرفاً في هذه الاتفاقات ولا يستلم حجوزات أو مدفوعات عنها.',
+      },
+      {
+        heading: 'حسابك',
+        body: 'قدّم معلومات صحيحة واحتفظ برموز الدخول لنفسك. على المصوّرين والاستوديوهات التحقق من هويتهم قبل نشر صفحاتهم. أنت مسؤول عمّا يحدث على حسابك.',
+      },
+      {
+        heading: 'ما تنشره',
+        body: 'ارفع فقط الصور التي التقطتها أو يحق لك استخدامها. تبقى حقوق صورك لك وتسمح لـ SnapSpotter بعرضها في التطبيق وصفحاته على الويب. ممنوع العري والعنف والكراهية والاحتيال والحسابات المزيفة والإعلانات المضللة. قد نحذف المحتوى أو نوقف الحسابات المخالفة، ويتم فحص الصور المرفوعة تلقائياً.',
+      },
+      {
+        heading: 'الأماكن والسلامة',
+        body: 'احترم الأملاك الخاصة واطلب إذن المالك قبل التصوير. بعض الأماكن تحتاج تصريحاً. تصوير المواقع العسكرية والحواجز ومراكز الجيش ممنوع في لبنان. اتبع تحذيرات الأماكن في التطبيق وقدّر بنفسك ظروف السلامة والطقس.',
+      },
+      {
+        heading: 'التقييمات والبلاغات',
+        body: 'يجب أن تكون التقييمات صادقة وعن تواصل حقيقي مع المحترف. أبلغ عن أي شيء يبدو خاطئاً؛ نراجع البلاغات وقد نخفي المحتوى أو نوجّه تحذيراً أو نوقف الحساب أو نحظره.',
+      },
+      {
+        heading: 'اشتراكات المحترفين',
+        body: 'الصفحات الأساسية مجانية مع حتى 5 صور منشورة. الباقات المدفوعة (مصوّر 15$ شهرياً، استوديو 25$ شهرياً، وقد تظهر الأسعار بعملتك) تُحتسب عبر App Store أو Google Play وتتجدد تلقائياً ما لم تُلغِها قبل 24 ساعة على الأقل من نهاية الفترة. لكل صفحة تجربة مجانية واحدة لمدة شهرين بعد نشرها. عند انتهاء الباقة تبقى صفحتك ظاهرة مع 5 صور وتُحفظ البقية كمسودات. يخضع الاسترداد لقواعد Apple وGoogle.',
+      },
+      {
+        heading: 'المسؤولية',
+        body: 'يُقدَّم SnapSpotter كما هو. لسنا مسؤولين عن عمل المستخدمين أو تصرفاتهم أو أسعارهم أو عدم حضورهم، ولا عمّا يحدث في أي مكان. لا شيء في هذه الشروط يحدّ من حقوقك بموجب القانون اللبناني.',
+      },
+      {
+        heading: 'التعديلات والقانون',
+        body: 'قد نحدّث هذه الشروط وسنبلغك في التطبيق بالتغييرات المهمة. تخضع هذه الشروط لقوانين لبنان.',
+      },
+      {
+        heading: 'التواصل',
+        body: `للأسئلة: ${CONTACT_EMAIL}`,
+      },
+    ],
+  },
+};

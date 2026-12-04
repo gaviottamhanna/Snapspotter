@@ -78,6 +78,17 @@ export default function SignUp() {
         </View>
 
         <Button title={busy ? t('auth_signup.sending_code') : t('auth_signup.create_account')} disabled={busy} onPress={submit} style={{ marginTop: spacing.sm }} />
+        <Muted style={{ marginTop: spacing.md, textAlign: 'center' }}>
+          {t('legal.agree')}{' '}
+          <Text style={{ color: colors.primary }} onPress={() => router.push('/legal/terms')}>
+            {t('legal.terms')}
+          </Text>{' '}
+          {t('legal.and')}{' '}
+          <Text style={{ color: colors.primary }} onPress={() => router.push('/legal/privacy')}>
+            {t('legal.privacy')}
+          </Text>
+          .
+        </Muted>
         <Pressable onPress={() => router.push('/login')} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
           <Text style={font.body}>
             {t('auth_signup.already_have_an_account')}{' '}<Text style={{ color: colors.primary, ...weight('700') }}>{t('auth_signup.log_in')}</Text>

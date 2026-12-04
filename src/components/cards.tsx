@@ -5,7 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useStore } from '../store/AppStore';
 import { colors, font, radius, spacing } from '../theme';
 import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
-import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice } from './ui';
+import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice, withLbp } from './ui';
 import { Photo } from './Photo';
 import { t, tJoin, tOpt } from '../i18n';
 
@@ -129,7 +129,8 @@ export function CompactCard({
   );
 }
 
-export const photographerPrice = (p: Photographer) => (p.startingPrice ? t('price.from', { amount: p.startingPrice }) : t('price.ask_quote'));
+export const photographerPrice = (p: Photographer) =>
+  p.startingPrice ? withLbp(t('price.from', { amount: p.startingPrice }), p.startingPrice) : t('price.ask_quote');
 
 export function PhotographerCard({ p }: { p: Photographer }) {
   return (
@@ -169,9 +170,9 @@ export function PhotographerCard({ p }: { p: Photographer }) {
 export function StudioCompact({ s }: { s: Studio }) {
   const services = [s.offersRental && t('c_cards.space_rental'), s.offersSessions && t('c_cards.photo_sessions')].filter(Boolean).join(' · ');
   const price = s.rentalPricePerHour
-    ? t('price.from_hour', { amount: s.rentalPricePerHour })
+    ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
     : s.sessionPrice
-      ? t('c_cards.sessions_from', { amount: s.sessionPrice })
+      ? withLbp(t('c_cards.sessions_from', { amount: s.sessionPrice }), s.sessionPrice)
       : t('price.ask');
   return (
     <CompactCard

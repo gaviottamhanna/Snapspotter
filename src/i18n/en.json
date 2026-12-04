@@ -677,7 +677,8 @@
     "from": "From ${{amount}}",
     "ask": "Ask for price",
     "ask_quote": "Ask for quote",
-    "lbp_approx": "≈ {{amount}} LBP"
+    "lbp_approx": "≈ {{amount}} LBP",
+    "per_hour": "${{amount}}/hour"
   },
   "store": {
     "photo_limit": "Your Basic profile includes up to {{count}} published photos. Start your 2-month free trial to publish more.",
@@ -804,5 +805,21 @@
     "load_failed": "Could not load the latest listings",
     "check_connection": "Check your connection. We will keep trying.",
     "retry": "Try again"
+  },
+  "push": {
+    "channel": "Messages and inquiries"
+  },
+  "account_prices": {
+    "title": "Prices",
+    "show_lbp": "Also show approximate LBP",
+    "rate": "Rate used: $1 ≈ {{rate}} LBP. Prices are agreed in USD with each pro."
+  },
+  "legal": {
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "updated": "Last updated {{date}}",
+    "about": "About",
+    "agree": "By creating an account you agree to the",
+    "and": "and the"
   }
 }
