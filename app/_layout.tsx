@@ -1,0 +1,83 @@
+import { Stack, router, useSegments } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppStoreProvider, useStore } from '../src/store/AppStore';
+import { colors } from '../src/theme';
+
+function Gate() {
+  const { ready, user } = useStore();
+  const segments = useSegments() as string[];
+
+  useEffect(() => {
+    if (!ready) return;
+    const inAuth = segments[0] === '(auth)';
+    const screen = segments[1];
+    if (!user) {
+      if (!inAuth || (screen !== 'signup' && screen !== 'login')) router.replace('/signup');
+    } else if (!user.verified) {
+      if (!inAuth || (screen !== 'verify' && screen !== 'login' && screen !== 'signup')) router.replace('/verify');
+    } else if (user.roles.length === 0) {
+      if (screen !== 'role') router.replace('/role');
+    } else if (inAuth && screen !== 'role') {
+      router.replace('/explore');
+    }
+  }, [ready, user, segments]);
+
+  if (!ready) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator color={colors.primary} />
+      </View>
+    );
+  }
+
+  return (
+    <Stack
+      screenOptions={{
+        headerTintColor: colors.text,
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: 'minimal',
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
+      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="map" options={{ headerShown: false }} />
+      <Stack.Screen name="search" options={{ title: 'Search' }} />
+      <Stack.Screen name="place/[id]" options={{ headerTransparent: true, title: '' }} />
+      <Stack.Screen name="photographer/[id]" options={{ title: '' }} />
+      <Stack.Screen name="studio/[id]" options={{ headerTransparent: true, title: '' }} />
+      <Stack.Screen name="creator/[id]" options={{ title: '' }} />
+      <Stack.Screen name="request/new" options={{ title: 'Request', presentation: 'modal' }} />
+      <Stack.Screen name="request/sent" options={{ headerShown: false, presentation: 'modal' }} />
+      <Stack.Screen name="requests/index" options={{ title: 'My Requests' }} />
+      <Stack.Screen name="requests/[id]" options={{ title: 'Request' }} />
+      <Stack.Screen name="messages/index" options={{ title: 'Messages' }} />
+      <Stack.Screen name="messages/[id]" options={{ title: '' }} />
+      <Stack.Screen name="pro/photographer" options={{ title: 'Photographer profile' }} />
+      <Stack.Screen name="pro/studio" options={{ title: 'Studio profile' }} />
+      <Stack.Screen name="pro/creator" options={{ title: 'Creator profile' }} />
+      <Stack.Screen name="pro/portfolio" options={{ title: 'Manage portfolio' }} />
+      <Stack.Screen name="pro/subscription" options={{ title: 'Subscription' }} />
+      <Stack.Screen name="pro/dashboard" options={{ title: 'Professional dashboard' }} />
+      <Stack.Screen name="pro/creators" options={{ title: 'Find Creators' }} />
+      <Stack.Screen name="location/new" options={{ title: 'List a location' }} />
+      <Stack.Screen name="location/mine" options={{ title: 'My Locations' }} />
+      <Stack.Screen name="admin" options={{ title: 'Admin dashboard' }} />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <AppStoreProvider>
+        <StatusBar style="dark" />
+        <Gate />
+      </AppStoreProvider>
+    </SafeAreaProvider>
+  );
+}

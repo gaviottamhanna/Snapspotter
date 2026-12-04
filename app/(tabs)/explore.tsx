@@ -1,0 +1,99 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import { FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { PlaceFeedCard } from '../../src/components/cards';
+import { Chip, IconButton, Muted, PickerSheet } from '../../src/components/ui';
+import { useStore } from '../../src/store/AppStore';
+import { colors, font, radius, spacing } from '../../src/theme';
+import { REGIONS, type Place, type Region } from '../../src/types';
+
+type Feed = 'For you' | 'New' | 'Free' | 'For rent';
+
+export default function Explore() {
+  const { places } = useStore();
+  const [region, setRegion] = useState<Region | null>(null);
+  const [picker, setPicker] = useState(false);
+  const [feed, setFeed] = useState<Feed>('For you');
+
+  const data = useMemo(() => {
+    let list = places.filter((p) => !region || p.region === region);
+    if (feed === 'New') list = list.filter((p) => p.isNew);
+    if (feed === 'Free') list = list.filter((p) => p.price.kind === 'free');
+    if (feed === 'For rent') list = list.filter((p) => p.isRental);
+    return list;
+  }, [places, region, feed]);
+
+  const gems = places.filter((p) => p.hiddenGem);
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
+      {/* Top bar: search, region, map */}
+      <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.sm }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+          <Pressable
+            onPress={() => router.push('/search')}
+            style={{
+              flex: 1,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: spacing.sm,
+              backgroundColor: colors.surface,
+              borderRadius: radius.pill,
+              paddingHorizontal: spacing.lg,
+              height: 44,
+            }}
+          >
+            <Ionicons name="search" size={18} color={colors.textMuted} />
+            <Text style={[font.body, { color: colors.textMuted }]}>Search places</Text>
+          </Pressable>
+          <IconButton icon="map" label="Map" bg={colors.primary} color={colors.white} onPress={() => router.push('/map')} />
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+          <Chip icon="location-outline" label={region ?? 'All of Lebanon'} selected={!!region} onPress={() => setPicker(true)} />
+          {(['For you', 'New', 'Free', 'For rent'] as Feed[]).map((f) => (
+            <Chip key={f} label={f} selected={feed === f} onPress={() => setFeed(f)} />
+          ))}
+        </ScrollView>
+      </View>
+
+      <FlatList
+        data={data}
+        keyExtractor={(p) => p.id}
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}
+        ListHeaderComponent={
+          feed === 'For you' && !region && gems.length ? <HiddenGems gems={gems} /> : undefined
+        }
+        renderItem={({ item }) => <PlaceFeedCard place={item} />}
+        ListEmptyComponent={<Muted style={{ textAlign: 'center', marginTop: 40 }}>No places here yet.</Muted>}
+      />
+
+      <PickerSheet visible={picker} title="Choose a region" options={REGIONS} onPick={setRegion} onClose={() => setPicker(false)} />
+    </SafeAreaView>
+  );
+}
+
+function HiddenGems({ gems }: { gems: Place[] }) {
+  return (
+    <View style={{ marginBottom: spacing.xl }}>
+      <Text style={[font.h3, { marginBottom: spacing.sm }]}>Hidden Gems in Lebanon</Text>
+      <FlatList
+        horizontal
+        data={gems}
+        keyExtractor={(p) => p.id}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: spacing.md }}
+        renderItem={({ item }) => (
+          <Pressable onPress={() => router.push(`/place/${item.id}`)} style={{ width: 150 }}>
+            <Image source={{ uri: item.images[0] }} style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
+            <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
+              {item.name}
+            </Text>
+            <Muted>{item.region}</Muted>
+          </Pressable>
+        )}
+      />
+    </View>
+  );
+}

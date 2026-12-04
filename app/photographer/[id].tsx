@@ -1,0 +1,121 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import React from 'react';
+import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { SaveButton, photographerPrice } from '../../src/components/cards';
+import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
+import { colors, font, radius, spacing } from '../../src/theme';
+import type { Photographer } from '../../src/types';
+import { REGION_CENTERS } from '../../src/data/mock';
+
+export default function PhotographerProfile() {
+  const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
+  const store = useStore();
+  const { width } = useWindowDimensions();
+
+  let p: Photographer | undefined = store.photographers.find((x) => x.id === id);
+  // Preview my own draft page exactly as clients will see it.
+  if (!p && id === MY_PHOTOGRAPHER_ID && store.photographer) {
+    const me = store.photographer;
+    const pub = me.photos.filter((x) => x.published);
+    p = {
+      id,
+      name: me.displayName,
+      avatar: me.avatar ?? '',
+      bio: me.bio,
+      regions: me.regions,
+      specialties: me.specialties,
+      portfolio: [...pub.filter((x) => x.id === me.coverId), ...pub.filter((x) => x.id !== me.coverId)].map((x) => x.uri),
+      startingPrice: me.startingPrice ? Number(me.startingPrice) : null,
+      packages: me.packages,
+      coords: REGION_CENTERS[me.regions[0] ?? 'Beirut'],
+    };
+  }
+  if (!p) return <Empty icon="camera-outline" title="Photographer not found" />;
+
+  const isPreview = preview === '1' || (id === MY_PHOTOGRAPHER_ID && store.photographer?.status !== 'published');
+  const studio = p.studioId ? store.studios.find((s) => s.id === p!.studioId) : undefined;
+  const tile = (width - spacing.lg * 2 - spacing.xs * 2) / 3;
+
+  const message = () => {
+    const conv = store.openConversation(p!.name, p!.avatar, 'Photographer profile');
+    router.push(`/messages/${conv}`);
+  };
+
+  return (
+    <Screen edges={[]}>
+      {isPreview ? (
+        <View style={{ backgroundColor: colors.gold + '22', padding: spacing.md, borderRadius: radius.md, marginBottom: spacing.lg }}>
+          <Text style={font.label}>Preview — this is how clients will see your page.</Text>
+        </View>
+      ) : null}
+
+      <Row style={{ alignItems: 'flex-start' }}>
+        <Avatar uri={p.avatar} size={80} />
+        <View style={{ flex: 1 }}>
+          <Text style={font.h2}>{p.name}</Text>
+          <Muted>{p.regions.join(' · ')}</Muted>
+          <Text style={[font.label, { marginTop: 4 }]}>{photographerPrice(p)}</Text>
+        </View>
+        <SaveButton kind="photographer" id={p.id} />
+      </Row>
+
+      <Row style={{ flexWrap: 'wrap', marginTop: spacing.md }}>
+        {p.specialties.map((s) => (
+          <Badge key={s} label={s} color={colors.accent} />
+        ))}
+      </Row>
+
+      {p.bio ? <Body style={{ marginTop: spacing.md }}>{p.bio}</Body> : null}
+
+      <Row style={{ marginTop: spacing.lg }}>
+        <Button title="Message" icon="chatbubble-outline" variant="secondary" style={{ flex: 1 }} onPress={message} disabled={isPreview} />
+        <Button
+          title="Request booking"
+          style={{ flex: 1.4 }}
+          disabled={isPreview}
+          onPress={() => router.push({ pathname: '/request/new', params: { kind: 'photographer', id: p!.id } })}
+        />
+      </Row>
+
+      {studio ? (
+        <Pressable onPress={() => router.push(`/studio/${studio.id}`)}>
+          <Card style={{ marginTop: spacing.lg, flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
+            <Image source={{ uri: studio.images[0] }} style={{ width: 52, height: 52, borderRadius: radius.sm }} />
+            <View style={{ flex: 1 }}>
+              <Muted>Works at</Muted>
+              <Text style={font.h3}>{studio.name}</Text>
+            </View>
+            <Text style={[font.label, { color: colors.primary }]}>View studio</Text>
+          </Card>
+        </Pressable>
+      ) : null}
+
+      {p.packages.length ? (
+        <Section title="Packages">
+          <View style={{ gap: spacing.sm }}>
+            {p.packages.map((pk) => (
+              <Card key={pk.name}>
+                <Row style={{ justifyContent: 'space-between' }}>
+                  <Text style={font.h3}>{pk.name}</Text>
+                  <Text style={[font.h3, { color: colors.primary }]}>${pk.price}</Text>
+                </Row>
+                <Muted>{pk.duration}</Muted>
+                <Body style={{ marginTop: 4 }}>{pk.includes}</Body>
+              </Card>
+            ))}
+          </View>
+        </Section>
+      ) : null}
+
+      <Section title="Portfolio">
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+          {p.portfolio.map((uri, i) => (
+            <Image key={uri + i} source={{ uri }} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+          ))}
+        </View>
+        {p.portfolio.length === 0 ? <Muted>No published photos yet.</Muted> : null}
+      </Section>
+    </Screen>
+  );
+}

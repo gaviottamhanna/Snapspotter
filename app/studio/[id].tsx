@@ -1,0 +1,121 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import React from 'react';
+import { Text, View } from 'react-native';
+import { SaveButton } from '../../src/components/cards';
+import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { REGION_CENTERS } from '../../src/data/mock';
+import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
+import { colors, font, spacing } from '../../src/theme';
+import type { Studio } from '../../src/types';
+
+export default function StudioProfile() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const store = useStore();
+  let s: Studio | undefined = store.studios.find((x) => x.id === id);
+  // Preview my own studio page before it is published.
+  if (!s && id === MY_STUDIO_ID && store.studio) {
+    const me = store.studio;
+    const pub = me.photos.filter((x) => x.published);
+    s = {
+      id,
+      name: me.name,
+      address: me.address,
+      region: me.region ?? 'Beirut',
+      images: [...pub.filter((x) => x.id === me.coverId), ...pub.filter((x) => x.id !== me.coverId)].map((x) => x.uri),
+      equipment: me.equipment.split(',').map((x) => x.trim()).filter(Boolean),
+      backdrops: me.backdrops.split(',').map((x) => x.trim()).filter(Boolean),
+      hours: me.hours,
+      offersRental: me.offersRental,
+      offersSessions: me.offersSessions,
+      rentalPricePerHour: me.rentalPricePerHour ? Number(me.rentalPricePerHour) : null,
+      sessionPrice: me.sessionPrice ? Number(me.sessionPrice) : null,
+      coords: REGION_CENTERS[me.region ?? 'Beirut'],
+    };
+  }
+  if (!s) return <Empty icon="business-outline" title="Studio not found" />;
+  const studio = s;
+  const isPreview = id === MY_STUDIO_ID && store.studio?.status !== 'published';
+  const photographer = studio.photographerId ? store.photographers.find((p) => p.id === studio.photographerId) : undefined;
+
+  return (
+    <Screen padded={false} edges={[]}>
+      {studio.images.length ? <Carousel images={studio.images} height={380} rounded={false} /> : <View style={{ height: 100 }} />}
+      <View style={{ padding: spacing.lg, paddingBottom: spacing.xxl * 2 }}>
+        {isPreview ? <Badge label="Preview — not published yet" color={colors.gold} /> : null}
+        <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            <Text style={font.h1}>{studio.name}</Text>
+            <Muted>
+              {studio.address} · {studio.region}
+            </Muted>
+          </View>
+          <SaveButton kind="studio" id={studio.id} />
+        </Row>
+
+        <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
+          {studio.offersRental ? <Badge label="Space rental" color={colors.accent} /> : null}
+          {studio.offersSessions ? <Badge label="Photography sessions" color={colors.accent} /> : null}
+        </Row>
+
+        <Section title="Services">
+          <View style={{ gap: spacing.sm }}>
+            {studio.offersRental ? (
+              <Card>
+                <Text style={font.h3}>Studio rental</Text>
+                <Muted>Rent the space with lights and backdrops for your own shoot.</Muted>
+                <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
+                  {studio.rentalPricePerHour ? `$${studio.rentalPricePerHour}/hour` : 'Ask for price'}
+                </Text>
+                <Button
+                  title="Request studio rental"
+                  disabled={isPreview}
+                  onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_rental', id: studio.id } })}
+                />
+              </Card>
+            ) : null}
+            {studio.offersSessions ? (
+              <Card>
+                <Text style={font.h3}>Photoshoot at the studio</Text>
+                <Muted>The studio's team photographs you.</Muted>
+                <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
+                  {studio.sessionPrice ? `From $${studio.sessionPrice}` : 'Ask for price'}
+                </Text>
+                <Button
+                  title="Request a photoshoot"
+                  disabled={isPreview}
+                  onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_session', id: studio.id } })}
+                />
+              </Card>
+            ) : null}
+          </View>
+        </Section>
+
+        <Section title="Details">
+          <InfoRow icon="time-outline" label="Working hours" value={studio.hours} />
+          <InfoRow icon="flash-outline" label="Equipment" value={studio.equipment.join(', ')} />
+          <InfoRow icon="color-palette-outline" label="Backdrops" value={studio.backdrops.join(', ')} />
+        </Section>
+
+        {photographer ? (
+          <Section title="Photographer">
+            <Button
+              title={`View ${photographer.name}'s portfolio`}
+              variant="secondary"
+              icon="camera-outline"
+              onPress={() => router.push(`/photographer/${photographer.id}`)}
+            />
+          </Section>
+        ) : null}
+
+        <Button
+          title="Message studio"
+          icon="chatbubble-outline"
+          variant="ghost"
+          disabled={isPreview}
+          style={{ marginTop: spacing.lg }}
+          onPress={() => router.push(`/messages/${store.openConversation(studio.name, studio.images[0] ?? '', 'Studio profile')}`)}
+        />
+      </View>
+    </Screen>
+  );
+}

@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "SnapSpotter",
+    "slug": "snapspotter",
+    "scheme": "snapspotter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gaviotta.snapspotter",
+      "config": {
+        "googleMapsApiKey": "YOUR_IOS_GOOGLE_MAPS_API_KEY"
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SnapSpotter uses your location to show photo spots, photographers and studios near you.",
+        "NSPhotoLibraryUsageDescription": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing."
+      }
+    },
+    "android": {
+      "package": "com.gaviotta.snapspotter",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_ANDROID_GOOGLE_MAPS_API_KEY"
+        }
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SnapSpotter uses your location to show photo spots, photographers and studios near you."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing."
+        }
+      ]
+    ]
+  }
+}

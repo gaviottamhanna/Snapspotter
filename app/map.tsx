@@ -1,0 +1,206 @@
+import { Ionicons } from '@expo/vector-icons';
+import * as Location from 'expo-location';
+import { router } from 'expo-router';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import MapView, { Circle, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { photographerPrice } from '../src/components/cards';
+import { Chip, IconButton, Muted, PickerSheet, formatPrice } from '../src/components/ui';
+import { LEBANON_REGION, REGION_CENTERS } from '../src/data/mock';
+import { useStore } from '../src/store/AppStore';
+import { colors, font, radius, spacing } from '../src/theme';
+import { REGIONS, type Coords, type Region } from '../src/types';
+
+type Layer = 'Places' | 'Photographers' | 'Studios';
+type Pin = {
+  key: string;
+  layer: Layer;
+  coords: Coords;
+  approximate: boolean;
+  title: string;
+  subtitle: string;
+  price: string;
+  image?: string;
+  href: string;
+};
+
+/** Private places that hide their address are shown at a rounded (~1 km) position. */
+const blur = (c: Coords): Coords => ({
+  latitude: Math.round(c.latitude * 100) / 100,
+  longitude: Math.round(c.longitude * 100) / 100,
+});
+
+const PIN_COLORS: Record<Layer, string> = {
+  Places: colors.primary,
+  Photographers: colors.gold,
+  Studios: colors.accent,
+};
+
+export default function MapScreen() {
+  const { places, photographers, studios } = useStore();
+  const mapRef = useRef<MapView>(null);
+  const [layer, setLayer] = useState<Layer>('Places');
+  const [selected, setSelected] = useState<Pin | null>(null);
+  const [region, setRegion] = useState<Region | null>(null);
+  const [picker, setPicker] = useState(false);
+  const [hasLocation, setHasLocation] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') return;
+      setHasLocation(true);
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      // Only zoom to the user if they are in/near Lebanon.
+      const { latitude, longitude } = pos.coords;
+      if (latitude > 32.9 && latitude < 34.8 && longitude > 35 && longitude < 36.8) {
+        mapRef.current?.animateToRegion({ latitude, longitude, latitudeDelta: 0.15, longitudeDelta: 0.15 }, 600);
+      }
+    })().catch(() => {});
+  }, []);
+
+  const goToRegion = (r: Region | null) => {
+    setRegion(r);
+    setSelected(null);
+    mapRef.current?.animateToRegion(
+      r ? { ...REGION_CENTERS[r], latitudeDelta: 0.25, longitudeDelta: 0.25 } : LEBANON_REGION,
+      600,
+    );
+  };
+
+  const pins: Pin[] = useMemo(() => {
+    if (layer === 'Places')
+      return places.map((p) => ({
+        key: p.id,
+        layer,
+        coords: p.exactLocationVisible ? p.coords : blur(p.coords),
+        approximate: !p.exactLocationVisible,
+        title: p.name,
+        subtitle: `${p.region} · ${p.type}`,
+        price: formatPrice(p.price),
+        image: p.images[0],
+        href: `/place/${p.id}`,
+      }));
+    if (layer === 'Photographers')
+      return photographers.map((p) => ({
+        key: p.id,
+        layer,
+        coords: p.coords,
+        approximate: true,
+        title: p.name,
+        subtitle: `Covers ${p.regions.join(', ')}`,
+        price: photographerPrice(p),
+        image: p.portfolio[0],
+        href: `/photographer/${p.id}`,
+      }));
+    return studios.map((s) => ({
+      key: s.id,
+      layer,
+      coords: s.coords,
+      approximate: false,
+      title: s.name,
+      subtitle: `${s.region} · ${s.address}`,
+      price: s.rentalPricePerHour ? `From $${s.rentalPricePerHour}/hour` : s.sessionPrice ? `From $${s.sessionPrice}` : 'Ask for price',
+      image: s.images[0],
+      href: `/studio/${s.id}`,
+    }));
+  }, [layer, places, photographers, studios]);
+
+  return (
+    <View style={{ flex: 1 }}>
+      <MapView
+        ref={mapRef}
+        style={{ flex: 1 }}
+        provider={Platform.OS === 'web' ? undefined : PROVIDER_GOOGLE}
+        initialRegion={LEBANON_REGION}
+        showsUserLocation={hasLocation}
+        showsMyLocationButton={false}
+        onPress={() => setSelected(null)}
+      >
+        {pins.map((p) => (
+          <Marker
+            key={p.key}
+            coordinate={p.coords}
+            pinColor={PIN_COLORS[p.layer]}
+            onPress={(e) => {
+              e.stopPropagation();
+              setSelected(p);
+            }}
+          />
+        ))}
+        {selected?.approximate ? (
+          <Circle
+            center={selected.coords}
+            radius={selected.layer === 'Photographers' ? 12000 : 1200}
+            fillColor={PIN_COLORS[selected.layer] + '22'}
+            strokeColor={PIN_COLORS[selected.layer]}
+          />
+        ) : null}
+      </MapView>
+
+      <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
+        <View style={{ flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}>
+          <IconButton icon="arrow-back" label="Back" bg={colors.white} onPress={() => router.back()} />
+          <Pressable
+            onPress={() => setPicker(true)}
+            style={{ flex: 1, height: 40, borderRadius: 20, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg, gap: spacing.sm }}
+          >
+            <Ionicons name="location-outline" size={18} color={colors.text} />
+            <Text style={font.label}>{region ?? (hasLocation ? 'Near me' : 'All of Lebanon')}</Text>
+            <Ionicons name="chevron-down" size={16} color={colors.textMuted} style={{ marginLeft: 'auto' }} />
+          </Pressable>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm }}>
+          {(['Places', 'Photographers', 'Studios'] as Layer[]).map((l) => (
+            <Chip
+              key={l}
+              label={l}
+              icon={l === 'Places' ? 'image-outline' : l === 'Photographers' ? 'camera-outline' : 'business-outline'}
+              selected={layer === l}
+              onPress={() => {
+                setLayer(l);
+                setSelected(null);
+              }}
+            />
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+
+      {selected ? (
+        <SafeAreaView edges={['bottom']} style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+          <Pressable
+            onPress={() => router.push(selected.href as never)}
+            style={{
+              margin: spacing.lg,
+              backgroundColor: colors.white,
+              borderRadius: radius.lg,
+              padding: spacing.md,
+              flexDirection: 'row',
+              gap: spacing.md,
+              shadowColor: '#000',
+              shadowOpacity: 0.15,
+              shadowRadius: 12,
+              elevation: 6,
+            }}
+          >
+            <Image source={{ uri: selected.image }} style={{ width: 88, height: 88, borderRadius: radius.md, backgroundColor: colors.surface }} />
+            <View style={{ flex: 1, justifyContent: 'center' }}>
+              <Text style={font.h3} numberOfLines={1}>
+                {selected.title}
+              </Text>
+              <Muted>{selected.subtitle}</Muted>
+              <Text style={[font.label, { marginTop: 4 }]}>{selected.price}</Text>
+              {selected.approximate ? (
+                <Muted>{selected.layer === 'Photographers' ? 'Service area' : 'Approximate area — exact address after booking'}</Muted>
+              ) : null}
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />
+          </Pressable>
+        </SafeAreaView>
+      ) : null}
+
+      <PickerSheet visible={picker} title="Show region" options={REGIONS} onPick={goToRegion} onClose={() => setPicker(false)} />
+    </View>
+  );
+}

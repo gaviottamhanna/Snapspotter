@@ -1,0 +1,195 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import React from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
+import { useStore } from '../store/AppStore';
+import { colors, font, radius, spacing } from '../theme';
+import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
+import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice } from './ui';
+
+export function SaveButton({ kind, id, light }: { kind: SavedKind; id: string; light?: boolean }) {
+  const { isSaved, toggleSave } = useStore();
+  const saved = isSaved(kind, id);
+  return (
+    <Pressable
+      accessibilityLabel={saved ? 'Remove from saved' : 'Save'}
+      hitSlop={10}
+      onPress={() => toggleSave(kind, id)}
+      style={{
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: light ? 'rgba(0,0,0,0.35)' : colors.surface,
+      }}
+    >
+      <Ionicons
+        name={saved ? 'bookmark' : 'bookmark-outline'}
+        size={20}
+        color={saved ? colors.primary : light ? colors.white : colors.text}
+      />
+    </Pressable>
+  );
+}
+
+/** Instagram-style feed card used on Explore. */
+export function PlaceFeedCard({ place }: { place: Place }) {
+  return (
+    <View style={{ marginBottom: spacing.xl }}>
+      <Pressable onPress={() => router.push(`/place/${place.id}`)}>
+        <Carousel images={place.images} height={420} />
+      </Pressable>
+      <View style={{ position: 'absolute', top: 12, right: 12 }}>
+        <SaveButton kind="place" id={place.id} light />
+      </View>
+      <View style={{ position: 'absolute', top: 12, left: 12, flexDirection: 'row', gap: 6 }}>
+        {place.hiddenGem ? <Tag label="Hidden Gem" icon="diamond" color={colors.gold} /> : null}
+        {place.isNew ? <Tag label="New" icon="sparkles" color={colors.primary} /> : null}
+      </View>
+      <Pressable onPress={() => router.push(`/place/${place.id}`)} style={{ paddingTop: spacing.md, paddingHorizontal: spacing.xs }}>
+        <Row style={{ justifyContent: 'space-between' }}>
+          <Text style={[font.h3, { flex: 1 }]} numberOfLines={1}>
+            {place.name}
+          </Text>
+          <Text style={[font.label, { color: place.price.kind === 'free' ? colors.success : colors.text }]}>
+            {formatPrice(place.price)}
+          </Text>
+        </Row>
+        <Muted>
+          {place.region} · {place.type}
+          {place.isRental ? ' · For rent' : ''}
+        </Muted>
+      </Pressable>
+    </View>
+  );
+}
+
+function Tag({ label, icon, color }: { label: string; icon: keyof typeof Ionicons.glyphMap; color: string }) {
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        backgroundColor: color,
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        borderRadius: radius.pill,
+      }}
+    >
+      <Ionicons name={icon} size={12} color={colors.white} />
+      <Text style={[font.label, { color: colors.white, fontSize: 12 }]}>{label}</Text>
+    </View>
+  );
+}
+
+/** Compact horizontal card for lists and search. */
+export function CompactCard({
+  image,
+  title,
+  subtitle,
+  meta,
+  onPress,
+  saveKind,
+  saveId,
+}: {
+  image?: string;
+  title: string;
+  subtitle: string;
+  meta?: string;
+  onPress: () => void;
+  saveKind?: SavedKind;
+  saveId?: string;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        gap: spacing.md,
+        paddingVertical: spacing.md,
+        borderBottomWidth: 1,
+        borderBottomColor: colors.border,
+        opacity: pressed ? 0.8 : 1,
+      })}
+    >
+      <Image source={{ uri: image }} style={{ width: 84, height: 84, borderRadius: radius.md, backgroundColor: colors.surface }} />
+      <View style={{ flex: 1, justifyContent: 'center' }}>
+        <Text style={font.h3} numberOfLines={1}>
+          {title}
+        </Text>
+        <Muted>{subtitle}</Muted>
+        {meta ? <Text style={[font.label, { marginTop: 4 }]}>{meta}</Text> : null}
+      </View>
+      {saveKind && saveId ? <SaveButton kind={saveKind} id={saveId} /> : null}
+    </Pressable>
+  );
+}
+
+export const photographerPrice = (p: Photographer) => (p.startingPrice ? `From $${p.startingPrice}` : 'Ask for quote');
+
+export function PhotographerCard({ p }: { p: Photographer }) {
+  return (
+    <View style={{ marginBottom: spacing.xl, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' }}>
+      <Pressable onPress={() => router.push(`/photographer/${p.id}`)}>
+        <Carousel images={p.portfolio.slice(0, 5)} height={240} rounded={false} />
+      </Pressable>
+      <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+        <Row>
+          <Avatar uri={p.avatar} size={40} />
+          <View style={{ flex: 1 }}>
+            <Text style={font.h3}>{p.name}</Text>
+            <Muted>{p.regions.join(' · ')}</Muted>
+          </View>
+          <SaveButton kind="photographer" id={p.id} />
+        </Row>
+        <Row style={{ flexWrap: 'wrap' }}>
+          {p.specialties.map((s) => (
+            <Badge key={s} label={s} color={colors.accent} />
+          ))}
+        </Row>
+        <Text style={font.label}>{photographerPrice(p)}</Text>
+        <Row>
+          <Button title="View portfolio" variant="secondary" style={{ flex: 1 }} small onPress={() => router.push(`/photographer/${p.id}`)} />
+          <Button
+            title="Request booking"
+            style={{ flex: 1 }}
+            small
+            onPress={() => router.push({ pathname: '/request/new', params: { kind: 'photographer', id: p.id } })}
+          />
+        </Row>
+      </View>
+    </View>
+  );
+}
+
+export function StudioCompact({ s }: { s: Studio }) {
+  const services = [s.offersRental && 'Space rental', s.offersSessions && 'Photo sessions'].filter(Boolean).join(' · ');
+  const price = s.rentalPricePerHour ? `From $${s.rentalPricePerHour}/hour` : s.sessionPrice ? `Sessions from $${s.sessionPrice}` : 'Ask for price';
+  return (
+    <CompactCard
+      image={s.images[0]}
+      title={s.name}
+      subtitle={`${s.region} · ${services}`}
+      meta={price}
+      onPress={() => router.push(`/studio/${s.id}`)}
+      saveKind="studio"
+      saveId={s.id}
+    />
+  );
+}
+
+export function CreatorCompact({ c }: { c: Creator }) {
+  return (
+    <CompactCard
+      image={c.avatar || c.samples[0]}
+      title={c.name}
+      subtitle={`${c.region} · ${c.contentTypes.join(', ')}`}
+      meta={c.openToCollab ? 'Open to collaborations' : undefined}
+      onPress={() => router.push(`/creator/${c.id}`)}
+      saveKind="creator"
+      saveId={c.id}
+    />
+  );
+}

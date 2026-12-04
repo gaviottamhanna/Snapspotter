@@ -1,0 +1,154 @@
+import { router } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import { TextInput, View } from 'react-native';
+import { CompactCard, StudioCompact, photographerPrice } from '../src/components/cards';
+import { Chip, ChipSelect, Empty, Muted, Screen, formatPrice, styles as ui } from '../src/components/ui';
+import { useStore } from '../src/store/AppStore';
+import { spacing } from '../src/theme';
+import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region } from '../src/types';
+
+type Tab = 'Places' | 'Photographers' | 'Studios';
+const PRICE = ['Free', 'Paid', 'Ask for price'] as const;
+
+/** Synonyms so Arabic / colloquial searches match. */
+const SYNONYMS: Record<string, string> = {
+  روفتوب: 'rooftop',
+  بيروت: 'beirut',
+  بحر: 'beach',
+  شط: 'beach',
+  البقاع: 'bekaa',
+  بقاع: 'bekaa',
+  جبيل: 'byblos',
+  البترون: 'batroun',
+  بترون: 'batroun',
+  راشيا: 'rashaya',
+  صيدا: 'saida',
+  صور: 'tyre',
+  طرابلس: 'tripoli',
+  جونيه: 'jounieh',
+  زحلة: 'zahle',
+  بعلبك: 'baalbek',
+  الشوف: 'chouf',
+  عرس: 'wedding',
+  مولود: 'newborn',
+  ستوديو: 'studio',
+  استوديو: 'studio',
+  مصور: 'photographer',
+};
+
+const tokens = (q: string) =>
+  q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((t) => SYNONYMS[t] ?? t);
+
+const matches = (haystack: string, q: string) => {
+  const h = haystack.toLowerCase();
+  return tokens(q).every((t) => h.includes(t) || t.startsWith('photographer') || t.startsWith('studio'));
+};
+
+export default function Search() {
+  const { places, photographers, studios } = useStore();
+  const [q, setQ] = useState('');
+  const initialTab: Tab = /photographer|مصور/i.test(q) ? 'Photographers' : 'Places';
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [region, setRegion] = useState<Region | null>(null);
+  const [kind, setKind] = useState<string | null>(null);
+  const [price, setPrice] = useState<(typeof PRICE)[number] | null>(null);
+
+  const results = useMemo(() => {
+    if (tab === 'Places')
+      return places.filter(
+        (p) =>
+          matches(`${p.name} ${p.region} ${p.type} ${p.description}`, q) &&
+          (!region || p.region === region) &&
+          (!kind || p.type === kind) &&
+          (!price ||
+            (price === 'Free' ? p.price.kind === 'free' : price === 'Ask for price' ? p.price.kind === 'ask' : p.price.kind === 'hourly' || p.price.kind === 'daily')),
+      );
+    if (tab === 'Photographers')
+      return photographers.filter(
+        (p) =>
+          matches(`${p.name} ${p.regions.join(' ')} ${p.specialties.join(' ')} ${p.bio}`, q) &&
+          (!region || p.regions.includes(region)) &&
+          (!kind || p.specialties.includes(kind as never)) &&
+          (!price || (price === 'Ask for price' ? p.startingPrice == null : price === 'Paid' ? p.startingPrice != null : false)),
+      );
+    return studios.filter(
+      (s) =>
+        matches(`${s.name} ${s.region} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
+        (!region || s.region === region) &&
+        (!price || price !== 'Free'),
+    );
+  }, [tab, q, region, kind, price, places, photographers, studios]);
+
+  return (
+    <Screen edges={[]}>
+      <TextInput
+        autoFocus
+        value={q}
+        onChangeText={(t) => {
+          setQ(t);
+          if (/photographer|مصور/i.test(t)) setTab('Photographers');
+          else if (/studio|ستوديو/i.test(t)) setTab('Studios');
+        }}
+        placeholder='Try "rooftop Beirut" or "newborn photographer Bekaa"'
+        style={ui.input}
+        returnKeyType="search"
+      />
+      <View style={{ flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.md }}>
+        {(['Places', 'Photographers', 'Studios'] as Tab[]).map((t) => (
+          <Chip
+            key={t}
+            label={t}
+            selected={tab === t}
+            onPress={() => {
+              setTab(t);
+              setKind(null);
+            }}
+          />
+        ))}
+      </View>
+      <View style={{ gap: spacing.sm, marginBottom: spacing.md }}>
+        <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
+        {tab !== 'Studios' && (
+          <ChipSelect options={tab === 'Places' ? PLACE_TYPES : SPECIALTIES} value={kind as never} onChange={setKind} />
+        )}
+        <ChipSelect options={PRICE} value={price} onChange={setPrice} />
+      </View>
+      <Muted>{results.length} results</Muted>
+      {results.length === 0 ? (
+        <Empty icon="search" title="No results" text="Try fewer words or another region." />
+      ) : tab === 'Places' ? (
+        (results as typeof places).map((p) => (
+          <CompactCard
+            key={p.id}
+            image={p.images[0]}
+            title={p.name}
+            subtitle={`${p.region} · ${p.type}`}
+            meta={formatPrice(p.price)}
+            onPress={() => router.push(`/place/${p.id}`)}
+            saveKind="place"
+            saveId={p.id}
+          />
+        ))
+      ) : tab === 'Photographers' ? (
+        (results as typeof photographers).map((p) => (
+          <CompactCard
+            key={p.id}
+            image={p.portfolio[0]}
+            title={p.name}
+            subtitle={`${p.regions.join(', ')} · ${p.specialties.join(', ')}`}
+            meta={photographerPrice(p)}
+            onPress={() => router.push(`/photographer/${p.id}`)}
+            saveKind="photographer"
+            saveId={p.id}
+          />
+        ))
+      ) : (
+        (results as typeof studios).map((s) => <StudioCompact key={s.id} s={s} />)
+      )}
+    </Screen>
+  );
+}
