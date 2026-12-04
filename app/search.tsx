@@ -5,7 +5,7 @@ import { CompactCard, StudioCompact, photographerPrice } from '../src/components
 import { Chip, ChipSelect, Empty, Muted, Screen, formatPrice, styles as ui } from '../src/components/ui';
 import { useStore } from '../src/store/AppStore';
 import { spacing } from '../src/theme';
-import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region } from '../src/types';
+import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region, regionMatches } from '../src/types';
 import { t, tJoin, tOpt } from '../src/i18n';
 
 type Tab = 'Places' | 'Photographers' | 'Studios';
@@ -66,7 +66,7 @@ export default function Search() {
       return places.filter(
         (p) =>
           matches(`${p.name} ${both([p.region, p.type])} ${p.description}`, q) &&
-          (!region || p.region === region) &&
+          regionMatches(region, p.region) &&
           (!kind || p.type === kind) &&
           (!price ||
             (price === 'Free' ? p.price.kind === 'free' : price === 'Ask for price' ? p.price.kind === 'ask' : p.price.kind === 'hourly' || p.price.kind === 'daily')),
@@ -75,14 +75,14 @@ export default function Search() {
       return photographers.filter(
         (p) =>
           matches(`${p.name} ${both([...p.regions, ...p.specialties])} ${p.bio}`, q) &&
-          (!region || p.regions.includes(region)) &&
+          (!region || p.regions.some((r) => regionMatches(region, r))) &&
           (!kind || p.specialties.includes(kind as never)) &&
           (!price || (price === 'Ask for price' ? p.startingPrice == null : price === 'Paid' ? p.startingPrice != null : false)),
       );
     return studios.filter(
       (s) =>
         matches(`${s.name} ${both([s.region])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
-        (!region || s.region === region) &&
+        regionMatches(region, s.region) &&
         (!price || price !== 'Free'),
     );
   }, [tab, q, region, kind, price, places, photographers, studios]);

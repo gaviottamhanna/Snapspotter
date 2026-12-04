@@ -304,7 +304,15 @@
     "send_inquiry": "Send inquiry",
     "get_directions": "Get directions",
     "share": "Share",
-    "on_snapspotter": "{{name}} ({{region}}) on SnapSpotter"
+    "on_snapspotter": "{{name}} ({{region}}) on SnapSpotter",
+    "commercial": "Commercial shoots",
+    "video": "Video",
+    "crew": "Production crew",
+    "yes": "yes",
+    "no": "no",
+    "min_booking": "Minimum booking: {{hours}}h",
+    "photo_by": "Photo: {{author}} · {{license}}",
+    "photo_source": "Source"
   },
   "pro_creator": {
     "your_creator_page_is_free": "Your Creator page is free. Photographers and studios can find you and invite you to collaborate.",
@@ -711,7 +719,7 @@
     "Beirut": "Beirut",
     "Mount Lebanon": "Mount Lebanon",
     "Jounieh": "Jounieh",
-    "Byblos": "Byblos",
+    "Byblos": "Byblos (Jbeil)",
     "Batroun": "Batroun",
     "Tripoli": "Tripoli",
     "Chouf": "Chouf",

@@ -289,12 +289,15 @@ export function PickerSheet<T extends string>({
   options,
   onPick,
   onClose,
+  isGroup,
 }: {
   visible: boolean;
   title: string;
   options: readonly T[];
   onPick: (v: T | null) => void;
   onClose: () => void;
+  /** Group headings (e.g. governorates) are bold; the items under them are indented. */
+  isGroup?: (v: T) => boolean;
 }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -312,7 +315,15 @@ export function PickerSheet<T extends string>({
                 onClose();
               }}
             >
-              <Text style={font.body}>{item === 'All' ? t('c_ui.all_of_lebanon') : tOpt(item)}</Text>
+              <Text
+                style={[
+                  isGroup && item !== 'All' && isGroup(item as T) ? font.label : font.body,
+                  isGroup && item !== 'All' && !isGroup(item as T) ? { paddingStart: spacing.lg, color: colors.textMuted } : null,
+                  isGroup && item !== 'All' && isGroup(item as T) ? { fontSize: 15 } : null,
+                ]}
+              >
+                {item === 'All' ? t('c_ui.all_of_lebanon') : tOpt(item)}
+              </Text>
             </Pressable>
           )}
         />
@@ -334,7 +345,17 @@ export function Avatar({ uri, size = 48 }: { uri?: string; size?: number }) {
 }
 
 /** Swipeable photos inside one card. */
-export function Carousel({ images, height, rounded = true }: { images: string[]; height: number; rounded?: boolean }) {
+export function Carousel({
+  images,
+  height,
+  rounded = true,
+  onIndexChange,
+}: {
+  images: string[];
+  height: number;
+  rounded?: boolean;
+  onIndexChange?: (index: number) => void;
+}) {
   const { width: winW } = useWindowDimensions();
   const [w, setW] = useState(winW);
   const [index, setIndex] = useState(0);
@@ -346,7 +367,11 @@ export function Carousel({ images, height, rounded = true }: { images: string[];
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         keyExtractor={(u, i) => u + i}
-        onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.x / w))}
+        onMomentumScrollEnd={(e) => {
+          const i = Math.round(Math.abs(e.nativeEvent.contentOffset.x) / w);
+          setIndex(i);
+          onIndexChange?.(i);
+        }}
         renderItem={({ item }) => <Photo uri={item} style={{ width: w, height, backgroundColor: colors.surface }} />}
       />
       {images.length > 1 ? (

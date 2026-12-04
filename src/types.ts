@@ -1,19 +1,42 @@
-export const REGIONS = [
-  'Beirut',
-  'Mount Lebanon',
-  'Jounieh',
-  'Byblos',
-  'Batroun',
-  'Tripoli',
-  'Chouf',
-  'Bekaa',
-  'Zahle',
-  'Baalbek',
-  'Rashaya',
-  'Saida',
-  'Tyre',
-] as const;
-export type Region = (typeof REGIONS)[number];
+/**
+ * Regions of Lebanon, grouped by governorate (muhafaza). A place belongs to one district;
+ * a filter or a photographer's coverage can name a whole governorate.
+ * Values stay in English in the database; labels are translated (options.* in the i18n files).
+ */
+export const REGION_GROUPS = {
+  Beirut: ['Beirut'],
+  'Mount Lebanon': ['Metn', 'Keserwan', 'Jounieh', 'Byblos', 'Chouf', 'Aley', 'Baabda'],
+  North: ['Batroun', 'Tripoli', 'Koura', 'Bcharre', 'Qadisha Valley', 'Ehden / Zgharta', 'Tannourine'],
+  Akkar: ['Akkar'],
+  Bekaa: ['Zahle', 'Rashaya', 'West Bekaa'],
+  'Baalbek-Hermel': ['Baalbek'],
+  South: ['Saida', 'Jezzine', 'Tyre'],
+  Nabatieh: ['Nabatieh'],
+} as const;
+export type Governorate = keyof typeof REGION_GROUPS;
+export type District = (typeof REGION_GROUPS)[Governorate][number];
+export const GOVERNORATES = Object.keys(REGION_GROUPS) as Governorate[];
+
+/** Governorates followed by their districts, in map order (Beirut, Mount Lebanon, Metn, …). */
+export const REGIONS = GOVERNORATES.flatMap((g) => [g, ...REGION_GROUPS[g].filter((d) => d !== g)]) as readonly (Governorate | District)[];
+export type Region = Governorate | District;
+
+export const isGovernorate = (r: string): r is Governorate => r in REGION_GROUPS;
+export const governorateOf = (r: Region): Governorate =>
+  isGovernorate(r) ? r : (GOVERNORATES.find((g) => (REGION_GROUPS[g] as readonly string[]).includes(r)) as Governorate);
+
+/**
+ * Does `value` (a place's district, or a region a pro covers) fall under the `filter`?
+ * "Mount Lebanon" matches Chouf; a photographer covering "North" matches a Batroun search.
+ */
+export function regionMatches(filter: Region | null | undefined, value: Region | null | undefined): boolean {
+  if (!filter) return true;
+  if (!value) return false;
+  if (filter === value) return true;
+  if (isGovernorate(filter) && governorateOf(value) === filter) return true;
+  if (isGovernorate(value) && governorateOf(filter) === value) return true;
+  return false;
+}
 
 export const PLACE_TYPES = [
   'Rooftop',
@@ -55,12 +78,17 @@ export type Price =
 export type Access = 'public' | 'private' | 'permission';
 export type ListingStatus = 'draft' | 'under_review' | 'live' | 'paused';
 
+/** Who took an imported photo and under which licence (shown under the photos). */
+export type PhotoCredit = { author: string; license: string; sourceUrl: string };
+
 export type Place = {
   id: string;
   name: string;
   region: Region;
   type: PlaceType;
   images: string[];
+  /** Same order as `images`; null for photos uploaded by the owner or a pro. */
+  credits?: (PhotoCredit | null)[];
   description: string;
   access: Access;
   price: Price;

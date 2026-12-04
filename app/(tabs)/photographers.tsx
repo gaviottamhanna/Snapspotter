@@ -5,7 +5,7 @@ import { PhotographerCard } from '../../src/components/cards';
 import { ChipSelect, Empty, Muted, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, spacing } from '../../src/theme';
-import { REGIONS, SPECIALTIES, type Region, type Specialty } from '../../src/types';
+import { REGIONS, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t } from '../../src/i18n';
 
@@ -21,7 +21,7 @@ export default function BookAPhotographer() {
   const data = useMemo(
     () =>
       photographers.filter((p) => {
-        if (region && !p.regions.includes(region)) return false;
+        if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
         const sp = p.startingPrice;
         if (price === 'Ask for quote' && sp != null) return false;

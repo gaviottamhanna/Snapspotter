@@ -9,7 +9,6 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import { Photo } from '../../src/components/Photo';
 import { dirIcon, t } from '../../src/i18n';
 
-export const LIMIT_MESSAGE = `Your Basic profile includes up to ${BASIC_PHOTO_LIMIT} published photos. Start your 2-month free trial to publish more.`;
 
 export default function ManagePortfolio() {
   const { kind = 'photographer' } = useLocalSearchParams<{ kind: ProKind }>();
@@ -25,7 +24,7 @@ export default function ManagePortfolio() {
   const showLimit = () =>
     Alert.alert(
       t('pro_portfolio.photo_limit_reached'),
-      page.subscription.trialUsed ? t('pro_portfolio.your_basic_profile_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT }) : LIMIT_MESSAGE,
+      page.subscription.trialUsed ? t('pro_portfolio.your_basic_profile_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT }) : t('store.photo_limit', { count: BASIC_PHOTO_LIMIT }),
       [
         { text: t('pro_portfolio.not_now'), style: 'cancel' },
         {

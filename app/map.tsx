@@ -10,7 +10,7 @@ import { Chip, IconButton, Muted, PickerSheet, formatPrice, withLbp } from '../s
 import { LEBANON_REGION, REGION_CENTERS } from '../src/data/mock';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
-import { REGIONS, type Coords, type Region } from '../src/types';
+import { REGIONS, isGovernorate, type Coords, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 
@@ -206,7 +206,7 @@ export default function MapScreen() {
         </SafeAreaView>
       ) : null}
 
-      <PickerSheet visible={picker} title={t('map.show_region')} options={REGIONS} onPick={goToRegion} onClose={() => setPicker(false)} />
+      <PickerSheet visible={picker} title={t('map.show_region')} options={REGIONS} isGroup={isGovernorate} onPick={goToRegion} onClose={() => setPicker(false)} />
     </View>
   );
 }

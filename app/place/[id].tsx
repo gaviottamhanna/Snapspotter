@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { Linking, Platform, Share, Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
+import { PhotoCredit } from '../../src/components/PhotoCredit';
 import { Badge, Body, Button, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, formatPrice } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
@@ -19,6 +20,7 @@ export default function PlaceDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { places, myLocations } = useStore();
   const place = places.find((p) => p.id === id) ?? myLocations.find((p) => p.id === id);
+  const [photoIndex, setPhotoIndex] = useState(0);
   if (!place) return <Empty icon="image-outline" title={t('place_id.place_not_found')} />;
 
   const directions = () => {
@@ -34,17 +36,18 @@ export default function PlaceDetails() {
   };
 
   const terms = [
-    place.allowsCommercial != null && `Commercial shoots: ${place.allowsCommercial ? 'yes' : 'no'}`,
-    place.allowsVideo != null && `Video: ${place.allowsVideo ? 'yes' : 'no'}`,
-    place.allowsCrew != null && `Production crew: ${place.allowsCrew ? 'yes' : 'no'}`,
-    place.minBookingHours && `Minimum booking: ${place.minBookingHours}h`,
+    place.allowsCommercial != null && `${t('place_id.commercial')}: ${place.allowsCommercial ? t('place_id.yes') : t('place_id.no')}`,
+    place.allowsVideo != null && `${t('place_id.video')}: ${place.allowsVideo ? t('place_id.yes') : t('place_id.no')}`,
+    place.allowsCrew != null && `${t('place_id.crew')}: ${place.allowsCrew ? t('place_id.yes') : t('place_id.no')}`,
+    place.minBookingHours && t('place_id.min_booking', { hours: place.minBookingHours }),
   ]
     .filter(Boolean)
     .join('\n');
 
   return (
     <Screen padded={false} edges={[]}>
-      <Carousel images={place.images} height={460} rounded={false} />
+      <Carousel images={place.images} height={460} rounded={false} onIndexChange={setPhotoIndex} />
+      <PhotoCredit credit={place.credits?.[photoIndex]} />
       <View style={{ padding: spacing.lg }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <View style={{ flex: 1 }}>

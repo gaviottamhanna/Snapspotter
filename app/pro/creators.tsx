@@ -4,7 +4,7 @@ import { CreatorCompact } from '../../src/components/cards';
 import { ChipSelect, Empty, Muted, Screen } from '../../src/components/ui';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { spacing } from '../../src/theme';
-import { CONTENT_TYPES, REGIONS, type ContentType, type Region } from '../../src/types';
+import { CONTENT_TYPES, REGIONS, type ContentType, type Region, regionMatches } from '../../src/types';
 import { t } from '../../src/i18n';
 
 export default function FindCreators() {
@@ -12,7 +12,7 @@ export default function FindCreators() {
   const [region, setRegion] = useState<Region | null>(null);
   const [type, setType] = useState<ContentType | null>(null);
   const list = creators.filter(
-    (c) => c.id !== MY_CREATOR_ID && c.openToCollab && (!region || c.region === region) && (!type || c.contentTypes.includes(type)),
+    (c) => c.id !== MY_CREATOR_ID && c.openToCollab && regionMatches(region, c.region) && (!type || c.contentTypes.includes(type)),
   );
   return (
     <Screen edges={[]}>

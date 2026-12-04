@@ -7,7 +7,7 @@ import { PlaceFeedCard } from '../../src/components/cards';
 import { Chip, IconButton, Muted, PickerSheet } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { REGIONS, type Place, type Region } from '../../src/types';
+import { REGIONS, isGovernorate, type Place, type Region, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
@@ -21,7 +21,7 @@ export default function Explore() {
   const [feed, setFeed] = useState<Feed>('For you');
 
   const data = useMemo(() => {
-    let list = places.filter((p) => !region || p.region === region);
+    let list = places.filter((p) => regionMatches(region, p.region));
     if (feed === 'New') list = list.filter((p) => p.isNew);
     if (feed === 'Free') list = list.filter((p) => p.price.kind === 'free');
     if (feed === 'For rent') list = list.filter((p) => p.isRental);
@@ -73,7 +73,7 @@ export default function Explore() {
         ListEmptyComponent={<CatalogEmpty empty={<Muted style={{ textAlign: 'center', marginTop: 40 }}>{t('tabs_explore.no_places_here_yet')}</Muted>} />}
       />
 
-      <PickerSheet visible={picker} title={t('tabs_explore.choose_a_region')} options={REGIONS} onPick={setRegion} onClose={() => setPicker(false)} />
+      <PickerSheet visible={picker} title={t('tabs_explore.choose_a_region')} options={REGIONS} isGroup={isGovernorate} onPick={setRegion} onClose={() => setPicker(false)} />
     </SafeAreaView>
   );
 }
