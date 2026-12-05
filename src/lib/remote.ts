@@ -53,6 +53,8 @@ type PlaceRow = {
   exact_location_visible: boolean; is_rental: boolean; hidden_gem: boolean; is_new: boolean; status: ListingStatus;
   min_booking_hours: number | null; allows_commercial: boolean | null; allows_video: boolean | null; allows_crew: boolean | null;
   best_time?: string | null; crowd?: Place['crowd'] | null; permit_note?: string | null;
+  name_ar?: string | null; description_ar?: string | null; rules_ar?: string | null; best_time_ar?: string | null;
+  permit_note_ar?: string | null; warning?: string | null; warning_ar?: string | null;
 };
 type PlacePhotoRow = {
   id: string;
@@ -122,6 +124,13 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     bestTime: r.best_time ?? undefined,
     crowd: r.crowd ?? undefined,
     permitNote: r.permit_note ?? undefined,
+    warning: r.warning ?? undefined,
+    nameAr: r.name_ar ?? undefined,
+    descriptionAr: r.description_ar ?? undefined,
+    rulesAr: r.rules_ar ?? undefined,
+    bestTimeAr: r.best_time_ar ?? undefined,
+    permitNoteAr: r.permit_note_ar ?? undefined,
+    warningAr: r.warning_ar ?? undefined,
   };
 }
 
@@ -642,6 +651,11 @@ export async function upsertPlace(uid: string, place: Place): Promise<PlaceImage
       best_time: place.bestTime ?? null,
       crowd: place.crowd ?? null,
       permit_note: place.permitNote ?? null,
+      name_ar: place.nameAr || null,
+      description_ar: place.descriptionAr || null,
+      rules_ar: place.rulesAr || null,
+      best_time_ar: place.bestTimeAr || null,
+      permit_note_ar: place.permitNoteAr || null,
     }),
   );
   await saveContact('place', place.id, place.whatsapp, place.instagram);

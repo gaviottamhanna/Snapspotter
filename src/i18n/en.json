@@ -247,7 +247,12 @@
     "submit_for_review": "Submit for review",
     "submitted": "Submitted",
     "once_approved_your_place_will": "Once approved, your place will appear in Places and on the Map.",
-    "add_a_name_type_region": "Add a name, type, region and at least one photo, and check the contact details."
+    "add_a_name_type_region": "Add a name, type, region and at least one photo, and check the contact details.",
+    "arabic_version": "In Arabic (optional)",
+    "arabic_version_hint": "Shown to people using the app in Arabic. Leave empty to show the texts above.",
+    "name_ar": "Name in Arabic",
+    "description_ar": "Description in Arabic",
+    "rules_ar": "Rules in Arabic"
   },
   "map": {
     "text": "{{region}} · {{type}}",

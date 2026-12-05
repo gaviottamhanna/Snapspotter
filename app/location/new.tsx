@@ -16,6 +16,9 @@ import { t } from '../../src/i18n';
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
 
+/** Arabic fields are typed right to left even when the app is in English. */
+const rtlInput = { textAlign: 'right', writingDirection: 'rtl' } as const;
+
 export default function ListLocation() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const store = useStore();
@@ -33,6 +36,7 @@ export default function ListLocation() {
   const [hours, setHours] = useState(existing?.hours ?? '');
   const [parking, setParking] = useState(existing?.parking ?? false);
   const [rules, setRules] = useState(existing?.rules ?? '');
+  const [ar, setAr] = useState({ name: existing?.nameAr ?? '', description: existing?.descriptionAr ?? '', rules: existing?.rulesAr ?? '' });
   const [commercial, setCommercial] = useState(existing?.allowsCommercial ?? true);
   const [video, setVideo] = useState(existing?.allowsVideo ?? true);
   const [crew, setCrew] = useState(existing?.allowsCrew ?? false);
@@ -74,6 +78,9 @@ export default function ListLocation() {
     parking,
     maxPeople: Number(maxPeople) || undefined,
     rules: rules.trim() || undefined,
+    nameAr: ar.name.trim() || undefined,
+    descriptionAr: ar.description.trim() || undefined,
+    rulesAr: ar.rules.trim() || undefined,
     coords: pin ?? REGION_CENTERS[region!],
     exactLocationVisible: addressShare === ADDRESS_SHARE[0],
     isRental: true,
@@ -134,6 +141,13 @@ export default function ListLocation() {
         <Toggle label={t('location_new.video_allowed')} value={video} onChange={setVideo} />
         <Toggle label={t('location_new.production_crews_allowed')} value={crew} onChange={setCrew} />
         <Field label={t('location_new.other_rules')} value={rules} onChangeText={setRules} multiline placeholder={t('location_new.e_g_no_smoke_bombs')} />
+      </Section>
+
+      <Section title={t('location_new.arabic_version')}>
+        <Muted style={{ marginBottom: spacing.sm }}>{t('location_new.arabic_version_hint')}</Muted>
+        <Field label={t('location_new.name_ar')} value={ar.name} onChangeText={(v) => setAr({ ...ar, name: v })} style={rtlInput} />
+        <Field label={t('location_new.description_ar')} value={ar.description} onChangeText={(v) => setAr({ ...ar, description: v })} multiline style={rtlInput} />
+        <Field label={t('location_new.rules_ar')} value={ar.rules} onChangeText={(v) => setAr({ ...ar, rules: v })} multiline style={rtlInput} />
       </Section>
 
       <Section title={t('location_new.contact')}>
