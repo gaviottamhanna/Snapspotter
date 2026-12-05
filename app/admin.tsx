@@ -68,6 +68,7 @@ export default function Admin() {
         onPress={() => router.push('/admin-pages')}
       />
       <ListItem icon="stats-chart-outline" title={t('admin_stats.menu')} subtitle={t('admin_stats.menu_text')} onPress={() => router.push('/admin-stats')} />
+      <ListItem icon="sparkles-outline" title={t('admin_featured.menu')} subtitle={t('admin_featured.menu_text')} onPress={() => router.push('/admin-featured')} />
       <ListItem icon="flag-outline" title={t('admin_reports.menu')} subtitle={t('admin_reports.menu_text')} onPress={() => router.push('/admin-reports')} />
       <ListItem icon="id-card-outline" title={t('admin_ids.menu')} subtitle={t('admin_ids.menu_text')} onPress={() => router.push('/admin-verifications')} />
 

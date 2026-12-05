@@ -177,7 +177,8 @@
     "admin_ids": "التحقّق من الهويّات",
     "pro_stats": "الإحصاءات",
     "admin_stats": "الإحصاءات",
-    "place_info": "معلومات الزوّار"
+    "place_info": "معلومات الزوّار",
+    "admin_featured": "الأماكن المميّزة"
   },
   "admin": {
     "admins_only": "للمشرفين فقط",
@@ -435,7 +436,9 @@
     "find_creators": "ابحث عن صنّاع محتوى",
     "invite_influencers_to_collaborate": "ادعُ مؤثّرين للتعاون",
     "statistics": "الإحصاءات",
-    "statistics_sub": "المشاهدات والنقرات والاستفسارات وكيف وجدك الناس"
+    "statistics_sub": "المشاهدات والنقرات والاستفسارات وكيف وجدك الناس",
+    "featured_on": "اعرض صفحتي في «مميّز»",
+    "featured_hint": "تتناوب صفحات برو على الظهور في صفّ «مميّز» على الشاشة الرئيسية."
   },
   "pro_photographer": {
     "change_photo": "تغيير الصورة",
@@ -1406,5 +1409,23 @@
     "title": "مميّز",
     "photographer": "مصوّر",
     "studio": "ستوديو"
+  },
+  "admin_featured": {
+    "menu": "الأماكن المميّزة",
+    "menu_text": "طلبات أصحاب الأماكن والأماكن المميّزة الآن",
+    "intro": "يطلب أصحاب الأماكن هنا تمييز أماكنهم. اتّفق معهم على السعر (واتساب أو بريد؛ لا يُدفع شيء في التطبيق)، ثم ميّز المكان لعدد من الأيام.",
+    "requested": "طلب",
+    "until": "مميّز حتى {{date}}",
+    "asked_on": "طُلب في {{date}}",
+    "feature_days_zero": "ميّز {{count}} يوم",
+    "feature_days_one": "ميّز يوماً واحداً",
+    "feature_days_two": "ميّز يومين",
+    "feature_days_few": "ميّز {{count}} أيام",
+    "feature_days_many": "ميّز {{count}} يوماً",
+    "feature_days_other": "ميّز {{count}} يوم",
+    "stop": "أوقف التمييز",
+    "decline": "رفض",
+    "failed": "لم يُحفظ",
+    "none": "لا طلبات ولا أماكن مميّزة."
   }
 }

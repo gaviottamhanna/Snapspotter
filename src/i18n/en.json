@@ -165,7 +165,8 @@
     "admin_ids": "ID checks",
     "pro_stats": "Statistics",
     "admin_stats": "Statistics",
-    "place_info": "Visitor info"
+    "place_info": "Visitor info",
+    "admin_featured": "Featured places"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -419,7 +420,9 @@
     "find_creators": "Find Creators",
     "invite_influencers_to_collaborate": "Invite influencers to collaborate",
     "statistics": "Statistics",
-    "statistics_sub": "Views, taps, inquiries and how people found you"
+    "statistics_sub": "Views, taps, inquiries and how people found you",
+    "featured_on": "Show my page in Featured",
+    "featured_hint": "Pro pages take turns in the Featured row on the home screen."
   },
   "pro_photographer": {
     "change_photo": "Change photo",
@@ -1338,5 +1341,19 @@
     "title": "Featured",
     "photographer": "Photographer",
     "studio": "Studio"
+  },
+  "admin_featured": {
+    "menu": "Featured places",
+    "menu_text": "Owners' requests and places featured now",
+    "intro": "Owners ask here to have a place featured. Agree on the price with them (WhatsApp or email; nothing is paid in the app), then feature it for some days.",
+    "requested": "Asked",
+    "until": "Featured until {{date}}",
+    "asked_on": "Asked on {{date}}",
+    "feature_days_one": "Feature {{count}} day",
+    "feature_days_other": "Feature {{count}} days",
+    "stop": "Stop featuring",
+    "decline": "Decline",
+    "failed": "Not saved",
+    "none": "No requests and no featured places."
   }
 }

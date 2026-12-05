@@ -531,3 +531,26 @@ Commit and push after each item and update PROGRESS.md.
 
 ### Support
 - A "Contact us / Help" screen with a support email and WhatsApp number, plus a simple FAQ in Arabic and English.
+
+---
+
+## Part H – Google Map of Lebanon (owner's request, 5 Dec 2026)
+
+Build a Google Map of Lebanon that shows ONLY these places:
+1. Photography studios
+2. Photographers
+3. Heritage / historical sites
+
+Requirements:
+- Center on Lebanon (33.8547, 35.8623), zoom 8
+- Hide all default Google points of interest (shops, restaurants, etc.)
+  using map styles: featureType "poi" → visibility "off"
+- Use the Google Places API (Text Search) to load:
+  - "photography studio in Lebanon"
+  - "photographer in Lebanon"
+  - "heritage site in Lebanon" and "historical landmark in Lebanon"
+- Use a different marker color/icon for each category
+- Add filter buttons: Studios | Photographers | Heritage | All
+- Clicking a marker shows a popup with name, address, rating and a
+  "Get directions" link
+- Read the API key from an environment variable
