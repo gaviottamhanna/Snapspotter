@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { isRTL } from './i18n';
 
 /**
@@ -50,11 +51,20 @@ type Weight = keyof typeof arabicFamily;
 export const weight = (w: Weight) =>
   isRTL ? { fontFamily: arabicFamily[w], fontWeight: 'normal' as const } : { fontWeight: w };
 
+/**
+ * Text starts on the reading side even when it is a Latin name or a price inside the Arabic
+ * layout ("Gaviotta" lines up on the right like the Arabic lines around it). Phones flip
+ * 'left' to the start side in right-to-left; the web does not, so it gets 'right'.
+ * Line height: Cairo's own line spacing is kept (it leaves room for Arabic marks; a smaller
+ * lineHeight clips the tops of letters on Android).
+ */
+const start = { textAlign: Platform.OS === 'web' && isRTL ? ('right' as const) : ('left' as const) };
+
 export const font = {
-  h1: { fontSize: 28, ...weight('800') },
-  h2: { fontSize: 22, ...weight('700') },
-  h3: { fontSize: 17, ...weight('700') },
-  body: { fontSize: 15, ...weight('400') },
-  small: { fontSize: 13, ...weight('400') },
-  label: { fontSize: 13, ...weight('600') },
+  h1: { fontSize: 28, ...weight('800'), ...start },
+  h2: { fontSize: 22, ...weight('700'), ...start },
+  h3: { fontSize: 17, ...weight('700'), ...start },
+  body: { fontSize: 15, ...weight('400'), ...start },
+  small: { fontSize: 13, ...weight('400'), ...start },
+  label: { fontSize: 13, ...weight('600'), ...start },
 };

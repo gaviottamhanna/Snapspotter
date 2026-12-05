@@ -38,11 +38,20 @@ function startLanguage(): Language {
 export const language: Language = startLanguage();
 export const isRTL = language === 'ar';
 
+/** Keeps a piece of mixed-direction text (Latin name, number, price) in its own direction. */
+export const isolate = (value: unknown) => {
+  const s = String(value ?? '');
+  return s && /[A-Za-z0-9$+@]/.test(s) ? `\u2068${s}\u2069` : s;
+};
+
 void i18n.init({
   resources: { en: { translation: en }, ar: { translation: ar } },
   lng: language,
   fallbackLng: 'en',
-  interpolation: { escapeValue: false },
+  // In Arabic, each inserted value (a name, phone number, "$150", a date) is wrapped in
+  // invisible Unicode direction isolates (FSI … PDI) so it keeps its own direction and
+  // does not reorder the Arabic words around it.
+  interpolation: isRTL ? { escapeValue: true, escape: isolate } : { escapeValue: false },
   returnNull: false,
   initAsync: false,
 });

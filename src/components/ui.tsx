@@ -21,7 +21,7 @@ import { colors, font, radius, spacing } from '../theme';
 import type { Price, RequestStatus } from '../types';
 import { Photo } from './Photo';
 import { approxLbp, priceDisplay } from '../lib/price';
-import { dirIcon, locale, t, tOpt } from '../i18n';
+import { dirIcon, isRTL, locale, t, tOpt } from '../i18n';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -182,6 +182,10 @@ export function IconButton({
   );
 }
 
+/** Emails, phone numbers and links are typed left to right, even in Arabic. */
+const LTR_KEYBOARDS = new Set(['email-address', 'phone-pad', 'url']);
+export const ltrInput = { textAlign: 'left', writingDirection: 'ltr' } as const;
+
 export function Field({
   label,
   hint,
@@ -197,6 +201,7 @@ export function Field({
         style={[
           styles.input,
           props.multiline && { minHeight: 96, textAlignVertical: 'top' },
+          props.keyboardType && LTR_KEYBOARDS.has(props.keyboardType) ? ltrInput : null,
           error ? { borderColor: colors.danger } : null,
           props.style,
         ]}
@@ -501,6 +506,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
     backgroundColor: colors.white,
+    textAlign: isRTL ? 'right' : 'left',
   },
   chip: {
     flexDirection: 'row',

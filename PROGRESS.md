@@ -40,7 +40,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - Section 11 started: `npm run check-i18n` (`scripts/check_i18n.ts`) fails when a text is missing in English or Arabic.
 - 11: remaining English in screens translated (Explore feed chips and region chip, Map region title, Admin queue lines, payment error); Arabic words unified: ستوديو, إنستغرام, واتساب; Arabic note on Whish payment rewritten in standard Arabic.
 - 11: language switch (English / العربية) on sign-up, log-in and the "How will you use SnapSpotter" onboarding screen, and in Account (`src/components/LanguageSwitch.tsx`); saved on the phone, applies right away (restart flips the layout). First launch follows the phone's language.
-- Next (11): right-to-left check of every screen (start/end instead of left/right, arrows, swipes, progress bars, text inputs, mixed text), then Arabic font line height, then bilingual place names and descriptions.
+- 11 right-to-left check: no left/right styles left in the code (only the two intentional Arabic notes); text boxes start on the right in Arabic, emails / phones / links stay left-to-right (`Field` in `src/components/ui.tsx`); the Send arrow in messages flips; all texts start on the reading side even for Latin names (`src/theme.ts`); values inside Arabic sentences (names, phone numbers, $150, dates) are wrapped in invisible direction isolates (`src/i18n/index.ts`), so they don't reorder the sentence. Cairo's own line spacing kept (no clipped letters). Checked in the web preview: sign-up, photographer, studio, explore, account, saved, subscription.
+- Next (11): bilingual place names and descriptions (name_ar, description_ar, best time, permit note, warnings) in the data, the database and the forms; then test the remaining screens in Arabic.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

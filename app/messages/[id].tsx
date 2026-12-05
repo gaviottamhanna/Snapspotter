@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge, Empty, Muted } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { contextLabel, t } from '../../src/i18n';
+import { contextLabel, isRTL, t } from '../../src/i18n';
 
 export default function Thread() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -62,12 +62,12 @@ export default function Thread() {
           onChangeText={setText}
           placeholder={t('messages_id.write_a_message')}
           placeholderTextColor={colors.textMuted}
-          style={{ flex: 1, backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 10, fontSize: 15 }}
+          style={{ flex: 1, backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 10, fontSize: 15, textAlign: isRTL ? 'right' : 'left' }}
           onSubmitEditing={send}
           returnKeyType="send"
         />
         <Pressable onPress={send} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="send" size={18} color={colors.white} />
+          <Ionicons name="send" size={18} color={colors.white} style={isRTL ? { transform: [{ scaleX: -1 }] } : undefined} />
         </Pressable>
       </SafeAreaView>
     </KeyboardAvoidingView>
