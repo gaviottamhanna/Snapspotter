@@ -21,6 +21,7 @@ In development, the email verification code is **123456**.
 | `PAYOUTS.md` | Bank details and tax forms for Apple and Google payouts |
 | `PHOTOS.md` | Adding your own photos (from the phone or in bulk) |
 | `LAUNCH_CHECKLIST.md` | Everything to do before publishing |
+| `TESTING.md` | Automatic tests and the checklist for testing on real phones |
 | `PLAN.md` / `PROGRESS.md` | The full plan and what is done |
 
 ## Setup

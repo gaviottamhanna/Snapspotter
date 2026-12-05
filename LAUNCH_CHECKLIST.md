@@ -58,7 +58,7 @@ PHOTOS.md (your photos), README.md (technical setup).
 - [ ] A demo account for the store reviewers (email and code), written only in the store review notes
 - [ ] Contact email and privacy policy link entered in both stores
 
-## 7. Test on real phones
+## 7. Test on real phones (full list in TESTING.md)
 Do each in **English and Arabic**, on an **iPhone** and an **Android phone**:
 - [ ] Sign up, verify, log out, log in
 - [ ] Explore, search (English, Arabic, Arabizi like "3anjar"), map, region filter

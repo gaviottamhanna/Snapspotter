@@ -1,0 +1,89 @@
+# Testing SnapSpotter
+
+## 1. Automatic tests (on a computer)
+
+| Command | What it checks |
+|---|---|
+| `npm run typecheck` | The code has no type mistakes |
+| `npm test` | Small helpers: phone numbers, invites, photo import, CSV import, keys check |
+| `npm run test:app` | App flows: sign-up / log-in, creating a pro page, the 5-photo limit, trial and subscription rules, WhatsApp and Instagram buttons, language switch |
+| `npm run check-i18n` | Every text exists in English and Arabic |
+| `npm run test:db` | Database rules (needs a local Postgres, see README) |
+| `npm run test:all` | `npm test`, `test:app` and `check-i18n` together |
+
+Run `npm run test:all` before every build you send to testers.
+
+## 2. Manual checklist on real phones
+
+Do the whole list on **one iPhone and one Android phone**. Do it once in **English** and once in
+**Arabic** (Account → Language). Use a build from `npx eas build --profile preview` (or TestFlight /
+Google closed testing), not Expo Go: maps, purchases and notifications only work in a real build.
+
+Tick each line. If something fails, write down: phone, language, what you did, what you expected,
+what happened, and a screenshot.
+
+### Getting started
+- [ ] First launch follows the phone's language (Arabic phone → Arabic app, right to left)
+- [ ] English / العربية switch on the sign-up screen changes the language right away
+- [ ] Sign up with name, email, phone (+961) → code arrives by email → app opens
+- [ ] Wrong code is refused with a clear message; "resend code" waits before it can be pressed again
+- [ ] Choose roles (explorer, photographer, studio, place owner, creator)
+- [ ] Log out, log in again with the email code
+- [ ] Privacy and Terms open from the sign-up screen
+
+### Exploring
+- [ ] Explore: feeds (For you, New, Free, For rent), hidden gems, region filter
+- [ ] Search in English ("rooftop beirut"), Arabic ("روفتوب بيروت", "قلعة") and Arabizi ("3anjar")
+- [ ] Map: places, photographers and studios layers; pins open the right page; "near me" asks for location
+- [ ] Place page: photos swipe (also in Arabic), photo credit opens the source, directions open Maps, share works
+- [ ] Place name and description show in Arabic when the app is in Arabic
+- [ ] Save and unsave a place, a photographer and a studio; they appear in Saved
+
+### Contacting
+- [ ] "Book on WhatsApp" opens WhatsApp with the number and a ready message in the app language
+- [ ] Instagram button opens the Instagram app (or the website if not installed)
+- [ ] Signed out: tapping WhatsApp asks you to sign in
+- [ ] Send an inquiry; the pro receives a push notification and sees it in Requests
+- [ ] Messages: send and receive; the Send arrow points the right way in Arabic
+
+### Pro pages
+- [ ] Create a photographer page: profile photo, bio, regions, specialties, packages, WhatsApp, Instagram
+- [ ] Add photos (several at once); only 5 are published on Basic, the 6th is a draft
+- [ ] Reorder photos, choose a cover, delete a photo
+- [ ] Send for review → admin approves → page is live and visible to others
+- [ ] Start the free trial after publishing: more photos can be published; trial can't be started twice
+- [ ] Subscription screen: with subscriptions off, only Basic and the trial show (no prices)
+- [ ] Studio page, creator page, location listing (with the optional Arabic name and description)
+
+### Safety
+- [ ] Report a page, a photo and a review (once the report screens are built, Section 8)
+- [ ] Block a user: they can no longer message you or see your WhatsApp
+- [ ] Delete account (Account): data is removed and you are signed out
+
+### Admin (with an admin account)
+- [ ] Review queue: approve / reject pages and listings
+- [ ] Pages and invites: create an unclaimed page, send the invite on WhatsApp, open the link on another phone, claim, approve the claim
+
+### Arabic and right to left (in Arabic)
+- [ ] Every screen reads from right to left: titles, lists, chips, tab bar
+- [ ] Back arrows and chevrons point the right way; swiping back works from the right edge (iPhone)
+- [ ] Text boxes start on the right; email, phone and Instagram boxes stay left to right
+- [ ] Names in Latin letters, phone numbers and prices like $150 don't jumble the sentence
+- [ ] No English left on any screen (except names people typed themselves)
+- [ ] Arabic letters are not cut at the top or bottom (titles, buttons, chips)
+
+### Weak internet and offline
+Use a slow network (iPhone: Settings → Developer → Network Link Conditioner "3G" or "Very Bad
+Network"; Android: Developer options or a weak signal area).
+- [ ] Explore and place photos load (small photos first, then full size); nothing freezes
+- [ ] Turn on airplane mode: the "offline" bar shows; saved places and already-seen pages still open
+- [ ] While offline: save a place, edit your profile, send a message → they wait and go out when back online
+- [ ] While offline, WhatsApp / contact shows a clear "you're offline" message
+- [ ] Turn airplane mode off: pending changes are sent (Account shows nothing waiting)
+
+### Other
+- [ ] Push notifications arrive with the app closed, and tapping opens the right screen
+- [ ] Rotate is locked to portrait; app works on a small phone (iPhone SE) and a large one
+- [ ] Large text (phone accessibility setting) doesn't break buttons
+- [ ] With dark mode on the phone, the app stays in its light design and stays readable
+- [ ] App update prompt shows when the minimum version is raised (once built, Section 12)

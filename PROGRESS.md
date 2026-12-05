@@ -48,7 +48,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - Section 12 started: Jest + React Native Testing Library set up (`npm run test:app`, tests in `tests/`, phone-only modules mocked in `tests/setup.ts`, `tests/render.tsx` renders the store like the app). First test: sign up, wrong/right code, roles, log out, log in (`tests/auth.test.tsx`).
 - 12 tests: `tests/proPage.test.tsx` — create a photographer page, review, publish; 5-photo limit (6th photo is a draft, can't publish until one is unpublished); trial only after publishing, 2 months, once per page, back to Basic keeps all photos with only 5 published. 7 tests pass.
 - 12 tests: WhatsApp button (opens wa.me with number and message, hidden without a number, private number fetched on tap, refusal explained) and Instagram button (app, else website) in `tests/whatsapp*.test.tsx`; language switch (saves Arabic, right-to-left, restart) in `tests/language.test.tsx`. 14 tests pass.
-- Next (12): TESTING.md (report/block test comes with the report/block screens of Section 8).
+- 12: TESTING.md written (automatic test commands + manual checklist for iPhone and Android, English and Arabic, weak internet and offline). **Testing item done** (report/block test comes with the report/block screens of Section 8).
+- Next (12): STORE_PRIVACY.md (Apple App Privacy + Google Data safety answers), check reporting/blocking/moderation/contact email, STORE_REVIEW.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
