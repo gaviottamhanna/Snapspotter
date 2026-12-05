@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, AppState } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
-import { language as appLanguage, t } from '../i18n';
+import { language as appLanguage, t, tOpt } from '../i18n';
+import { formatDay as formatDayText } from '../components/ui';
 import { newId } from '../lib/ids';
 import { onReconnect } from '../lib/network';
 import { DEFAULT_USD_LBP_RATE, priceDisplay } from '../lib/price';
@@ -148,8 +149,7 @@ const seedState = (): State => {
         time: '10:00',
         durationHours: 3,
         people: 3,
-        status: 'offer_received',
-        offer: { price: 110, date: 'Sat 12 Dec, 10:00', includes: 'Studio, 3 lights, white cyclorama' },
+        status: 'pending',
         createdAt: now() - 86400000,
         conversationId: convId,
       },
@@ -219,8 +219,6 @@ type Store = State & {
   recordView: (kind: ProKind, id: string) => void;
   // requests & messages
   createRequest: (r: Omit<BookingRequest, 'id' | 'status' | 'createdAt' | 'direction' | 'fromName'>) => string;
-  setRequestStatus: (id: string, status: BookingRequest['status']) => void;
-  sendOffer: (id: string, offer: Offer) => void;
   openConversation: (withName: string, withAvatar: string, context: string, isCollaboration?: boolean, target?: ConversationTarget) => string;
   sendMessage: (conversationId: string, text: string) => void;
   // pro pages
@@ -884,9 +882,15 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           kind: targetKindOf(r.kind),
           id: r.targetId,
         });
+        // The first chat message, in the sender's language.
         const firstMsg = isCollab
-          ? `Collaboration invite: ${r.serviceType}. ${r.notes ?? ''}`.trim()
-          : `New request: ${r.serviceType} on ${r.date} at ${r.time}, ${r.durationHours}h, ${r.people} people.${r.notes ? ` ${r.notes}` : ''}`;
+          ? [t('requests_id.collab_message', { idea: tOpt(r.serviceType) }), r.notes?.trim()].filter(Boolean).join('\n')
+          : [
+              t('requests_id.first_message', { service: tOpt(r.serviceType), date: formatDayText(r.date), time: tOpt(r.time), hours: r.durationHours, people: r.people }),
+              r.notes?.trim() ? t('requests_id.first_message_notes', { notes: r.notes.trim() }) : '',
+            ]
+              .filter(Boolean)
+              .join('\n');
         const msgId = newId();
         const request: BookingRequest = {
           ...r,
@@ -906,16 +910,6 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         send('request.create', request);
         send('message', { id: msgId, conversationId: conv.id, text: firstMsg });
         return id;
-      },
-      setRequestStatus: (id, status) => {
-        const r = s.requests.find((x) => x.id === id);
-        update((x) => ({ ...x, requests: x.requests.map((q) => (q.id === id ? { ...q, status } : q)) }));
-        if (r) send('request.update', { kind: r.kind, id, patch: { status } });
-      },
-      sendOffer: (id, offer) => {
-        const r = s.requests.find((x) => x.id === id);
-        update((x) => ({ ...x, requests: x.requests.map((q) => (q.id === id ? { ...q, offer, status: 'offer_received' } : q)) }));
-        if (r) send('request.update', { kind: r.kind, id, patch: { offer } });
       },
       openConversation: (withName, withAvatar, context, isCollaboration, target) => {
         const existing = s.conversations.find((c) => c.withName === withName && c.context === context);

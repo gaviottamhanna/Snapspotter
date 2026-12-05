@@ -216,6 +216,10 @@ export type Creator = {
 
 export type RequestKind = 'photographer' | 'studio_rental' | 'studio_session' | 'location' | 'collaboration';
 
+/**
+ * Kept only because older saved inquiries have it. Inquiries have no statuses in the app:
+ * booking, price and payment are agreed on WhatsApp (PLAN.md, Section 8).
+ */
 export type RequestStatus = 'pending' | 'offer_received' | 'confirmed' | 'declined' | 'cancelled' | 'completed';
 
 export type Offer = { price: number; date: string; includes: string };

@@ -16,7 +16,7 @@ export default function Account() {
   if (!user) return null;
 
   const has = (r: string) => user.roles.includes(r as never);
-  const openRequests = requests.filter((r) => r.direction === 'sent' && ['pending', 'offer_received'].includes(r.status)).length;
+  const sentInquiries = requests.filter((r) => r.direction === 'sent').length;
 
   return (
     <Screen>
@@ -55,9 +55,9 @@ export default function Account() {
       <Section title={t('tabs_account.activity')}>
         <ListItem icon="chatbubbles-outline" title={t('tabs_account.messages')} subtitle={t('tabs_account.conversations', { count: conversations.length })} onPress={() => router.push('/messages')} />
         <ListItem
-          icon="calendar-outline"
+          icon="chatbox-ellipses-outline"
           title={t('tabs_account.my_requests')}
-          subtitle={openRequests ? t('tabs_account.open', { count: openRequests }) : t('tabs_account.bookings_and_offers')}
+          subtitle={sentInquiries ? t('tabs_account.open', { count: sentInquiries }) : t('tabs_account.bookings_and_offers')}
           onPress={() => router.push('/requests')}
         />
         <ListItem icon="bookmark-outline" title={t('tabs_account.saved')} onPress={() => router.push('/saved')} />

@@ -3,9 +3,9 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { colors, font, radius, spacing } from '../theme';
 import type { BookingRequest } from '../types';
-import { formatDay, Muted, Row, StatusBadge } from './ui';
+import { formatDate, formatDay, Muted } from './ui';
 import { Photo } from './Photo';
-import { tOpt } from '../i18n';
+import { t, tOpt } from '../i18n';
 
 export function RequestRow({ r }: { r: BookingRequest }) {
   return (
@@ -21,10 +21,7 @@ export function RequestRow({ r }: { r: BookingRequest }) {
         <Muted>
           {tOpt(r.serviceType)} · {formatDay(r.date)}
         </Muted>
-        <Row>
-          <StatusBadge status={r.status} />
-          {r.offer ? <Text style={font.label}>${r.offer.price}</Text> : null}
-        </Row>
+        <Muted>{t('requests_id.sent_on', { date: formatDate(r.createdAt) })}</Muted>
       </View>
     </Pressable>
   );

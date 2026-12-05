@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, font, radius, spacing } from '../theme';
-import type { Price, RequestStatus } from '../types';
+import type { Price } from '../types';
 import { Photo } from './Photo';
 import { approxLbp, priceDisplay } from '../lib/price';
 import { dirIcon, isRTL, locale, t, tOpt } from '../i18n';
@@ -423,15 +423,6 @@ export function Carousel({
   );
 }
 
-const STATUS: Record<RequestStatus, { label: string; color: string }> = {
-  pending: { label: t('c_ui.pending'), color: colors.warning },
-  offer_received: { label: t('c_ui.offer_received'), color: colors.info },
-  confirmed: { label: t('c_ui.confirmed'), color: colors.success },
-  declined: { label: t('c_ui.declined'), color: colors.danger },
-  cancelled: { label: t('c_ui.cancelled'), color: colors.textMuted },
-  completed: { label: t('c_ui.completed'), color: colors.accent },
-};
-
 /** Shield shown next to the name of people whose ID SnapSpotter checked. */
 export function VerifiedBadge({ withLabel, size = 16 }: { withLabel?: boolean; size?: number }) {
   return (
@@ -460,10 +451,6 @@ export function Badge({ label, color = colors.primary }: { label: string; color?
       <Text style={[font.label, { color, fontSize: 12 }]}>{label}</Text>
     </View>
   );
-}
-
-export function StatusBadge({ status }: { status: RequestStatus }) {
-  return <Badge label={STATUS[status].label} color={STATUS[status].color} />;
 }
 
 export function Empty({ icon, title, text, action }: { icon: IconName; title: string; text?: string; action?: React.ReactNode }) {

@@ -76,10 +76,8 @@
     "messages": "Messages",
     "conversations_one": "{{count}} conversation",
     "conversations_other": "{{count}} conversations",
-    "my_requests": "My Requests",
-    "open_one": "{{count}} open",
-    "open_other": "{{count}} open",
-    "bookings_and_offers": "Bookings and offers",
+    "my_requests": "My inquiries",
+    "bookings_and_offers": "Questions you sent",
     "saved": "Saved",
     "professional": "Professional",
     "professional_dashboard": "Professional dashboard",
@@ -92,7 +90,6 @@
     "find_creators": "Find Creators",
     "creator": "Creator",
     "creator_page": "Creator page",
-    "open_to_collaborations": "Open to collaborations",
     "not_visible_for_collaborations": "Not visible for collaborations",
     "locations": "Locations",
     "my_locations": "My Locations",
@@ -110,7 +107,9 @@
     "admin_dashboard": "Admin dashboard",
     "log_out": "Log out",
     "log_out_2": "Log out?",
-    "help": "Help and contact"
+    "help": "Help and contact",
+    "open_one": "{{count}} sent",
+    "open_other": "{{count}} sent"
   },
   "tabs_explore": {
     "snapspotter": "SnapSpotter",
@@ -140,7 +139,7 @@
   "_layout": {
     "search": "Search",
     "request": "Request",
-    "my_requests": "My Requests",
+    "my_requests": "My inquiries",
     "messages": "Messages",
     "photographer_profile": "Photographer profile",
     "studio_profile": "Studio profile",
@@ -371,7 +370,7 @@
     "photographer": "Photographer",
     "studio": "Studio",
     "untitled_page": "Untitled page",
-    "new_requests": "New requests",
+    "new_requests": "Inquiries (30 days)",
     "messages": "Messages",
     "page_views": "Page views",
     "subscription": "Subscription",
@@ -382,8 +381,8 @@
     "inquiries_during_free_trial": "Inquiries during free trial:",
     "manage": "Manage",
     "photos": "Photos:",
-    "requests": "Requests",
-    "no_requests_yet_they_ll": "No requests yet. They'll appear here once your page is published.",
+    "requests": "Inquiries",
+    "no_requests_yet_they_ll": "No inquiries yet. They'll appear here once your page is published.",
     "tools": "Tools",
     "edit_page": "Edit page",
     "manage_photos": "Manage photos",
@@ -560,12 +559,12 @@
     "please_try_again": "Please try again."
   },
   "request_new": {
-    "nothing_to_request": "Nothing to request",
+    "nothing_to_request": "Nothing to ask about",
     "invite_to_collaborate": "Invite to collaborate",
-    "request_this_location": "Request this location",
-    "request_studio_rental": "Request studio rental",
-    "request_a_photoshoot": "Request a photoshoot",
-    "request_booking": "Request booking",
+    "request_this_location": "Ask about this place",
+    "request_studio_rental": "Ask about renting the studio",
+    "request_a_photoshoot": "Ask about a photoshoot",
+    "request_booking": "Send an inquiry",
     "collaboration_idea": "Collaboration idea",
     "e_g_summer_campaign_for": "e.g. Summer campaign for our studio",
     "offer": "Offer",
@@ -587,19 +586,17 @@
     "notes_optional": "Notes (optional)",
     "e_g_3_reels_10": "e.g. 3 reels + 10 photos, we provide styling and edits",
     "anything_they_should_know": "Anything they should know",
-    "send_request": "Send request",
-    "the_booking_is_confirmed_only": "The booking is confirmed only after both sides agree on price and time."
+    "send_request": "Send inquiry",
+    "the_booking_is_confirmed_only": "This is only a question: nothing is booked or paid in the app. You agree on price and time with them directly, usually on WhatsApp."
   },
   "request_sent": {
-    "request_sent": "Request sent",
-    "will_reply_with_a_price": "will reply with a price and availability. You'll find it in My Requests and Messages.",
-    "view_my_requests": "View my requests",
+    "request_sent": "Inquiry sent",
+    "will_reply_with_a_price": "will answer in Messages. To book, agree on the price and time with them on WhatsApp.",
+    "view_my_requests": "View my inquiries",
     "back_to_explore": "Back to Explore"
   },
   "requests_id": {
     "request_not_found": "Request not found",
-    "request_from": "Request from",
-    "request_to": "Request to",
     "details": "Details",
     "idea": "Idea",
     "service": "Service",
@@ -615,27 +612,21 @@
     "paid": "Paid",
     "barter_content_exchange": "Barter / content exchange",
     "notes": "Notes",
-    "offer": "Offer",
-    "decline": "Decline",
-    "accept_offer": "Accept offer",
-    "booking_confirmed": "Booking confirmed",
-    "your_booking_with_is_confirmed": "Your booking with {{otherName}} is confirmed.",
-    "reply_with_an_offer": "Reply with an offer",
-    "price_usd": "Price (USD)",
-    "e_g_180": "e.g. 180",
-    "change_it_to_suggest_another": "Change it to suggest another time.",
-    "what_s_included": "What's included",
-    "e_g_1_hour_25": "e.g. 1 hour, 25 edited photos, online gallery",
-    "send_offer": "Send offer",
-    "mark_as_completed": "Mark as completed",
     "message": "Message",
-    "cancel_request": "Cancel request"
+    "inquiry_to": "Inquiry to",
+    "inquiry_from": "Inquiry from",
+    "sent_on": "Sent {{date}}",
+    "whatsapp_note": "Bookings and payments are not made in SnapSpotter. Agree on the price and time with them directly, on WhatsApp or in the chat.",
+    "whatsapp_note_received": "Answer in the chat. Bookings and payments are agreed directly between you, usually on WhatsApp.",
+    "open_chat": "Open chat",
+    "reply_in_chat": "Reply in chat",
+    "first_message": "Hi! I'm interested in: {{service}}, on {{date}} at {{time}}. Duration: {{hours}} h, people: {{people}}.",
+    "first_message_notes": "Notes: {{notes}}",
+    "collab_message": "Hi! Collaboration idea: {{idea}}"
   },
   "requests_index": {
-    "active": "Active",
-    "past": "Past",
-    "no_requests": "No requests",
-    "requests_you_send_to_photographers": "Requests you send to photographers, studios and places appear here."
+    "no_requests": "No inquiries",
+    "requests_you_send_to_photographers": "Inquiries you send to photographers, studios and places appear here."
   },
   "search": {
     "try_rooftop_beirut_or_newborn": "Try \"rooftop Beirut\" or \"newborn photographer Bekaa\"",
@@ -710,13 +701,7 @@
     "instagram_profile": "Instagram"
   },
   "c_ui": {
-    "all_of_lebanon": "All of Lebanon",
-    "pending": "Pending",
-    "offer_received": "Offer received",
-    "confirmed": "Confirmed",
-    "declined": "Declined",
-    "cancelled": "Cancelled",
-    "completed": "Completed"
+    "all_of_lebanon": "All of Lebanon"
   },
   "price": {
     "free": "Free",

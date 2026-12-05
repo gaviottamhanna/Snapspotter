@@ -1,24 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { RequestRow } from '../../src/components/RequestRow';
-import { Chip, Empty, Row, Screen } from '../../src/components/ui';
+import { Empty, Screen } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
-import { spacing } from '../../src/theme';
 import { t } from '../../src/i18n';
 
-export default function MyRequests() {
+/** Inquiries I sent, newest first. There are no booking statuses: bookings happen on WhatsApp. */
+export default function MyInquiries() {
   const { requests } = useStore();
-  const [filter, setFilter] = useState<'Active' | 'Past'>('Active');
-  const mine = requests.filter((r) => r.direction === 'sent');
-  const list = mine.filter((r) =>
-    filter === 'Active' ? ['pending', 'offer_received', 'confirmed'].includes(r.status) : ['declined', 'cancelled', 'completed'].includes(r.status),
-  );
+  const mine = requests.filter((r) => r.direction === 'sent').sort((a, b) => b.createdAt - a.createdAt);
   return (
     <Screen edges={[]}>
-      <Row style={{ marginBottom: spacing.sm }}>
-        <Chip label={t('requests_index.active')} selected={filter === 'Active'} onPress={() => setFilter('Active')} />
-        <Chip label={t('requests_index.past')} selected={filter === 'Past'} onPress={() => setFilter('Past')} />
-      </Row>
-      {list.length ? list.map((r) => <RequestRow key={r.id} r={r} />) : <Empty icon="calendar-outline" title={t('requests_index.no_requests')} text={t('requests_index.requests_you_send_to_photographers')} />}
+      {mine.length ? (
+        mine.map((r) => <RequestRow key={r.id} r={r} />)
+      ) : (
+        <Empty icon="chatbox-ellipses-outline" title={t('requests_index.no_requests')} text={t('requests_index.requests_you_send_to_photographers')} />
+      )}
     </Screen>
   );
 }

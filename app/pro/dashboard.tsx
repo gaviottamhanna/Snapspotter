@@ -37,7 +37,7 @@ export default function ProDashboard() {
 
   const myId = kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID;
   const received = store.requests.filter((r) => r.direction === 'received' && r.targetId === myId);
-  const newCount = received.filter((r) => r.status === 'pending').length;
+  const newCount = received.filter((r) => r.createdAt > Date.now() - 30 * 86_400_000).length;
   const sub = page.subscription;
   const name = kind === 'photographer' ? store.photographer!.displayName : store.studio!.name;
 
