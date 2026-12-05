@@ -431,3 +431,72 @@ Write a script: scripts/import_place_photos.ts
 - Search the whole project for "picsum", "pravatar" and "unsplash.it" and make sure nothing is left outside dev demo mode.
 - Run `npm run typecheck` and check the Explore, Map, Search and Place screens on a phone.
 
+---
+
+## Part E – Section 10: Prepare everything for the owner's manual tasks
+
+These are tasks only I (the owner) can finish, like bank, accounts and photos. Do all the code and preparation work so I only have to do the last step. Commit and push after each item, and update PROGRESS.md.
+
+### A. API keys and accounts
+- Create .env.example listing every key the app needs, with a comment for each saying what it's for:
+  EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY (server/scripts only),
+  GOOGLE_MAPS_IOS_KEY, GOOGLE_MAPS_ANDROID_KEY,
+  REVENUECAT_IOS_KEY, REVENUECAT_ANDROID_KEY,
+  UNSPLASH_ACCESS_KEY, PEXELS_API_KEY,
+  SENTRY_DSN, POSTHOG_KEY
+- Make sure .env is in .gitignore. Move the Google Maps keys out of app.json into app.config.ts so they're read from env.
+- Write SETUP_KEYS.md: a simple step-by-step guide (written for a non-developer, with exact links and button names) for creating each account and copying each key into .env. Include which ones are free.
+- Add a script `npm run check-env` that lists which keys are missing.
+- Make the app run safely without optional keys (e.g. no Sentry key → just skip Sentry).
+
+### B. Payouts from Apple and Google (bank)
+- Write PAYOUTS.md for me with:
+  - what Apple (App Store Connect → Agreements, Tax, and Banking) and Google (Play Console → Payments profile) need: bank name, SWIFT, IBAN/account number, account holder name, tax forms
+  - a short list of questions to ask my Lebanese bank (do they accept incoming international USD transfers from Apple/Google as fresh dollars, fees, how long it takes)
+  - the fallback options if my bank can't receive them (a company/bank account abroad, etc.), as options only, not advice
+- Make sure the app keeps working if subscriptions are not set up yet: hide the subscription screen behind a feature flag (SUBSCRIPTIONS_ENABLED) and keep the free trial and Basic plan working.
+
+### C. My own photos for Gaviotta / Gaviotta Studios
+- Make the photo upload flow work properly so I can add my photos from my phone: avatar, cover, and portfolio in app/pro/portfolio.tsx (pick multiple photos, reorder, delete, set cover).
+- Also add a bulk import script: scripts/import_my_photos.ts that takes a folder of my photos, resizes them, uploads them to Supabase Storage and attaches them to the right profile or place (by a simple folder name, e.g. photos/gaviotta-studios/, photos/places/rashaya/), with me as the credit.
+- Write PHOTOS.md: how to name folders and run the script, in simple steps.
+
+### D. Getting the first 20–30 photographers and locations
+- Admin tools in app/admin.tsx: create unclaimed photographer/studio/location pages (name, region, Instagram, WhatsApp, photos), and a list of all pages with status (unclaimed / invited / claimed / verified / live).
+- Invite links: for each unclaimed page, generate a unique link (snapspotter://claim/<code> + web link) and a "Send invite on WhatsApp" button that opens WhatsApp with a ready message in English and Arabic, e.g.:
+  "Hi! I added your work to SnapSpotter, the new app for photographers and photo spots in Lebanon. Claim your free page here: <link>. You get 2 months of Pro free."
+- Track invites in admin: invited date, opened, claimed.
+- Write a CSV import for pages (scripts/import_pages.ts) so I can fill a spreadsheet of photographers/places and load them all at once. Provide a template file: data/pages_template.csv.
+- Write LAUNCH_CHECKLIST.md: everything I need to do before publishing (keys, bank, store accounts, privacy policy, first 30 pages, test on iPhone and Android), as checkboxes.
+
+When done, update PROGRESS.md and tell me exactly what's left that only I can do.
+
+Also said (photos): "You can use pinterest to add real photos" – answered: not used, Pinterest pins have no reuse licence (see PROGRESS.md).
+
+---
+
+## Part F – Section 11: Full Arabic language (very important)
+
+The whole app must work fully in Arabic AND English. The user picks the language, and Arabic must feel natural, not like an afterthought. Commit and push after each step and update PROGRESS.md.
+
+### App text
+- Use i18next + react-i18next + expo-localization. Put every piece of text the user can see in src/i18n/en.json and src/i18n/ar.json: buttons, titles, tabs, errors, empty states, alerts, notifications, emails, WhatsApp invite messages, permission messages and store descriptions. No hard-coded English anywhere.
+- Write the Arabic in clear, simple Modern Standard Arabic that sounds friendly to Lebanese users. Keep common words people use as-is where natural (e.g. "Studio" → "ستوديو", "Instagram" → "إنستغرام", "WhatsApp" → "واتساب").
+- Write a script `npm run check-i18n` that fails if any key exists in en.json but not in ar.json (or the reverse).
+
+### Choosing the language
+- On first launch, use the phone's language (Arabic phone → Arabic app). Let users change it anytime in Account (the existing English / العربية switch in app/(tabs)/account.tsx), save the choice, and apply it right away.
+- Add the language choice to onboarding and the signup screens too.
+
+### Right-to-left (RTL) layout
+- In Arabic the whole layout flips: I18nManager.allowRTL/forceRTL, reload the app when switching (expo-updates reload or a restart prompt).
+- Use start/end instead of left/right in all styles. Flip back arrows, chevrons, swipe directions and progress bars.
+- Text input aligns right in Arabic. Mixed text (Arabic + English names, phone numbers, prices like $150) must display correctly.
+- Test every one of the 26+ screens in Arabic and fix anything broken or cut off.
+
+### Font
+- Use a good Arabic font that matches the brand (e.g. IBM Plex Sans Arabic, Cairo or Tajawal via expo-font) for Arabic, keeping the current font for English. Check line height so Arabic text isn't clipped.
+
+### Content in both languages
+- Places, regions, categories, specialties and filters get names in both languages (name_en, name_ar), e.g. Rashaya / راشيا, Byblos / جبيل, Batroun / البترون, Tyre / صور, Saida / صيدا, Baalbek / بعلبك, Zahle / زحلة, Qadisha Valley / وادي قاديشا.
+- Place descriptions, "best time", warnings and permit notes have Arabic and English versions.

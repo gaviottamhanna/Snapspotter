@@ -22,10 +22,11 @@ Done in this step (committed as WIP):
 
 - Empty galleries: visitors see no gallery; the owner sees "Add your first photos" (`src/components/AddPhotosPrompt.tsx` on photographer, studio and creator pages).
 
+- Removed the generated people drawings from `public/preview`; no "picsum", "pravatar" or "unsplash.it" left in the code (only in tests that check for them).
+
 Next steps:
-1. Delete the unused people drawings in `public/preview` and their seeds in `scripts/make_preview_images.py`.
-2. Part D.5: search the project for "picsum", "pravatar", "unsplash.it"; typecheck; check the Explore, Map, Search and Place screens in the web preview.
-3. Then continue Section 8 app screens (see below).
+1. Part D.5: check the Explore, Map, Search and Place screens in the web preview.
+2. Then Section 10 (owner's manual tasks), then Section 11 (full Arabic), then the rest of Section 8 and Section 9.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

@@ -11,7 +11,7 @@ test('storage photos use their thumbnail', () => {
 });
 
 test('other addresses are left alone', () => {
-  assert.equal(thumbOf('https://picsum.photos/seed/a/800/600'), 'https://picsum.photos/seed/a/800/600');
+  assert.equal(thumbOf('https://example.com/photos/a.jpg'), 'https://example.com/photos/a.jpg');
   assert.equal(thumbOf('file:///var/mobile/photo.jpg'), 'file:///var/mobile/photo.jpg');
   assert.equal(thumbOf(undefined), undefined);
 });

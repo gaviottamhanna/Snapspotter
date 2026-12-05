@@ -152,7 +152,7 @@ const demoInquiries = (kind: ProKind, targetName: string): BookingRequest[] => [
     kind: kind === 'photographer' ? 'photographer' : 'studio_session',
     targetId: kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID,
     targetName,
-    targetImage: Platform.OS === 'web' ? '/preview/av-lea.jpg' : 'https://i.pravatar.cc/300?u=snapspotter-client1',
+    targetImage: '',
     direction: 'received',
     fromName: 'Rita Azar',
     serviceType: kind === 'photographer' ? 'Portrait' : 'Photoshoot',
