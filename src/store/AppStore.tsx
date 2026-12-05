@@ -881,7 +881,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       },
       pageStats: async (kind, id, days) => {
         if (isLive) return remote.pageStats(kind, serverId(kind, id), days);
-        return demoPageStats(kind === 'photographer' || kind === 'studio' ? proOf(kind)?.views ?? 0 : 0, days, s.reviews.filter((r) => r.pageId === id));
+        // Demo only: a sample total so the screen has something to show (places and creator pages keep no view count here).
+        return demoPageStats((kind === 'photographer' || kind === 'studio' ? proOf(kind)?.views : 0) || 80, days, s.reviews.filter((r) => r.pageId === id));
       },
       adminAnalytics: async (days) => {
         if (isLive) return remote.adminAnalytics(days);

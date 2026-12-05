@@ -51,6 +51,7 @@ export default function MyLocations() {
                   <Button title={t('location_mine.resume')} small style={{ flex: 1 }} onPress={() => store.setLocationStatus(l.id, 'live')} />
                 ) : null}
                 {l.status === 'live' ? <Button title={t('location_mine.view')} small variant="secondary" style={{ flex: 1 }} onPress={() => router.push(`/place/${l.id}`)} /> : null}
+                {l.status === 'live' ? <Button title={t('location_mine.stats')} small variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/pro/stats', params: { kind: 'place', id: l.id } })} /> : null}
               </Row>
             </Card>
           ))}

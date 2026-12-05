@@ -171,7 +171,8 @@
     "delete_account": "حذف الحساب",
     "admin_reports": "البلاغات",
     "verify_id": "التحقّق من الهويّة",
-    "admin_ids": "التحقّق من الهويّات"
+    "admin_ids": "التحقّق من الهويّات",
+    "pro_stats": "الإحصاءات"
   },
   "admin": {
     "admins_only": "للمشرفين فقط",
@@ -223,7 +224,8 @@
     "resume": "استئناف",
     "view": "عرض",
     "rental_requests": "طلبات الاستئجار",
-    "requests_for_your_places_will": "ستظهر هنا الطلبات على أماكنك."
+    "requests_for_your_places_will": "ستظهر هنا الطلبات على أماكنك.",
+    "stats": "الإحصاءات"
   },
   "location_new": {
     "location_needed": "الموقع مطلوب",
@@ -417,7 +419,9 @@
     "edit_page": "تعديل الصفحة",
     "manage_photos": "إدارة الصور",
     "find_creators": "ابحث عن صنّاع محتوى",
-    "invite_influencers_to_collaborate": "ادعُ مؤثّرين للتعاون"
+    "invite_influencers_to_collaborate": "ادعُ مؤثّرين للتعاون",
+    "statistics": "الإحصاءات",
+    "statistics_sub": "المشاهدات والنقرات والاستفسارات وكيف وجدك الناس"
   },
   "pro_photographer": {
     "change_photo": "تغيير الصورة",
@@ -1280,5 +1284,45 @@
     "unavailable": "توقّعات الطقس غير متوفّرة الآن. تحقّق من اتصالك بالإنترنت.",
     "too_far": "تغطّي التوقّعات الأيام السبعة المقبلة. أوقات الشمس متوفّرة لأي تاريخ.",
     "source": "التوقّعات: Open-Meteo، آخر تحديث {{time}}"
+  },
+  "pro_stats": {
+    "last_days_zero": "آخر {{count}} يوم",
+    "last_days_one": "آخر يوم",
+    "last_days_two": "آخر يومين",
+    "last_days_few": "آخر {{count}} أيام",
+    "last_days_many": "آخر {{count}} يوماً",
+    "last_days_other": "آخر {{count}} يوم",
+    "views": "مشاهدات الصفحة",
+    "visitors": "زوّار مختلفون",
+    "inquiries": "الاستفسارات",
+    "whatsapp": "نقرات واتساب",
+    "instagram": "نقرات إنستغرام",
+    "saves": "مرّات الحفظ",
+    "views_per_day": "المشاهدات يومياً",
+    "no_views": "لا مشاهدات في هذه الفترة بعد.",
+    "day_views_zero": "{{day}}: لا مشاهدات",
+    "day_views_one": "{{day}}: مشاهدة واحدة",
+    "day_views_two": "{{day}}: مشاهدتان",
+    "day_views_few": "{{day}}: {{count}} مشاهدات",
+    "day_views_many": "{{day}}: {{count}} مشاهدة",
+    "day_views_other": "{{day}}: {{count}} مشاهدة",
+    "chart_label": "رسم بياني بالأعمدة لمشاهدات الصفحة يومياً. اضغط على عمود لرؤية رقمه.",
+    "rating": "التقييم",
+    "period_rating": "في هذه الفترة: {{rating}} من {{count}} تقييمات جديدة",
+    "how_found": "كيف وجدك الناس",
+    "source_search": "البحث",
+    "source_photographers": "قائمة المصوّرين",
+    "source_explore": "استكشاف",
+    "source_map": "الخريطة",
+    "source_saved": "المحفوظات",
+    "source_link": "رابط مُشارك أو غير ذلك",
+    "source_studio": "صفحة استوديو",
+    "source_photographer": "صفحة مصوّر",
+    "source_place": "مكان: {{name}}",
+    "source_a_place": "صفحة مكان",
+    "source_other": "غير ذلك",
+    "search_words": "كلمات البحث التي أوصلت إليك",
+    "unavailable": "الإحصاءات غير متاحة حالياً",
+    "privacy": "تُحتسب الإحصاءات بلا أسماء: ترى المجاميع فقط، ولا ترى أبداً من شاهد صفحتك."
   }
 }

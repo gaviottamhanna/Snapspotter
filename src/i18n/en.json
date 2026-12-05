@@ -159,7 +159,8 @@
     "delete_account": "Delete account",
     "admin_reports": "Reports",
     "verify_id": "Verify your ID",
-    "admin_ids": "ID checks"
+    "admin_ids": "ID checks",
+    "pro_stats": "Statistics"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -211,7 +212,8 @@
     "resume": "Resume",
     "view": "View",
     "rental_requests": "Rental requests",
-    "requests_for_your_places_will": "Requests for your places will appear here."
+    "requests_for_your_places_will": "Requests for your places will appear here.",
+    "stats": "Statistics"
   },
   "location_new": {
     "location_needed": "Location needed",
@@ -401,7 +403,9 @@
     "edit_page": "Edit page",
     "manage_photos": "Manage photos",
     "find_creators": "Find Creators",
-    "invite_influencers_to_collaborate": "Invite influencers to collaborate"
+    "invite_influencers_to_collaborate": "Invite influencers to collaborate",
+    "statistics": "Statistics",
+    "statistics_sub": "Views, taps, inquiries and how people found you"
   },
   "pro_photographer": {
     "change_photo": "Change photo",
@@ -1224,5 +1228,37 @@
     "unavailable": "Weather forecast unavailable right now. Check your internet.",
     "too_far": "The forecast covers the next 7 days. Sun times work for any date.",
     "source": "Forecast: Open-Meteo, updated {{time}}"
+  },
+  "pro_stats": {
+    "last_days_one": "Last {{count}} day",
+    "last_days_other": "Last {{count}} days",
+    "views": "Page views",
+    "visitors": "Unique visitors",
+    "inquiries": "Inquiries",
+    "whatsapp": "WhatsApp taps",
+    "instagram": "Instagram taps",
+    "saves": "Saves",
+    "views_per_day": "Views per day",
+    "no_views": "No views in this period yet.",
+    "day_views_one": "{{day}}: {{count}} view",
+    "day_views_other": "{{day}}: {{count}} views",
+    "chart_label": "Bar chart of page views per day. Tap a bar to see its number.",
+    "rating": "Rating",
+    "period_rating": "In this period: {{rating}} from {{count}} new reviews",
+    "how_found": "How people found you",
+    "source_search": "Search",
+    "source_photographers": "Photographers list",
+    "source_explore": "Explore",
+    "source_map": "Map",
+    "source_saved": "Saved list",
+    "source_link": "Shared link or other",
+    "source_studio": "A studio page",
+    "source_photographer": "A photographer page",
+    "source_place": "Place: {{name}}",
+    "source_a_place": "A place page",
+    "source_other": "Other",
+    "search_words": "Search words that led to you",
+    "unavailable": "Statistics are not available right now",
+    "privacy": "Statistics are counted without names: you see totals, never who viewed your page."
   }
 }

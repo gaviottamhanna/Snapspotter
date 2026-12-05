@@ -84,6 +84,7 @@ export default function ProDashboard() {
 
       <Section title={t('pro_dashboard.tools')}>
         <ListItem icon="create-outline" title={t('pro_dashboard.edit_page')} onPress={() => router.push(kind === 'photographer' ? '/pro/photographer' : '/pro/studio')} />
+        <ListItem icon="stats-chart-outline" title={t('pro_dashboard.statistics')} subtitle={t('pro_dashboard.statistics_sub')} onPress={() => router.push({ pathname: '/pro/stats', params: { kind } })} />
         <ListItem icon="images-outline" title={t('pro_dashboard.manage_photos')} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind } })} />
         <ListItem icon="chatbubbles-outline" title={t('pro_dashboard.messages')} onPress={() => router.push('/messages')} />
         <ListItem icon="people-outline" title={t('pro_dashboard.find_creators')} subtitle={t('pro_dashboard.invite_influencers_to_collaborate')} onPress={() => router.push('/pro/creators')} />
