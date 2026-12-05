@@ -179,7 +179,8 @@
     "admin_stats": "الإحصاءات",
     "place_info": "معلومات الزوّار",
     "admin_featured": "الأماكن المميّزة",
-    "admin_aliases": "أسماء البحث"
+    "admin_aliases": "أسماء البحث",
+    "admin_photos": "فحص الصور"
   },
   "admin": {
     "admins_only": "للمشرفين فقط",
@@ -508,7 +509,9 @@
     "profile_photo": "صورة الملف الشخصي",
     "profile_photo_hint": "صورة واضحة لك، تظهر على صفحتك وفي البحث.",
     "change": "تغيير",
-    "add": "إضافة"
+    "add": "إضافة",
+    "being_checked": "قيد الفحص",
+    "not_shown": "غير معروضة"
   },
   "pro_studio": {
     "studio_name": "اسم الستوديو",
@@ -1528,5 +1531,30 @@
     "off": "بدون",
     "name": "{{name}}",
     "snapspotter": "SnapSpotter"
+  },
+  "admin_photos": {
+    "menu": "فحص الصور",
+    "menu_text": "فحص تلقائي للعري والعنف",
+    "switch": "افحص الصور الجديدة تلقائياً",
+    "on_text": "تبقى الصور الجديدة مخفية إلى أن يفحصها Google Cloud Vision (بضع ثوانٍ). الصور المعلَّمة تنتظر هنا.",
+    "off_text": "متوقف: تظهر الصور الجديدة فوراً. شغّله بعد إضافة مفتاح Google Vision (SETUP_KEYS.md 2e).",
+    "queue": "بانتظار قرارك",
+    "empty": "لا شيء للمراجعة",
+    "flagged": "معلَّمة",
+    "not_checked": "لم تُفحص بعد",
+    "adult": "عري",
+    "violence": "عنف",
+    "racy": "إيحاء",
+    "approve": "موافقة",
+    "remove": "إزالة",
+    "remove_q": "إزالة هذه الصورة؟",
+    "remove_text": "ستُحذف نهائياً.",
+    "failed": "لم يُحفظ",
+    "l_UNKNOWN": "غير معروف",
+    "l_VERY_UNLIKELY": "مستبعد جداً",
+    "l_UNLIKELY": "مستبعد",
+    "l_POSSIBLE": "ممكن",
+    "l_LIKELY": "مرجّح",
+    "l_VERY_LIKELY": "مرجّح جداً"
   }
 }

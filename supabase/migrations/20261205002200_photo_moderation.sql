@@ -133,3 +133,7 @@ begin
   return path;
 end $$;
 grant execute on function public.admin_decide_photo(text, uuid, boolean) to authenticated;
+
+-- Admins remove the files of photos they take down (portfolio and place photos only).
+create policy "admins delete public images" on storage.objects for delete to authenticated
+  using (bucket_id in ('portfolio', 'places') and public.is_admin());

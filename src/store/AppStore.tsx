@@ -89,6 +89,8 @@ type State = {
   placeFeatured: Record<string, number>;
   /** Other search names added by admins (cached from the server, or kept here in demo mode). */
   searchAliases: remote.SearchAlias[];
+  /** Demo mode: automatic photo checks switched on (live: app_settings photo_moderation). */
+  demoPhotoModeration: boolean;
   featureRequests: { placeId: string; note?: string; status: 'open' | 'done' | 'declined'; createdAt: number }[];
   /** Demo mode: the phone number was confirmed with a code. */
   demoPhoneVerified: boolean;
@@ -131,6 +133,7 @@ const blankState = (): State => ({
   placeInfoOverrides: {},
   placeFeatured: {},
   searchAliases: [],
+  demoPhotoModeration: false,
   featureRequests: [],
   demoPhoneVerified: false,
   showLbp: false,
@@ -302,6 +305,11 @@ type Store = State & {
   deleteSearchAlias: (id: string) => Promise<void>;
   /** Server fuzzy search: ids of places matching the words (empty in demo mode, where the app matches by itself). */
   searchPlacesFuzzy: (q: string) => Promise<string[]>;
+  // automatic photo checks
+  photoModerationOn: () => Promise<boolean>;
+  setPhotoModeration: (on: boolean) => Promise<void>;
+  adminPhotoQueue: () => Promise<remote.QueuedPhoto[]>;
+  adminDecidePhoto: (table: remote.PhotoTable, id: string, approve: boolean) => Promise<void>;
   // trust and safety
   report: (target: SafetyTarget, reason: remote.ReportReason, note?: string) => Promise<remote.SafetyResult>;
   block: (target: SafetyTarget, alsoHide?: string[]) => Promise<remote.SafetyResult>;
@@ -1577,6 +1585,17 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       deleteSearchAlias: async (id) => {
         if (isLive) await remote.deleteSearchAlias(id);
         update((x) => ({ ...x, searchAliases: x.searchAliases.filter((a) => a.id !== id) }));
+      },
+      photoModerationOn: async () => (isLive ? remote.photoModerationOn() : stateRef.current.demoPhotoModeration),
+      setPhotoModeration: async (on) => {
+        if (!isAdmin) return;
+        if (isLive) await remote.setPhotoModeration(on);
+        else update((x) => ({ ...x, demoPhotoModeration: on }));
+      },
+      // Demo mode has no server check, so nothing waits.
+      adminPhotoQueue: async () => (isLive ? remote.adminPhotoQueue() : []),
+      adminDecidePhoto: async (table, id, approve) => {
+        if (isLive) await remote.adminDecidePhoto(table, id, approve);
       },
       searchPlacesFuzzy: async (q) => {
         if (!isLive || normalize(q).length < 3) return [];

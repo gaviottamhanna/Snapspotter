@@ -73,7 +73,7 @@ type PlacePhotoRow = {
 };
 type PortfolioRow = {
   id: string; page_kind: ProKind; page_id: string; url: string; thumb_url: string | null;
-  storage_path: string | null; published: boolean; position: number;
+  storage_path: string | null; published: boolean; position: number; moderation?: 'pending' | 'ok' | 'flagged';
 };
 type SubRow = {
   page_kind: ProKind; page_id: string; plan: Subscription['plan']; trial_used: boolean;
@@ -316,7 +316,7 @@ const portfolioOf = (rows: PortfolioRow[], kind: ProKind, id: string): Portfolio
   rows
     .filter((p) => p.page_kind === kind && p.page_id === id)
     .sort((a, b) => a.position - b.position)
-    .map((p) => ({ id: p.id, uri: p.url, published: p.published, storagePath: p.storage_path ?? undefined }));
+    .map((p) => ({ id: p.id, uri: p.url, published: p.published, storagePath: p.storage_path ?? undefined, moderation: p.moderation ?? 'ok' }));
 
 export async function fetchMine(uid: string): Promise<Mine> {
   const c = sb();
@@ -1367,4 +1367,51 @@ export async function deleteSearchAlias(id: string): Promise<void> {
 export async function searchPlaces(terms: string[][]): Promise<string[]> {
   const rows = check(await sb().rpc('search_places', { p_terms: terms.slice(0, 8), p_limit: 50 })) as any[];
   return rows.map((r) => r.place_id as string);
+}
+
+/* ---------------------------- photo checks (Section 9) ---------------------------- */
+
+export type PhotoTable = 'portfolio_photos' | 'place_photos';
+export type QueuedPhoto = {
+  table: PhotoTable;
+  id: string;
+  url: string;
+  thumbUrl: string | null;
+  pageKind: string;
+  pageId: string;
+  pageName: string | null;
+  moderation: 'pending' | 'flagged';
+  labels: Record<string, string> | null;
+  createdAt: number;
+};
+
+export async function photoModerationOn(): Promise<boolean> {
+  const rows = check(await sb().from('app_settings').select('value').eq('key', 'photo_moderation')) as { value: unknown }[];
+  return rows[0]?.value === 'on';
+}
+
+export async function setPhotoModeration(on: boolean): Promise<void> {
+  check(await sb().from('app_settings').upsert({ key: 'photo_moderation', value: on ? 'on' : 'off', updated_at: new Date().toISOString() }));
+}
+
+export async function adminPhotoQueue(): Promise<QueuedPhoto[]> {
+  const rows = check(await sb().rpc('admin_photo_queue')) as any[];
+  return rows.map((r) => ({
+    table: r.photo_table,
+    id: r.photo_id,
+    url: r.url,
+    thumbUrl: r.thumb_url,
+    pageKind: r.page_kind,
+    pageId: r.page_id,
+    pageName: r.page_name,
+    moderation: r.moderation,
+    labels: r.moderation_labels ?? r.labels ?? null,
+    createdAt: new Date(r.created_at).getTime(),
+  }));
+}
+
+/** Approve (show it) or remove a photo; a removed photo's files are deleted too. */
+export async function adminDecidePhoto(table: PhotoTable, id: string, approve: boolean): Promise<void> {
+  const path = check(await sb().rpc('admin_decide_photo', { p_table: table, p_id: id, p_approve: approve })) as string | null;
+  if (!approve && path) await removeStoredPhoto(table === 'portfolio_photos' ? 'portfolio' : 'places', path).catch(() => {});
 }

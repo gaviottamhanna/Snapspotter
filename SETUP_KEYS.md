@@ -130,6 +130,25 @@ so it is never inside the app and can't be copied from it.
 5. Open the app → Map → the aperture button: studios (purple), photographers (blue) and heritage sites
    (brown) appear. Until the key is set the map says it isn't switched on yet.
 
+## 2e. Google Cloud Vision (automatic photo check)
+
+Every photo people upload can be checked for nudity and violence before it is shown (Admin → Photo
+checks). The check uses Google Cloud Vision **SafeSearch**; the first 1,000 photos a month are free, then
+about $1.50 per 1,000. The key stays **on the server** (`GOOGLE_VISION_KEY`).
+
+1. Google Cloud console (same project) → **APIs & Services** → **Library** → enable **Cloud Vision API**.
+2. **Credentials** → **+ Create credentials** → **API key** → **Restrict key** → only **Cloud Vision API** → **Save**.
+3. **Quotas** for Cloud Vision API: set a daily cap (for example 2,000 requests a day).
+4. Terminal, in the project folder:
+   `npx supabase secrets set GOOGLE_VISION_KEY=<your key>` then
+   `npx supabase functions deploy moderate-photo --no-verify-jwt`.
+   (The database calls the function with the service key from Vault, the same `project_url` and
+   `service_role_key` secrets as push notifications: README → Push notifications.)
+5. In the app: Account → Admin → **Photo checks** → switch on **Check new photos automatically**.
+   Upload a test photo: it shows "Being checked" on your Portfolio for a few seconds, then goes public.
+   Photos Google marks as likely nudity or violence stay hidden and wait for you there (Approve / Remove).
+   If the check fails (no key, Google down), the photo also waits there after 10 minutes.
+
 ## 3. Expo / EAS (building the app and push notifications)
 
 1. Sign up at <https://expo.dev/signup>.

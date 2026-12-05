@@ -116,6 +116,8 @@ export default function ManagePortfolio() {
                 <View style={{ position: 'absolute', top: 8, start: 8, gap: 4 }}>
                   {isCover ? <Badge label={t('pro_portfolio.cover')} color={colors.goldText} /> : null}
                   {!ph.published ? <Badge label={t('pro_portfolio.draft')} color={colors.text} /> : null}
+                  {ph.moderation === 'pending' ? <Badge label={t('pro_portfolio.being_checked')} color={colors.goldText} /> : null}
+                  {ph.moderation === 'flagged' ? <Badge label={t('pro_portfolio.not_shown')} color={colors.danger} /> : null}
                 </View>
                 <Row style={{ justifyContent: 'space-between', marginTop: 6 }}>
                   <Pressable hitSlop={6} onPress={() => store.movePhoto(kind, ph.id, -1)} disabled={i === 0}>

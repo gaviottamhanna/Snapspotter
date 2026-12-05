@@ -59,6 +59,8 @@ what happened, and a screenshot.
 - [ ] Start the free trial after publishing: more photos can be published; trial can't be started twice
 - [ ] Subscription screen: with subscriptions off, only Basic and the trial show (no prices)
 - [ ] Studio page, creator page, location listing (with the optional Arabic name and description)
+- [ ] Portfolio → Watermark: pick your name, then open your page: "© your name" sits in the corner of each portfolio photo; on the web, right-click on a photo shows no "Save image"
+- [ ] A photographer or studio page → Share shoot details: pick a place, type a time, Send on WhatsApp: the message has the name, the page link, the place and the time
 
 ### Places: light and weather
 - [ ] A place page shows sunrise, golden hours, sunset and blue hours; compare today's sunset with your phone's weather app (Lebanon time)
@@ -67,6 +69,9 @@ what happened, and a screenshot.
 - [ ] The compass sun points roughly where the sun really is (stand outside, face north)
 
 ### Safety
+- [ ] First launch (or after reinstalling): the notice about military sites shows once; "I understand" closes it for good
+- [ ] Location form / Admin → Edit visitor info: tap a warning chip (army, private, permit, drone): it fills the English and Arabic warning; tap again to remove
+- [ ] A place with a warning: the warning shows in red above Get directions, and tapping Get directions shows it again first
 - [ ] Report a page and a place (button at the bottom): pick a reason, add a note, "Thank you" appears
 - [ ] In a chat: ⋯ → Report; press and hold one of their messages → report it
 - [ ] Block from a page and from a chat: the page / chat disappears; on the other phone, that person can't message you or see your WhatsApp
@@ -76,6 +81,9 @@ what happened, and a screenshot.
 
 ### Admin (with an admin account)
 - [ ] Review queue: approve / reject pages and listings
+- [ ] Photo checks (after SETUP_KEYS.md 2e): switch on; upload a photo: "Being checked" on your Portfolio, then public in a few seconds; a flagged photo waits (blurred) under Photo checks: Approve shows it, Remove deletes it
+- [ ] Search names: add "الروشة" → "pigeon rocks"; Search for الروشة finds Raouche; remove it. Search "3anjar", "batroon", "7amra" find Anjar, Batroun, Hamra
+- [ ] Claim a page from an invite after signing up by email: the phone step sends a code; Claim this page stays grey until the phone is confirmed; the ID step links to the ID check
 - [ ] Pages and invites: create an unclaimed page, send the invite on WhatsApp, open the link on another phone, claim, approve the claim
 
 ### Arabic and right to left (in Arabic)

@@ -286,7 +286,15 @@ export type User = {
   isAdmin?: boolean;
 };
 
-export type PortfolioPhoto = { id: string; uri: string; published: boolean; /** Supabase Storage path once uploaded. */ storagePath?: string };
+export type PortfolioPhoto = {
+  id: string;
+  uri: string;
+  published: boolean;
+  /** Supabase Storage path once uploaded. */
+  storagePath?: string;
+  /** Automatic photo check (Section 9): only 'ok' photos are shown to others. */
+  moderation?: 'pending' | 'ok' | 'flagged';
+};
 
 export type ProStatus = 'draft' | 'under_review' | 'published';
 

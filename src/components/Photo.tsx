@@ -16,9 +16,12 @@ export function Photo({
   thumb,
   style,
   accessibilityLabel,
+  blur,
 }: {
   uri: string | undefined | null;
   thumb?: boolean;
+  /** Blur radius, e.g. for photos flagged by the automatic check. */
+  blur?: number;
   style?: StyleProp<ImageStyle>;
   accessibilityLabel?: string;
 }) {
@@ -32,6 +35,7 @@ export function Photo({
       cachePolicy="memory-disk"
       transition={150}
       recyclingKey={src}
+      blurRadius={blur || undefined}
       accessibilityLabel={accessibilityLabel}
       onError={() => {
         if (thumb && !failedThumb && src !== uri) setFailedThumb(true);

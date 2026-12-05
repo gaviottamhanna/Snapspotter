@@ -167,7 +167,8 @@
     "admin_stats": "Statistics",
     "place_info": "Visitor info",
     "admin_featured": "Featured places",
-    "admin_aliases": "Search names"
+    "admin_aliases": "Search names",
+    "admin_photos": "Photo checks"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -488,7 +489,9 @@
     "profile_photo": "Profile photo",
     "profile_photo_hint": "A clear photo of you, shown on your page and in search.",
     "change": "Change",
-    "add": "Add"
+    "add": "Add",
+    "being_checked": "Being checked",
+    "not_shown": "Not shown"
   },
   "pro_studio": {
     "studio_name": "Studio name",
@@ -1448,5 +1451,30 @@
     "off": "None",
     "name": "{{name}}",
     "snapspotter": "SnapSpotter"
+  },
+  "admin_photos": {
+    "menu": "Photo checks",
+    "menu_text": "Automatic nudity and violence check",
+    "switch": "Check new photos automatically",
+    "on_text": "New photos stay hidden until Google Cloud Vision checks them (a few seconds). Flagged photos wait here.",
+    "off_text": "Off: new photos are shown right away. Turn on after adding the Google Vision key (SETUP_KEYS.md 2e).",
+    "queue": "Waiting for you",
+    "empty": "Nothing to review",
+    "flagged": "Flagged",
+    "not_checked": "Not checked yet",
+    "adult": "Nudity",
+    "violence": "Violence",
+    "racy": "Suggestive",
+    "approve": "Approve",
+    "remove": "Remove",
+    "remove_q": "Remove this photo?",
+    "remove_text": "It is deleted for good.",
+    "failed": "Not saved",
+    "l_UNKNOWN": "unknown",
+    "l_VERY_UNLIKELY": "very unlikely",
+    "l_UNLIKELY": "unlikely",
+    "l_POSSIBLE": "possible",
+    "l_LIKELY": "likely",
+    "l_VERY_LIKELY": "very likely"
   }
 }
