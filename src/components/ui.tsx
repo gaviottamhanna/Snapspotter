@@ -432,6 +432,28 @@ const STATUS: Record<RequestStatus, { label: string; color: string }> = {
   completed: { label: t('c_ui.completed'), color: colors.accent },
 };
 
+/** Shield shown next to the name of people whose ID SnapSpotter checked. */
+export function VerifiedBadge({ withLabel, size = 16 }: { withLabel?: boolean; size?: number }) {
+  return (
+    <View accessibilityLabel={t('verified.label')} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+      <Ionicons name="shield-checkmark" size={size} color={colors.info} />
+      {withLabel ? <Text style={[font.small, { color: colors.info, fontWeight: '600' }]}>{t('verified.label')}</Text> : null}
+    </View>
+  );
+}
+
+/** A name followed by the verified shield when verified. */
+export function NameLine({ name, verified, style, withLabel }: { name: string; verified?: boolean; style: object; withLabel?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, flexWrap: 'wrap' }}>
+      <Text style={[style, { flexShrink: 1 }]} numberOfLines={2}>
+        {name}
+      </Text>
+      {verified ? <VerifiedBadge withLabel={withLabel} /> : null}
+    </View>
+  );
+}
+
 export function Badge({ label, color = colors.primary }: { label: string; color?: string }) {
   return (
     <View style={[styles.badge, { backgroundColor: color + '1A' }]}>

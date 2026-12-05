@@ -162,6 +162,8 @@ export type Photographer = {
   whatsapp?: string;
   /** Instagram username without @. */
   instagram?: string;
+  /** The owner's ID was checked by SnapSpotter. */
+  verified?: boolean;
 };
 
 export type Studio = {
@@ -185,6 +187,7 @@ export type Studio = {
   whatsapp?: string;
   /** Instagram username without @. */
   instagram?: string;
+  verified?: boolean;
 };
 
 export type Creator = {
@@ -201,6 +204,7 @@ export type Creator = {
   samples: string[];
   bio: string;
   openToCollab: boolean;
+  verified?: boolean;
 };
 
 export type RequestKind = 'photographer' | 'studio_rental' | 'studio_session' | 'location' | 'collaboration';

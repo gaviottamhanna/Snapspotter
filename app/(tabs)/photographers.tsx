@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PhotographerCard } from '../../src/components/cards';
-import { ChipSelect, Empty, Muted, Title } from '../../src/components/ui';
+import { Chip, ChipSelect, Empty, Muted, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
@@ -17,12 +17,14 @@ export default function BookAPhotographer() {
   const [region, setRegion] = useState<Region | null>(null);
   const [type, setType] = useState<Specialty | null>(null);
   const [price, setPrice] = useState<PriceF | null>(null);
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
 
   const data = useMemo(
     () =>
       photographers.filter((p) => {
         if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
+        if (verifiedOnly && !p.verified) return false;
         const sp = p.startingPrice;
         if (price === 'Ask for quote' && sp != null) return false;
         if (price === 'Under $150' && !(sp != null && sp < 150)) return false;
@@ -30,7 +32,7 @@ export default function BookAPhotographer() {
         if (price === '$500+' && !(sp != null && sp > 500)) return false;
         return true;
       }),
-    [photographers, region, type, price],
+    [photographers, region, type, price, verifiedOnly],
   );
 
   return (
@@ -48,6 +50,9 @@ export default function BookAPhotographer() {
             <ChipSelect options={SPECIALTIES} value={type} onChange={setType} />
             <Muted>{t('tabs_photographers.price')}</Muted>
             <ChipSelect options={PRICE} value={price} onChange={setPrice} />
+            <View style={{ flexDirection: 'row' }}>
+              <Chip icon="shield-checkmark-outline" label={t('verified.only')} selected={verifiedOnly} onPress={() => setVerifiedOnly(!verifiedOnly)} />
+            </View>
           </View>
         }
         renderItem={({ item }) => <PhotographerCard p={item} />}

@@ -62,6 +62,7 @@ export default function Search() {
   const [region, setRegion] = useState<Region | null>(null);
   const [kind, setKind] = useState<string | null>(null);
   const [price, setPrice] = useState<(typeof PRICE)[number] | null>(null);
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
 
   const results = useMemo(() => {
     if (tab === 'Places')
@@ -79,15 +80,17 @@ export default function Search() {
           matches(`${p.name} ${both([...p.regions, ...p.specialties])} ${p.bio}`, q) &&
           (!region || p.regions.some((r) => regionMatches(region, r))) &&
           (!kind || p.specialties.includes(kind as never)) &&
+          (!verifiedOnly || !!p.verified) &&
           (!price || (price === 'Ask for price' ? p.startingPrice == null : price === 'Paid' ? p.startingPrice != null : false)),
       );
     return studios.filter(
       (s) =>
         matches(`${s.name} ${both([s.region])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
         regionMatches(region, s.region) &&
+        (!verifiedOnly || !!s.verified) &&
         (!price || price !== 'Free'),
     );
-  }, [tab, q, region, kind, price, places, photographers, studios]);
+  }, [tab, q, region, kind, price, verifiedOnly, places, photographers, studios]);
 
   return (
     <Screen edges={[]}>
@@ -122,6 +125,11 @@ export default function Search() {
           <ChipSelect options={tab === 'Places' ? PLACE_TYPES : SPECIALTIES} value={kind as never} onChange={setKind} />
         )}
         <ChipSelect options={PRICE} value={price} onChange={setPrice} />
+        {tab !== 'Places' ? (
+          <View style={{ flexDirection: 'row' }}>
+            <Chip icon="shield-checkmark-outline" label={t('verified.only')} selected={verifiedOnly} onPress={() => setVerifiedOnly(!verifiedOnly)} />
+          </View>
+        ) : null}
       </View>
       <Muted>{t('search.results', { count: results.length })}</Muted>
       {results.length === 0 ? (
@@ -145,6 +153,7 @@ export default function Search() {
             key={p.id}
             image={p.portfolio[0]}
             title={p.name}
+            verified={p.verified}
             subtitle={t('search.text_2', { join: tJoin(p.regions, ', '), join2: tJoin(p.specialties, ', ') })}
             meta={photographerPrice(p)}
             onPress={() => router.push(`/photographer/${p.id}`)}

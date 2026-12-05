@@ -4,7 +4,7 @@ import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton, photographerPrice } from '../../src/components/cards';
-import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section, NameLine } from '../../src/components/ui';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
 import { SafetyActions } from '../../src/components/Safety';
@@ -63,7 +63,7 @@ export default function PhotographerProfile() {
       <Row style={{ alignItems: 'flex-start' }}>
         <Avatar uri={p.avatar} name={p.name} size={80} />
         <View style={{ flex: 1 }}>
-          <Text style={font.h2}>{p.name}</Text>
+          <NameLine name={p.name} verified={p.verified} style={font.h2} withLabel />
           <Muted>{tJoin(p.regions, ' · ')}</Muted>
           <Text style={[font.label, { marginTop: 4 }]}>{photographerPrice(p)}</Text>
         </View>

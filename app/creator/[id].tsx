@@ -5,7 +5,7 @@ import { Photo } from '../../src/components/Photo';
 import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
-import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section, NameLine } from '../../src/components/ui';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { SafetyActions } from '../../src/components/Safety';
@@ -28,7 +28,7 @@ export default function CreatorProfile() {
       <Row style={{ alignItems: 'flex-start' }}>
         <Avatar uri={c.avatar} name={c.name} size={80} />
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={font.h2}>{c.name}</Text>
+          <NameLine name={c.name} verified={c.verified} style={font.h2} withLabel />
           <Muted>{tOpt(c.region)}</Muted>
           {c.openToCollab ? <Badge label={t('creator_id.open_to_collaborations')} color={colors.success} /> : null}
         </View>

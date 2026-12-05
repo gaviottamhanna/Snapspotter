@@ -660,6 +660,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         coords: REGION_CENTERS[p.regions[0] ?? 'Beirut'],
         whatsapp: p.whatsapp,
         instagram: p.instagram,
+        verified: s.verification.status === 'verified',
       });
     }
 
@@ -683,6 +684,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         coords: REGION_CENTERS[st.region!],
         whatsapp: st.whatsapp,
         instagram: st.instagram,
+        verified: s.verification.status === 'verified',
       });
     }
 
@@ -701,6 +703,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         samples: c.samples,
         bio: c.bio,
         openToCollab: true,
+        verified: s.verification.status === 'verified',
       });
     }
 

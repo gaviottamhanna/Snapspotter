@@ -195,7 +195,7 @@ export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minV
 
 export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
-  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks] = await Promise.all([
+  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
     c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
@@ -205,7 +205,11 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     c.from('contact_flags').select('page_kind,page_id,has_whatsapp,has_instagram').then(check),
     // People I blocked: their pages and places are hidden from me.
     myUid ? c.from('blocks').select('blocked').then(check) : Promise.resolve([]),
+    // Verified badge: accounts whose ID was checked (ids only).
+    c.from('verified_users').select('user_id').then(check),
   ]);
+  const verifiedSet = new Set(((verifiedRows ?? []) as { user_id: string }[]).map((v) => v.user_id));
+  const verified = (r: { owner_id: string | null }) => !!r.owner_id && verifiedSet.has(r.owner_id);
   const pf = portfolio as PortfolioRow[];
   const flags: Flags = new Map((contactFlags as any[]).map((f) => [flagKey(f.page_kind, f.page_id), f]));
   // My own pages are shown from local state (they update instantly), so skip them here.
@@ -226,6 +230,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         startingPrice: num(r.starting_price),
         packages: r.packages ?? [],
         studioId: r.studio_id ?? undefined,
+        verified: verified(r),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
       }),
@@ -246,6 +251,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         sessionPrice: num(r.session_price),
         photographerId: r.photographer_id ?? undefined,
         ...flagsOf(flags, 'studio', r.id),
+        verified: verified(r),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
     ),
@@ -257,6 +263,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         region: (r.region ?? 'Beirut') as Region,
         contentTypes: r.content_types,
         ...flagsOf(flags, 'creator', r.id),
+        verified: verified(r),
         tiktok: r.tiktok ?? undefined,
         samples: r.samples,
         bio: r.bio,

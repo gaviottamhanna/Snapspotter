@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
-import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, withLbp } from '../../src/components/ui';
+import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, withLbp, NameLine } from '../../src/components/ui';
 import { REGION_CENTERS } from '../../src/data/mock';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
@@ -59,7 +59,7 @@ export default function StudioProfile() {
         {isPreview ? <Badge label={t('studio_id.preview_not_published_yet')} color={colors.goldText} /> : null}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>
           <View style={{ flex: 1 }}>
-            <Text style={font.h1}>{studio.name}</Text>
+            <NameLine name={studio.name} verified={studio.verified} style={font.h1} withLabel />
             <Muted>
               {studio.address} · {tOpt(studio.region)}
             </Muted>

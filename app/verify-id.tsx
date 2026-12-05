@@ -133,7 +133,7 @@ export default function VerifyId() {
         </>
       ) : null}
 
-      {v.status === 'verified' ? <Button title={t('verify_id.back')} variant="secondary" style={{ marginTop: spacing.xl }} onPress={() => router.back()} /> : null}
+      {v.status === 'verified' ? <Button title={t('verify_id.done')} variant="secondary" style={{ marginTop: spacing.xl }} onPress={() => router.back()} /> : null}
     </Screen>
   );
 }

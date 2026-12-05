@@ -622,9 +622,11 @@ export const PLACES: Place[] = SAMPLE_PLACES.map((p) => {
  * Release builds and the database seed only have the real Gaviotta pages.
  */
 const devDemo = typeof __DEV__ !== 'undefined' && __DEV__;
-export const PHOTOGRAPHERS: Photographer[] = [...SAMPLE_PHOTOGRAPHERS, ...(devDemo ? DEMO_PHOTOGRAPHERS : [])];
-export const STUDIOS: Studio[] = [...SAMPLE_STUDIOS, ...(devDemo ? DEMO_STUDIOS : [])];
-export const CREATORS: Creator[] = [...SAMPLE_CREATORS, ...(devDemo ? DEMO_CREATORS : [])];
+/** Demo people only: every other one shows the verified badge, to try the "Verified only" filter. */
+const demoVerified = <T,>(xs: T[]) => xs.map((x, i) => ({ ...x, verified: i % 2 === 0 }));
+export const PHOTOGRAPHERS: Photographer[] = [...SAMPLE_PHOTOGRAPHERS, ...(devDemo ? demoVerified(DEMO_PHOTOGRAPHERS) : [])];
+export const STUDIOS: Studio[] = [...SAMPLE_STUDIOS, ...(devDemo ? demoVerified(DEMO_STUDIOS) : [])];
+export const CREATORS: Creator[] = [...SAMPLE_CREATORS, ...(devDemo ? demoVerified(DEMO_CREATORS) : [])];
 
 export const findPlace = (id: string) => PLACES.find((p) => p.id === id);
 export const findPhotographer = (id: string) => PHOTOGRAPHERS.find((p) => p.id === id);

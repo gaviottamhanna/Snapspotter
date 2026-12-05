@@ -1104,7 +1104,7 @@
     "how_text": "Use your Lebanese ID card or passport. Make sure the text is readable, with no glare and nothing covered.",
     "front": "ID — front",
     "front_hint": "The side with your photo",
-    "back": "Done",
+    "back": "ID — back",
     "back_hint": "For a passport: the page with your details again",
     "selfie": "Selfie",
     "selfie_hint": "Your face, clearly visible, no sunglasses",
@@ -1116,7 +1116,8 @@
     "send": "Send for verification",
     "not_sent": "Not sent",
     "sent_title": "Sent",
-    "sent_text": "Thank you. We'll check your ID within 24 hours and send you a notification."
+    "sent_text": "Thank you. We'll check your ID within 24 hours and send you a notification.",
+    "done": "Done"
   },
   "admin_ids": {
     "intro": "People waiting for an ID check. Compare the selfie with the ID photo and the name with their account. The photos are deleted as soon as you decide; only the result is kept.",
@@ -1134,5 +1135,9 @@
     "reason_not_id": "This is not an ID card or passport",
     "menu": "ID checks",
     "menu_text": "Approve or reject identity verifications"
+  },
+  "verified": {
+    "label": "Verified",
+    "only": "Verified only"
   }
 }

@@ -5,7 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useStore } from '../store/AppStore';
 import { colors, font, radius, spacing } from '../theme';
 import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
-import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice, withLbp } from './ui';
+import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice, withLbp, NameLine } from './ui';
 import { Photo } from './Photo';
 import { t, tJoin, tOpt } from '../i18n';
 import { placeName } from '../lib/localized';
@@ -96,8 +96,10 @@ export function CompactCard({
   onPress,
   saveKind,
   saveId,
+  verified,
 }: {
   image?: string;
+  verified?: boolean;
   title: string;
   subtitle: string;
   meta?: string;
@@ -119,9 +121,7 @@ export function CompactCard({
     >
       <Photo uri={image} thumb style={{ width: 84, height: 84, borderRadius: radius.md, backgroundColor: colors.surface }} />
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        <Text style={font.h3} numberOfLines={1}>
-          {title}
-        </Text>
+        <NameLine name={title} verified={verified} style={font.h3} />
         <Muted>{subtitle}</Muted>
         {meta ? <Text style={[font.label, { marginTop: 4 }]}>{meta}</Text> : null}
       </View>
@@ -143,7 +143,7 @@ export function PhotographerCard({ p }: { p: Photographer }) {
         <Row>
           <Avatar uri={p.avatar} name={p.name} size={40} />
           <View style={{ flex: 1 }}>
-            <Text style={font.h3}>{p.name}</Text>
+            <NameLine name={p.name} verified={p.verified} style={font.h3} />
             <Muted>{tJoin(p.regions, ' · ')}</Muted>
           </View>
           <SaveButton kind="photographer" id={p.id} />
@@ -179,6 +179,7 @@ export function StudioCompact({ s }: { s: Studio }) {
     <CompactCard
       image={s.images[0]}
       title={s.name}
+      verified={s.verified}
       subtitle={t('c_cards.text', { region: tOpt(s.region), services: services })}
       meta={price}
       onPress={() => router.push(`/studio/${s.id}`)}
@@ -193,6 +194,7 @@ export function CreatorCompact({ c }: { c: Creator }) {
     <CompactCard
       image={c.avatar || c.samples[0]}
       title={c.name}
+      verified={c.verified}
       subtitle={t('c_cards.text_2', { region: tOpt(c.region), join: tJoin(c.contentTypes, ', ') })}
       meta={c.openToCollab ? t('c_cards.open_to_collaborations') : undefined}
       onPress={() => router.push(`/creator/${c.id}`)}
