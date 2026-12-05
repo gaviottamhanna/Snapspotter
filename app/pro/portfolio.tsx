@@ -45,7 +45,7 @@ export default function ManagePortfolio() {
   return (
     <Screen edges={[]}>
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, marginBottom: spacing.lg }}>
-        <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, limit })}</Text>
+        <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, count: limit })}</Text>
         <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
           <View style={{ width: `${Math.min(100, (used / limit) * 100)}%`, height: 8, backgroundColor: used >= limit ? colors.warning : colors.primary }} />
         </View>

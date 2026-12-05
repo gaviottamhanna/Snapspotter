@@ -62,7 +62,7 @@ export default function Thread() {
           onChangeText={setText}
           placeholder={t('messages_id.write_a_message')}
           placeholderTextColor={colors.textMuted}
-          style={{ flex: 1, backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 10, fontSize: 15, textAlign: isRTL ? 'right' : 'left' }}
+          style={{ flex: 1, backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: spacing.lg, paddingVertical: 10, fontSize: 15, textAlign: isRTL ? 'right' : 'left', writingDirection: isRTL ? 'rtl' : 'ltr' }}
           onSubmitEditing={send}
           returnKeyType="send"
         />

@@ -47,6 +47,15 @@ export const formatPrice = (p: Price) => {
 export const formatDate = (ms: number) =>
   new Date(ms).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 
+/**
+ * A day picked for a shoot. New requests store "2026-12-12" and show it in the app language
+ * ("Sat 12 Dec" / "السبت 12 كانون الأول"); older requests stored the English text, shown as is.
+ */
+export function formatDay(day: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+  return new Date(`${day}T12:00:00`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+}
+
 /* --------------------------------- layout --------------------------------- */
 
 export function Screen({
@@ -244,8 +253,11 @@ export function ChipSelect<T extends string>({
   onChange,
   multi,
   allowNone = true,
+  labelOf,
 }: {
   options: readonly T[];
+  /** Custom label; by default the option is translated with tOpt. */
+  labelOf?: (o: T) => string;
   value: T | T[] | null;
   onChange: (v: any) => void;
   multi?: boolean;
@@ -257,7 +269,7 @@ export function ChipSelect<T extends string>({
       {options.map((o) => (
         <Chip
           key={o}
-          label={tOpt(o)}
+          label={labelOf ? labelOf(o) : tOpt(o)}
           selected={isSel(o)}
           onPress={() => {
             if (multi) {
@@ -507,6 +519,7 @@ export const styles = StyleSheet.create({
     color: colors.text,
     backgroundColor: colors.white,
     textAlign: isRTL ? 'right' : 'left',
+    writingDirection: isRTL ? 'rtl' : 'ltr',
   },
   chip: {
     flexDirection: 'row',

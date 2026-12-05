@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
-import { Button, ChipSelect, Empty, Field, Muted, Row, Screen } from '../../src/components/ui';
+import { Button, ChipSelect, Empty, formatDay, Field, Muted, Row, Screen } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { RequestKind } from '../../src/types';
@@ -12,12 +12,13 @@ import { placeThumb } from '../../src/lib/images';
 const TIMES = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', 'Sunset'] as const;
 const LOCATION_SHOOTS = ['Portrait', 'Fashion', 'Wedding', 'Commercial', 'Video', 'Product', 'Other'] as const;
 
-/** Next 21 days as quick-pick chips, e.g. "Sat 12 Dec". */
+/** Next 21 days as quick-pick chips: stored as "2026-12-12", shown with formatDay ("Sat 12 Dec"). */
 const nextDays = () =>
   Array.from({ length: 21 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() + i + 1);
-    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   });
 
 export default function NewRequest() {
@@ -119,7 +120,7 @@ export default function NewRequest() {
         ) : null}
 
         <Text style={[font.label, { marginBottom: 6 }]}>{isCollab ? t('request_new.proposed_date') : t('request_new.preferred_date')}</Text>
-        <ChipSelect options={days} value={date} onChange={setDate} />
+        <ChipSelect options={days} value={date} onChange={setDate} labelOf={formatDay} />
         <View style={{ height: spacing.md }} />
         <Text style={[font.label, { marginBottom: 6 }]}>{t('request_new.preferred_time')}</Text>
         <ChipSelect options={TIMES} value={time} onChange={setTime} />
@@ -136,7 +137,7 @@ export default function NewRequest() {
                 value={people}
                 onChangeText={setPeople}
                 keyboardType="number-pad"
-                error={tooMany ? t('request_new.max_people', { maxPeople: maxPeople }) : undefined}
+                error={tooMany ? t('request_new.max_people', { count: maxPeople }) : undefined}
               />
             </View>
           </Row>

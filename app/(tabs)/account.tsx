@@ -53,11 +53,11 @@ export default function Account() {
       )}
 
       <Section title={t('tabs_account.activity')}>
-        <ListItem icon="chatbubbles-outline" title={t('tabs_account.messages')} subtitle={t('tabs_account.conversations', { length: conversations.length })} onPress={() => router.push('/messages')} />
+        <ListItem icon="chatbubbles-outline" title={t('tabs_account.messages')} subtitle={t('tabs_account.conversations', { count: conversations.length })} onPress={() => router.push('/messages')} />
         <ListItem
           icon="calendar-outline"
           title={t('tabs_account.my_requests')}
-          subtitle={openRequests ? t('tabs_account.open', { openRequests: openRequests }) : t('tabs_account.bookings_and_offers')}
+          subtitle={openRequests ? t('tabs_account.open', { count: openRequests }) : t('tabs_account.bookings_and_offers')}
           onPress={() => router.push('/requests')}
         />
         <ListItem icon="bookmark-outline" title={t('tabs_account.saved')} onPress={() => router.push('/saved')} />
@@ -108,7 +108,7 @@ export default function Account() {
 
       {has('location_owner') && (
         <Section title={t('tabs_account.locations')}>
-          <ListItem icon="home-outline" title={t('tabs_account.my_locations')} subtitle={t('tabs_account.listings', { length: myLocations.length })} onPress={() => router.push('/location/mine')} />
+          <ListItem icon="home-outline" title={t('tabs_account.my_locations')} subtitle={t('tabs_account.listings', { count: myLocations.length })} onPress={() => router.push('/location/mine')} />
           <ListItem icon="add-circle-outline" title={t('tabs_account.add_a_location')} onPress={() => router.push('/location/new')} />
         </Section>
       )}

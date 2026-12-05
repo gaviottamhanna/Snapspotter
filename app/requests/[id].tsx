@@ -1,18 +1,18 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
-import { Body, Button, Card, Empty, Field, InfoRow, Muted, Row, Screen, Section, StatusBadge } from '../../src/components/ui';
+import { Body, Button, Card, Empty, Field, formatDay, InfoRow, Muted, Row, Screen, Section, StatusBadge } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { Photo } from '../../src/components/Photo';
-import { t } from '../../src/i18n';
+import { t, tOpt } from '../../src/i18n';
 
 export default function RequestDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const store = useStore();
   const r = store.requests.find((x) => x.id === id);
   const [price, setPrice] = useState('');
-  const [offerDate, setOfferDate] = useState(r ? `${r.date}, ${r.time}` : '');
+  const [offerDate, setOfferDate] = useState(r ? `${formatDay(r.date)}, ${tOpt(r.time)}` : '');
   const [includes, setIncludes] = useState('');
   if (!r) return <Empty icon="calendar-outline" title={t('requests_id.request_not_found')} />;
 
@@ -37,8 +37,8 @@ export default function RequestDetail() {
 
       <Section title={t('requests_id.details')}>
         <InfoRow icon="camera-outline" label={r.kind === 'collaboration' ? t('requests_id.idea') : t('requests_id.service')} value={r.serviceType} />
-        <InfoRow icon="calendar-outline" label={t('requests_id.date_time')} value={t('requests_id.text', { date: r.date, time: r.time })} />
-        {r.kind !== 'collaboration' && <InfoRow icon="hourglass-outline" label={t('requests_id.duration')} value={t('requests_id.hours', { durationHours: r.durationHours })} />}
+        <InfoRow icon="calendar-outline" label={t('requests_id.date_time')} value={t('requests_id.text', { date: formatDay(r.date), time: tOpt(r.time) })} />
+        {r.kind !== 'collaboration' && <InfoRow icon="hourglass-outline" label={t('requests_id.duration')} value={t('requests_id.hours', { count: r.durationHours })} />}
         {r.kind !== 'collaboration' && <InfoRow icon="people-outline" label={t('requests_id.people')} value={String(r.people)} />}
         <InfoRow icon="location-outline" label={t('requests_id.location')} value={r.shootLocation} />
         <InfoRow icon="cash-outline" label={t('requests_id.budget')} value={r.budget} />

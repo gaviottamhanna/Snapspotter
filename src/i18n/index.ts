@@ -44,7 +44,23 @@ export const isolate = (value: unknown) => {
   return s && /[A-Za-z0-9$+@]/.test(s) ? `\u2068${s}\u2069` : s;
 };
 
+/**
+ * An Arabic line that starts with a Latin word ("SnapSpotter تطبيق…", "Instagram @…") would be
+ * laid out left to right, putting the full stop on the wrong side. A right-to-left mark at
+ * the start of each such line keeps it right to left. Does nothing in English.
+ */
+export const rtlText = (text: string) =>
+  isRTL && text
+    ? text
+        .split('\n')
+        .map((line) => (/^[\s•\-–]*[A-Za-z0-9$@+]/.test(line) ? `\u200F${line}` : line))
+        .join('\n')
+    : text;
+
+i18n.use({ type: 'postProcessor', name: 'rtl', process: (value: string) => rtlText(value) });
+
 void i18n.init({
+  postProcess: isRTL ? ['rtl'] : false,
   resources: { en: { translation: en }, ar: { translation: ar } },
   lng: language,
   fallbackLng: 'en',

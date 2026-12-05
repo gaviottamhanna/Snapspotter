@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { colors, font, radius, spacing } from '../theme';
 import type { BookingRequest } from '../types';
-import { Muted, Row, StatusBadge } from './ui';
+import { formatDay, Muted, Row, StatusBadge } from './ui';
 import { Photo } from './Photo';
 import { tOpt } from '../i18n';
 
@@ -19,7 +19,7 @@ export function RequestRow({ r }: { r: BookingRequest }) {
           {r.direction === 'received' ? r.fromName : r.targetName}
         </Text>
         <Muted>
-          {tOpt(r.serviceType)} · {r.date}
+          {tOpt(r.serviceType)} · {formatDay(r.date)}
         </Muted>
         <Row>
           <StatusBadge status={r.status} />

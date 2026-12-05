@@ -40,7 +40,7 @@ export default function PlaceDetails() {
     place.allowsCommercial != null && `${t('place_id.commercial')}: ${place.allowsCommercial ? t('place_id.yes') : t('place_id.no')}`,
     place.allowsVideo != null && `${t('place_id.video')}: ${place.allowsVideo ? t('place_id.yes') : t('place_id.no')}`,
     place.allowsCrew != null && `${t('place_id.crew')}: ${place.allowsCrew ? t('place_id.yes') : t('place_id.no')}`,
-    place.minBookingHours && t('place_id.min_booking', { hours: place.minBookingHours }),
+    place.minBookingHours && t('place_id.min_booking', { count: place.minBookingHours }),
   ]
     .filter(Boolean)
     .join('\n');
