@@ -812,6 +812,29 @@ export async function adminSetHiddenGem(placeId: string, value: boolean) {
   check(await sb().rpc('admin_set_hidden_gem', { place: placeId, value }));
 }
 
+/** Visitor info on a place, editable by its owner and by admins. */
+export type PlaceInfo = Pick<Place, 'bestTime' | 'crowd' | 'permitNote' | 'warning' | 'bestTimeAr' | 'permitNoteAr' | 'warningAr'>;
+
+/** Admins: set best time, crowd, permit and warning on any place (the RLS policy lets admins update places). */
+export async function adminSetPlaceInfo(placeId: string, info: PlaceInfo) {
+  const rows = check(
+    await sb()
+      .from('places')
+      .update({
+        best_time: info.bestTime ?? null,
+        crowd: info.crowd ?? null,
+        permit_note: info.permitNote ?? null,
+        warning: info.warning ?? null,
+        best_time_ar: info.bestTimeAr ?? null,
+        permit_note_ar: info.permitNoteAr ?? null,
+        warning_ar: info.warningAr ?? null,
+      })
+      .eq('id', placeId)
+      .select('id'),
+  );
+  if (!rows?.length) throw new Error('Place not found or not allowed');
+}
+
 export type AdminStats = { users: number; places: number; photographers: number; studios: number; requests: number; trials: number; paid: number };
 
 export async function adminStats(): Promise<AdminStats> {

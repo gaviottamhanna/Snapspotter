@@ -70,17 +70,11 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Pro statistics screen (`app/pro/stats.tsx`): Pro dashboard → Statistics, and My locations → Statistics for live places. 7/30/90 days; views, unique visitors, inquiries, WhatsApp and Instagram taps, saves; views-per-day bar chart (tap a bar for its number); rating overall and in the period; how people found you (search, lists, map, place pages, links); search words. No names are shown.
 - ✅ Admin statistics screen (`app/admin-stats.tsx`, Admin → Statistics): 7/30/90 days; users, inquiries, WhatsApp taps, reports (open ones link to Reports), ID checks waiting (links to ID checks); sign-ups per day chart (Lebanon days; migration `20261205001600`); users by role; most viewed pages; top searches and regions; most used parts of the app. The views chart is now a shared `DayBars` component.
 - ✅ Search synonyms (`src/lib/searchText.ts`, used by Search): every region of the new list by its other spellings and Arabic name (Jbeil/Jbail → Byblos, Rachaya → Rashaya, Sidon → Saida, Sour → Tyre, Kesrouan → Keserwan, البقاع الغربي → West Bekaa, …) plus common words (بحر/شط → beach, عرس → wedding…). Arabic letters are evened out (أ/إ/آ → ا, ة → ه, ى → ي, vowel marks dropped), accents and case ignored; a word also matches as typed. A governorate finds the places in its districts ("North" finds Batroun). 3 unit tests. The fuzzy version with an admin-editable alias table is Section 9.
-- **Next: let admins set best time / crowd / permit / warning on any place** (the plan says "set by admins or owners"), then mark Section 8 done.
-- Next: rest of Section 8 — report and block buttons, Delete account in Account, ID verification screen (`app/verify-id.tsx`, already linked from the claim screen) first, since the stores need them; then inquiry-only requests, reviews UI, verified filter, admin tabs, sun and weather (use `src/lib/cache.ts`), place info fields, pro stats, search synonyms.
+- ✅ Admins set visitor info on any place: place page → **Edit visitor info** (admins only, `app/place-info.tsx`): best time, crowd level, permit, warning, with Arabic versions; an empty field removes it. Saved to the server (admins may update any place; 2 database tests) or on the phone in demo mode. 1 app test.
+- **✅ Section 8 done.** 40 app tests, 37 logic tests and all database tests pass.
+- **Next: Section 9**, in the plan's order: paid ranking and Featured, pre-filled (unclaimed) pages, phone login, smarter search (alias table + fuzzy), warnings with presets + military notice + share shoot details, then the rest.
 
 ## ⏳ Not started
-- **Section 8 – app screens** (the database part is done):
-  - Inquiry-only requests (remove offers and booking statuses).
-  - Reviews UI, ratings on cards, sort/filter by rating, "Verified only" filter and badge.
-  - Report and block buttons; admin tabs for reports, ID checks and analytics.
-  - ID verification screen (`app/verify-id.tsx`); delete account in Account.
-  - Sun and weather on places (suncalc, Open-Meteo, cached), best time, crowd level, permit note.
-  - Pro statistics screen; tracking calls; Arabic/English search synonyms for the new regions.
 - **Section 9** – Business, launch and protection (all of it).
 
 ## ⚠️ Problems / decisions for the owner
@@ -90,5 +84,6 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
 
 ## Suggestions
+- Statistics are on their own screens (Pro dashboard → Statistics, Admin → Statistics) rather than inside the dashboard screens themselves, so the dashboards stay short; the plan says "in app/pro/dashboard.tsx" / "in app/admin.tsx". Say if you want them inline instead.
 - Section 10.B: the subscription screen also holds the free-trial button, so with `SUBSCRIPTIONS_ENABLED=false` it stays reachable but shows only Basic and the free trial (no prices or buy buttons), instead of being hidden completely.
 - Card carousels on Explore are large (420px tall): they use the full photo instead of the 400px thumbnail so they don't look blurry. Small lists and map previews use the thumbnail as asked.

@@ -24,7 +24,7 @@ const ACCESS = {
 
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { places, myLocations, track } = useStore();
+  const { places, myLocations, track, isAdmin } = useStore();
   const place = places.find((p) => p.id === id) ?? myLocations.find((p) => p.id === id);
   const [photoIndex, setPhotoIndex] = useState(0);
   useViewSource(`place:${id}`);
@@ -134,6 +134,16 @@ export default function PlaceDetails() {
             onPress={() => Share.share({ message: t('place_id.on_snapspotter', { name: placeName(place), region: tOpt(place.region) }) })}
           />
         </View>
+        {isAdmin && !myLocations.some((l) => l.id === place.id) ? (
+          <Button
+            title={t('place_info.edit')}
+            icon="create-outline"
+            variant="ghost"
+            small
+            style={{ marginTop: spacing.md, alignSelf: 'flex-start' }}
+            onPress={() => router.push({ pathname: '/place-info', params: { id: place.id } })}
+          />
+        ) : null}
         <ReviewsSection kind="place" id={place.id} name={placeName(place)} isOwner={myLocations.some((l) => l.id === place.id)} />
         {!myLocations.some((l) => l.id === place.id) ? (
           <SafetyActions

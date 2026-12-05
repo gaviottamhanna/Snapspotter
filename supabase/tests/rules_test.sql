@@ -389,6 +389,14 @@ reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.check((select jsonb_array_length(s->'daily') = 7 and (s->'daily'->6->>'views')::int = 2 from page_stats('place', 'loc-a', 7) s), 'views per day for the last 7 days');
 select pg_temp.check((select jsonb_array_length(s->'daily') = 90 and s ? 'period_rating' and s ? 'period_reviews' from page_stats('place', 'loc-a', 90) s), '90-day statistics');
+-- visitor info: an admin can set it on someone else's place; another user cannot
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+update places set warning = 'Army post nearby', crowd = 'busy', best_time_ar = 'الغروب' where id = 'loc-a';
+select pg_temp.check((select warning = 'Army post nearby' and crowd = 'busy' and best_time_ar = 'الغروب' from places where id = 'loc-a'), 'admin sets visitor info on any place');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+update places set warning = 'spam' where id = 'loc-a';
+reset role;
+select pg_temp.check((select warning = 'Army post nearby' from places where id = 'loc-a'), 'others cannot change visitor info');
 reset role;
 
 \echo ALL RULE TESTS PASSED

@@ -161,7 +161,8 @@
     "verify_id": "Verify your ID",
     "admin_ids": "ID checks",
     "pro_stats": "Statistics",
-    "admin_stats": "Statistics"
+    "admin_stats": "Statistics",
+    "place_info": "Visitor info"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1290,5 +1291,12 @@
     "features": "Most used parts of the app",
     "features_note": "How many times each screen was opened in this period.",
     "none": "Nothing in this period yet."
+  },
+  "place_info": {
+    "edit": "Edit visitor info",
+    "intro": "Best time, crowd level, permit and warning that visitors see on this place. Leave a field empty to remove it.",
+    "save": "Save",
+    "not_saved": "Not saved",
+    "not_found": "This place was not found"
   }
 }

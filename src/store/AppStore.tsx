@@ -75,6 +75,8 @@ type State = {
   myLocations: Place[];
   /** Demo mode: admin overrides for Hidden Gems. */
   hiddenGemOverrides: Record<string, boolean>;
+  /** Visitor info set by an admin: kept here in demo mode, and until the server list reloads when live. */
+  placeInfoOverrides: Record<string, remote.PlaceInfo>;
   /** Show an approximate LBP amount next to USD prices (a setting on this phone). */
   showLbp: boolean;
   billingIssue: Partial<Record<ProKind, boolean>>;
@@ -111,6 +113,7 @@ const blankState = (): State => ({
   creator: null,
   myLocations: [],
   hiddenGemOverrides: {},
+  placeInfoOverrides: {},
   showLbp: false,
   billingIssue: {},
   blocked: [],
@@ -252,6 +255,8 @@ type Store = State & {
   approve: (what: 'photographer' | 'studio' | 'location', id?: string) => void;
   reject: (what: 'photographer' | 'studio' | 'location', id?: string) => void;
   toggleHiddenGem: (placeId: string) => void;
+  /** Admins: best time, crowd, permit and warning on any place. */
+  setPlaceInfo: (placeId: string, info: remote.PlaceInfo) => Promise<{ ok: true } | { ok: false; error: string }>;
   // trust and safety
   report: (target: SafetyTarget, reason: remote.ReportReason, note?: string) => Promise<remote.SafetyResult>;
   block: (target: SafetyTarget, alsoHide?: string[]) => Promise<remote.SafetyResult>;
@@ -645,9 +650,15 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
     /* ---- listings: server (live) or sample data (demo), plus my own published pages ---- */
     const basePlaces = backendEnabled ? catalog?.places ?? [] : PLACES;
-    const places = [...basePlaces, ...s.myLocations.filter((l) => l.status === 'live')].map((p) =>
-      p.id in s.hiddenGemOverrides ? { ...p, hiddenGem: s.hiddenGemOverrides[p.id] } : p,
-    );
+    const places = [...basePlaces, ...s.myLocations.filter((l) => l.status === 'live')]
+      .map((p) => (p.id in s.hiddenGemOverrides ? { ...p, hiddenGem: s.hiddenGemOverrides[p.id] } : p))
+      .map((p) => {
+        const o = s.placeInfoOverrides[p.id];
+        // All fields, also the empty ones (saved state drops them), so a cleared field stays cleared.
+        return o
+          ? { ...p, bestTime: o.bestTime, crowd: o.crowd, permitNote: o.permitNote, warning: o.warning, bestTimeAr: o.bestTimeAr, permitNoteAr: o.permitNoteAr, warningAr: o.warningAr }
+          : p;
+      });
 
     const cover = (p: ProPage) => {
       const pub = p.photos.filter((x) => x.published);
@@ -1359,6 +1370,25 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
         update(() => blankState());
         return true;
+      },
+      setPlaceInfo: async (placeId, info) => {
+        if (!isAdmin) return { ok: false, error: t('admin.admins_only') };
+        if (isLive) {
+          try {
+            await remote.adminSetPlaceInfo(placeId, info);
+          } catch (e) {
+            return { ok: false, error: errorText(e) };
+          }
+        }
+        update((x) => ({ ...x, placeInfoOverrides: { ...x.placeInfoOverrides, [placeId]: info } }));
+        if (isLive)
+          void refreshCatalog().then(() =>
+            update((x) => {
+              const { [placeId]: _drop, ...rest } = x.placeInfoOverrides;
+              return { ...x, placeInfoOverrides: rest };
+            }),
+          );
+        return { ok: true };
       },
       toggleHiddenGem: (placeId) => {
         const current = places.find((p) => p.id === placeId)?.hiddenGem ?? false;

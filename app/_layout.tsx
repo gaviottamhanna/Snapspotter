@@ -101,6 +101,7 @@ function Gate() {
       <Stack.Screen name="claim/[code]" options={{ title: t('_layout.claim') }} />
       <Stack.Screen name="help" options={{ title: t('_layout.help') }} />
       <Stack.Screen name="verify-id" options={{ title: t('_layout.verify_id') }} />
+      <Stack.Screen name="place-info" options={{ title: t('_layout.place_info') }} />
       <Stack.Screen name="admin-stats" options={{ title: t('_layout.admin_stats') }} />
       <Stack.Screen name="pro/stats" options={{ title: t('_layout.pro_stats') }} />
       <Stack.Screen name="blocked" options={{ title: t('_layout.blocked_people') }} />
