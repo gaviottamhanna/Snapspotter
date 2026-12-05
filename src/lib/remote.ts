@@ -918,3 +918,80 @@ export async function deleteAccount() {
   const { error } = await sb().functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
   if (error) throw error;
 }
+
+/* ------------------------------ admin: reports ------------------------------ */
+
+export type ModerationAction = 'dismiss' | 'hide' | 'warn' | 'suspend' | 'ban';
+export type AdminReport = {
+  reportId: string;
+  kind: ReportKind;
+  targetId: string;
+  label: string | null;
+  hidden: boolean;
+  userId: string | null;
+  userName: string | null;
+  accountStatus: 'active' | 'warned' | 'suspended' | 'banned' | null;
+  suspendedUntil: number | null;
+  count: number;
+  reasons: ReportReason[];
+  notes: string[];
+  firstAt: number;
+  lastAt: number;
+  userReportCount: number;
+  status: 'open' | 'dismissed' | 'actioned';
+  action: ModerationAction | null;
+};
+export type UserReport = {
+  reportId: string;
+  kind: ReportKind;
+  targetId: string;
+  label: string | null;
+  reason: ReportReason;
+  note: string | null;
+  status: AdminReport['status'];
+  action: ModerationAction | null;
+  createdAt: number;
+};
+
+
+export async function adminReports(status: 'open' | 'dismissed' | 'actioned' | 'all' = 'open'): Promise<AdminReport[]> {
+  const rows = (check(await sb().rpc('admin_reports', { p_status: status })) ?? []) as any[];
+  return rows.map((r) => ({
+    reportId: r.report_id,
+    kind: r.target_kind,
+    targetId: r.target_id,
+    label: r.target_label,
+    hidden: !!r.target_hidden,
+    userId: r.target_user,
+    userName: r.user_name,
+    accountStatus: r.account_status,
+    suspendedUntil: r.suspended_until ? Date.parse(r.suspended_until) : null,
+    count: r.report_count,
+    reasons: r.reasons ?? [],
+    notes: r.notes ?? [],
+    firstAt: Date.parse(r.first_at),
+    lastAt: Date.parse(r.last_at),
+    userReportCount: r.user_report_count ?? 0,
+    status: r.status,
+    action: r.action,
+  }));
+}
+
+export async function adminUserReports(userId: string): Promise<UserReport[]> {
+  const rows = (check(await sb().rpc('admin_user_reports', { p_user: userId })) ?? []) as any[];
+  return rows.map((r) => ({
+    reportId: r.report_id,
+    kind: r.target_kind,
+    targetId: r.target_id,
+    label: r.target_label,
+    reason: r.reason,
+    note: r.note,
+    status: r.status,
+    action: r.action,
+    createdAt: Date.parse(r.created_at),
+  }));
+}
+
+export async function adminModerate(reportId: string, action: ModerationAction, days = 7) {
+  check(await sb().rpc('admin_moderate', { p_report: reportId, p_action: action, p_days: days }));
+}

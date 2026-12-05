@@ -61,6 +61,7 @@ export default function Admin() {
         subtitle={t('admin.pages_invites_text')}
         onPress={() => router.push('/admin-pages')}
       />
+      <ListItem icon="flag-outline" title={t('admin_reports.menu')} subtitle={t('admin_reports.menu_text')} onPress={() => router.push('/admin-reports')} />
 
       <Section title={t('admin.waiting_for_approval')}>
         {loading ? <Muted>{t('admin.loading')}</Muted> : store.reviewQueue.length === 0 ? <Muted>{t('admin.nothing_to_review')}</Muted> : null}
@@ -99,9 +100,6 @@ export default function Admin() {
         ))}
       </Section>
 
-      <Section title={t('admin.reports_categories')}>
-        <Muted>{t('admin.no_reports_yet')}</Muted>
-      </Section>
     </Screen>
   );
 }
