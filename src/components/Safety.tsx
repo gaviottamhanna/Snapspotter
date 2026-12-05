@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { t } from '../i18n';
 import { REPORT_REASONS, type ReportReason, type SafetyResult } from '../lib/remote';
@@ -50,6 +50,7 @@ export function ReportSheet({
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const { height } = useWindowDimensions();
 
   const close = () => {
     setReason(null);
@@ -74,7 +75,7 @@ export function ReportSheet({
     <Modal visible={!!target} transparent animationType="slide" onRequestClose={close}>
       <Pressable style={styles.sheetBackdrop} onPress={close} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={[styles.sheet, { maxHeight: '90%' }]}>
+        <View style={[styles.sheet, { maxHeight: height * 0.88 }]}>
           <ScrollView keyboardShouldPersistTaps="handled">
             <Text style={[font.h3, { marginBottom: 4 }]}>{t('safety.report_title', { name: target?.name ?? '' })}</Text>
             <Muted style={{ marginBottom: spacing.md }}>{t('safety.report_sub')}</Muted>
