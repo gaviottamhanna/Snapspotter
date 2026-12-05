@@ -5,6 +5,7 @@ import React, { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OfflineBar } from '../src/components/OfflineBar';
+import { initMonitoring, withMonitoring } from '../src/lib/monitoring';
 import { handleNotificationTaps } from '../src/lib/push';
 import { persistOptions, queryClient } from '../src/lib/query';
 import { AppStoreProvider, useStore } from '../src/store/AppStore';
@@ -85,7 +86,11 @@ function Gate() {
   );
 }
 
-export default function RootLayout() {
+initMonitoring();
+
+export default withMonitoring(RootLayout);
+
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold, Cairo_800ExtraBold });
   // Only Arabic uses Cairo, so English never waits for it. A font that fails to load falls back to the system font.
   if (isRTL && !fontsLoaded && !fontError) return null;

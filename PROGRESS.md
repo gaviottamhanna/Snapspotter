@@ -27,7 +27,8 @@ Done:
 
 ## 🔄 In progress
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
-- Now: Section 10.A – .env.example, SETUP_KEYS.md, `npm run check-env`, optional keys.
+- Section 10.A done so far: `.env.example` with every key explained, keys read in `app.config.ts` (Maps keys removed from app.json), `src/lib/config.ts`, `npm run check-env`, optional Sentry and PostHog (`src/lib/monitoring.ts`), `SUBSCRIPTIONS_ENABLED` flag.
+- Now: SETUP_KEYS.md, then 10.B PAYOUTS.md and hiding the subscription screen.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

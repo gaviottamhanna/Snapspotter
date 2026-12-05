@@ -11,6 +11,7 @@
  */
 import { Platform } from 'react-native';
 import Purchases, { LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
+import { config } from './config';
 import type { ProKind } from './remote';
 
 /** Store product ids (create them in App Store Connect and Google Play Console). */
@@ -22,10 +23,10 @@ export const PRODUCTS: Record<ProKind, string> = {
 export const ENTITLEMENTS: Record<ProKind, string> = { photographer: 'photographer_pro', studio: 'studio_pro' };
 
 // Public SDK keys from RevenueCat → Project → API keys (safe in the app).
-const apiKey = Platform.select({
-  ios: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY,
-  android: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
-});
+// Subscriptions stay off until SUBSCRIPTIONS_ENABLED=true (store products and payouts set up).
+const apiKey = config.subscriptionsEnabled
+  ? Platform.select({ ios: config.revenuecatIosKey, android: config.revenuecatAndroidKey })
+  : undefined;
 
 export const purchasesEnabled = !!apiKey;
 

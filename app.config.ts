@@ -1,18 +1,39 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
- * Adds the values that differ per build or must stay out of git to app.json:
- * Google Maps keys and the EAS project id. Set them in .env for local builds and as
- * EAS environment variables for cloud builds (see README → EAS builds).
+ * Adds everything that differs per build or must stay out of git to app.json.
+ * Values come from .env (local builds) or EAS environment variables (cloud builds).
+ * See .env.example and SETUP_KEYS.md. Every key is optional: without it the feature is off.
+ *
+ * Keys the app needs at runtime go into `extra` and are read with expo-constants
+ * (src/lib/config.ts). The Supabase service role key is never read here.
  */
+const env = (...names: string[]) => names.map((n) => process.env[n]).find((v) => v && v.trim()) ?? '';
+
 export default ({ config }: ConfigContext): ExpoConfig => {
-  const iosMapsKey = process.env.GOOGLE_MAPS_IOS_API_KEY ?? '';
-  const androidMapsKey = process.env.GOOGLE_MAPS_ANDROID_API_KEY ?? '';
-  const projectId = process.env.EAS_PROJECT_ID;
+  const iosMapsKey = env('GOOGLE_MAPS_IOS_KEY', 'GOOGLE_MAPS_IOS_API_KEY');
+  const androidMapsKey = env('GOOGLE_MAPS_ANDROID_KEY', 'GOOGLE_MAPS_ANDROID_API_KEY');
+  const projectId = env('EAS_PROJECT_ID');
+  const sentryDsn = env('SENTRY_DSN');
+  const plugins = [...(config.plugins ?? [])];
+  // Sentry's build plugin only when a DSN is set (it uploads source maps with SENTRY_AUTH_TOKEN).
+  if (sentryDsn) plugins.push(['@sentry/react-native/expo', { organization: env('SENTRY_ORG'), project: env('SENTRY_PROJECT') }]);
   return {
     ...(config as ExpoConfig),
-    ios: { ...config.ios, config: { ...config.ios?.config, googleMapsApiKey: iosMapsKey } },
-    android: { ...config.android, config: { ...config.android?.config, googleMaps: { apiKey: androidMapsKey } } },
-    extra: { ...config.extra, ...(projectId ? { eas: { projectId } } : {}) },
+    plugins,
+    ios: { ...config.ios, config: { ...config.ios?.config, ...(iosMapsKey ? { googleMapsApiKey: iosMapsKey } : {}) } },
+    android: { ...config.android, config: { ...config.android?.config, ...(androidMapsKey ? { googleMaps: { apiKey: androidMapsKey } } : {}) } },
+    extra: {
+      ...config.extra,
+      ...(projectId ? { eas: { projectId } } : {}),
+      supabaseUrl: env('EXPO_PUBLIC_SUPABASE_URL'),
+      supabaseAnonKey: env('EXPO_PUBLIC_SUPABASE_ANON_KEY'),
+      revenuecatIosKey: env('REVENUECAT_IOS_KEY', 'EXPO_PUBLIC_REVENUECAT_IOS_KEY'),
+      revenuecatAndroidKey: env('REVENUECAT_ANDROID_KEY', 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY'),
+      sentryDsn,
+      posthogKey: env('POSTHOG_KEY'),
+      posthogHost: env('POSTHOG_HOST') || 'https://eu.i.posthog.com',
+      subscriptionsEnabled: env('SUBSCRIPTIONS_ENABLED') === 'true',
+    },
   };
 };

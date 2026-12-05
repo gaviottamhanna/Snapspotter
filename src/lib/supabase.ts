@@ -2,6 +2,7 @@ import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
+import { config } from './config';
 
 /**
  * Supabase connection. Keys come from env vars (see .env.example); nothing secret is
@@ -9,8 +10,8 @@ import { AppState, Platform } from 'react-native';
  *
  * Without these env vars the app runs in demo mode on built-in sample data.
  */
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
+const url = config.supabaseUrl;
+const anonKey = config.supabaseAnonKey;
 
 export const backendEnabled = !!url && !!anonKey;
 

@@ -15,9 +15,6 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.gaviotta.snapspotter",
-      "config": {
-        "googleMapsApiKey": ""
-      },
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "SnapSpotter uses your location to show photo spots, photographers and studios near you.",
         "NSPhotoLibraryUsageDescription": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing.",
@@ -37,11 +34,6 @@
         "ACCESS_FINE_LOCATION",
         "POST_NOTIFICATIONS"
       ],
-      "config": {
-        "googleMaps": {
-          "apiKey": ""
-        }
-      },
       "predictiveBackGestureEnabled": false
     },
     "web": {
