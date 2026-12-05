@@ -160,7 +160,8 @@
     "admin_reports": "Reports",
     "verify_id": "Verify your ID",
     "admin_ids": "ID checks",
-    "pro_stats": "Statistics"
+    "pro_stats": "Statistics",
+    "admin_stats": "Statistics"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1260,5 +1261,34 @@
     "search_words": "Search words that led to you",
     "unavailable": "Statistics are not available right now",
     "privacy": "Statistics are counted without names: you see totals, never who viewed your page."
+  },
+  "admin_stats": {
+    "menu": "Statistics",
+    "menu_text": "Users, sign-ups, searches, top pages",
+    "demo": "Demo mode: sample numbers from this phone only.",
+    "users": "Users",
+    "inquiries": "Inquiries sent",
+    "whatsapp": "WhatsApp taps",
+    "reports": "Reports received",
+    "reports_open": "Reports to review",
+    "id_queue": "ID checks waiting",
+    "signups": "Sign-ups per day",
+    "signups_label": "Bar chart of new accounts per day. Tap a bar to see its number.",
+    "day_signups_one": "{{day}}: {{count}} new account",
+    "day_signups_other": "{{day}}: {{count}} new accounts",
+    "by_role": "Users by role",
+    "by_role_note": "Someone with two roles is counted in both.",
+    "role_explorer": "Explorers",
+    "role_photographer": "Photographers",
+    "role_studio": "Studios",
+    "role_creator": "Creators",
+    "role_location_owner": "Location owners",
+    "top_pages": "Most viewed pages",
+    "unknown_page": "Hidden or deleted page",
+    "top_searches": "Top searches",
+    "top_regions": "Top regions searched",
+    "features": "Most used parts of the app",
+    "features_note": "How many times each screen was opened in this period.",
+    "none": "Nothing in this period yet."
   }
 }
