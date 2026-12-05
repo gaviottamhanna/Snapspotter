@@ -56,6 +56,29 @@ Prices are what the services list today; check their pricing pages before you re
    - **API restrictions**: **Restrict key** → tick **Maps SDK for Android** → **Save**
    - Copy the key → paste after `GOOGLE_MAPS_ANDROID_KEY=`.
 8. Optional but recommended: **Billing** → **Budgets & alerts** → **Create budget** of $10 so you get an email if usage grows.
+9. Recommended: a daily cap, so a bug or abuse can never run up a bill. **APIs & Services** → **Maps SDK
+   for Android** → **Quotas** → "Map loads per day" → edit → `20000`. Same for **Maps SDK for iOS**.
+   (Maps on phones are free today; the cap only matters if Google's prices change.)
+
+## 2b. Sign-in emails and anti-spam limits (Supabase)
+
+The sign-in codes are sent by email. Supabase's built-in sender only sends **a few emails per hour**,
+which is fine for testing but not for launch.
+
+1. Get an email sending service (free plans are enough at first): for example **Resend**
+   (<https://resend.com>, 3,000 emails/month free) or **Brevo**. Add your domain there and follow their
+   steps to verify it (they give you DNS records to add where you bought the domain).
+2. Supabase → **Authentication** → **Emails** → **SMTP Settings** → turn on **Enable custom SMTP** and fill
+   in the host, port, user and password the service gives you. Sender: `SnapSpotter <hello@your-domain>`.
+3. Supabase → **Authentication** → **Rate Limits**: set
+   - Emails sent per hour: **60** (raise it when you have more users)
+   - Sign-ups and sign-ins per 5 minutes (per IP): **30**
+   - Token verifications per 5 minutes (per IP): **30**
+4. Supabase → **Authentication** → **Providers** → **Email**: "Email OTP expiration" **900** seconds
+   (15 minutes).
+
+These match `supabase/config.toml`. Messages, inquiries, reports, reviews and new listings have their
+own limits inside the database (`supabase/migrations/20261205001000_rate_limits.sql`), nothing to set.
 
 ## 3. Expo / EAS (building the app and push notifications)
 

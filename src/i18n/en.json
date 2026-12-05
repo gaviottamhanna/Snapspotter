@@ -732,7 +732,8 @@
     "not_saved": "Not saved",
     "not_approved": "Not approved",
     "not_rejected": "Not rejected",
-    "no_account": "No account uses this email. Create an account instead."
+    "no_account": "No account uses this email. Create an account instead.",
+    "rate_limit": "You're doing that too often. Please wait a little and try again."
   },
   "context": {
     "request": "Request: {{service}}"

@@ -269,6 +269,7 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 function refusalMessage(job: Pick<Job, 'type'>, err: unknown): string {
   const msg = errorText(err);
   if (msg.includes('PHOTO_LIMIT')) return t('store.photo_limit', { count: BASIC_PHOTO_LIMIT });
+  if (msg.includes('RATE_LIMIT')) return t('store.rate_limit');
   if (msg.includes('TRIAL_USED')) return t('store.trial_used');
   if (msg.includes('TRIAL_NOT_PUBLISHED')) return t('store.trial_not_published');
   if (msg.includes('admin approval') || msg.includes('Only an admin')) return t('store.needs_approval');

@@ -327,4 +327,19 @@ select pg_temp.check((select whatsapp = '96170111222' and owner_id = '00000000-0
 select pg_temp.check((select plan = 'trial' and trial_end > now() + interval '55 days' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-00000000000f'), 'a claimed page gets 2 months of Pro');
 select pg_temp.check((select claimed_at is not null from page_invites where code = (select code from new_page)), 'claim is recorded');
 
+-- rate limits: too many messages or reports in a short time are refused; admins are not limited
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000010', 'spam@test.lb');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000010');
+insert into conversations (id, target_kind, target_id, context) values ('10000000-0000-0000-0000-000000000099', 'photographer', 'ph-00000000-0000-0000-0000-00000000000f', 'Hi');
+do $$ begin for i in 1..20 loop insert into messages (conversation_id, text) values ('10000000-0000-0000-0000-000000000099', 'msg ' || i); end loop; end $$;
+select pg_temp.expect_error($$insert into messages (conversation_id, text) values ('10000000-0000-0000-0000-000000000099', 'one too many')$$, 'RATE_LIMIT');
+do $$ begin for i in 1..10 loop insert into reports (target_kind, target_id, reason) values ('photo', 'spam-' || i, 'other'); end loop; end $$;
+select pg_temp.expect_error($$insert into reports (target_kind, target_id, reason) values ('photo', 'spam-11', 'other')$$, 'RATE_LIMIT');
+reset role;
+select pg_temp.check((select count(*) = 20 from messages where conversation_id = '10000000-0000-0000-0000-000000000099'), '20 messages a minute are allowed, the 21st is refused');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+do $$ begin for i in 1..12 loop insert into reports (target_kind, target_id, reason) values ('photo', 'admin-' || i, 'other'); end loop; end $$;
+reset role;
+select pg_temp.check((select count(*) = 12 from reports where target_id like 'admin-%'), 'admins are not rate limited');
+
 \echo ALL RULE TESTS PASSED

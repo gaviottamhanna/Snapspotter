@@ -9,7 +9,11 @@ additional_redirect_urls = ["snapspotter://", "https://snapspotter.app"]
 enable_signup = true
 # 6-digit codes instead of magic links (the app has no web page to land on).
 otp_length = 6
-otp_expiry = 3600
+# A code works for 15 minutes.
+otp_expiry = 900
+# One new code per email per minute ("Resend code" waits too).
+max_frequency = "60s"
+
 
 # The emails show the code. Copy the same HTML into the hosted project:
 # Dashboard → Authentication → Email Templates → "Magic Link" and "Confirm signup".
@@ -20,3 +24,14 @@ content_path = "./supabase/templates/otp.html"
 [auth.email.template.confirmation]
 subject = "Your SnapSpotter code"
 content_path = "./supabase/templates/otp.html"
+
+# Limits against spam sign-ups and code guessing. Set the same values in the hosted project:
+# Dashboard → Authentication → Rate Limits. (Sending more than a few emails an hour needs your
+# own email sender: Dashboard → Authentication → Emails → SMTP Settings, see SETUP_KEYS.md.)
+[auth.rate_limit]
+# Emails (codes) the whole project may send per hour.
+email_sent = 60
+# Sign-up and sign-in requests per 5 minutes, per IP address.
+sign_in_sign_ups = 30
+# Code checks per 5 minutes, per IP address (stops guessing the 6-digit code).
+token_verifications = 30

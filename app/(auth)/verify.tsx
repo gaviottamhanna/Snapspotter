@@ -10,7 +10,7 @@ export default function Verify() {
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string>();
-  const [cooldown, setCooldown] = useState(30);
+  const [cooldown, setCooldown] = useState(60);
   const [editing, setEditing] = useState(false);
   const [newEmail, setNewEmail] = useState(user?.email ?? '');
 
@@ -39,7 +39,7 @@ export default function Verify() {
               const res = await changeEmail(newEmail.trim());
               if (!res.ok) return Alert.alert(t('auth_verify.code_not_sent'), res.error);
               setEditing(false);
-              setCooldown(30);
+              setCooldown(60);
             }}
           />
         </>
@@ -72,7 +72,7 @@ export default function Verify() {
             <Pressable
               disabled={cooldown > 0}
               onPress={async () => {
-                setCooldown(30);
+                setCooldown(60);
                 const res = await resendCode();
                 if (res.ok) Alert.alert(t('auth_verify.code_sent'), t('auth_verify.a_new_code_was_sent', { email: user?.email }));
                 else Alert.alert(t('auth_verify.code_not_sent'), res.error);
