@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafetyActions } from '../../src/components/Safety';
+import { SunWeather } from '../../src/components/SunWeather';
 import { ReviewsSection } from '../../src/components/Reviews';
 import React, { useState } from 'react';
 import { Linking, Platform, Share, Text, View } from 'react-native';
@@ -9,7 +10,8 @@ import { SaveButton } from '../../src/components/cards';
 import { PhotoCredit } from '../../src/components/PhotoCredit';
 import { Badge, Body, Button, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, formatPrice } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
-import { colors, font, spacing } from '../../src/theme';
+import { colors, font, radius, spacing } from '../../src/theme';
+import { Ionicons } from '@expo/vector-icons';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { placeName, placeText } from '../../src/lib/localized';
 
@@ -71,6 +73,19 @@ export default function PlaceDetails() {
           {formatPrice(place.price)}
         </Text>
 
+        {placeText(place, 'warning') ? (
+          <View
+            accessibilityRole="alert"
+            style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.danger + '14', borderWidth: 1, borderColor: colors.danger }}
+          >
+            <Ionicons name="warning-outline" size={20} color={colors.danger} />
+            <View style={{ flex: 1 }}>
+              <Text style={[font.label, { color: colors.danger }]}>{t('place_id.warning')}</Text>
+              <Body>{placeText(place, 'warning')}</Body>
+            </View>
+          </View>
+        ) : null}
+
         <Section title={t('place_id.about_this_place')}>
           <Body>{placeText(place, 'description')}</Body>
         </Section>
@@ -79,6 +94,9 @@ export default function PlaceDetails() {
           <InfoRow icon="time-outline" label={t('place_id.opening_hours')} value={place.hours && tOpt(place.hours)} />
           <InfoRow icon="car-outline" label={t('place_id.parking')} value={place.parking == null ? null : place.parking ? t('place_id.available') : t('place_id.no_parking')} />
           <InfoRow icon="people-outline" label={t('place_id.max_people')} value={place.maxPeople ? String(place.maxPeople) : null} />
+          <InfoRow icon="sunny-outline" label={t('place_id.best_time')} value={placeText(place, 'bestTime')} />
+          <InfoRow icon="people-circle-outline" label={t('place_id.crowd')} value={place.crowd ? t(`place_id.crowd_${place.crowd}`) : null} />
+          <InfoRow icon="document-lock-outline" label={t('place_id.permit')} value={placeText(place, 'permitNote')} />
           <InfoRow icon="document-text-outline" label={t('place_id.shooting_rules')} value={placeText(place, 'rules')} />
           <InfoRow icon="checkbox-outline" label={t('place_id.terms')} value={terms || null} />
           <InfoRow
@@ -87,6 +105,8 @@ export default function PlaceDetails() {
             value={place.exactLocationVisible ? t('place_id.exact_location_shown_on_map') : t('place_id.approximate_area_the_owner_shares')}
           />
         </Section>
+
+        <SunWeather coords={place.coords} />
 
         <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
           <WhatsAppButton page={{ ...place, kind: 'place' }} message={whatsappMessage.place(placeName(place))} />
