@@ -12,6 +12,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
+import { WarningPresets } from '../../src/components/WarningPresets';
 
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
@@ -171,6 +172,14 @@ export default function ListLocation() {
         <View style={{ height: spacing.lg }} />
         <Field label={t('place_id.permit')} value={visit.permitNote} onChangeText={(v) => setVisit({ ...visit, permitNote: v })} placeholder={t('location_new.permit_hint')} />
         <Field label={t('place_id.warning')} value={visit.warning} onChangeText={(v) => setVisit({ ...visit, warning: v })} multiline placeholder={t('location_new.warning_hint')} />
+        <WarningPresets
+          en={visit.warning}
+          ar={ar.warning}
+          onChange={(w, wAr) => {
+            setVisit({ ...visit, warning: w });
+            setAr({ ...ar, warning: wAr });
+          }}
+        />
       </Section>
 
       <Section title={t('location_new.arabic_version')}>

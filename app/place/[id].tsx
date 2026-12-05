@@ -4,7 +4,7 @@ import { SafetyActions } from '../../src/components/Safety';
 import { SunWeather } from '../../src/components/SunWeather';
 import { ReviewsSection } from '../../src/components/Reviews';
 import React, { useEffect, useState } from 'react';
-import { Linking, Platform, Share, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Share, Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
@@ -35,7 +35,16 @@ export default function PlaceDetails() {
   }, [place?.id]);
   if (!place) return <Empty icon="image-outline" title={t('place_id.place_not_found')} />;
 
+  // A place with a warning shows it once more before leaving the app for directions.
   const directions = () => {
+    const warning = placeText(place, 'warning');
+    if (!warning) return openDirections();
+    Alert.alert(t('warnings.before_you_go'), warning, [
+      { text: t('warnings.cancel'), style: 'cancel' },
+      { text: t('warnings.go'), onPress: openDirections },
+    ]);
+  };
+  const openDirections = () => {
     const { latitude, longitude } = place.coords;
     const url =
       Platform.OS === 'ios'

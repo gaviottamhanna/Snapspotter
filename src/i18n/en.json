@@ -1411,5 +1411,35 @@
     "built_in_one": "Built into the app ({{count}})",
     "built_in_other": "Built into the app ({{count}})",
     "filter": "Filter"
+  },
+  "warnings": {
+    "army": "No photography near army sites or checkpoints",
+    "private": "Private property – ask the owner",
+    "permit": "Permit needed for commercial shoots",
+    "drone": "Drone requires permission",
+    "presets": "Common warnings (tap to add)",
+    "notice_title": "Before you shoot",
+    "notice_text": "Photographing military sites, army positions and checkpoints is not allowed in Lebanon. Keep cameras and drones pointed away from them, and respect private property.",
+    "notice_ok": "I understand",
+    "before_you_go": "Before you go",
+    "go": "Get directions",
+    "cancel": "Cancel"
+  },
+  "share_shoot": {
+    "button": "Share shoot details",
+    "title": "Share shoot details",
+    "intro": "For your safety, send a friend who you're shooting with, where and when.",
+    "place": "Place",
+    "place_hint": "e.g. Byblos Old Port",
+    "pick_place": "Pick a place",
+    "when": "When",
+    "when_hint": "e.g. Saturday 5 pm",
+    "whatsapp": "Send on WhatsApp",
+    "share": "Share…",
+    "close": "Close",
+    "msg_photographer": "I have a photo shoot with {{name}} (photographer on SnapSpotter):",
+    "msg_studio": "I have a photo shoot at {{name}} (studio on SnapSpotter):",
+    "msg_place": "Where: {{place}}",
+    "msg_when": "When: {{when}}"
   }
 }

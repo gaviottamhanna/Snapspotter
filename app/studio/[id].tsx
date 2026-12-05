@@ -14,6 +14,7 @@ import { colors, font, spacing } from '../../src/theme';
 import type { Studio } from '../../src/types';
 import { t, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
+import { ShareShoot } from '../../src/components/ShareShoot';
 
 export default function StudioProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -76,6 +77,7 @@ export default function StudioProfile() {
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
           {!isPreview ? <WhatsAppButton page={{ ...studio, kind: 'studio' }} message={whatsappMessage.studio(studio.name)} /> : null}
           <InstagramButton page={{ ...studio, kind: 'studio' }} />
+          {!isPreview ? <ShareShoot kind="studio" id={studio.id} name={studio.name} defaultPlace={studio.name} /> : null}
         </View>
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>

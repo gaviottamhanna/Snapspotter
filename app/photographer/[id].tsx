@@ -15,6 +15,7 @@ import { REGION_CENTERS } from '../../src/data/mock';
 import { Photo } from '../../src/components/Photo';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
+import { ShareShoot } from '../../src/components/ShareShoot';
 
 export default function PhotographerProfile() {
   const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
@@ -97,6 +98,7 @@ export default function PhotographerProfile() {
           />
         </Row>
         <InstagramButton page={{ ...p, kind: 'photographer' }} />
+        {!isPreview ? <ShareShoot kind="photographer" id={p.id} name={p.name} /> : null}
       </View>
 
       {studio ? (

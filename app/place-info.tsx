@@ -7,6 +7,7 @@ import { placeName } from '../src/lib/localized';
 import { useStore } from '../src/store/AppStore';
 import { font, spacing } from '../src/theme';
 import type { Place } from '../src/types';
+import { WarningPresets } from '../src/components/WarningPresets';
 
 const rtlInput = { textAlign: 'right', writingDirection: 'rtl' } as const;
 const CROWD = ['quiet', 'medium', 'busy'] as const;
@@ -53,6 +54,14 @@ export default function PlaceInfo() {
         <View style={{ height: spacing.lg }} />
         <Field label={t('place_id.permit')} value={en.permitNote} onChangeText={(v) => setEn({ ...en, permitNote: v })} placeholder={t('location_new.permit_hint')} />
         <Field label={t('place_id.warning')} value={en.warning} onChangeText={(v) => setEn({ ...en, warning: v })} multiline placeholder={t('location_new.warning_hint')} />
+        <WarningPresets
+          en={en.warning}
+          ar={ar.warning}
+          onChange={(w, wAr) => {
+            setEn({ ...en, warning: w });
+            setAr({ ...ar, warning: wAr });
+          }}
+        />
       </Section>
 
       <Section title={t('location_new.arabic_version')}>

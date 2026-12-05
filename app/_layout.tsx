@@ -15,6 +15,7 @@ import { colors } from '../src/theme';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { I18nextProvider } from 'react-i18next';
 import i18n, { isRTL, t } from '../src/i18n';
+import { MilitaryNotice } from '../src/components/MilitaryNotice';
 
 const PENDING_CLAIM = 'snapspotter-pending-claim';
 
@@ -133,6 +134,7 @@ function RootLayout() {
             <UpdateGate>
               <Gate />
             </UpdateGate>
+            <MilitaryNotice />
           </AppStoreProvider>
         </SafeAreaProvider>
       </PersistQueryClientProvider>
