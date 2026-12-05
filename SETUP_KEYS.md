@@ -149,6 +149,36 @@ about $1.50 per 1,000. The key stays **on the server** (`GOOGLE_VISION_KEY`).
    Photos Google marks as likely nudity or violence stay hidden and wait for you there (Approve / Remove).
    If the check fails (no key, Google down), the photo also waits there after 10 minutes.
 
+## 2f. Website and public pages (snapspotter.app)
+
+Every live photographer, studio and place gets a public web page with a short link made from its
+name: `snapspotter.app/p/rami-haddad`, `snapspotter.app/place/batroun-old-port`. Pros find theirs in
+the Pro dashboard ("Your public page") to put in their Instagram bio. Google can find these pages
+(there is a `sitemap.xml`), and on a phone with the app the same link opens the app.
+
+You need the domain `snapspotter.app` (any registrar, ~$15/year) and a free Netlify account.
+
+1. Server function (Terminal, project folder):
+   `npx supabase secrets set PUBLIC_SITE_URL=https://snapspotter.app`
+   `npx supabase functions deploy public-page --no-verify-jwt`
+2. `npm run site:redirects` (writes `public/_redirects` from `EXPO_PUBLIC_SUPABASE_URL` in `.env`), and
+   `npm run legal:web` (privacy and terms pages).
+3. <https://app.netlify.com/drop> → drag the **public** folder → it gives a site address. Then
+   **Domain management** → **Add a domain** → `snapspotter.app` and follow the DNS steps Netlify shows at
+   your registrar. HTTPS is switched on by Netlify.
+4. Check: open `https://snapspotter.app/sitemap.xml` and one page link from it.
+5. App links (so the links open the app):
+   - **iOS**: Apple Developer → **Membership** → copy the **Team ID** →
+     `npx supabase secrets set APPLE_TEAM_ID=<Team ID>`.
+   - **Android**: Play Console → your app → **Setup** → **App signing** → copy the **SHA-256** of the
+     app signing key → `npx supabase secrets set ANDROID_SHA256=<SHA-256>` (two keys? separate with a comma).
+   - Once the app is in the App Store: `npx supabase secrets set APP_STORE_URL=https://apps.apple.com/app/id…`
+     (adds the App Store button on the pages).
+   - Check `https://snapspotter.app/.well-known/apple-app-site-association` and
+     `https://snapspotter.app/.well-known/assetlinks.json` show your values. The app build already asks for
+     these links (`app.config.ts`); a new build is needed once, after this step.
+6. Google: <https://search.google.com/search-console> → add `snapspotter.app` → **Sitemaps** → `sitemap.xml`.
+
 ## 3. Expo / EAS (building the app and push notifications)
 
 1. Sign up at <https://expo.dev/signup>.

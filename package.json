@@ -76,6 +76,7 @@
     "test:app": "jest --forceExit",
     "test:all": "npm test && npm run test:app && npm run check-i18n",
     "legal:web": "tsx scripts/build_legal_pages.ts",
+    "site:redirects": "tsx scripts/site_redirects.ts",
     "backup:db": "bash scripts/backup_db.sh",
     "backup:photos": "tsx scripts/backup_photos.ts"
   },

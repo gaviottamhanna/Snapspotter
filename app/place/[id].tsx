@@ -15,6 +15,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { placeName, placeText } from '../../src/lib/localized';
+import { placeLink } from '../../src/lib/shootDetails';
 
 const ACCESS = {
   public: { label: t('place_id.public_open_to_everyone'), color: colors.success },
@@ -25,7 +26,8 @@ const ACCESS = {
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { places, myLocations, track, isAdmin } = useStore();
-  const place = places.find((p) => p.id === id) ?? myLocations.find((p) => p.id === id);
+  // snapspotter.app/place/<slug> links open here too.
+  const place = places.find((p) => p.id === id || p.slug === id) ?? myLocations.find((p) => p.id === id);
   const [photoIndex, setPhotoIndex] = useState(0);
   useViewSource(`place:${id}`);
   useEffect(() => {
@@ -140,7 +142,7 @@ export default function PlaceDetails() {
             title={t('place_id.share')}
             icon="share-outline"
             variant="secondary"
-            onPress={() => Share.share({ message: t('place_id.on_snapspotter', { name: placeName(place), region: tOpt(place.region) }) })}
+            onPress={() => Share.share({ message: `${t('place_id.on_snapspotter', { name: placeName(place), region: tOpt(place.region) })}\n${placeLink(place)}` })}
           />
         </View>
         {isAdmin && !myLocations.some((l) => l.id === place.id) ? (

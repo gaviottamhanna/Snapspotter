@@ -98,7 +98,7 @@ export default function PhotographerProfile() {
           />
         </Row>
         <InstagramButton page={{ ...p, kind: 'photographer' }} />
-        {!isPreview ? <ShareShoot kind="photographer" id={p.id} name={p.name} /> : null}
+        {!isPreview ? <ShareShoot kind="photographer" id={p.id} slug={p.slug} name={p.name} /> : null}
       </View>
 
       {studio ? (

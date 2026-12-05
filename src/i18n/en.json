@@ -168,7 +168,8 @@
     "place_info": "Visitor info",
     "admin_featured": "Featured places",
     "admin_aliases": "Search names",
-    "admin_photos": "Photo checks"
+    "admin_photos": "Photo checks",
+    "p_slug": "SnapSpotter"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -424,7 +425,10 @@
     "statistics": "Statistics",
     "statistics_sub": "Views, taps, inquiries and how people found you",
     "featured_on": "Show my page in Featured",
-    "featured_hint": "Pro pages take turns in the Featured row on the home screen."
+    "featured_hint": "Pro pages take turns in the Featured row on the home screen.",
+    "public_link": "Your public page",
+    "public_link_hint": "Put it in your Instagram bio. People with the app go straight to your page; others see it on the web.",
+    "share_link": "Share link"
   },
   "pro_photographer": {
     "change_photo": "Change photo",
@@ -1476,5 +1480,9 @@
     "l_POSSIBLE": "possible",
     "l_LIKELY": "likely",
     "l_VERY_LIKELY": "very likely"
+  },
+  "public_link": {
+    "not_found": "Page not found",
+    "not_found_text": "This page may have been removed, or it isn't live yet."
   }
 }

@@ -78,7 +78,7 @@ export default function StudioProfile() {
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
           {!isPreview ? <WhatsAppButton page={{ ...studio, kind: 'studio' }} message={whatsappMessage.studio(studio.name)} /> : null}
           <InstagramButton page={{ ...studio, kind: 'studio' }} />
-          {!isPreview ? <ShareShoot kind="studio" id={studio.id} name={studio.name} defaultPlace={studio.name} /> : null}
+          {!isPreview ? <ShareShoot kind="studio" id={studio.id} slug={studio.slug} name={studio.name} defaultPlace={studio.name} /> : null}
         </View>
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>

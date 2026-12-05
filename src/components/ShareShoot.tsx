@@ -11,14 +11,14 @@ import { Button, Field, Muted, PickerSheet } from './ui';
  * "Share shoot details" on a photographer's or studio's page: sends their name, page link,
  * the place and the time to a friend on WhatsApp or through the share sheet, for safety.
  */
-export function ShareShoot({ kind, id, name, defaultPlace }: { kind: 'photographer' | 'studio'; id: string; name: string; defaultPlace?: string }) {
+export function ShareShoot({ kind, id, slug, name, defaultPlace }: { kind: 'photographer' | 'studio'; id: string; slug?: string; name: string; defaultPlace?: string }) {
   const { places } = useStore();
   const [open, setOpen] = useState(false);
   const [place, setPlace] = useState(defaultPlace ?? '');
   const [when, setWhen] = useState('');
   const [picker, setPicker] = useState(false);
   const names = [...new Set(places.map((p) => placeName(p)))].sort((a, b) => a.localeCompare(b));
-  const text = () => shootMessage({ kind, id, name, place, when });
+  const text = () => shootMessage({ kind, id, slug, name, place, when });
 
   return (
     <>

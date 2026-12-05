@@ -83,6 +83,7 @@ what happened, and a screenshot.
 - [ ] Review queue: approve / reject pages and listings
 - [ ] Photo checks (after SETUP_KEYS.md 2e): switch on; upload a photo: "Being checked" on your Portfolio, then public in a few seconds; a flagged photo waits (blurred) under Photo checks: Approve shows it, Remove deletes it
 - [ ] Search names: add "الروشة" → "pigeon rocks"; Search for الروشة finds Raouche; remove it. Search "3anjar", "batroon", "7amra" find Anjar, Batroun, Hamra
+- [ ] Public pages (after SETUP_KEYS.md 2f): Pro dashboard → Your public page shows snapspotter.app/p/…; open it in a computer browser: name, photos, rating, Open in the app; on a phone with the app, the link opens the page in the app; a place's Share includes its link; Arabic browser → Arabic page
 - [ ] Claim a page from an invite after signing up by email: the phone step sends a code; Claim this page stays grey until the phone is confirmed; the ID step links to the ID check
 - [ ] Pages and invites: create an unclaimed page, send the invite on WhatsApp, open the link on another phone, claim, approve the claim
 

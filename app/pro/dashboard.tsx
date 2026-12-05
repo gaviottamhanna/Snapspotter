@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Share, Text, View } from 'react-native';
+import { profileLink } from '../../src/lib/shootDetails';
 import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { RequestRow } from '../../src/components/RequestRow';
 import { Badge, Button, Card, Chip, Empty, ListItem, Muted, Row, Screen, Section, Toggle, formatDate } from '../../src/components/ui';
@@ -85,6 +86,18 @@ export default function ProDashboard() {
           {t('pro_dashboard.photos')}{' '}{publishedCount(page)} of {photoLimit(page)} published
         </Muted>
       </Card>
+
+      {page.status === 'published' && page.slug ? (
+        // Public web page (Section 9): for the Instagram bio; opens the app for people who have it.
+        <Card style={{ marginTop: spacing.md, gap: spacing.xs }}>
+          <Muted>{t('pro_dashboard.public_link')}</Muted>
+          <Text style={[font.label, { color: colors.primary }]} selectable>
+            {profileLink(kind, '', page.slug).replace('https://', '')}
+          </Text>
+          <Muted>{t('pro_dashboard.public_link_hint')}</Muted>
+          <Button small variant="secondary" icon="share-outline" title={t('pro_dashboard.share_link')} onPress={() => Share.share({ message: profileLink(kind, '', page.slug) })} />
+        </Card>
+      ) : null}
 
       <Section title={t('pro_dashboard.requests')}>
         {received.length ? received.map((r) => <RequestRow key={r.id} r={r} />) : <Muted>{t('pro_dashboard.no_requests_yet_they_ll')}</Muted>}

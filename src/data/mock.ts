@@ -3,6 +3,7 @@ import { img } from './imageUrls';
 import { REGION_CENTERS } from './regionCenters';
 import { DEMO_CREATORS, DEMO_PHOTOGRAPHERS, DEMO_STUDIOS } from './demoPeople';
 import placesPhotos from './places_photos.json';
+import { slugify } from '../lib/slug';
 
 /**
  * Sample content: used in demo mode (no Supabase keys) and loaded into the database
@@ -612,6 +613,7 @@ export const PLACES: Place[] = SAMPLE_PLACES.map((p) => {
   const ar = PLACES_AR[p.id];
   return {
     ...p,
+    slug: p.slug ?? slugify(p.name),
     images: photos?.length ? photos : p.images.filter(Boolean).map((url) => ({ url })),
     ...(ar && { nameAr: ar.name, descriptionAr: ar.description, rulesAr: ar.rules, bestTimeAr: ar.bestTime, permitNoteAr: ar.permitNote }),
   };
@@ -625,8 +627,10 @@ const devDemo = typeof __DEV__ !== 'undefined' && __DEV__;
 /** Demo people only: every other one shows the verified badge, to try the "Verified only" filter. */
 // Demo only: every other person verified; every third on Pro (badge, ranking, Featured).
 const demoVerified = <T,>(xs: T[]) => xs.map((x, i) => ({ ...x, verified: i % 2 === 0, pro: i % 3 === 0, featured: i % 3 === 0 }));
-export const PHOTOGRAPHERS: Photographer[] = [...SAMPLE_PHOTOGRAPHERS, ...(devDemo ? demoVerified(DEMO_PHOTOGRAPHERS) : [])];
-export const STUDIOS: Studio[] = [...SAMPLE_STUDIOS, ...(devDemo ? demoVerified(DEMO_STUDIOS) : [])];
+// Short public links, as the server makes them (snapspotter.app/p/<slug>).
+const withSlug = <T extends { name: string; slug?: string }>(xs: T[]) => xs.map((x) => ({ ...x, slug: x.slug ?? slugify(x.name) }));
+export const PHOTOGRAPHERS: Photographer[] = withSlug([...SAMPLE_PHOTOGRAPHERS, ...(devDemo ? demoVerified(DEMO_PHOTOGRAPHERS) : [])]);
+export const STUDIOS: Studio[] = withSlug([...SAMPLE_STUDIOS, ...(devDemo ? demoVerified(DEMO_STUDIOS) : [])]);
 export const CREATORS: Creator[] = [...SAMPLE_CREATORS, ...(devDemo ? demoVerified(DEMO_CREATORS) : [])];
 
 export const findPlace = (id: string) => PLACES.find((p) => p.id === id);

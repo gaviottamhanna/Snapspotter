@@ -93,6 +93,7 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     .sort((a, b) => Number(b.is_owner_upload) - Number(a.is_owner_upload) || a.position - b.position);
   return {
     id: r.id,
+    slug: (r as { slug?: string }).slug ?? undefined,
     name: r.name,
     region: r.region as Region,
     type: r.type as Place['type'],
@@ -243,6 +244,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         verified: verified(r),
         rating: ratingOf('photographer', r.id),
         watermark: r.watermark ?? 'off',
+        slug: r.slug ?? undefined,
         ...proOf('photographer', r.id),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
@@ -267,6 +269,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         verified: verified(r),
         rating: ratingOf('studio', r.id),
         watermark: r.watermark ?? 'off',
+        slug: r.slug ?? undefined,
         ...proOf('studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
@@ -365,6 +368,7 @@ export async function fetchMine(uid: string): Promise<Mine> {
     packages: phr.packages ?? [],
     featured: phr.featured ?? true,
     watermark: phr.watermark ?? 'off',
+    slug: phr.slug ?? undefined,
     ...contactOf('photographer', phr.id),
   };
   const studio: MyStudioProfile | null = str && {
@@ -376,6 +380,7 @@ export async function fetchMine(uid: string): Promise<Mine> {
     inquiriesDuringTrial: 0,
     featured: str.featured ?? true,
     watermark: str.watermark ?? 'off',
+    slug: str.slug ?? undefined,
     name: str.name,
     address: str.address,
     region: str.region,

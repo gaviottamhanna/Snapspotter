@@ -18,3 +18,10 @@ test('a preset is added as its own line once, and tapping again removes it', () 
   assert.equal(w, 'Steep stairs');
   assert.equal(togglePresetLine('', army), army);
 });
+
+test('public links are made from names like on the server', async () => {
+  const { slugify } = await import('../slug');
+  assert.equal(slugify('Zahlé Old Souk!'), 'zahle-old-souk');
+  assert.equal(slugify('  Rami   Haddad '), 'rami-haddad');
+  assert.equal(slugify('مرفأ'), '');
+});

@@ -115,6 +115,8 @@ export type Place = {
   ownerId?: string;
   hiddenGem?: boolean;
   /** Featured on the home feed until this time (an admin sets it when the owner asks). */
+  /** Short public link: snapspotter.app/place/<slug>. */
+  slug?: string;
   featuredUntil?: number;
   isNew?: boolean;
   status: ListingStatus;
@@ -176,6 +178,8 @@ export type Photographer = {
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
   featured?: boolean;
   watermark?: Watermark;
+  /** Short public link: snapspotter.app/p/<slug>. */
+  slug?: string;
 };
 
 export type Studio = {
@@ -206,6 +210,8 @@ export type Studio = {
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
   featured?: boolean;
   watermark?: Watermark;
+  /** Short public link: snapspotter.app/p/<slug>. */
+  slug?: string;
 };
 
 export type Creator = {
@@ -316,6 +322,8 @@ export type ProPage = {
   featured?: boolean;
   /** Mark shown on the page's portfolio photos. */
   watermark?: Watermark;
+  /** Short public link: snapspotter.app/p/<slug> (set by the server). */
+  slug?: string;
 };
 
 /** Optional mark on portfolio photos: none, the page's name, or "SnapSpotter". */

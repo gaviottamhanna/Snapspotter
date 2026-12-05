@@ -749,6 +749,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         pro: p.subscription.plan !== 'basic',
         featured: p.featured ?? true,
         watermark: p.watermark ?? 'off',
+        slug: p.slug,
       });
     }
 
@@ -776,6 +777,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         pro: st.subscription.plan !== 'basic',
         featured: st.featured ?? true,
         watermark: st.watermark ?? 'off',
+        slug: st.slug,
       });
     }
 

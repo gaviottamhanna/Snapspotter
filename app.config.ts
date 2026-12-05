@@ -8,6 +8,10 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
  * Keys the app needs at runtime go into `extra` and are read with expo-constants
  * (src/lib/config.ts). The Supabase service role key is never read here.
  */
+/** The public website; its page links open in the app (PLAN.md Section 9 "Public web pages"). */
+const SITE_HOST = 'snapspotter.app';
+const APP_LINK_PREFIXES = ['/p/', '/place/', '/photographer/', '/studio/', '/claim/'];
+
 const env = (...names: string[]) => names.map((n) => process.env[n]).find((v) => v && v.trim()) ?? '';
 
 export default ({ config }: ConfigContext): ExpoConfig => {
@@ -26,8 +30,25 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     // change that needs new native code must raise "version" in app.json and go through the stores.
     runtimeVersion: { policy: 'appVersion' },
     ...(projectId ? { updates: { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD', fallbackToCacheTimeout: 0 } } : {}),
-    ios: { ...config.ios, config: { ...config.ios?.config, ...(iosMapsKey ? { googleMapsApiKey: iosMapsKey } : {}) } },
-    android: { ...config.android, config: { ...config.android?.config, ...(androidMapsKey ? { googleMaps: { apiKey: androidMapsKey } } : {}) } },
+    ios: {
+      ...config.ios,
+      // snapspotter.app links open the app when it's installed (needs the website's
+      // apple-app-site-association file: SETUP_KEYS.md 2f).
+      associatedDomains: [`applinks:${SITE_HOST}`],
+      config: { ...config.ios?.config, ...(iosMapsKey ? { googleMapsApiKey: iosMapsKey } : {}) },
+    },
+    android: {
+      ...config.android,
+      intentFilters: [
+        {
+          action: 'VIEW',
+          autoVerify: true,
+          data: APP_LINK_PREFIXES.map((pathPrefix) => ({ scheme: 'https', host: SITE_HOST, pathPrefix })),
+          category: ['BROWSABLE', 'DEFAULT'],
+        },
+      ],
+      config: { ...config.android?.config, ...(androidMapsKey ? { googleMaps: { apiKey: androidMapsKey } } : {}) },
+    },
     extra: {
       ...config.extra,
       ...(projectId ? { eas: { projectId } } : {}),
