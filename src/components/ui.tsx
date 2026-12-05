@@ -334,12 +334,25 @@ export function PickerSheet<T extends string>({
 
 /* --------------------------------- display -------------------------------- */
 
-export function Avatar({ uri, size = 48 }: { uri?: string; size?: number }) {
-  return uri ? (
-    <Photo uri={uri} thumb style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface }} />
-  ) : (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
-      <Ionicons name="person" size={size / 2} color={colors.textMuted} />
+const AVATAR_COLORS = ['#2F7F33', '#B5523B', '#3B6FD8', '#C2477F', '#8A6A1F', '#5B4BA8', '#1F6F78', '#D98B1A'];
+
+/** Profile photo, or the person's initials on a colour picked from their name when there is none. */
+export function Avatar({ uri, size = 48, name }: { uri?: string; size?: number; name?: string }) {
+  if (uri) return <Photo uri={uri} thumb style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface }} />;
+  const initials = (name ?? '')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+  const bg = initials ? AVATAR_COLORS[[...(name ?? '')].reduce((a, ch) => a + ch.charCodeAt(0), 0) % AVATAR_COLORS.length] : colors.surface;
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
+      {initials ? (
+        <Text style={[font.h3, { color: colors.white, fontSize: size * 0.38 }]}>{initials}</Text>
+      ) : (
+        <Ionicons name="person" size={size / 2} color={colors.textMuted} />
+      )}
     </View>
   );
 }
@@ -359,6 +372,13 @@ export function Carousel({
   const { width: winW } = useWindowDimensions();
   const [w, setW] = useState(winW);
   const [index, setIndex] = useState(0);
+  if (!images.length) {
+    return (
+      <View style={{ height, borderRadius: rounded ? radius.lg : 0, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name="image-outline" size={40} color={colors.textMuted} />
+      </View>
+    );
+  }
   return (
     <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ borderRadius: rounded ? radius.lg : 0, overflow: 'hidden' }}>
       <FlatList

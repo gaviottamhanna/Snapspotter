@@ -59,7 +59,7 @@ export default function PhotographerProfile() {
       ) : null}
 
       <Row style={{ alignItems: 'flex-start' }}>
-        <Avatar uri={p.avatar} size={80} />
+        <Avatar uri={p.avatar} name={p.name} size={80} />
         <View style={{ flex: 1 }}>
           <Text style={font.h2}>{p.name}</Text>
           <Muted>{tJoin(p.regions, ' · ')}</Muted>

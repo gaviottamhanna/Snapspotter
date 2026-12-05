@@ -1,5 +1,6 @@
-import type { Creator, Photographer, Place, Region, Studio, Coords } from '../types';
+import type { Creator, Photographer, PhotoCredit, Place, Region, Studio, Coords } from '../types';
 import { avatar, img } from './imageUrls';
+import placesPhotos from './places_photos.json';
 
 /**
  * Sample content: used in demo mode (no Supabase keys) and loaded into the database
@@ -44,7 +45,7 @@ export const LEBANON_REGION = {
   longitudeDelta: 1.6,
 };
 
-export const PLACES: Place[] = [
+const SAMPLE_PLACES: Place[] = [
   {
     id: 'p1',
     name: 'Mar Mikhael Golden Rooftop',
@@ -543,6 +544,24 @@ export const PLACES: Place[] = [
     status: 'live',
   },
   {
+    id: 'v-akkar',
+    name: 'Akkar: Qammouaa Plateau',
+    region: 'Akkar',
+    type: 'Nature',
+    images: [img('akkar1'), img('akkar2')],
+    description:
+      'High green plateau with old juniper and fir forests in the far north. Wild and quiet; the road is long, so plan a full day.',
+    access: 'public',
+    price: { kind: 'free' },
+    hours: 'Open 24h',
+    parking: true,
+    coords: { latitude: 34.4833, longitude: 36.2333 },
+    exactLocationVisible: true,
+    isRental: false,
+    hiddenGem: true,
+    status: 'live',
+  },
+  {
     id: 'v-aley',
     name: 'Aley Old Souk',
     region: 'Aley',
@@ -561,7 +580,7 @@ export const PLACES: Place[] = [
   },
 ];
 
-export const PHOTOGRAPHERS: Photographer[] = [
+const SAMPLE_PHOTOGRAPHERS: Photographer[] = [
   {
     id: 'ph1',
     name: 'Gaviotta',
@@ -631,7 +650,7 @@ export const PHOTOGRAPHERS: Photographer[] = [
   },
 ];
 
-export const STUDIOS: Studio[] = [
+const SAMPLE_STUDIOS: Studio[] = [
   {
     id: 's1',
     name: 'Gaviotta Studios',
@@ -681,7 +700,7 @@ export const STUDIOS: Studio[] = [
   },
 ];
 
-export const CREATORS: Creator[] = [
+const SAMPLE_CREATORS: Creator[] = [
   {
     id: 'c1',
     name: 'Lea Mansour',
@@ -717,6 +736,29 @@ export const CREATORS: Creator[] = [
     openToCollab: true,
   },
 ];
+
+/**
+ * Real photos of places come from src/data/places_photos.json, written by
+ * scripts/import_place_photos.ts (free licences, with credits; copies in our own bucket).
+ * Places without real photos and the sample pros show no photo on phones: we never use
+ * random stock or other people's pictures as if they were real.
+ */
+type ImportedPhoto = { url: string; author: string; license: string; licenseUrl: string; sourceUrl: string; source: PhotoCredit['source'] };
+const IMPORTED = placesPhotos as Record<string, ImportedPhoto[] | undefined>;
+const real = (list: string[]) => list.filter(Boolean);
+
+export const PLACES: Place[] = SAMPLE_PLACES.map((p) => {
+  const photos = IMPORTED[p.id] ?? [];
+  if (!photos.length) return { ...p, images: real(p.images) };
+  return {
+    ...p,
+    images: photos.map((x) => x.url),
+    credits: photos.map(({ author, license, licenseUrl, sourceUrl, source }) => ({ author, license, licenseUrl, sourceUrl, source })),
+  };
+});
+export const PHOTOGRAPHERS: Photographer[] = SAMPLE_PHOTOGRAPHERS.map((p) => ({ ...p, portfolio: real(p.portfolio) }));
+export const STUDIOS: Studio[] = SAMPLE_STUDIOS.map((s) => ({ ...s, images: real(s.images) }));
+export const CREATORS: Creator[] = SAMPLE_CREATORS.map((c) => ({ ...c, samples: real(c.samples) }));
 
 export const findPlace = (id: string) => PLACES.find((p) => p.id === id);
 export const findPhotographer = (id: string) => PHOTOGRAPHERS.find((p) => p.id === id);

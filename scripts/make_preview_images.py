@@ -7,13 +7,13 @@ W, H = 720, 880
 THEMES = {
     'sea': ['raouche', 'tyre', 'yacht', 'yara', 'villa'],
     'heritage': ['baalbek', 'byblos', 'saida', 'rashaya', 'douma', 'deirqamar', 'beiteddine', 'anjar', 'hasroun', 'faqra'],
-    'nature': ['cedar', 'vine', 'bkassine', 'ehden', 'qadisha', 'bcharre', 'jezzine', 'laqlouq', 'tannourine', 'kfardebian', 'hammana'],
+    'nature': ['cedar', 'vine', 'bkassine', 'ehden', 'qadisha', 'bcharre', 'jezzine', 'laqlouq', 'tannourine', 'kfardebian', 'hammana', 'akkar'],
     'city': ['rooftop', 'stairs', 'lea', 'saidasouk', 'aley'],
     'food': ['karim', 'hadi'],
     'studio': ['gs', 'lr', 'blo', 'gav', 'maya', 'nour', 'rami'],
 }
 SEEDS = ('baalbek1 baalbek2 blo1 blo2 byblos1 byblos2 byblos3 cedar1 cedar2 gav1 gav2 gav3 gav4 gav5 gs1 gs2 gs3 hadi1 hadi2 karim1 karim2 lea1 lea2 lea3 lr1 lr2 maya1 maya2 maya3 nour1 nour2 nour3 rami1 rami2 rami3 raouche1 raouche2 rashaya1 rashaya2 rooftop1 rooftop2 rooftop3 saida1 saida2 stairs1 stairs2 tyre1 tyre2 villa1 villa2 villa3 vine1 vine2 vine3 yacht1 yacht2 yara1 yara2 '
-    + ' '.join(f'{v}{i}' for v in 'douma bkassine ehden qadisha bcharre deirqamar beiteddine jezzine anjar hasroun laqlouq faqra tannourine kfardebian saidasouk hammana aley'.split() for i in (1, 2))).split()
+    + ' '.join(f'{v}{i}' for v in 'douma bkassine ehden qadisha bcharre deirqamar beiteddine jezzine anjar hasroun laqlouq faqra tannourine kfardebian saidasouk hammana aley akkar'.split() for i in (1, 2))).split()
 AVATARS = {'gaviotta': '#2F7F33', 'hadi': '#B5523B', 'karim': '#3B6FD8', 'lea': '#C2477F', 'maya': '#8A6A1F', 'nour': '#5B4BA8', 'rami': '#1F6F78', 'yara': '#D98B1A'}
 
 def theme(seed):

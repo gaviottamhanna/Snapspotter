@@ -312,6 +312,8 @@
     "no": "no",
     "min_booking": "Minimum booking: {{hours}}h",
     "photo_by": "Photo: {{author}} · {{license}}",
+    "photo_by_author": "Photo: {{author}}",
+    "photo_unsplash": "Photo by {{author}} on Unsplash",
     "photo_source": "Source"
   },
   "pro_creator": {

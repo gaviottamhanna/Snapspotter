@@ -1,0 +1,268 @@
+[
+  {
+    "placeId": "p1",
+    "searchTerms": [
+      "Mar Mikhael Beirut",
+      "Mar Mikhael street",
+      "مار مخايل بيروت",
+      "Beirut rooftop view port"
+    ]
+  },
+  {
+    "placeId": "p2",
+    "searchTerms": [
+      "Raouche Pigeon Rocks",
+      "Pigeon Rocks Beirut",
+      "صخرة الروشة",
+      "Raouche Beirut"
+    ]
+  },
+  {
+    "placeId": "p3",
+    "searchTerms": [
+      "Saint Nicholas Stairs Gemmayzeh",
+      "Gemmayzeh stairs",
+      "درج مار نقولا",
+      "Gemmayzeh Beirut"
+    ]
+  },
+  {
+    "placeId": "p4",
+    "searchTerms": [
+      "Byblos old port",
+      "Byblos harbour",
+      "Jbeil port",
+      "ميناء جبيل"
+    ]
+  },
+  {
+    "placeId": "p5",
+    "searchTerms": [
+      "Batroun coast",
+      "Batroun old port",
+      "Batroun Phoenician wall",
+      "البترون"
+    ]
+  },
+  {
+    "placeId": "p6",
+    "searchTerms": [
+      "Rashaya citadel",
+      "Rashaya Citadel of Independence",
+      "Rashaya al-Wadi",
+      "Rashaya old souk",
+      "راشيا",
+      "قلعة راشيا"
+    ]
+  },
+  {
+    "placeId": "p7",
+    "searchTerms": [
+      "Bekaa valley vineyard",
+      "Kefraya vineyard",
+      "Ksara vineyard",
+      "كروم البقاع"
+    ]
+  },
+  {
+    "placeId": "p8",
+    "searchTerms": [
+      "Baalbek Temple of Bacchus",
+      "Baalbek Temple of Jupiter",
+      "Baalbek ruins",
+      "قلعة بعلبك"
+    ]
+  },
+  {
+    "placeId": "p9",
+    "searchTerms": [
+      "Jounieh bay",
+      "Jounieh marina",
+      "Bay of Jounieh from Harissa",
+      "خليج جونية"
+    ]
+  },
+  {
+    "placeId": "p10",
+    "searchTerms": [
+      "Sidon Sea Castle",
+      "Saida sea castle",
+      "قلعة صيدا البحرية"
+    ]
+  },
+  {
+    "placeId": "p11",
+    "searchTerms": [
+      "Barouk cedars",
+      "Shouf Biosphere Reserve cedars",
+      "Maasser el Chouf cedars",
+      "أرز الباروك"
+    ]
+  },
+  {
+    "placeId": "p12",
+    "searchTerms": [
+      "Tyre beach",
+      "Tyre coast Lebanon",
+      "Sour beach",
+      "شاطئ صور"
+    ]
+  },
+  {
+    "placeId": "v-ehden",
+    "searchTerms": [
+      "Ehden",
+      "Horsh Ehden",
+      "Ehden Lebanon",
+      "إهدن"
+    ]
+  },
+  {
+    "placeId": "v-bcharre",
+    "searchTerms": [
+      "Bsharri",
+      "Bcharre Lebanon",
+      "Cedars of God",
+      "بشري"
+    ]
+  },
+  {
+    "placeId": "v-qadisha",
+    "searchTerms": [
+      "Qadisha Valley",
+      "Kadisha Valley",
+      "Wadi Qadisha",
+      "وادي قاديشا"
+    ]
+  },
+  {
+    "placeId": "v-douma",
+    "searchTerms": [
+      "Douma Lebanon",
+      "Douma Batroun",
+      "Douma souk",
+      "دوما"
+    ]
+  },
+  {
+    "placeId": "v-bkassine",
+    "searchTerms": [
+      "Bkassine",
+      "Bkassine pine forest",
+      "بكاسين"
+    ]
+  },
+  {
+    "placeId": "v-deirqamar",
+    "searchTerms": [
+      "Deir el Qamar",
+      "Deir al-Qamar",
+      "Deir el Qamar square",
+      "دير القمر"
+    ]
+  },
+  {
+    "placeId": "v-beiteddine",
+    "searchTerms": [
+      "Beiteddine Palace",
+      "Beit ed-Dine",
+      "Beiteddine",
+      "قصر بيت الدين"
+    ]
+  },
+  {
+    "placeId": "v-jezzine",
+    "searchTerms": [
+      "Jezzine waterfall",
+      "Jezzine",
+      "Jezzine Lebanon",
+      "جزين"
+    ]
+  },
+  {
+    "placeId": "v-anjar",
+    "searchTerms": [
+      "Anjar Umayyad",
+      "Anjar ruins",
+      "Anjar Lebanon",
+      "عنجر"
+    ]
+  },
+  {
+    "placeId": "v-hasroun",
+    "searchTerms": [
+      "Hasroun",
+      "Hasroun Lebanon",
+      "حصرون"
+    ]
+  },
+  {
+    "placeId": "v-laqlouq",
+    "searchTerms": [
+      "Laqlouq",
+      "Laklouk Lebanon",
+      "اللقلوق"
+    ]
+  },
+  {
+    "placeId": "v-faqra",
+    "searchTerms": [
+      "Faqra Roman temple",
+      "Faqra ruins",
+      "Kfardebian natural bridge",
+      "فقرا"
+    ]
+  },
+  {
+    "placeId": "v-tannourine",
+    "searchTerms": [
+      "Tannourine cedars",
+      "Tannourine cedar forest",
+      "Baatara gorge waterfall",
+      "تنورين"
+    ]
+  },
+  {
+    "placeId": "v-kfardebian",
+    "searchTerms": [
+      "Kfardebian",
+      "Mzaar Kfardebian",
+      "كفردبيان"
+    ]
+  },
+  {
+    "placeId": "v-saidasouk",
+    "searchTerms": [
+      "Sidon old souk",
+      "Saida old city",
+      "Khan el Franj Sidon",
+      "سوق صيدا القديم"
+    ]
+  },
+  {
+    "placeId": "v-hammana",
+    "searchTerms": [
+      "Hammana",
+      "Hammana Lebanon",
+      "حمانا"
+    ]
+  },
+  {
+    "placeId": "v-aley",
+    "searchTerms": [
+      "Aley Lebanon",
+      "Aley",
+      "عاليه"
+    ]
+  },
+  {
+    "placeId": "v-akkar",
+    "searchTerms": [
+      "Qammouaa plateau",
+      "Akkar Lebanon",
+      "Fnaydek Akkar",
+      "القموعة",
+      "عكار"
+    ]
+  }
+]

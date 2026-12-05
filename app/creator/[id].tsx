@@ -24,7 +24,7 @@ export default function CreatorProfile() {
   return (
     <Screen edges={[]}>
       <Row style={{ alignItems: 'flex-start' }}>
-        <Avatar uri={c.avatar} size={80} />
+        <Avatar uri={c.avatar} name={c.name} size={80} />
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={font.h2}>{c.name}</Text>
           <Muted>{tOpt(c.region)}</Muted>

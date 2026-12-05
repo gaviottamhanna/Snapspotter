@@ -140,7 +140,7 @@ export function PhotographerCard({ p }: { p: Photographer }) {
       </Pressable>
       <View style={{ padding: spacing.lg, gap: spacing.sm }}>
         <Row>
-          <Avatar uri={p.avatar} size={40} />
+          <Avatar uri={p.avatar} name={p.name} size={40} />
           <View style={{ flex: 1 }}>
             <Text style={font.h3}>{p.name}</Text>
             <Muted>{tJoin(p.regions, ' · ')}</Muted>

@@ -60,14 +60,22 @@ async function main() {
   const placeIds = PLACES.map((p) => p.id);
   // Only replace sample photos; photos uploaded by owners and imported credits stay.
   await run('place photos (clear)', db.from('place_photos').delete().in('place_id', placeIds).is('uploaded_by', null).is('source_url', null));
-  // Placeholders only for places without real photos yet (npm run import:photos adds those).
+  // Places whose imported photos are already in the table keep them.
   const { data: real } = await db.from('place_photos').select('place_id').in('place_id', placeIds).not('source_url', 'is', null);
   const hasReal = new Set((real ?? []).map((r) => r.place_id));
   await run(
     'place photos',
     db
       .from('place_photos')
-      .insert(PLACES.filter((p) => !hasReal.has(p.id)).flatMap((p) => p.images.map((url, position) => ({ place_id: p.id, url, position })))),
+      .insert(
+        // Real photos from src/data/places_photos.json, with their credits (nothing for places without them).
+        PLACES.filter((p) => !hasReal.has(p.id)).flatMap((p) =>
+          p.images.map((url, position) => {
+            const c = p.credits?.[position];
+            return { place_id: p.id, url, position: 100 + position, author: c?.author ?? null, license: c?.license ?? null, license_url: c?.licenseUrl ?? null, source_url: c?.sourceUrl ?? null, source: c?.source ?? null };
+          }),
+        ),
+      ),
   );
 
   // Pages (sample pages get a paid plan so all their sample photos can be published)

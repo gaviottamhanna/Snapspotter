@@ -1,26 +1,34 @@
 /**
- * Photo sources for the place photo importer: Wikimedia Commons, Pexels and (optional)
- * Unsplash. Only licences that allow reuse in an app are accepted; each candidate keeps
- * its author, licence and source page for the credit line.
+ * Photo sources for scripts/import_place_photos.ts.
+ *
+ * Wikimedia Commons first (free licences only), then Unsplash and Pexels when Commons has
+ * fewer than 3 good photos. Every candidate keeps what the credit line needs: author,
+ * licence (+ link) and the page it came from.
  */
+export type Source = 'wikimedia' | 'unsplash' | 'pexels';
+
 export type Candidate = {
-  source: 'Wikimedia Commons' | 'Pexels' | 'Unsplash';
+  source: Source;
   downloadUrl: string;
   sourceUrl: string;
   author: string;
   license: string;
+  licenseUrl: string;
   width: number;
   height: number;
-  /** Unsplash asks apps to call this when a photo is downloaded. */
+  title: string;
+  /** Unsplash requires apps to call this when a photo is downloaded. */
   trackUrl?: string;
 };
 
-const UA = 'SnapSpotterPhotoImport/1.0 (+https://snapspotter.app)';
-const MIN_WIDTH = 1200;
+export const UA = 'SnapSpotterPhotoImport/1.0 (+https://snapspotter.app)';
+export const MIN_WIDTH = 1200;
+
+/* ------------------------------- licences -------------------------------- */
 
 /**
- * Commons "LicenseShortName" → the label we show, or null when it does not allow reuse.
- * Accepted: CC0, public domain, CC BY and CC BY-SA (any version). Not NC / ND / unknown.
+ * Commons "LicenseShortName" → the label we show, or null when it is not one of:
+ * CC0, CC BY, CC BY-SA (any version) or public domain. NC, ND and anything else are refused.
  */
 export function normalizeLicense(short: string | undefined | null): string | null {
   if (!short) return null;
@@ -32,6 +40,14 @@ export function normalizeLicense(short: string | undefined | null): string | nul
   const m = /^cc[ -]by(-sa)?[ -]?(\d\.\d)?/i.exec(s);
   if (m) return `CC BY${m[1] ? '-SA' : ''}${m[2] ? ` ${m[2]}` : ''}`;
   return null;
+}
+
+/** Link to the licence text when Commons does not give one. */
+export function defaultLicenseUrl(license: string): string {
+  const m = /^CC BY(-SA)? (\d\.\d)$/.exec(license);
+  if (m) return `https://creativecommons.org/licenses/by${m[1] ? '-sa' : ''}/${m[2]}/`;
+  if (license === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  return '';
 }
 
 /** Commons metadata holds HTML ("<a href=…>Name</a>"); keep the text. */
@@ -46,7 +62,32 @@ export function stripHtml(html: string | undefined | null): string {
     .trim();
 }
 
-type CommonsPage = {
+/* ------------------------------ what to skip ------------------------------ */
+
+/** Maps, logos, drawings, plans, flags, coats of arms, old prints and scans. */
+const NOT_A_PHOTO =
+  /\b(map|karte|carte|plan|logo|icon|drawing|sketch|diagram|chart|coat of arms|emblem|flag|seal|engraving|lithograph|etching|illustration|painting|postcard|scan|scanned|stamp|banknote|coin|document|manuscript|poster|svg|panorama sketch)s?\b/i;
+
+/** Photos where people are the main subject. */
+const PEOPLE =
+  /\b(portrait|selfie|people|person|man|men|woman|women|girl|girls|boy|boys|child|children|kid|kids|bride|groom|wedding|couple|family|crowd|protest|demonstration|politician|president|minister|patriarch|actor|actress|singer|footballer|player|team|soldier|soldiers|army|military|checkpoint)s?\b/i;
+
+/** Before 1980: almost always an old scan or a historical photo, not how the place looks now. */
+function isOld(dateText: string | undefined): boolean {
+  const year = Number(/\b(1[89]\d{2}|19[0-7]\d)\b/.exec(stripHtml(dateText))?.[1]);
+  return Number.isFinite(year) && year > 0 && year < 1980;
+}
+
+export function skipReason(text: string, date?: string): string | null {
+  if (NOT_A_PHOTO.test(text)) return 'not a photo';
+  if (PEOPLE.test(text)) return 'people are the subject';
+  if (isOld(date)) return 'old photo';
+  return null;
+}
+
+/* -------------------------------- Commons -------------------------------- */
+
+export type CommonsPage = {
   title: string;
   imageinfo?: {
     url: string;
@@ -54,30 +95,33 @@ type CommonsPage = {
     descriptionurl: string;
     width: number;
     height: number;
-    mime: string;
+    mime?: string;
     extmetadata?: Record<string, { value: string }>;
   }[];
 };
 
-/** Turn a Commons API answer into candidates, dropping unusable licences and small files. */
+/** Turn a Commons API answer into candidates, dropping unusable licences, small files and non-photos. */
 export function commonsCandidates(pages: CommonsPage[]): Candidate[] {
   const out: Candidate[] = [];
   for (const p of pages) {
     const ii = p.imageinfo?.[0];
-    if (!ii || !/^image\/(jpeg|png)$/.test(ii.mime) || ii.width < MIN_WIDTH) continue;
+    if (!ii || ii.width < MIN_WIDTH) continue;
+    if (ii.mime ? !/^image\/(jpeg|png|webp)$/.test(ii.mime) : !/\.(jpe?g|png|webp)$/i.test(ii.url)) continue;
     const meta = ii.extmetadata ?? {};
     const license = normalizeLicense(meta.LicenseShortName?.value);
     if (!license) continue;
-    // Some files are marked as needing no attribution, but we credit them anyway.
-    const author = stripHtml(meta.Artist?.value) || stripHtml(meta.Credit?.value) || 'Unknown author';
+    const about = [p.title, stripHtml(meta.ImageDescription?.value), stripHtml(meta.ObjectName?.value), meta.Categories?.value ?? ''].join(' | ');
+    if (skipReason(about, meta.DateTimeOriginal?.value)) continue;
     out.push({
-      source: 'Wikimedia Commons',
+      source: 'wikimedia',
       downloadUrl: ii.thumburl ?? ii.url,
       sourceUrl: ii.descriptionurl,
-      author,
+      author: stripHtml(meta.Artist?.value) || stripHtml(meta.Credit?.value) || 'Unknown author',
       license,
+      licenseUrl: meta.LicenseUrl?.value || defaultLicenseUrl(license),
       width: ii.width,
       height: ii.height,
+      title: p.title.replace(/^File:/, ''),
     });
   }
   return out;
@@ -85,71 +129,109 @@ export function commonsCandidates(pages: CommonsPage[]): Candidate[] {
 
 async function getJson(url: string, headers: Record<string, string> = {}) {
   const res = await fetch(url, { headers: { 'User-Agent': UA, ...headers } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${new URL(url).host}`);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText} from ${new URL(url).host}`);
   return res.json();
 }
 
-export async function searchCommons(term: string, limit = 12): Promise<Candidate[]> {
+export async function searchCommons(term: string, limit = 20): Promise<Candidate[]> {
   const q = new URLSearchParams({
     action: 'query',
-    format: 'json',
     generator: 'search',
-    gsrsearch: `${term} filetype:bitmap`,
     gsrnamespace: '6',
+    gsrsearch: term,
     gsrlimit: String(limit),
     prop: 'imageinfo',
-    iiprop: 'url|size|mime|extmetadata',
+    iiprop: 'url|extmetadata|size|mime',
     iiurlwidth: '1600',
-    iiextmetadatafilter: 'LicenseShortName|Artist|Credit',
-    origin: '*',
+    format: 'json',
   });
   const json = await getJson(`https://commons.wikimedia.org/w/api.php?${q}`);
   return commonsCandidates(Object.values(json.query?.pages ?? {}) as CommonsPage[]);
 }
 
-export async function searchPexels(term: string, key: string, limit = 10): Promise<Candidate[]> {
-  const q = new URLSearchParams({ query: term, per_page: String(limit), orientation: 'landscape' });
-  const json = await getJson(`https://api.pexels.com/v1/search?${q}`, { Authorization: key });
-  return (json.photos ?? [])
-    .filter((p: { width: number }) => p.width >= MIN_WIDTH)
-    .map((p: { src: { large2x: string; original: string }; url: string; photographer: string; width: number; height: number }) => ({
-      source: 'Pexels' as const,
+/* ---------------------------- Unsplash, Pexels ---------------------------- */
+
+type UnsplashPhoto = {
+  width: number;
+  height: number;
+  alt_description?: string | null;
+  description?: string | null;
+  urls: { raw: string };
+  links: { html: string; download_location: string };
+  user: { name: string; links: { html: string } };
+};
+
+export function unsplashCandidates(results: UnsplashPhoto[]): Candidate[] {
+  return results
+    .filter((p) => p.width >= MIN_WIDTH && !skipReason(`${p.alt_description ?? ''} ${p.description ?? ''}`))
+    .map((p) => ({
+      source: 'unsplash' as const,
+      downloadUrl: `${p.urls.raw}&w=1600&fm=jpg&q=85`,
+      // Unsplash attribution: "Photo by <name> on Unsplash", both linked, with UTM tags.
+      sourceUrl: `${p.links.html}?utm_source=snapspotter&utm_medium=referral`,
+      author: p.user.name,
+      license: 'Unsplash License',
+      licenseUrl: 'https://unsplash.com/license',
+      width: p.width,
+      height: p.height,
+      title: p.alt_description ?? '',
+      trackUrl: p.links.download_location,
+    }));
+}
+
+export async function searchUnsplash(term: string, key: string, limit = 15): Promise<Candidate[]> {
+  const q = new URLSearchParams({ query: term, per_page: String(limit), orientation: 'landscape', content_filter: 'high' });
+  const json = await getJson(`https://api.unsplash.com/search/photos?${q}`, { Authorization: `Client-ID ${key}` });
+  return unsplashCandidates(json.results ?? []);
+}
+
+type PexelsPhoto = { width: number; height: number; alt?: string; url: string; photographer: string; src: { large2x?: string; original: string } };
+
+export function pexelsCandidates(photos: PexelsPhoto[]): Candidate[] {
+  return photos
+    .filter((p) => p.width >= MIN_WIDTH && !skipReason(p.alt ?? ''))
+    .map((p) => ({
+      source: 'pexels' as const,
       downloadUrl: p.src.large2x ?? p.src.original,
       sourceUrl: p.url,
       author: p.photographer,
       license: 'Pexels License',
+      licenseUrl: 'https://www.pexels.com/license/',
       width: p.width,
       height: p.height,
+      title: p.alt ?? '',
     }));
 }
 
-export async function searchUnsplash(term: string, key: string, limit = 10): Promise<Candidate[]> {
+export async function searchPexels(term: string, key: string, limit = 15): Promise<Candidate[]> {
   const q = new URLSearchParams({ query: term, per_page: String(limit), orientation: 'landscape' });
-  const json = await getJson(`https://api.unsplash.com/search/photos?${q}`, { Authorization: `Client-ID ${key}` });
-  return (json.results ?? []).map(
-    (p: { urls: { raw: string }; links: { html: string; download_location: string }; user: { name: string }; width: number; height: number }) => ({
-      source: 'Unsplash' as const,
-      downloadUrl: `${p.urls.raw}&w=1600&fm=jpg&q=85`,
-      sourceUrl: `${p.links.html}?utm_source=snapspotter&utm_medium=referral`,
-      author: p.user.name,
-      license: 'Unsplash License',
-      width: p.width,
-      height: p.height,
-      trackUrl: p.links.download_location,
-    }),
-  );
+  const json = await getJson(`https://api.pexels.com/v1/search?${q}`, { Authorization: key });
+  return pexelsCandidates(json.photos ?? []);
 }
 
+/* --------------------------------- helpers -------------------------------- */
+
 /** Keep the first copy of each source page, in the order the sources were searched. */
-export function dedupe(list: Candidate[], already: Set<string>): Candidate[] {
+export function dedupe(list: Candidate[], already: Set<string> = new Set()): Candidate[] {
   const seen = new Set(already);
   return list.filter((c) => (seen.has(c.sourceUrl) ? false : (seen.add(c.sourceUrl), true)));
 }
 
-/** File name for an imported photo: stable for the same source, so re-runs overwrite it. */
+/** File name for an imported photo: the same source always gets the same name. */
 export async function storageName(sourceUrl: string): Promise<string> {
   const { createHash } = await import('node:crypto');
   return createHash('sha1').update(sourceUrl).digest('hex').slice(0, 16);
 }
 
-export { UA };
+/** What the app stores per photo (place_photos row / src/data/places_photos.json). */
+export type StoredPhoto = {
+  url: string;
+  thumbUrl: string;
+  width: number;
+  height: number;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+  source: Source;
+};

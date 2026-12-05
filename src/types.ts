@@ -79,7 +79,13 @@ export type Access = 'public' | 'private' | 'permission';
 export type ListingStatus = 'draft' | 'under_review' | 'live' | 'paused';
 
 /** Who took an imported photo and under which licence (shown under the photos). */
-export type PhotoCredit = { author: string; license: string; sourceUrl: string };
+export type PhotoCredit = {
+  author: string;
+  license: string;
+  sourceUrl: string;
+  licenseUrl?: string;
+  source?: 'wikimedia' | 'unsplash' | 'pexels';
+};
 
 export type Place = {
   id: string;

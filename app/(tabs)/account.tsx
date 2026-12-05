@@ -34,7 +34,7 @@ export default function Account() {
   return (
     <Screen>
       <Row style={{ marginBottom: spacing.lg }}>
-        <Avatar size={64} uri={photographer?.avatar ?? creator?.avatar} />
+        <Avatar size={64} uri={photographer?.avatar ?? creator?.avatar} name={user.fullName} />
         <View style={{ flex: 1 }}>
           <Text style={font.h2}>{user.fullName}</Text>
           <Muted>{user.email}</Muted>

@@ -312,6 +312,8 @@
     "no": "لا",
     "min_booking": "أقل مدة حجز: {{hours}} ساعات",
     "photo_by": "تصوير: {{author}} · {{license}}",
+    "photo_by_author": "تصوير: {{author}}",
+    "photo_unsplash": "تصوير {{author}} على Unsplash",
     "photo_source": "المصدر"
   },
   "pro_creator": {

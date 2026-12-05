@@ -19,7 +19,7 @@ export default function Messages() {
             onPress={() => router.push(`/messages/${c.id}`)}
             style={{ flexDirection: 'row', gap: spacing.md, paddingVertical: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border }}
           >
-            <Avatar uri={c.withAvatar || undefined} size={52} />
+            <Avatar uri={c.withAvatar || undefined} name={c.withName} size={52} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={font.h3}>{c.withName}</Text>
               {c.isCollaboration ? <Badge label={t('messages_index.collaboration_inquiry')} color={colors.goldText} /> : <Muted>{contextLabel(c.context)}</Muted>}

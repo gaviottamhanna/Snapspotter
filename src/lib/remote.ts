@@ -63,6 +63,8 @@ type PlacePhotoRow = {
   author?: string | null;
   license?: string | null;
   source_url?: string | null;
+  license_url?: string | null;
+  source?: 'wikimedia' | 'unsplash' | 'pexels' | null;
 };
 type PortfolioRow = {
   id: string; page_kind: ProKind; page_id: string; url: string; thumb_url: string | null;
@@ -90,7 +92,11 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     region: r.region as Region,
     type: r.type as Place['type'],
     images: mine.map((p) => p.url),
-    credits: mine.map((p) => (p.author && p.license && p.source_url ? { author: p.author, license: p.license, sourceUrl: p.source_url } : null)),
+    credits: mine.map((p) =>
+      p.author && p.license && p.source_url
+        ? { author: p.author, license: p.license, sourceUrl: p.source_url, licenseUrl: p.license_url ?? undefined, source: p.source ?? undefined }
+        : null,
+    ),
     description: r.description,
     access: r.access,
     price: priceOf(r),
@@ -138,7 +144,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
   const [places, placePhotos, phs, sts, crs, portfolio] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
-    c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,source_url').then(check),
+    c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
     c.from('studios').select('*').eq('status', 'published').then(check),
     c.from('creators').select('*').eq('open_to_collab', true).then(check),

@@ -60,6 +60,24 @@ In development, the email verification code is **123456**.
 - Prices: **$15/month** photographer, **$25/month** studio.
 - Private locations can hide the exact address; the map then shows an approximate (~1 km) area.
 
+## Real place photos
+
+Sample places show real photos with credits, never random stock or faces. They come from
+`npm run import:photos` (`scripts/import_place_photos.ts`):
+
+- Search terms per place: `scripts/place_photo_queries.json` (`{ placeId, searchTerms }`).
+- Wikimedia Commons first, keeping only CC0, CC BY, CC BY-SA and public domain, at least
+  1200px wide, with no maps, logos, drawings, old scans or people as the subject. If Commons has
+  fewer than 3, Unsplash (`UNSPLASH_ACCESS_KEY`) and then Pexels (`PEXELS_API_KEY`) are tried.
+- Each photo is resized to 1600px plus a 400px thumbnail and uploaded to the public
+  `place-photos` bucket (no hotlinking). Credits (author, licence, licence link, source page)
+  go to `place_photos` and to `src/data/places_photos.json`.
+- Places that already have photos are skipped; `--force` redoes them, `--dry-run` only searches,
+  `--place <id>` limits the run. The end of the run lists places with fewer than 3 photos.
+- Needs `EXPO_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env` (never commit it).
+- Unsplash's guidelines ask apps to hotlink their images; storing copies conflicts with that,
+  so only set `UNSPLASH_ACCESS_KEY` if your use fits their terms.
+
 ## Current status and next steps
 
 All screens work end-to-end, with data stored **on the device** (sample Lebanese places, photographers, studios and creators in `src/data/mock.ts`).
