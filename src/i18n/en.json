@@ -147,7 +147,10 @@
     "find_creators": "Find Creators",
     "list_a_location": "List a location",
     "my_locations": "My Locations",
-    "admin_dashboard": "Admin dashboard"
+    "admin_dashboard": "Admin dashboard",
+    "pages_invites": "Pages and invites",
+    "new_page": "Add a page",
+    "claim": "Claim your page"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -174,7 +177,9 @@
     "hidden_gem": "Hidden Gem",
     "add": "Add",
     "reports_categories": "Reports & categories",
-    "no_reports_yet": "No reports yet."
+    "no_reports_yet": "No reports yet.",
+    "pages_invites": "Pages and invites",
+    "pages_invites_text": "Create pages for photographers and places, send WhatsApp invites, approve claims."
   },
   "creator_id": {
     "creator_not_found": "Creator not found",
@@ -853,5 +858,70 @@
   "photos_permission": {
     "title": "Photos access needed",
     "text": "Allow SnapSpotter to access your photos in Settings to upload images."
+  },
+  "invite": {
+    "message": "Hi! I added your work to SnapSpotter, the new app for photographers and photo spots in Lebanon. Claim your free page here: {{link}}. You get 2 months of Pro free.",
+    "message_place": "Hi! I added your place to SnapSpotter, the new app for photographers and photo spots in Lebanon. Claim your free page here: {{link}} to add your photos, prices and WhatsApp."
+  },
+  "admin_pages": {
+    "title": "Pages and invites",
+    "create": "Add a page",
+    "all": "All",
+    "unclaimed": "Not claimed",
+    "invited": "Invited",
+    "claim_requested": "Claim request",
+    "claimed": "Claimed",
+    "verified": "ID verified",
+    "live": "Live",
+    "photographer": "Photographer",
+    "studio": "Studio",
+    "place": "Location",
+    "send_invite": "Send invite on WhatsApp",
+    "share_link": "Share link",
+    "no_whatsapp": "No WhatsApp number: share the link another way.",
+    "invited_on": "Invited {{date}}",
+    "opened": "Opened {{count}}×",
+    "not_opened": "Not opened yet",
+    "claimed_on": "Claimed {{date}}",
+    "requested_on": "Claim requested {{date}}",
+    "approve_claim": "Approve claim",
+    "refuse_claim": "Refuse",
+    "needs_backend": "Pages and invites need the live backend (Supabase keys).",
+    "empty": "No pages yet.",
+    "claim_approved": "The page now belongs to its owner.",
+    "id_not_verified": "The person must verify their ID first (they get a reminder in the app).",
+    "kind": "Kind",
+    "name": "Name",
+    "region": "Region",
+    "type": "Type of place",
+    "photos": "Photos",
+    "add_photos": "Add photos",
+    "save": "Create page",
+    "saving": "Creating…",
+    "created": "Page created",
+    "created_text": "Now send the invite from the Pages list.",
+    "failed": "Could not create the page",
+    "whatsapp_hint": "Kept private: only used for the invite.",
+    "count": "{{count}} pages"
+  },
+  "claim": {
+    "title": "Claim your page",
+    "loading": "Opening the invite…",
+    "not_found": "This invite link is not valid.",
+    "already": "This page has already been claimed.",
+    "intro": "\"{{name}}\" was added to SnapSpotter for you. Claim it to manage it: add photos, prices and your WhatsApp.",
+    "steps": "An admin checks that the page is yours. Photographers and studios also verify their ID once.",
+    "button": "Claim this page",
+    "sent": "Request sent",
+    "sent_text": "We will let you know when your page is ready. You get 2 months of Pro free.",
+    "ALREADY_CLAIMED": "This page has already been claimed.",
+    "CLAIM_PENDING": "Someone else already asked to claim this page.",
+    "HAS_PAGE": "You already have a page of this kind.",
+    "SIGN_IN_REQUIRED": "Please sign in first.",
+    "ACCOUNT_SUSPENDED": "Your account is suspended.",
+    "INVITE_NOT_FOUND": "This invite link is not valid.",
+    "failed": "Could not send the request",
+    "view_page": "See the page",
+    "verify_id": "Verify my ID"
   }
 }

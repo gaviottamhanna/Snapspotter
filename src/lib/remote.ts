@@ -784,3 +784,66 @@ export type AdminStats = { users: number; places: number; photographers: number;
 export async function adminStats(): Promise<AdminStats> {
   return check(await sb().rpc('admin_stats')) as AdminStats;
 }
+
+/* ------------------------- unclaimed pages and invites ------------------------- */
+
+export type PageKind = 'photographer' | 'studio' | 'place';
+export type ClaimStatus = 'unclaimed' | 'invited' | 'claim_requested' | 'claimed' | 'verified' | 'live';
+export type AdminPage = {
+  kind: PageKind; id: string; name: string; region: string | null; status: ClaimStatus; code: string | null;
+  whatsapp: string | null; instagram: string | null; invitedAt?: number; openedAt?: number; openCount: number;
+  claimRequestedAt?: number; claimedAt?: number;
+};
+
+export async function adminPages(): Promise<AdminPage[]> {
+  const rows = check(await sb().rpc('admin_pages')) as any[];
+  return (rows ?? []).map((r) => ({
+    kind: r.page_kind, id: r.page_id, name: r.name, region: r.region, status: r.status, code: r.code,
+    whatsapp: r.whatsapp, instagram: r.instagram, invitedAt: ms(r.invited_at), openedAt: ms(r.opened_at), openCount: r.open_count,
+    claimRequestedAt: ms(r.claim_requested_at), claimedAt: ms(r.claimed_at),
+  }));
+}
+
+export type NewPage = { kind: PageKind; name: string; region: string; instagram?: string; whatsapp?: string; type?: string; photos: string[] };
+
+/** Creates an unclaimed page with its photos (uploaded to the admin's own storage folder). */
+export async function adminCreatePage(adminUid: string, p: NewPage): Promise<{ id: string; code: string }> {
+  const c = sb();
+  const rows = check(
+    await c.rpc('admin_create_page', {
+      p_kind: p.kind, p_name: p.name, p_region: p.region, p_instagram: p.instagram || null, p_whatsapp: p.whatsapp || null,
+      p_type: p.type ?? null, p_lat: REGION_CENTERS[p.region as Region]?.latitude ?? null, p_lng: REGION_CENTERS[p.region as Region]?.longitude ?? null,
+    }),
+  ) as { page_id: string; code: string }[];
+  const { page_id: id, code } = rows[0];
+  for (const [position, uri] of p.photos.entries()) {
+    const up = await uploadPhoto(p.kind === 'place' ? 'places' : 'portfolio', adminUid, `${id}-${position}-${Date.now().toString(36)}`, uri);
+    check(await c.rpc('admin_add_page_photo', { p_kind: p.kind, p_id: id, p_url: up.url, p_thumb: up.thumbUrl, p_path: up.path, p_position: position }));
+  }
+  return { id, code };
+}
+
+export async function adminMarkInvited(code: string) {
+  check(await sb().rpc('admin_mark_invited', { p_code: code }));
+}
+
+export async function adminDecideClaim(code: string, approve: boolean) {
+  check(await sb().rpc('admin_decide_claim', { p_code: code, p_approve: approve }));
+}
+
+export async function openInvite(code: string): Promise<{ kind: PageKind; id: string; name: string; claimed: boolean } | null> {
+  const { data, error } = await sb().rpc('open_invite', { p_code: code });
+  if (error) {
+    if (error.message.includes('INVITE_NOT_FOUND')) return null;
+    throw new Error(error.message);
+  }
+  const r = (data as any[])?.[0];
+  return r ? { kind: r.page_kind, id: r.page_id, name: r.name, claimed: r.claimed } : null;
+}
+
+export async function requestClaim(code: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const { error } = await sb().rpc('request_claim', { p_code: code });
+  if (!error) return { ok: true };
+  const known = ['ALREADY_CLAIMED', 'CLAIM_PENDING', 'HAS_PAGE', 'SIGN_IN_REQUIRED', 'ACCOUNT_SUSPENDED', 'INVITE_NOT_FOUND'].find((k) => error.message.includes(k));
+  return { ok: false, error: known ?? error.message };
+}

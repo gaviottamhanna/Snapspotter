@@ -1,4 +1,5 @@
-import { Stack, router, useSegments } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Stack, router, useGlobalSearchParams, useSegments } from 'expo-router';
 import { Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold, Cairo_800ExtraBold, useFonts } from '@expo-google-fonts/cairo';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
@@ -14,9 +15,12 @@ import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client
 import { I18nextProvider } from 'react-i18next';
 import i18n, { isRTL, t } from '../src/i18n';
 
+const PENDING_CLAIM = 'snapspotter-pending-claim';
+
 function Gate() {
   const { ready, user } = useStore();
   const segments = useSegments() as string[];
+  const params = useGlobalSearchParams<{ code?: string }>();
 
   useEffect(() => {
     if (!ready) return;
@@ -24,6 +28,10 @@ function Gate() {
     if (segments[0] === 'legal') return;
     const inAuth = segments[0] === '(auth)';
     const screen = segments[1];
+    // An invite link opened before signing up: remember it and open it once the account is ready.
+    if (segments[0] === 'claim' && typeof params.code === 'string' && (!user || !user.verified || user.roles.length === 0)) {
+      void AsyncStorage.setItem(PENDING_CLAIM, params.code);
+    }
     if (!user) {
       if (!inAuth || (screen !== 'signup' && screen !== 'login')) router.replace('/signup');
     } else if (!user.verified) {
@@ -32,8 +40,13 @@ function Gate() {
       if (screen !== 'role') router.replace('/role');
     } else if (inAuth && screen !== 'role') {
       router.replace('/explore');
+      void AsyncStorage.getItem(PENDING_CLAIM).then((code) => {
+        if (!code) return;
+        void AsyncStorage.removeItem(PENDING_CLAIM);
+        router.push(`/claim/${code}`);
+      });
     }
-  }, [ready, user, segments]);
+  }, [ready, user, segments, params.code]);
 
   // Tapping a notification opens its screen once the app is ready to navigate.
   useEffect(() => (ready && user?.verified ? handleNotificationTaps() : undefined), [ready, user?.verified]);
@@ -80,6 +93,9 @@ function Gate() {
       <Stack.Screen name="location/new" options={{ title: t('_layout.list_a_location') }} />
       <Stack.Screen name="location/mine" options={{ title: t('_layout.my_locations') }} />
       <Stack.Screen name="admin" options={{ title: t('_layout.admin_dashboard') }} />
+      <Stack.Screen name="admin-pages" options={{ title: t('_layout.pages_invites') }} />
+      <Stack.Screen name="admin-page-new" options={{ title: t('_layout.new_page') }} />
+      <Stack.Screen name="claim/[code]" options={{ title: t('_layout.claim') }} />
       <Stack.Screen name="legal/privacy" options={{ title: t('legal.privacy') }} />
       <Stack.Screen name="legal/terms" options={{ title: t('legal.terms') }} />
     </Stack>

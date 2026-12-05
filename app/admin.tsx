@@ -55,6 +55,13 @@ export default function Admin() {
         <Stat label={t('admin.requests')} value={stats?.requests ?? 0} />
       </Row>
 
+      <ListItem
+        icon="people-outline"
+        title={t('admin.pages_invites')}
+        subtitle={t('admin.pages_invites_text')}
+        onPress={() => router.push('/admin-pages')}
+      />
+
       <Section title={t('admin.waiting_for_approval')}>
         {loading ? <Muted>{t('admin.loading')}</Muted> : store.reviewQueue.length === 0 ? <Muted>{t('admin.nothing_to_review')}</Muted> : null}
         {store.reviewQueue.map((p) => (

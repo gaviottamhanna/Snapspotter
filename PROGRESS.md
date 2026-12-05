@@ -34,7 +34,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - Fixed (part of section 8): profile and place forms save WhatsApp/Instagram to the private `contacts` table; visitors' WhatsApp and Instagram buttons fetch the details on tap through `reveal_contact` (sign-in, blocks, daily limit). Files: `src/lib/remote.ts`, `src/components/contact.tsx`.
 - `npm run import:my-photos` (`scripts/import_my_photos.ts`): folder per page/place, avatar and cover files, resize, upload, credit to the owner; PHOTOS.md explains it. Owner photos show a credit without a source link. **10.C done.**
 - 10.D database done: `supabase/migrations/20261205000800_unclaimed_pages.sql` (admin creates unclaimed pages with invite codes; tracks sent / opened / claim requested / claimed; claim needs admin approval and a verified ID for pros; the page moves to the claimer with 2 months of Pro; unclaimed pages show no WhatsApp and can't be reviewed). Tested (all database checks pass).
-- Now: 10.D app side – admin "Pages" tab (create page, list with status, Send invite on WhatsApp), claim screen `app/claim/[code].tsx`, then `scripts/import_pages.ts` + `data/pages_template.csv`, LAUNCH_CHECKLIST.md.
+- 10.D app side: Admin → Pages and invites (`app/admin-pages.tsx`: all pages with status unclaimed / invited / claim request / claimed / ID verified / live, invited date, opens, claimed date, "Send invite on WhatsApp" with the English + Arabic message, share link, approve/refuse claims); `app/admin-page-new.tsx` (create a page with name, region, Instagram, WhatsApp, photos); claim screen `app/claim/[code].tsx` (remembers the link through sign-up).
+- Now: `scripts/import_pages.ts` + `data/pages_template.csv`, then LAUNCH_CHECKLIST.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
