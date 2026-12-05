@@ -480,4 +480,40 @@ select pg_temp.check((select watermark = 'name' from photographers where id = 'p
 select pg_temp.expect_error($$update photographers set watermark = 'huge' where id = 'ph-00000000-0000-0000-0000-00000000000a'$$, 'check constraint');
 reset role;
 
+-- photo moderation
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+insert into portfolio_photos (page_kind, page_id, url, published, position) values ('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 'mod-off', false, 20);
+select pg_temp.check((select moderation = 'ok' from portfolio_photos where url = 'mod-off'), 'checking off: new photos are shown as before');
+update app_settings set value = '"on"' where key = 'photo_moderation';
+select pg_temp.check(not public.photo_moderation_on(), 'only admins turn checking on');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+update app_settings set value = '"on"' where key = 'photo_moderation';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+create temp table seen_before as select count(*) n from portfolio_photos where page_id = 'ph-00000000-0000-0000-0000-00000000000a';
+grant all on seen_before to authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+insert into portfolio_photos (page_kind, page_id, url, published, position) values ('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 'mod-new', true, 21);
+select pg_temp.check((select moderation = 'pending' from portfolio_photos where url = 'mod-new'), 'checking on: a new photo waits for the check');
+update portfolio_photos set moderation = 'ok' where url = 'mod-new';
+select pg_temp.check((select moderation = 'pending' from portfolio_photos where url = 'mod-new'), 'owner cannot mark their photo as checked');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select count(*) from portfolio_photos where page_id = 'ph-00000000-0000-0000-0000-00000000000a') = (select n from seen_before), 'others do not see a photo being checked');
+select pg_temp.expect_error($$select * from admin_photo_queue()$$, 'Admins only');
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+update portfolio_photos set moderation = 'flagged', moderation_labels = '{"adult":"LIKELY"}' where url = 'mod-new';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check(exists(select 1 from admin_photo_queue() where url = 'mod-new' and moderation = 'flagged'), 'flagged photo is in the admin queue');
+select admin_decide_photo('portfolio_photos', (select id from portfolio_photos where url = 'mod-new'), true);
+select pg_temp.check((select moderation = 'ok' from portfolio_photos where url = 'mod-new'), 'admin approves a flagged photo');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+update portfolio_photos set url = 'mod-new-2' where url = 'mod-new';
+select pg_temp.check((select moderation = 'pending' from portfolio_photos where url = 'mod-new-2'), 'a replaced picture is checked again');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select admin_decide_photo('portfolio_photos', (select id from portfolio_photos where url = 'mod-new-2'), false);
+select pg_temp.check(not exists(select 1 from portfolio_photos where url = 'mod-new-2'), 'admin removes a photo');
+update app_settings set value = '"off"' where key = 'photo_moderation';
+reset role;
+
 \echo ALL RULE TESTS PASSED
