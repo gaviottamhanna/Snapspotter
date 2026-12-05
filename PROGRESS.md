@@ -86,6 +86,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ 9 Reliability: crash reports with Sentry (from Section 10.A, `src/lib/monitoring.ts`, on when `SENTRY_DSN` is set). New: **Account → Send feedback / report a bug** (`app/feedback.tsx`): Bug / Idea / Other and a message, sent with the app version, phone type and language; if it can't be saved (signed out, offline) it offers email with the text ready. **Admin → Feedback** (`app/admin-feedback.tsx`): new / done, the sender's name and email, Reply by email, Mark done. Database `20261205002400_feedback.sql` (only admins read; 10 a day per account). 2 app tests, 8 database checks.
 - ✅ 9 Pre-filled pages, the button: pages an admin made show **"This is my business – claim this page"** (photographer, studio and place pages), leading to the claim screen (confirm phone, verify ID, admin approves). Database `20261205002500_claim_button.sql` (`claimable_pages`, `claim_code_for_page`; invite codes stay private). 1 app test, 4 database checks.
 - ✅ 9 French: left as a TODO, as asked (`src/i18n/index.ts` lists what to add).
+- Check after Section 9: the Pro dashboard's "… of … published" line was still English in Arabic; now translated. Web build checked (exports fine; the military-sites notice shows once).
 - **✅ Section 9 done.** 61 app tests, 58 logic tests and all database tests pass.
 
 ## ⏳ Not started

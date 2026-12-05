@@ -416,7 +416,6 @@
     "ends": "Ends",
     "inquiries_during_free_trial": "Inquiries during free trial:",
     "manage": "Manage",
-    "photos": "Photos:",
     "requests": "Inquiries",
     "no_requests_yet_they_ll": "No inquiries yet. They'll appear here once your page is published.",
     "tools": "Tools",
@@ -430,7 +429,8 @@
     "featured_hint": "Pro pages take turns in the Featured row on the home screen.",
     "public_link": "Your public page",
     "public_link_hint": "Put it in your Instagram bio. People with the app go straight to your page; others see it on the web.",
-    "share_link": "Share link"
+    "share_link": "Share link",
+    "photos_published": "Photos: {{published}} of {{limit}} published"
   },
   "pro_photographer": {
     "change_photo": "Change photo",

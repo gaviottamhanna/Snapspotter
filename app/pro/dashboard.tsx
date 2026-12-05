@@ -83,7 +83,7 @@ export default function ProDashboard() {
           />
         ) : null}
         <Muted style={{ marginTop: spacing.sm }}>
-          {t('pro_dashboard.photos')}{' '}{publishedCount(page)} of {photoLimit(page)} published
+          {t('pro_dashboard.photos_published', { published: publishedCount(page), limit: photoLimit(page) })}
         </Muted>
       </Card>
 
