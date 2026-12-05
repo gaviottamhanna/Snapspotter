@@ -23,6 +23,7 @@ In development, the email verification code is **123456**.
 | `LAUNCH_CHECKLIST.md` | Everything to do before publishing |
 | `TESTING.md` | Automatic tests and the checklist for testing on real phones |
 | `STORE_PRIVACY.md` | Answers for Apple App Privacy and Google Play Data safety |
+| `STORE_REVIEW.md` | Demo account for Apple/Google reviewers and the reviewer notes |
 | `PLAN.md` / `PROGRESS.md` | The full plan and what is done |
 
 ## Setup

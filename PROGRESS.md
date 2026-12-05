@@ -50,7 +50,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - 12 tests: WhatsApp button (opens wa.me with number and message, hidden without a number, private number fetched on tap, refusal explained) and Instagram button (app, else website) in `tests/whatsapp*.test.tsx`; language switch (saves Arabic, right-to-left, restart) in `tests/language.test.tsx`. 14 tests pass.
 - 12: TESTING.md written (automatic test commands + manual checklist for iPhone and Android, English and Arabic, weak internet and offline). **Testing item done** (report/block test comes with the report/block screens of Section 8).
 - 12: STORE_PRIVACY.md written: what the app collects (checked against the code), the answers for Apple App Privacy and Google Data safety, and Apple's user-content rules checklist. Moderation (approval queue, auto-hide after 3 reports) and terms work; **report and block buttons, delete-account button and the contact screen are still missing** (Section 8 / Help screen) — the app must not be sent to Apple before they exist.
-- Next (12): STORE_REVIEW.md (demo account steps, reviewer notes), then the legal pages update.
+- 12: STORE_REVIEW.md: how to make the reviewers' demo account (a separate mailbox, because sign-in is by email code), where to write the login (store forms only, not GitHub), reviewer notes in English and Arabic, common rejection reasons. iPhone permission messages now also in Arabic (`locales/ar.json`), location message mentions pinning a place. **Store approval item done on paper**; the report/block/delete buttons it depends on come with Section 8.
+- Next (12): legal pages update (drafts for a lawyer, both languages: ID, photos, location, WhatsApp, reviews, off-app payments, deletion) + web pages.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

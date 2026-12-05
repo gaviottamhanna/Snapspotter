@@ -1,0 +1,5 @@
+{
+  "CFBundleDisplayName": "SnapSpotter",
+  "NSLocationWhenInUseUsageDescription": "SnapSpotter uses your location to show photo spots, photographers and studios near you, and to pin the exact spot when you list a place.",
+  "NSPhotoLibraryUsageDescription": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing."
+}

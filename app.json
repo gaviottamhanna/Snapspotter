@@ -16,9 +16,10 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.gaviotta.snapspotter",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "SnapSpotter uses your location to show photo spots, photographers and studios near you.",
+        "NSLocationWhenInUseUsageDescription": "SnapSpotter uses your location to show photo spots, photographers and studios near you, and to pin the exact spot when you list a place.",
         "NSPhotoLibraryUsageDescription": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -44,7 +45,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "SnapSpotter uses your location to show photo spots, photographers and studios near you."
+          "locationWhenInUsePermission": "SnapSpotter uses your location to show photo spots, photographers and studios near you, and to pin the exact spot when you list a place."
         }
       ],
       [
@@ -70,6 +71,10 @@
           "color": "#2F7F33"
         }
       ]
-    ]
+    ],
+    "locales": {
+      "en": "./locales/en.json",
+      "ar": "./locales/ar.json"
+    }
   }
 }
