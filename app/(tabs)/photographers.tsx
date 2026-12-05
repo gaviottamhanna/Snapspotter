@@ -8,6 +8,7 @@ import { colors, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t } from '../../src/i18n';
+import { sortByRating } from '../../src/lib/rating';
 
 const PRICE = ['Under $150', '$150 – $500', '$500+', 'Ask for quote'] as const;
 type PriceF = (typeof PRICE)[number];
@@ -18,21 +19,24 @@ export default function BookAPhotographer() {
   const [type, setType] = useState<Specialty | null>(null);
   const [price, setPrice] = useState<PriceF | null>(null);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [fourUp, setFourUp] = useState(false);
+  const [topRated, setTopRated] = useState(false);
 
   const data = useMemo(
     () =>
-      photographers.filter((p) => {
+      sortByRating(topRated, photographers.filter((p) => {
         if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
         if (verifiedOnly && !p.verified) return false;
+        if (fourUp && !((p.rating?.average ?? 0) >= 4)) return false;
         const sp = p.startingPrice;
         if (price === 'Ask for quote' && sp != null) return false;
         if (price === 'Under $150' && !(sp != null && sp < 150)) return false;
         if (price === '$150 – $500' && !(sp != null && sp >= 150 && sp <= 500)) return false;
         if (price === '$500+' && !(sp != null && sp > 500)) return false;
         return true;
-      }),
-    [photographers, region, type, price, verifiedOnly],
+      })),
+    [photographers, region, type, price, verifiedOnly, fourUp, topRated],
   );
 
   return (
@@ -50,8 +54,10 @@ export default function BookAPhotographer() {
             <ChipSelect options={SPECIALTIES} value={type} onChange={setType} />
             <Muted>{t('tabs_photographers.price')}</Muted>
             <ChipSelect options={PRICE} value={price} onChange={setPrice} />
-            <View style={{ flexDirection: 'row' }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               <Chip icon="shield-checkmark-outline" label={t('verified.only')} selected={verifiedOnly} onPress={() => setVerifiedOnly(!verifiedOnly)} />
+              <Chip icon="star-outline" label={t('reviews.four_up')} selected={fourUp} onPress={() => setFourUp(!fourUp)} />
+              <Chip icon="trending-up-outline" label={t('reviews.top_rated')} selected={topRated} onPress={() => setTopRated(!topRated)} />
             </View>
           </View>
         }

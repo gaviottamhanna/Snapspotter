@@ -4,6 +4,7 @@
  * calls it (writes), so the app keeps working offline.
  */
 import type {
+  Rating,
   BookingRequest,
   Conversation,
   Creator,
@@ -195,7 +196,7 @@ export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minV
 
 export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
-  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows] = await Promise.all([
+  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows, ratings] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
     c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
@@ -207,9 +208,11 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     myUid ? c.from('blocks').select('blocked').then(check) : Promise.resolve([]),
     // Verified badge: accounts whose ID was checked (ids only).
     c.from('verified_users').select('user_id').then(check),
+    fetchRatings().catch(() => new Map<string, Rating>()),
   ]);
   const verifiedSet = new Set(((verifiedRows ?? []) as { user_id: string }[]).map((v) => v.user_id));
   const verified = (r: { owner_id: string | null }) => !!r.owner_id && verifiedSet.has(r.owner_id);
+  const ratingOf = (kind: string, id: string) => ratings.get(`${kind}:${id}`);
   const pf = portfolio as PortfolioRow[];
   const flags: Flags = new Map((contactFlags as any[]).map((f) => [flagKey(f.page_kind, f.page_id), f]));
   // My own pages are shown from local state (they update instantly), so skip them here.
@@ -217,7 +220,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const notMine = (r: { owner_id: string | null }) => (!myUid || r.owner_id !== myUid) && !(r.owner_id && blocked.has(r.owner_id));
   return {
     fetchedAt: Date.now(),
-    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id) })),
+    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id), rating: ratingOf('place', r.id) })),
     photographers: (phs as any[]).filter(notMine).map(
       (r): Photographer => ({
         id: r.id,
@@ -231,6 +234,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         packages: r.packages ?? [],
         studioId: r.studio_id ?? undefined,
         verified: verified(r),
+        rating: ratingOf('photographer', r.id),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
       }),
@@ -252,6 +256,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         photographerId: r.photographer_id ?? undefined,
         ...flagsOf(flags, 'studio', r.id),
         verified: verified(r),
+        rating: ratingOf('studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
     ),
@@ -264,6 +269,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         contentTypes: r.content_types,
         ...flagsOf(flags, 'creator', r.id),
         verified: verified(r),
+        rating: ratingOf('creator', r.id),
         tiktok: r.tiktok ?? undefined,
         samples: r.samples,
         bio: r.bio,
@@ -1076,4 +1082,68 @@ export async function adminDecideVerification(userId: string, approve: boolean, 
     const { error } = await sb().storage.from('id-documents').remove(paths);
     if (error) throw new Error(`Decision saved, but the ID photos could not be deleted: ${error.message}`);
   }
+}
+
+/* ---------------------------------- reviews ---------------------------------- */
+
+export type ReviewPageKind = 'photographer' | 'studio' | 'creator' | 'place';
+export type Review = {
+  id: string;
+  pageKind: ReviewPageKind;
+  pageId: string;
+  authorName: string;
+  mine: boolean;
+  rating: number;
+  text: string;
+  reply: string | null;
+  replyAt: number | null;
+  createdAt: number;
+  updatedAt: number;
+};
+export type { Rating };
+
+const toReview = (r: any, uid?: string): Review => ({
+  id: r.id,
+  pageKind: r.page_kind,
+  pageId: r.page_id,
+  authorName: r.author_name || '',
+  mine: !!uid && r.author_id === uid,
+  rating: r.rating,
+  text: r.text ?? '',
+  reply: r.reply,
+  replyAt: r.reply_at ? Date.parse(r.reply_at) : null,
+  createdAt: Date.parse(r.created_at),
+  updatedAt: Date.parse(r.updated_at),
+});
+
+export async function fetchReviews(kind: ReviewPageKind, id: string, uid?: string): Promise<Review[]> {
+  const rows = check(
+    await sb().from('reviews').select('*').eq('page_kind', kind).eq('page_id', id).order('created_at', { ascending: false }).limit(200),
+  ) as any[];
+  // Authors and owners also see hidden reviews (RLS); show everyone else only visible ones.
+  return rows.filter((r) => !r.hidden || r.author_id === uid).map((r) => toReview(r, uid));
+}
+
+export async function canReview(kind: ReviewPageKind, id: string): Promise<boolean> {
+  return !!check(await sb().rpc('can_review', { p_kind: kind, p_id: id }));
+}
+
+/** Create my review, or update it (one per person per page). */
+export async function saveReview(kind: ReviewPageKind, id: string, rating: number, text: string, existingId?: string) {
+  if (existingId) check(await sb().from('reviews').update({ rating, text }).eq('id', existingId));
+  else check(await sb().from('reviews').insert({ page_kind: kind, page_id: id, rating, text }));
+}
+
+export async function deleteReview(id: string) {
+  check(await sb().from('reviews').delete().eq('id', id));
+}
+
+export async function replyToReview(id: string, reply: string) {
+  check(await sb().from('reviews').update({ reply }).eq('id', id));
+}
+
+/** Average and count per page, for cards and sorting. */
+export async function fetchRatings(): Promise<Map<string, Rating>> {
+  const rows = check(await sb().from('review_stats').select('page_kind,page_id,average,count')) as any[];
+  return new Map(rows.map((r) => [`${r.page_kind}:${r.page_id}`, { average: Number(r.average), count: r.count }]));
 }

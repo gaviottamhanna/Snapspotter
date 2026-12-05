@@ -4,7 +4,8 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useStore } from '../store/AppStore';
 import { colors, font, radius, spacing } from '../theme';
-import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
+import type { Creator, Photographer, Place, Rating, SavedKind, Studio } from '../types';
+import { RatingLine } from './Reviews';
 import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice, withLbp, NameLine } from './ui';
 import { Photo } from './Photo';
 import { t, tJoin, tOpt } from '../i18n';
@@ -63,6 +64,7 @@ export function PlaceFeedCard({ place }: { place: Place }) {
           {tJoin([place.region, place.type])}
           {place.isRental ? t('c_cards.for_rent') : ''}
         </Muted>
+        <RatingLine rating={place.rating} />
       </Pressable>
     </View>
   );
@@ -97,9 +99,11 @@ export function CompactCard({
   saveKind,
   saveId,
   verified,
+  rating,
 }: {
   image?: string;
   verified?: boolean;
+  rating?: Rating;
   title: string;
   subtitle: string;
   meta?: string;
@@ -123,6 +127,7 @@ export function CompactCard({
       <View style={{ flex: 1, justifyContent: 'center' }}>
         <NameLine name={title} verified={verified} style={font.h3} />
         <Muted>{subtitle}</Muted>
+        <RatingLine rating={rating} />
         {meta ? <Text style={[font.label, { marginTop: 4 }]}>{meta}</Text> : null}
       </View>
       {saveKind && saveId ? <SaveButton kind={saveKind} id={saveId} /> : null}
@@ -145,6 +150,7 @@ export function PhotographerCard({ p }: { p: Photographer }) {
           <View style={{ flex: 1 }}>
             <NameLine name={p.name} verified={p.verified} style={font.h3} />
             <Muted>{tJoin(p.regions, ' · ')}</Muted>
+            <RatingLine rating={p.rating} />
           </View>
           <SaveButton kind="photographer" id={p.id} />
         </Row>
@@ -180,6 +186,7 @@ export function StudioCompact({ s }: { s: Studio }) {
       image={s.images[0]}
       title={s.name}
       verified={s.verified}
+      rating={s.rating}
       subtitle={t('c_cards.text', { region: tOpt(s.region), services: services })}
       meta={price}
       onPress={() => router.push(`/studio/${s.id}`)}
@@ -195,6 +202,7 @@ export function CreatorCompact({ c }: { c: Creator }) {
       image={c.avatar || c.samples[0]}
       title={c.name}
       verified={c.verified}
+      rating={c.rating}
       subtitle={t('c_cards.text_2', { region: tOpt(c.region), join: tJoin(c.contentTypes, ', ') })}
       meta={c.openToCollab ? t('c_cards.open_to_collaborations') : undefined}
       onPress={() => router.push(`/creator/${c.id}`)}

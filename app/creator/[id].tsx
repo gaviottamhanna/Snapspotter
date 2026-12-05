@@ -9,6 +9,7 @@ import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Secti
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { SafetyActions } from '../../src/components/Safety';
+import { ReviewsSection } from '../../src/components/Reviews';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { t, tOpt } from '../../src/i18n';
 
@@ -72,6 +73,7 @@ export default function CreatorProfile() {
       ) : isMe ? (
         <AddPhotosPrompt onPress={() => router.push('/pro/creator')} />
       ) : null}
+      <ReviewsSection kind="creator" id={c.id} name={c.name} isOwner={isMe} />
       {!isMe ? <SafetyActions target={{ kind: 'creator', id: c.id, name: c.name }} afterBlock={() => router.back()} /> : null}
     </Screen>
   );

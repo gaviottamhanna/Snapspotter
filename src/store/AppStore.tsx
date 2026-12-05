@@ -80,6 +80,8 @@ type State = {
   blocked: BlockedEntry[];
   /** My ID check. Demo mode also keeps the chosen photos so the admin screen can show them. */
   verification: remote.MyVerification & { demoFiles?: { front: string; back: string; selfie: string } };
+  /** Demo mode only: reviews kept on the phone. Live reviews come from the server. */
+  reviews: remote.Review[];
 };
 
 export type BlockedEntry = { userId: string; name: string; blockedAt: number; hide: string[] };
@@ -111,6 +113,7 @@ const blankState = (): State => ({
   billingIssue: {},
   blocked: [],
   verification: { status: 'not_submitted', reason: null, submittedAt: null, decidedAt: null },
+  reviews: [],
 });
 
 /** Demo mode starts with one sample conversation so Messages and My Requests aren't empty. */
@@ -253,6 +256,12 @@ type Store = State & {
   listBlocked: () => Promise<remote.BlockedPerson[]>;
   unblock: (userId: string) => Promise<boolean>;
   deleteAccount: () => Promise<boolean>;
+  // reviews
+  loadReviews: (kind: remote.ReviewPageKind, id: string) => Promise<remote.Review[]>;
+  canReview: (kind: remote.ReviewPageKind, id: string) => Promise<boolean>;
+  saveReview: (kind: remote.ReviewPageKind, id: string, rating: number, text: string, existingId?: string) => Promise<AuthResult>;
+  deleteReview: (id: string) => Promise<AuthResult>;
+  replyToReview: (id: string, reply: string) => Promise<AuthResult>;
   // ID verification
   refreshVerification: () => Promise<void>;
   submitVerification: (uris: { front: string; back: string; selfie: string }) => Promise<AuthResult>;
@@ -746,6 +755,13 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     };
 
     const hiddenIds = new Set(s.blocked.flatMap((b) => b.hide));
+    /** Demo mode: averages from the reviews kept on the phone. */
+    const demoRating = (kind: remote.ReviewPageKind, id: string): remote.Rating | undefined => {
+      const rs = s.reviews.filter((r) => r.pageKind === kind && r.pageId === id);
+      return rs.length ? { average: Math.round((rs.reduce((a, r) => a + r.rating, 0) / rs.length) * 100) / 100, count: rs.length } : undefined;
+    };
+    const withRating = <T extends { id: string; rating?: remote.Rating }>(kind: remote.ReviewPageKind, xs: T[]) =>
+      backendEnabled || !s.reviews.length ? xs : xs.map((x) => ({ ...x, rating: demoRating(kind, x.id) ?? x.rating }));
     const visible = <T extends { id: string }>(xs: T[]) => (hiddenIds.size ? xs.filter((x) => !hiddenIds.has(x.id)) : xs);
 
     return {
@@ -759,10 +775,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         error: catalogQuery.error && !catalog ? errorText(catalogQuery.error) : null,
         retry: () => void catalogQuery.refetch(),
       },
-      places: visible(places),
-      photographers: visible(photographers),
-      studios: visible(studios),
-      creators: visible(creators),
+      places: withRating('place', visible(places)),
+      photographers: withRating('photographer', visible(photographers)),
+      studios: withRating('studio', visible(studios)),
+      creators: withRating('creator', visible(creators)),
       refresh,
       reviewQueue,
       adminStats,
@@ -1097,7 +1113,27 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
         const kind = what as ProKind;
         const name = kind === 'photographer' ? s.photographer?.displayName : s.studio?.name;
-        update((x) => ({ ...x, requests: [...demoInquiries(kind, name ?? ''), ...x.requests] }));
+        update((x) => ({
+          ...x,
+          requests: [...demoInquiries(kind, name ?? ''), ...x.requests],
+          // Demo only: one sample review so the owner can try replying.
+          reviews: [
+            {
+              id: newId(),
+              pageKind: kind,
+              pageId: kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID,
+              authorName: 'Nour (demo)',
+              mine: false,
+              rating: 5,
+              text: t('reviews.demo_text'),
+              reply: null,
+              replyAt: null,
+              createdAt: now(),
+              updatedAt: now(),
+            },
+            ...x.reviews,
+          ],
+        }));
         updatePro(kind, (p) => ({
           ...p,
           status: 'published',
@@ -1179,6 +1215,66 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
         update((x) => ({ ...x, blocked: x.blocked.filter((b) => b.userId !== userId) }));
         return true;
+      },
+      loadReviews: async (kind, id) => {
+        if (isLive) return remote.fetchReviews(kind, serverId(kind, id), s.authUid ?? undefined);
+        return s.reviews.filter((r) => r.pageKind === kind && r.pageId === id).sort((a, b) => b.createdAt - a.createdAt);
+      },
+      canReview: async (kind, id) => {
+        if (!s.user?.verified) return false;
+        const own = [MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, MY_CREATOR_ID].includes(id) || s.myLocations.some((l) => l.id === id);
+        if (own) return false;
+        if (isLive) return remote.canReview(kind, serverId(kind, id)).catch(() => false);
+        return true;
+      },
+      saveReview: async (kind, id, rating, text, existingId) => {
+        if (rating < 1 || rating > 5) return { ok: false, error: t('reviews.pick_stars') };
+        if (isLive) {
+          try {
+            await remote.saveReview(kind, serverId(kind, id), rating, text.trim(), existingId);
+          } catch (e) {
+            const msg = errorText(e);
+            return { ok: false, error: msg.includes('REVIEW_NOT_ALLOWED') ? t('reviews.not_allowed') : refusalMessage({ type: 'review' }, e) };
+          }
+          void refreshCatalog();
+          return { ok: true };
+        }
+        const at = now();
+        update((x) => {
+          const existing = x.reviews.find((r) => r.mine && r.pageKind === kind && r.pageId === id);
+          const review: remote.Review = existing
+            ? { ...existing, rating, text: text.trim(), updatedAt: at }
+            : { id: newId(), pageKind: kind, pageId: id, authorName: x.user?.fullName ?? '', mine: true, rating, text: text.trim(), reply: null, replyAt: null, createdAt: at, updatedAt: at };
+          return { ...x, reviews: [review, ...x.reviews.filter((r) => r.id !== review.id)] };
+        });
+        return { ok: true };
+      },
+      deleteReview: async (id) => {
+        if (isLive) {
+          try {
+            await remote.deleteReview(id);
+          } catch (e) {
+            return { ok: false, error: errorText(e) };
+          }
+          void refreshCatalog();
+        }
+        update((x) => ({ ...x, reviews: x.reviews.filter((r) => r.id !== id) }));
+        return { ok: true };
+      },
+      replyToReview: async (id, reply) => {
+        if (!reply.trim()) return { ok: false, error: t('reviews.reply_empty') };
+        if (isLive) {
+          try {
+            await remote.replyToReview(id, reply.trim());
+          } catch (e) {
+            return { ok: false, error: errorText(e).includes('REPLY_EXISTS') ? t('reviews.reply_exists') : errorText(e) };
+          }
+          return { ok: true };
+        }
+        const target = s.reviews.find((r) => r.id === id);
+        if (target?.reply) return { ok: false, error: t('reviews.reply_exists') };
+        update((x) => ({ ...x, reviews: x.reviews.map((r) => (r.id === id ? { ...r, reply: reply.trim(), replyAt: now() } : r)) }));
+        return { ok: true };
       },
       refreshVerification: async () => {
         if (!isLive) return;

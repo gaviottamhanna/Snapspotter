@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
+import { sortByRating } from '../src/lib/rating';
+import type { Rating } from '../src/types';
 import { TextInput, View } from 'react-native';
 import { CompactCard, StudioCompact, photographerPrice } from '../src/components/cards';
 import { Chip, ChipSelect, Empty, Muted, Screen, formatPrice, styles as ui } from '../src/components/ui';
@@ -63,11 +65,16 @@ export default function Search() {
   const [kind, setKind] = useState<string | null>(null);
   const [price, setPrice] = useState<(typeof PRICE)[number] | null>(null);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [fourUp, setFourUp] = useState(false);
+  const [topRated, setTopRated] = useState(false);
+  const rated = (x: { rating?: { average: number } }) => !fourUp || (x.rating?.average ?? 0) >= 4;
 
-  const results = useMemo(() => {
+  const results = useMemo(() => sortByRating<{ rating?: Rating }>(topRated, unsorted()), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios]);
+  function unsorted() {
     if (tab === 'Places')
       return places.filter(
         (p) =>
+          rated(p) &&
           matches(`${p.name} ${p.nameAr ?? ''} ${both([p.region, p.type])} ${p.description} ${p.descriptionAr ?? ''}`, q) &&
           regionMatches(region, p.region) &&
           (!kind || p.type === kind) &&
@@ -81,6 +88,7 @@ export default function Search() {
           (!region || p.regions.some((r) => regionMatches(region, r))) &&
           (!kind || p.specialties.includes(kind as never)) &&
           (!verifiedOnly || !!p.verified) &&
+          rated(p) &&
           (!price || (price === 'Ask for price' ? p.startingPrice == null : price === 'Paid' ? p.startingPrice != null : false)),
       );
     return studios.filter(
@@ -88,9 +96,10 @@ export default function Search() {
         matches(`${s.name} ${both([s.region])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
         regionMatches(region, s.region) &&
         (!verifiedOnly || !!s.verified) &&
+        rated(s) &&
         (!price || price !== 'Free'),
     );
-  }, [tab, q, region, kind, price, verifiedOnly, places, photographers, studios]);
+  }
 
   return (
     <Screen edges={[]}>
@@ -125,11 +134,13 @@ export default function Search() {
           <ChipSelect options={tab === 'Places' ? PLACE_TYPES : SPECIALTIES} value={kind as never} onChange={setKind} />
         )}
         <ChipSelect options={PRICE} value={price} onChange={setPrice} />
-        {tab !== 'Places' ? (
-          <View style={{ flexDirection: 'row' }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {tab !== 'Places' ? (
             <Chip icon="shield-checkmark-outline" label={t('verified.only')} selected={verifiedOnly} onPress={() => setVerifiedOnly(!verifiedOnly)} />
-          </View>
-        ) : null}
+          ) : null}
+          <Chip icon="star-outline" label={t('reviews.four_up')} selected={fourUp} onPress={() => setFourUp(!fourUp)} />
+          <Chip icon="trending-up-outline" label={t('reviews.top_rated')} selected={topRated} onPress={() => setTopRated(!topRated)} />
+        </View>
       </View>
       <Muted>{t('search.results', { count: results.length })}</Muted>
       {results.length === 0 ? (
@@ -142,6 +153,7 @@ export default function Search() {
             title={placeName(p)}
             subtitle={t('search.text', { region: tOpt(p.region), type: tOpt(p.type) })}
             meta={formatPrice(p.price)}
+            rating={p.rating}
             onPress={() => router.push(`/place/${p.id}`)}
             saveKind="place"
             saveId={p.id}
@@ -154,6 +166,7 @@ export default function Search() {
             image={p.portfolio[0]}
             title={p.name}
             verified={p.verified}
+            rating={p.rating}
             subtitle={t('search.text_2', { join: tJoin(p.regions, ', '), join2: tJoin(p.specialties, ', ') })}
             meta={photographerPrice(p)}
             onPress={() => router.push(`/photographer/${p.id}`)}

@@ -140,9 +140,13 @@ export type Place = {
   bestTimeAr?: string;
   permitNoteAr?: string;
   warningAr?: string;
+  rating?: Rating;
 };
 
 export type Package = { name: string; price: number; duration: string; includes: string };
+
+/** Average stars and number of visible reviews. */
+export type Rating = { average: number; count: number };
 
 export type Photographer = {
   id: string;
@@ -164,6 +168,7 @@ export type Photographer = {
   instagram?: string;
   /** The owner's ID was checked by SnapSpotter. */
   verified?: boolean;
+  rating?: Rating;
 };
 
 export type Studio = {
@@ -188,6 +193,7 @@ export type Studio = {
   /** Instagram username without @. */
   instagram?: string;
   verified?: boolean;
+  rating?: Rating;
 };
 
 export type Creator = {
@@ -205,6 +211,7 @@ export type Creator = {
   bio: string;
   openToCollab: boolean;
   verified?: boolean;
+  rating?: Rating;
 };
 
 export type RequestKind = 'photographer' | 'studio_rental' | 'studio_session' | 'location' | 'collaboration';

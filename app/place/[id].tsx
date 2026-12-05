@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafetyActions } from '../../src/components/Safety';
+import { ReviewsSection } from '../../src/components/Reviews';
 import React, { useState } from 'react';
 import { Linking, Platform, Share, Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
@@ -106,6 +107,7 @@ export default function PlaceDetails() {
             onPress={() => Share.share({ message: t('place_id.on_snapspotter', { name: placeName(place), region: tOpt(place.region) }) })}
           />
         </View>
+        <ReviewsSection kind="place" id={place.id} name={placeName(place)} isOwner={myLocations.some((l) => l.id === place.id)} />
         {!myLocations.some((l) => l.id === place.id) ? (
           <SafetyActions
             target={{ kind: 'place', id: place.id, name: placeName(place) }}
