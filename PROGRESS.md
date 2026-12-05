@@ -29,7 +29,8 @@ Done:
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
 - Section 10.A done so far: `.env.example` with every key explained, keys read in `app.config.ts` (Maps keys removed from app.json), `src/lib/config.ts`, `npm run check-env`, optional Sentry and PostHog (`src/lib/monitoring.ts`), `SUBSCRIPTIONS_ENABLED` flag.
 - SETUP_KEYS.md written (step-by-step for every account, which are free). **10.A done.**
-- Now: 10.B – PAYOUTS.md and hiding the subscription screen behind SUBSCRIPTIONS_ENABLED.
+- 10.B done: PAYOUTS.md (Apple and Google bank and tax steps, bank questions, fallback options); with SUBSCRIPTIONS_ENABLED=false the subscription screen shows only Basic and the free trial (no store sales).
+- Now: 10.C – photo upload flow (avatar, cover, portfolio), scripts/import_my_photos.ts, PHOTOS.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
@@ -50,4 +51,5 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
 
 ## Suggestions
+- Section 10.B: the subscription screen also holds the free-trial button, so with `SUBSCRIPTIONS_ENABLED=false` it stays reachable but shows only Basic and the free trial (no prices or buy buttons), instead of being hidden completely.
 - Card carousels on Explore are large (420px tall): they use the full photo instead of the 400px thumbnail so they don't look blurry. Small lists and map previews use the thumbnail as asked.

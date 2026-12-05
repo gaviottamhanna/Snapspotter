@@ -528,7 +528,9 @@
     "add_your_whish_money_visa": "أضف بطاقة Whish Money Visa إلى Apple ID (الإعدادات ← اسمك ← الدفع) أو Google Play (طرق الدفع)، ثم اشترك من هنا. بطاقات Whish مسبقة الدفع: احتفظ برصيد كافٍ للتجديد الشهري.",
     "whish_money_visa_apple_id": "أضف بطاقة Whish Money Visa إلى Apple ID أو Google Play ثم اشترك من هنا. البطاقة مسبقة الدفع، فخلّي فيها رصيد كافي للتجديد الشهري.",
     "dev_simulate_trial_ending": "[تطوير] محاكاة انتهاء التجربة",
-    "to": " إلى "
+    "to": " إلى ",
+    "pro_features": "ميزات Pro",
+    "paid_plans_soon": "الاشتراكات المدفوعة قريباً. حتى ذلك الحين، استفد من التجربة المجانية."
   },
   "request_new": {
     "nothing_to_request": "لا شيء لطلبه",

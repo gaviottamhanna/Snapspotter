@@ -1,3 +1,4 @@
+import { config } from '../../src/lib/config';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -12,6 +13,7 @@ import {
   PRICE_STUDIO,
   ProKind,
   TRIAL_DAYS,
+  backendEnabled,
   purchasesEnabled,
   useStore,
 } from '../../src/store/AppStore';
@@ -26,6 +28,12 @@ const Feature = ({ on, text }: { on: boolean; text: string }) => (
 );
 
 type Pkg = Awaited<ReturnType<typeof IAP.getPackages>>[ProKind];
+
+/**
+ * Store sales are on only with SUBSCRIPTIONS_ENABLED=true (src/lib/config.ts). Until then a live
+ * app shows Basic and the free trial only; demo mode (no backend) keeps showing everything.
+ */
+const selling = config.subscriptionsEnabled || !backendEnabled;
 
 export default function Subscription() {
   const params = useLocalSearchParams<{ kind?: ProKind }>();
@@ -135,12 +143,13 @@ export default function Subscription() {
         </Card>
       </Section>
 
-      <Section title={t('pro_subscription.paid_month', { priceText: priceText })}>
+      <Section title={selling ? t('pro_subscription.paid_month', { priceText: priceText }) : t('pro_subscription.pro_features')}>
         <Card style={{ borderColor: colors.primary, borderWidth: 2 }}>
           <Feature on text={t('pro_subscription.everything_in_basic')} />
           <Feature on text={t('pro_subscription.up_to_published_photos_2', { pAID_PHOTO_LIMIT: PAID_PHOTO_LIMIT })} />
           <Feature on text={t('pro_subscription.more_visibility_in_explore_and')} />
           <Feature on text={t('pro_subscription.find_and_invite_creators')} />
+          {!selling ? <Muted style={{ marginTop: spacing.sm }}>{t('pro_subscription.paid_plans_soon')}</Muted> : null}
         </Card>
       </Section>
 
@@ -158,7 +167,7 @@ export default function Subscription() {
         </Section>
       ) : null}
 
-      {sub.plan === 'basic' && !canTrial ? (
+      {selling && sub.plan === 'basic' && !canTrial ? (
         <Button
           title={busy === 'buy' ? t('pro_subscription.opening_store') : t('pro_subscription.subscribe_month', { priceText: priceText })}
           style={{ marginTop: spacing.xl }}
@@ -181,6 +190,7 @@ export default function Subscription() {
         </View>
       ) : null}
 
+      {selling ? (
       <Card style={{ marginTop: spacing.xl, backgroundColor: colors.surface, borderWidth: 0 }}>
         <Text style={font.label}>{t('pro_subscription.paying_with_whish_money')}</Text>
         <Muted>
@@ -190,6 +200,7 @@ export default function Subscription() {
           <Muted style={{ writingDirection: 'rtl', textAlign: 'right', marginTop: spacing.sm }}>{t('pro_subscription.whish_money_visa_apple_id')}</Muted>
         ) : null}
       </Card>
+      ) : null}
 
       {__DEV__ && !purchasesEnabled && sub.plan === 'trial' ? (
         <View style={{ marginTop: spacing.xl }}>
