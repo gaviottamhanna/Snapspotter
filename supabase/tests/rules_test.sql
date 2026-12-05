@@ -473,4 +473,11 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 select pg_temp.check((select target = 'pigeon rocks' from search_aliases where alias_norm = 'raouche'), 'everyone reads the names admins added');
 reset role;
 
+-- watermark
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+update photographers set watermark = 'name' where id = 'ph-00000000-0000-0000-0000-00000000000a';
+select pg_temp.check((select watermark = 'name' from photographers where id = 'ph-00000000-0000-0000-0000-00000000000a'), 'a pro sets their watermark');
+select pg_temp.expect_error($$update photographers set watermark = 'huge' where id = 'ph-00000000-0000-0000-0000-00000000000a'$$, 'check constraint');
+reset role;
+
 \echo ALL RULE TESTS PASSED

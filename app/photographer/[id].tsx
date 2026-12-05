@@ -12,7 +12,7 @@ import { ReviewsSection } from '../../src/components/Reviews';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Photographer } from '../../src/types';
 import { REGION_CENTERS } from '../../src/data/mock';
-import { Photo } from '../../src/components/Photo';
+import { Photo, ProtectedPhoto, watermarkText } from '../../src/components/Photo';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { ShareShoot } from '../../src/components/ShareShoot';
@@ -135,7 +135,7 @@ export default function PhotographerProfile() {
         <Section title={t('photographer_id.portfolio')}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
             {p.portfolio.map((uri, i) => (
-              <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+              <ProtectedPhoto key={uri + i} uri={uri} thumb watermark={watermarkText(p.watermark, p.name)} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
             ))}
           </View>
         </Section>

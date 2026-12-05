@@ -34,6 +34,7 @@ import type {
   SavedKind,
   Studio,
   User,
+  Watermark,
 } from '../types';
 import { placeThumb } from '../lib/images';
 
@@ -287,6 +288,8 @@ type Store = State & {
   // Pro perks and Featured
   /** Pro: keep or leave the optional Featured spot on the home feed. */
   setFeatured: (kind: ProKind, on: boolean) => void;
+  /** Mark on my portfolio photos (any plan). */
+  setWatermark: (kind: ProKind, watermark: Watermark) => void;
   /** Location owner: ask to have a live place featured. */
   requestPlaceFeature: (placeId: string, note?: string) => Promise<{ ok: true } | { ok: false; error: string }>;
   myFeatureStatus: () => Promise<remote.FeatureStatus>;
@@ -737,6 +740,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         verified: s.verification.status === 'verified',
         pro: p.subscription.plan !== 'basic',
         featured: p.featured ?? true,
+        watermark: p.watermark ?? 'off',
       });
     }
 
@@ -763,6 +767,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         verified: s.verification.status === 'verified',
         pro: st.subscription.plan !== 'basic',
         featured: st.featured ?? true,
+        watermark: st.watermark ?? 'off',
       });
     }
 
@@ -1483,6 +1488,13 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         if (isLive) {
           const id = serverId(kind, kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID);
           void remote.setPageFeatured(kind, id, on).catch((e) => Alert.alert(t('store.not_saved'), errorText(e)));
+        }
+      },
+      setWatermark: (kind, watermark) => {
+        updatePro(kind, (p) => ({ ...p, watermark }));
+        if (isLive) {
+          const id = serverId(kind, kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID);
+          void remote.setPageWatermark(kind, id, watermark).catch((e) => Alert.alert(t('store.not_saved'), errorText(e)));
         }
       },
       requestPlaceFeature: async (placeId, note) => {

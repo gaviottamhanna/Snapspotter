@@ -19,7 +19,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, font, radius, spacing } from '../theme';
 import type { Price } from '../types';
-import { Photo } from './Photo';
+import { Photo, ProtectedPhoto } from './Photo';
 import { approxLbp, priceDisplay } from '../lib/price';
 import { dirIcon, isRTL, locale, t, tOpt } from '../i18n';
 
@@ -381,11 +381,14 @@ export function Carousel({
   height,
   rounded = true,
   onIndexChange,
+  watermark,
 }: {
   images: string[];
   height: number;
   rounded?: boolean;
   onIndexChange?: (index: number) => void;
+  /** A pro's photos: protected, with their watermark (if any). */
+  watermark?: string | null;
 }) {
   const { width: winW } = useWindowDimensions();
   const [w, setW] = useState(winW);
@@ -410,7 +413,13 @@ export function Carousel({
           setIndex(i);
           onIndexChange?.(i);
         }}
-        renderItem={({ item }) => <Photo uri={item} style={{ width: w, height, backgroundColor: colors.surface }} />}
+        renderItem={({ item }) =>
+          watermark !== undefined ? (
+            <ProtectedPhoto uri={item} watermark={watermark} style={{ width: w, height, backgroundColor: colors.surface }} />
+          ) : (
+            <Photo uri={item} style={{ width: w, height, backgroundColor: colors.surface }} />
+          )
+        }
       />
       {images.length > 1 ? (
         <View style={styles.dots}>

@@ -1441,5 +1441,12 @@
     "msg_studio": "I have a photo shoot at {{name}} (studio on SnapSpotter):",
     "msg_place": "Where: {{place}}",
     "msg_when": "When: {{when}}"
+  },
+  "watermark": {
+    "title": "Watermark",
+    "text": "Shown on your portfolio photos in the app. Photos are only shown resized and can't be saved with a long press.",
+    "off": "None",
+    "name": "{{name}}",
+    "snapspotter": "SnapSpotter"
   }
 }

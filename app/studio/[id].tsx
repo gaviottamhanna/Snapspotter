@@ -1,3 +1,4 @@
+import { watermarkText } from '../../src/components/Photo';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
@@ -56,7 +57,7 @@ export default function StudioProfile() {
   return (
     <Screen padded={false} edges={[]}>
       {studio.images.length ? (
-        <Carousel images={studio.images} height={380} rounded={false} />
+        <Carousel images={studio.images} height={380} rounded={false} watermark={watermarkText(studio.watermark, studio.name)} />
       ) : id === MY_STUDIO_ID ? (
         <AddPhotosPrompt style={{ margin: spacing.lg, marginTop: 100 }} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'studio' } })} />
       ) : (

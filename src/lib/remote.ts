@@ -25,6 +25,7 @@ import type {
   Studio,
   Subscription,
   User,
+  Watermark,
 } from '../types';
 import { REGION_CENTERS } from '../data/mock';
 import { sb } from './supabase';
@@ -241,6 +242,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         studioId: r.studio_id ?? undefined,
         verified: verified(r),
         rating: ratingOf('photographer', r.id),
+        watermark: r.watermark ?? 'off',
         ...proOf('photographer', r.id),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
@@ -264,6 +266,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         ...flagsOf(flags, 'studio', r.id),
         verified: verified(r),
         rating: ratingOf('studio', r.id),
+        watermark: r.watermark ?? 'off',
         ...proOf('studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
@@ -360,6 +363,8 @@ export async function fetchMine(uid: string): Promise<Mine> {
     specialties: phr.specialties,
     startingPrice: phr.starting_price != null ? String(phr.starting_price) : '',
     packages: phr.packages ?? [],
+    featured: phr.featured ?? true,
+    watermark: phr.watermark ?? 'off',
     ...contactOf('photographer', phr.id),
   };
   const studio: MyStudioProfile | null = str && {
@@ -369,6 +374,8 @@ export async function fetchMine(uid: string): Promise<Mine> {
     subscription: subOf(sub('studio', str.id)),
     views: str.views,
     inquiriesDuringTrial: 0,
+    featured: str.featured ?? true,
+    watermark: str.watermark ?? 'off',
     name: str.name,
     address: str.address,
     region: str.region,
@@ -1243,6 +1250,10 @@ export async function pageStats(kind: string, id: string, days: number): Promise
 /** Pro: keep (or leave) the optional Featured spot on the home feed. */
 export async function setPageFeatured(kind: ProKind, id: string, featured: boolean) {
   check(await sb().from(kind === 'photographer' ? 'photographers' : 'studios').update({ featured }).eq('id', id));
+}
+
+export async function setPageWatermark(kind: ProKind, id: string, watermark: Watermark) {
+  check(await sb().from(kind === 'photographer' ? 'photographers' : 'studios').update({ watermark }).eq('id', id));
 }
 
 /** A location owner asks to have a live place featured; an admin arranges it. */

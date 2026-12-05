@@ -175,6 +175,7 @@ export type Photographer = {
   pro?: boolean;
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
   featured?: boolean;
+  watermark?: Watermark;
 };
 
 export type Studio = {
@@ -204,6 +205,7 @@ export type Studio = {
   pro?: boolean;
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
   featured?: boolean;
+  watermark?: Watermark;
 };
 
 export type Creator = {
@@ -304,7 +306,13 @@ export type ProPage = {
   inquiriesDuringTrial: number;
   /** Pro only: show this page in the Featured spot on the home feed (on unless turned off). */
   featured?: boolean;
+  /** Mark shown on the page's portfolio photos. */
+  watermark?: Watermark;
 };
+
+/** Optional mark on portfolio photos: none, the page's name, or "SnapSpotter". */
+export const WATERMARKS = ['off', 'name', 'snapspotter'] as const;
+export type Watermark = (typeof WATERMARKS)[number];
 
 export type MyPhotographerProfile = ProPage & {
   displayName: string;

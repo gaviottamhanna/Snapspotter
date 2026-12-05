@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
-import { Avatar, Badge, Button, Empty, Muted, Row, Screen } from '../../src/components/ui';
+import { Avatar, Badge, Button, ChipSelect, Empty, Muted, Row, Screen } from '../../src/components/ui';
+import { WATERMARKS, type Watermark } from '../../src/types';
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -65,6 +66,18 @@ export default function ManagePortfolio() {
             onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })}
           />
         ) : null}
+      </View>
+
+      <View style={{ marginBottom: spacing.lg }}>
+        <Text style={font.h3}>{t('watermark.title')}</Text>
+        <Muted style={{ marginVertical: spacing.xs }}>{t('watermark.text')}</Muted>
+        <ChipSelect
+          options={WATERMARKS}
+          value={page.watermark ?? 'off'}
+          allowNone={false}
+          onChange={(w: Watermark | null) => w && store.setWatermark(kind, w)}
+          labelOf={(w) => (w === 'name' ? t('watermark.name', { name: kind === 'photographer' ? store.photographer?.displayName || '…' : store.studio?.name || '…' }) : t(`watermark.${w}`))}
+        />
       </View>
 
       {kind === 'photographer' && store.photographer ? (
