@@ -581,3 +581,11 @@ Check the SnapSpotter app and get it ready for launch. Please:
 5. Update PROGRESS.md with what you did.
 
 Explain everything simply. I am the owner, not a developer.
+
+---
+
+## Owner's request (5 Dec 2026): studio website
+
+I want website for my studio I take professional photo and I take pictures for restaurant food
+
+https://www.instagram.com/gaviotta_studios?avpt=MTdjODNsbzM2Z2txOQ==
