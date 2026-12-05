@@ -131,6 +131,15 @@ export type Place = {
   bestTime?: string;
   crowd?: 'quiet' | 'medium' | 'busy';
   permitNote?: string;
+  /** Safety or access warning (e.g. military area, closed road, no swimming). */
+  warning?: string;
+  /** Arabic versions of the texts above, shown when the app is in Arabic (see src/lib/localized.ts). */
+  nameAr?: string;
+  descriptionAr?: string;
+  rulesAr?: string;
+  bestTimeAr?: string;
+  permitNoteAr?: string;
+  warningAr?: string;
 };
 
 export type Package = { name: string; price: number; duration: string; includes: string };

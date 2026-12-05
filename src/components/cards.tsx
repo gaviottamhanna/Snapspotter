@@ -8,6 +8,7 @@ import type { Creator, Photographer, Place, SavedKind, Studio } from '../types';
 import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice, withLbp } from './ui';
 import { Photo } from './Photo';
 import { t, tJoin, tOpt } from '../i18n';
+import { placeName } from '../lib/localized';
 
 export function SaveButton({ kind, id, light }: { kind: SavedKind; id: string; light?: boolean }) {
   const { isSaved, toggleSave } = useStore();
@@ -52,7 +53,7 @@ export function PlaceFeedCard({ place }: { place: Place }) {
       <Pressable onPress={() => router.push(`/place/${place.id}`)} style={{ paddingTop: spacing.md, paddingHorizontal: spacing.xs }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <Text style={[font.h3, { flex: 1 }]} numberOfLines={1}>
-            {place.name}
+            {placeName(place)}
           </Text>
           <Text style={[font.label, { color: place.price.kind === 'free' ? colors.success : colors.text }]}>
             {formatPrice(place.price)}

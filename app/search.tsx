@@ -8,6 +8,7 @@ import { spacing } from '../src/theme';
 import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region, regionMatches } from '../src/types';
 import { t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
+import { placeName } from '../src/lib/localized';
 
 type Tab = 'Places' | 'Photographers' | 'Studios';
 const PRICE = ['Free', 'Paid', 'Ask for price'] as const;
@@ -66,7 +67,7 @@ export default function Search() {
     if (tab === 'Places')
       return places.filter(
         (p) =>
-          matches(`${p.name} ${both([p.region, p.type])} ${p.description}`, q) &&
+          matches(`${p.name} ${p.nameAr ?? ''} ${both([p.region, p.type])} ${p.description} ${p.descriptionAr ?? ''}`, q) &&
           regionMatches(region, p.region) &&
           (!kind || p.type === kind) &&
           (!price ||
@@ -130,7 +131,7 @@ export default function Search() {
           <CompactCard
             key={p.id}
             image={placeThumb(p.images[0])}
-            title={p.name}
+            title={placeName(p)}
             subtitle={t('search.text', { region: tOpt(p.region), type: tOpt(p.type) })}
             meta={formatPrice(p.price)}
             onPress={() => router.push(`/place/${p.id}`)}

@@ -817,7 +817,8 @@
     "Photographer profile": "Photographer profile",
     "Studio profile": "Studio profile",
     "Collaboration inquiry": "Collaboration inquiry",
-    "All": "All"
+    "All": "All",
+    "Open 24h": "Open 24h"
   },
   "whatsapp": {
     "photographer": "Hi {{name}}, I found you on SnapSpotter and I'd like to book a photoshoot.",

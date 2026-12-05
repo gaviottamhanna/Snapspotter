@@ -9,6 +9,7 @@ import type { ListingStatus } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
+import { placeName } from '../../src/lib/localized';
 
 const STATUS: Record<ListingStatus, { label: string; color: string }> = {
   draft: { label: t('location_mine.draft'), color: colors.textMuted },
@@ -35,7 +36,7 @@ export default function MyLocations() {
               <Row>
                 <Photo uri={placeThumb(l.images[0])} thumb style={{ width: 72, height: 72, borderRadius: radius.md, backgroundColor: colors.surface }} />
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={font.h3}>{l.name}</Text>
+                  <Text style={font.h3}>{placeName(l)}</Text>
                   <Muted>
                     {tOpt(l.region)} · {formatPrice(l.price)}
                   </Muted>

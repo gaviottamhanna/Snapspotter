@@ -9,6 +9,7 @@ import { Badge, Body, Button, Carousel, Empty, InfoRow, Muted, Row, Screen, Sect
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { t, tJoin, tOpt } from '../../src/i18n';
+import { placeName, placeText } from '../../src/lib/localized';
 
 const ACCESS = {
   public: { label: t('place_id.public_open_to_everyone'), color: colors.success },
@@ -51,7 +52,7 @@ export default function PlaceDetails() {
       <View style={{ padding: spacing.lg }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <View style={{ flex: 1 }}>
-            <Text style={font.h1}>{place.name}</Text>
+            <Text style={font.h1}>{placeName(place)}</Text>
             <Muted>
               {tJoin([place.region, place.type])}
             </Muted>
@@ -69,14 +70,14 @@ export default function PlaceDetails() {
         </Text>
 
         <Section title={t('place_id.about_this_place')}>
-          <Body>{place.description}</Body>
+          <Body>{placeText(place, 'description')}</Body>
         </Section>
 
         <Section title={t('place_id.practical_details')}>
-          <InfoRow icon="time-outline" label={t('place_id.opening_hours')} value={place.hours} />
+          <InfoRow icon="time-outline" label={t('place_id.opening_hours')} value={place.hours && tOpt(place.hours)} />
           <InfoRow icon="car-outline" label={t('place_id.parking')} value={place.parking == null ? null : place.parking ? t('place_id.available') : t('place_id.no_parking')} />
           <InfoRow icon="people-outline" label={t('place_id.max_people')} value={place.maxPeople ? String(place.maxPeople) : null} />
-          <InfoRow icon="document-text-outline" label={t('place_id.shooting_rules')} value={place.rules} />
+          <InfoRow icon="document-text-outline" label={t('place_id.shooting_rules')} value={placeText(place, 'rules')} />
           <InfoRow icon="checkbox-outline" label={t('place_id.terms')} value={terms || null} />
           <InfoRow
             icon="location-outline"
@@ -86,7 +87,7 @@ export default function PlaceDetails() {
         </Section>
 
         <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
-          <WhatsAppButton page={{ ...place, kind: 'place' }} message={whatsappMessage.place(place.name)} />
+          <WhatsAppButton page={{ ...place, kind: 'place' }} message={whatsappMessage.place(placeName(place))} />
           {place.isRental ? (
             <Button
               title={t('place_id.send_inquiry')}
@@ -101,7 +102,7 @@ export default function PlaceDetails() {
             title={t('place_id.share')}
             icon="share-outline"
             variant="secondary"
-            onPress={() => Share.share({ message: t('place_id.on_snapspotter', { name: place.name, region: tOpt(place.region) }) })}
+            onPress={() => Share.share({ message: t('place_id.on_snapspotter', { name: placeName(place), region: tOpt(place.region) }) })}
           />
         </View>
       </View>

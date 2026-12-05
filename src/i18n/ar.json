@@ -821,7 +821,8 @@
     "Photographer profile": "صفحة المصوّر",
     "Studio profile": "صفحة الستوديو",
     "Collaboration inquiry": "استفسار تعاون",
-    "All": "الكل"
+    "All": "الكل",
+    "Open 24h": "مفتوح 24 ساعة"
   },
   "whatsapp": {
     "photographer": "مرحباً {{name}}، وجدتك على SnapSpotter وأرغب بحجز جلسة تصوير.",

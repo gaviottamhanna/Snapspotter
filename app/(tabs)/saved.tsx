@@ -7,6 +7,7 @@ import { useStore } from '../../src/store/AppStore';
 import { spacing } from '../../src/theme';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
+import { placeName } from '../../src/lib/localized';
 
 const TABS = ['Places', 'Photographers', 'Studios', 'Creators'] as const;
 
@@ -21,7 +22,7 @@ export default function Saved() {
           <CompactCard
             key={p!.id}
             image={placeThumb(p!.images[0])}
-            title={p!.name}
+            title={placeName(p!)}
             subtitle={t('tabs_saved.text', { region: tOpt(p!.region), type: tOpt(p!.type) })}
             meta={formatPrice(p!.price)}
             onPress={() => router.push(`/place/${p!.id}`)}

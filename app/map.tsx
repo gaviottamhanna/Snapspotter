@@ -14,6 +14,7 @@ import { REGIONS, isGovernorate, type Coords, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
+import { placeName } from '../src/lib/localized';
 
 type Layer = 'Places' | 'Photographers' | 'Studios';
 type Pin = {
@@ -79,7 +80,7 @@ export default function MapScreen() {
         layer,
         coords: p.exactLocationVisible ? p.coords : blur(p.coords),
         approximate: !p.exactLocationVisible,
-        title: p.name,
+        title: placeName(p),
         subtitle: t('map.text', { region: tOpt(p.region), type: tOpt(p.type) }),
         price: formatPrice(p.price),
         image: placeThumb(p.images[0]),

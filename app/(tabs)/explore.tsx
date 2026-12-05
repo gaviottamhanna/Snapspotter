@@ -12,6 +12,7 @@ import { CatalogEmpty } from '../../src/components/CatalogState';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
+import { placeName } from '../../src/lib/localized';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
@@ -93,7 +94,7 @@ function HiddenGems({ gems }: { gems: Place[] }) {
           <Pressable onPress={() => router.push(`/place/${item.id}`)} style={{ width: 150 }}>
             <Photo uri={placeThumb(item.images[0])} thumb style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
             <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
-              {item.name}
+              {placeName(item)}
             </Text>
             <Muted>{tOpt(item.region)}</Muted>
           </Pressable>

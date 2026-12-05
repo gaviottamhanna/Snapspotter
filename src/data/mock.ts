@@ -603,11 +603,18 @@ const SAMPLE_CREATORS: Creator[] = [];
  * Places without imported photos have none on phones (the web preview shows drawings):
  * we never show random stock photos as if they were the place.
  */
+import { PLACES_AR } from './placesAr';
+
 const IMPORTED = placesPhotos as Record<string, PlaceImage[] | undefined>;
 
 export const PLACES: Place[] = SAMPLE_PLACES.map((p) => {
   const photos = IMPORTED[p.id];
-  return { ...p, images: photos?.length ? photos : p.images.filter(Boolean).map((url) => ({ url })) };
+  const ar = PLACES_AR[p.id];
+  return {
+    ...p,
+    images: photos?.length ? photos : p.images.filter(Boolean).map((url) => ({ url })),
+    ...(ar && { nameAr: ar.name, descriptionAr: ar.description, rulesAr: ar.rules, bestTimeAr: ar.bestTime, permitNoteAr: ar.permitNote }),
+  };
 });
 
 /**
