@@ -8,7 +8,7 @@ import { colors, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t } from '../../src/i18n';
-import { sortByRating } from '../../src/lib/rating';
+import { proFirst, sortByRating } from '../../src/lib/rating';
 import { useViewSource } from '../../src/lib/viewSource';
 
 const PRICE = ['Under $150', '$150 – $500', '$500+', 'Ask for quote'] as const;
@@ -26,7 +26,8 @@ export default function BookAPhotographer() {
 
   const data = useMemo(
     () =>
-      sortByRating(topRated, photographers.filter((p) => {
+      // Pro pages first by default (Section 9); "Top rated" orders by stars only.
+      (topRated ? (xs: typeof photographers) => sortByRating(true, xs) : (xs: typeof photographers) => proFirst(xs))(photographers.filter((p) => {
         if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
         if (verifiedOnly && !p.verified) return false;

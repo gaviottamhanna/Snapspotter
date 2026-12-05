@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { sortByRating } from '../src/lib/rating';
+import { proFirst, sortByRating } from '../src/lib/rating';
 import type { Rating } from '../src/types';
 import { TextInput, View } from 'react-native';
 import { CompactCard, StudioCompact, photographerPrice } from '../src/components/cards';
@@ -50,7 +50,8 @@ export default function Search() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, region]);
 
-  const results = useMemo(() => sortByRating<{ rating?: Rating }>(topRated, unsorted()), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios]);
+  // Default order: Pro pages first (Section 9); "Top rated" orders by stars only.
+  const results = useMemo(() => (topRated ? sortByRating<{ rating?: Rating }>(true, unsorted()) : proFirst<{ pro?: boolean; featuredUntil?: number }>(unsorted())), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios]);
   function unsorted() {
     if (tab === 'Places')
       return places.filter(
@@ -147,6 +148,7 @@ export default function Search() {
             image={p.portfolio[0]}
             title={p.name}
             verified={p.verified}
+            pro={p.pro}
             rating={p.rating}
             subtitle={t('search.text_2', { join: tJoin(p.regions, ', '), join2: tJoin(p.specialties, ', ') })}
             meta={photographerPrice(p)}

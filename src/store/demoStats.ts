@@ -3,12 +3,15 @@ import { nextDays } from '../lib/sun';
 import type { User } from '../types';
 
 /** Demo mode only: believable sample statistics so the screens can be tried without a server. */
-export function demoPageStats(totalViews: number, days: number, reviews: Review[]): PageStats {
+export function demoPageStats(totalViews: number, days: number, reviews: Review[], limited = false): PageStats {
   const share = Math.min(1, days / 30);
   const views = Math.round(totalViews * share);
   const start = new Date(Date.now() - (days - 1) * 86_400_000);
   const daily = nextDays(days, start).map((day, i) => ({ day, views: Math.max(0, Math.round((views / days) * (0.6 + ((i * 7) % 9) / 10))) }));
   const avg = reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : null;
+  if (limited)
+    // Basic pages see only their view count (like the server).
+    return { views, visitors: 0, whatsapp: 0, instagram: 0, inquiries: 0, saves: 0, rating: avg, reviews: reviews.length, periodRating: null, periodReviews: 0, daily: [], sources: [], terms: [], limited };
   return {
     views,
     visitors: Math.round(views * 0.7),
@@ -29,6 +32,7 @@ export function demoPageStats(totalViews: number, days: number, reviews: Review[
           { source: 'link', count: Math.round(views * 0.1) },
         ]
       : [],
+    limited: false,
     terms: views ? [{ term: 'wedding beirut', count: Math.round(views * 0.2) }, { term: 'portrait', count: Math.round(views * 0.1) }] : [],
   };
 }

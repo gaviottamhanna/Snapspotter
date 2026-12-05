@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { DayBars } from '../../src/components/DayBars';
 import { Stars } from '../../src/components/Reviews';
-import { Card, ChipSelect, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Button, Card, ChipSelect, Empty, Muted, ProBadge, Row, Screen, Section } from '../../src/components/ui';
 import { t, tOpt } from '../../src/i18n';
 import { MY_CREATOR_ID, MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -49,7 +49,22 @@ export default function ProStats() {
       <View style={{ height: spacing.md }} />
       {stats.isLoading ? <ActivityIndicator /> : null}
       {stats.error ? <Empty icon="stats-chart-outline" title={t('pro_stats.unavailable')} text={(stats.error as Error).message} /> : null}
-      {s ? (
+      {s?.limited ? (
+        // Basic plan: only the view count (Section 9); everything else comes with Pro.
+        <>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            <Tile label={t('pro_stats.views')} value={s.views} />
+          </View>
+          <Card style={{ marginTop: spacing.lg, gap: spacing.sm }}>
+            <Row style={{ gap: spacing.sm }}>
+              <ProBadge />
+              <Text style={[font.h3, { flex: 1 }]}>{t('pro_stats.upgrade_title')}</Text>
+            </Row>
+            <Muted>{t('pro_stats.upgrade_text')}</Muted>
+            <Button title={t('pro_stats.upgrade')} small onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })} />
+          </Card>
+        </>
+      ) : s ? (
         <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             <Tile label={t('pro_stats.views')} value={s.views} />

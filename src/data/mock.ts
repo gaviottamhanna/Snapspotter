@@ -623,7 +623,8 @@ export const PLACES: Place[] = SAMPLE_PLACES.map((p) => {
  */
 const devDemo = typeof __DEV__ !== 'undefined' && __DEV__;
 /** Demo people only: every other one shows the verified badge, to try the "Verified only" filter. */
-const demoVerified = <T,>(xs: T[]) => xs.map((x, i) => ({ ...x, verified: i % 2 === 0 }));
+// Demo only: every other person verified; every third on Pro (badge, ranking, Featured).
+const demoVerified = <T,>(xs: T[]) => xs.map((x, i) => ({ ...x, verified: i % 2 === 0, pro: i % 3 === 0, featured: i % 3 === 0 }));
 export const PHOTOGRAPHERS: Photographer[] = [...SAMPLE_PHOTOGRAPHERS, ...(devDemo ? demoVerified(DEMO_PHOTOGRAPHERS) : [])];
 export const STUDIOS: Studio[] = [...SAMPLE_STUDIOS, ...(devDemo ? demoVerified(DEMO_STUDIOS) : [])];
 export const CREATORS: Creator[] = [...SAMPLE_CREATORS, ...(devDemo ? demoVerified(DEMO_CREATORS) : [])];

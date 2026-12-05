@@ -41,7 +41,8 @@ import { placeThumb } from '../lib/images';
 // let the app explain a limit before the server refuses it.
 
 export const BASIC_PHOTO_LIMIT = 5;
-export const PAID_PHOTO_LIMIT = 60;
+/** Pro: "unlimited"; the same high cap as the server keeps a script from filling storage. */
+export const PAID_PHOTO_LIMIT = 1000;
 export const TRIAL_DAYS = 60; // 2-month free trial
 export const PRICE_PHOTOGRAPHER = 15; // USD / month
 export const PRICE_STUDIO = 25; // USD / month
@@ -82,6 +83,9 @@ type State = {
   hiddenGemOverrides: Record<string, boolean>;
   /** Visitor info set by an admin: kept here in demo mode, and until the server list reloads when live. */
   placeInfoOverrides: Record<string, remote.PlaceInfo>;
+  /** Demo mode: featured places (until when) and feature requests, kept on the phone. */
+  placeFeatured: Record<string, number>;
+  featureRequests: { placeId: string; note?: string; status: 'open' | 'done' | 'declined'; createdAt: number }[];
   /** Show an approximate LBP amount next to USD prices (a setting on this phone). */
   showLbp: boolean;
   billingIssue: Partial<Record<ProKind, boolean>>;
@@ -119,6 +123,8 @@ const blankState = (): State => ({
   myLocations: [],
   hiddenGemOverrides: {},
   placeInfoOverrides: {},
+  placeFeatured: {},
+  featureRequests: [],
   showLbp: false,
   billingIssue: {},
   blocked: [],
@@ -266,6 +272,15 @@ type Store = State & {
   toggleHiddenGem: (placeId: string) => void;
   /** Admins: best time, crowd, permit and warning on any place. */
   setPlaceInfo: (placeId: string, info: remote.PlaceInfo) => Promise<{ ok: true } | { ok: false; error: string }>;
+  // Pro perks and Featured
+  /** Pro: keep or leave the optional Featured spot on the home feed. */
+  setFeatured: (kind: ProKind, on: boolean) => void;
+  /** Location owner: ask to have a live place featured. */
+  requestPlaceFeature: (placeId: string, note?: string) => Promise<{ ok: true } | { ok: false; error: string }>;
+  myFeatureRequests: () => Promise<{ placeId: string; status: string; createdAt: number }[]>;
+  adminFeaturedPlaces: () => Promise<remote.AdminFeatured[]>;
+  adminFeaturePlace: (placeId: string, days: number) => Promise<void>;
+  adminDeclineFeature: (requestId: string) => Promise<void>;
   // trust and safety
   report: (target: SafetyTarget, reason: remote.ReportReason, note?: string) => Promise<remote.SafetyResult>;
   block: (target: SafetyTarget, alsoHide?: string[]) => Promise<remote.SafetyResult>;
@@ -664,6 +679,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     const basePlaces = backendEnabled ? catalog?.places ?? [] : PLACES;
     const places = [...basePlaces, ...s.myLocations.filter((l) => l.status === 'live')]
       .map((p) => (p.id in s.hiddenGemOverrides ? { ...p, hiddenGem: s.hiddenGemOverrides[p.id] } : p))
+      .map((p) => (p.id in s.placeFeatured ? { ...p, featuredUntil: s.placeFeatured[p.id] || undefined } : p))
       .map((p) => {
         const o = s.placeInfoOverrides[p.id];
         // All fields, also the empty ones (saved state drops them), so a cleared field stays cleared.
@@ -696,6 +712,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         whatsapp: p.whatsapp,
         instagram: p.instagram,
         verified: s.verification.status === 'verified',
+        pro: p.subscription.plan !== 'basic',
+        featured: p.featured ?? true,
       });
     }
 
@@ -720,6 +738,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         whatsapp: st.whatsapp,
         instagram: st.instagram,
         verified: s.verification.status === 'verified',
+        pro: st.subscription.plan !== 'basic',
+        featured: st.featured ?? true,
       });
     }
 
@@ -928,7 +948,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       pageStats: async (kind, id, days) => {
         if (isLive) return remote.pageStats(kind, serverId(kind, id), days);
         // Demo only: a sample total so the screen has something to show (places and creator pages keep no view count here).
-        return demoPageStats((kind === 'photographer' || kind === 'studio' ? proOf(kind)?.views : 0) || 80, days, s.reviews.filter((r) => r.pageId === id));
+        const own = kind === 'photographer' || kind === 'studio' ? proOf(kind) : null;
+        return demoPageStats(own?.views || 80, days, s.reviews.filter((r) => r.pageId === id), own?.subscription.plan === 'basic');
       },
       adminAnalytics: async (days) => {
         if (isLive) return remote.adminAnalytics(days);
@@ -1405,6 +1426,64 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
         update(() => blankState());
         return true;
+      },
+      setFeatured: (kind, on) => {
+        updatePro(kind, (p) => ({ ...p, featured: on }));
+        if (isLive) {
+          const id = serverId(kind, kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID);
+          void remote.setPageFeatured(kind, id, on).catch((e) => Alert.alert(t('store.not_saved'), errorText(e)));
+        }
+      },
+      requestPlaceFeature: async (placeId, note) => {
+        if (isLive) {
+          try {
+            await remote.requestPlaceFeature(placeId, note);
+          } catch (e) {
+            return { ok: false, error: errorText(e) };
+          }
+          return { ok: true };
+        }
+        update((x) =>
+          x.featureRequests.some((r) => r.placeId === placeId && r.status === 'open')
+            ? x
+            : { ...x, featureRequests: [{ placeId, note, status: 'open', createdAt: Date.now() }, ...x.featureRequests] },
+        );
+        return { ok: true };
+      },
+      myFeatureRequests: async () => (isLive ? remote.myFeatureRequests() : s.featureRequests),
+      adminFeaturedPlaces: async () => {
+        if (isLive) return remote.adminFeaturedPlaces();
+        const ids = new Set([...s.featureRequests.filter((r) => r.status === 'open').map((r) => r.placeId), ...Object.keys(s.placeFeatured).filter((k) => s.placeFeatured[k] > Date.now())]);
+        return [...ids].map((pid) => {
+          const p = places.find((x) => x.id === pid);
+          const r = s.featureRequests.find((x) => x.placeId === pid && x.status === 'open');
+          return {
+            placeId: pid,
+            name: p?.name ?? pid,
+            region: p?.region ?? '',
+            ownerName: s.user?.fullName ?? null,
+            requestId: r ? `demo-${pid}` : null,
+            note: r?.note ?? null,
+            requestedAt: r?.createdAt ?? null,
+            featuredUntil: s.placeFeatured[pid] > Date.now() ? s.placeFeatured[pid] : null,
+          };
+        });
+      },
+      adminFeaturePlace: async (placeId, days) => {
+        if (isLive) {
+          await remote.adminFeaturePlace(placeId, days);
+          await refreshCatalog();
+          return;
+        }
+        update((x) => ({
+          ...x,
+          placeFeatured: { ...x.placeFeatured, [placeId]: days > 0 ? Date.now() + days * 86_400_000 : 0 },
+          featureRequests: days > 0 ? x.featureRequests.map((r) => (r.placeId === placeId && r.status === 'open' ? { ...r, status: 'done' } : r)) : x.featureRequests,
+        }));
+      },
+      adminDeclineFeature: async (requestId) => {
+        if (isLive) return remote.adminDeclineFeature(requestId);
+        update((x) => ({ ...x, featureRequests: x.featureRequests.map((r) => (`demo-${r.placeId}` === requestId && r.status === 'open' ? { ...r, status: 'declined' } : r)) }));
       },
       setPlaceInfo: async (placeId, info) => {
         if (!isAdmin) return { ok: false, error: t('admin.admins_only') };

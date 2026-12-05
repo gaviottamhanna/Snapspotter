@@ -196,7 +196,7 @@ export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minV
 
 export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
-  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows, ratings] = await Promise.all([
+  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows, ratings, proRows, featuredRows] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
     c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
@@ -209,7 +209,13 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     // Verified badge: accounts whose ID was checked (ids only).
     c.from('verified_users').select('user_id').then(check),
     fetchRatings().catch(() => new Map<string, Rating>()),
+    // Pro pages (trial or paid) and places featured now. Optional: an older database has neither.
+    c.from('pro_pages').select('page_kind,page_id,featured').then((r) => (r.error ? [] : r.data)),
+    c.from('featured_places').select('place_id,featured_until').then((r) => (r.error ? [] : r.data)),
   ]);
+  const proMap = new Map(((proRows ?? []) as { page_kind: string; page_id: string; featured: boolean }[]).map((r) => [`${r.page_kind}:${r.page_id}`, r.featured]));
+  const proOf = (kind: string, id: string) => (proMap.has(`${kind}:${id}`) ? { pro: true, featured: proMap.get(`${kind}:${id}`) } : {});
+  const featuredUntil = new Map(((featuredRows ?? []) as { place_id: string; featured_until: string }[]).map((r) => [r.place_id, new Date(r.featured_until).getTime()]));
   const verifiedSet = new Set(((verifiedRows ?? []) as { user_id: string }[]).map((v) => v.user_id));
   const verified = (r: { owner_id: string | null }) => !!r.owner_id && verifiedSet.has(r.owner_id);
   const ratingOf = (kind: string, id: string) => ratings.get(`${kind}:${id}`);
@@ -220,7 +226,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const notMine = (r: { owner_id: string | null }) => (!myUid || r.owner_id !== myUid) && !(r.owner_id && blocked.has(r.owner_id));
   return {
     fetchedAt: Date.now(),
-    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id), rating: ratingOf('place', r.id) })),
+    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id), rating: ratingOf('place', r.id), featuredUntil: featuredUntil.get(r.id) })),
     photographers: (phs as any[]).filter(notMine).map(
       (r): Photographer => ({
         id: r.id,
@@ -235,6 +241,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         studioId: r.studio_id ?? undefined,
         verified: verified(r),
         rating: ratingOf('photographer', r.id),
+        ...proOf('photographer', r.id),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
       }),
@@ -257,6 +264,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         ...flagsOf(flags, 'studio', r.id),
         verified: verified(r),
         rating: ratingOf('studio', r.id),
+        ...proOf('studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
     ),
@@ -1205,6 +1213,8 @@ export type PageStats = {
   daily: { day: string; views: number }[];
   sources: { source: string; count: number }[];
   terms: { term: string; count: number }[];
+  /** Basic photographer and studio pages: only the view count (and rating) is filled in. */
+  limited: boolean;
 };
 
 export async function pageStats(kind: string, id: string, days: number): Promise<PageStats> {
@@ -1224,7 +1234,60 @@ export async function pageStats(kind: string, id: string, days: number): Promise
     daily: s.daily ?? [],
     sources: s.sources ?? [],
     terms: s.terms ?? [],
+    limited: !!s.limited,
   };
+}
+
+/* ------------------------------ Pro perks ------------------------------ */
+
+/** Pro: keep (or leave) the optional Featured spot on the home feed. */
+export async function setPageFeatured(kind: ProKind, id: string, featured: boolean) {
+  check(await sb().from(kind === 'photographer' ? 'photographers' : 'studios').update({ featured }).eq('id', id));
+}
+
+/** A location owner asks to have a live place featured; an admin arranges it. */
+export async function requestPlaceFeature(placeId: string, note?: string) {
+  check(await sb().rpc('request_place_feature', { p_place: placeId, p_note: note ?? null }));
+}
+
+export async function myFeatureRequests(): Promise<{ placeId: string; status: string; createdAt: number }[]> {
+  const rows = check(await sb().from('feature_requests').select('place_id,status,created_at').order('created_at', { ascending: false })) as any[];
+  return rows.map((r) => ({ placeId: r.place_id, status: r.status, createdAt: new Date(r.created_at).getTime() }));
+}
+
+export type AdminFeatured = {
+  placeId: string;
+  name: string;
+  region: string;
+  ownerName: string | null;
+  requestId: string | null;
+  note: string | null;
+  requestedAt: number | null;
+  featuredUntil: number | null;
+};
+
+export async function adminFeaturedPlaces(): Promise<AdminFeatured[]> {
+  const rows = check(await sb().rpc('admin_featured_places')) as any[];
+  const ms = (v: string | null) => (v ? new Date(v).getTime() : null);
+  return rows.map((r) => ({
+    placeId: r.place_id,
+    name: r.name,
+    region: r.region,
+    ownerName: r.owner_name,
+    requestId: r.request_id,
+    note: r.note,
+    requestedAt: ms(r.requested_at),
+    featuredUntil: ms(r.featured_until),
+  }));
+}
+
+/** Admins: feature a place for some days; 0 stops it. */
+export async function adminFeaturePlace(placeId: string, days: number) {
+  check(await sb().rpc('admin_feature_place', { p_place: placeId, p_days: days }));
+}
+
+export async function adminDeclineFeature(requestId: string) {
+  check(await sb().rpc('admin_decline_feature', { p_request: requestId }));
 }
 
 export type AdminAnalytics = {

@@ -17,3 +17,29 @@ export function sortByRating<T extends { rating?: { average: number; count: numb
     .sort((a, b) => b.s - a.s || a.i - b.i)
     .map((e) => e.x);
 }
+
+/** Ranks higher: a Pro page (trial or paid), or a place featured right now. */
+const promoted = (x: { pro?: boolean; featuredUntil?: number }, now: number) => !!x.pro || (x.featuredUntil ?? 0) > now;
+
+/** Pro pages and featured places before the others, keeping the order within each group. */
+export function proFirst<T extends { pro?: boolean; featuredUntil?: number }>(xs: T[], now = Date.now()): T[] {
+  return xs
+    .map((x, i) => ({ x, i, p: promoted(x, now) }))
+    .sort((a, b) => Number(b.p) - Number(a.p) || a.i - b.i)
+    .map((e) => e.x);
+}
+
+/** A small stable hash (FNV-1a) of a string. */
+function hash(s: string) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/**
+ * Featured spot: `count` items picked for the day, in an order that changes every day, so every
+ * featured page gets its turn at the front. Same day → same pick on every phone.
+ */
+export function dailyPick<T extends { id: string }>(xs: T[], day: string, count: number): T[] {
+  return [...xs].sort((a, b) => hash(day + a.id) - hash(day + b.id) || a.id.localeCompare(b.id)).slice(0, count);
+}

@@ -14,11 +14,13 @@ import { t, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
 import { placeName } from '../../src/lib/localized';
 import { useViewSource } from '../../src/lib/viewSource';
+import { dailyPick, proFirst } from '../../src/lib/rating';
+import { beirutDay } from '../../src/lib/sun';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
 export default function Explore() {
-  const { places, track } = useStore();
+  const { places, photographers, studios, track } = useStore();
   useViewSource('explore', () => track({ kind: 'feature', source: 'explore' }));
   const [region, setRegion] = useState<Region | null>(null);
   const [picker, setPicker] = useState(false);
@@ -29,8 +31,19 @@ export default function Explore() {
     if (feed === 'New') list = list.filter((p) => p.isNew);
     if (feed === 'Free') list = list.filter((p) => p.price.kind === 'free');
     if (feed === 'For rent') list = list.filter((p) => p.isRental);
-    return list;
+    return feed === 'For you' ? proFirst(list) : list; // featured places first
   }, [places, region, feed]);
+
+  // Featured: Pro pages that keep their spot, and places featured now; a new order every day.
+  const featured = useMemo(() => {
+    const now = Date.now();
+    const items: FeaturedItem[] = [
+      ...photographers.filter((p) => p.pro && p.featured).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, image: p.portfolio[0] ?? p.avatar, sub: t('featured.photographer') })),
+      ...studios.filter((x) => x.pro && x.featured).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, image: x.images[0], sub: t('featured.studio') })),
+      ...places.filter((p) => (p.featuredUntil ?? 0) > now).map((p) => ({ id: `pl:${p.id}`, href: `/place/${p.id}`, name: placeName(p), image: placeThumb(p.images[0]), sub: tOpt(p.region) })),
+    ];
+    return dailyPick(items, beirutDay(new Date()), 8);
+  }, [photographers, studios, places]);
 
   const gems = places.filter((p) => p.hiddenGem);
 
@@ -71,7 +84,12 @@ export default function Explore() {
         keyExtractor={(p) => p.id}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}
         ListHeaderComponent={
-          feed === 'For you' && !region && gems.length ? <HiddenGems gems={gems} /> : undefined
+          feed === 'For you' && !region && (gems.length || featured.length) ? (
+            <>
+              {featured.length ? <Featured items={featured} /> : null}
+              {gems.length ? <HiddenGems gems={gems} /> : null}
+            </>
+          ) : undefined
         }
         renderItem={({ item }) => <PlaceFeedCard place={item} />}
         ListEmptyComponent={<CatalogEmpty empty={<Muted style={{ textAlign: 'center', marginTop: 40 }}>{t('tabs_explore.no_places_here_yet')}</Muted>} />}
@@ -79,6 +97,35 @@ export default function Explore() {
 
       <PickerSheet visible={picker} title={t('tabs_explore.choose_a_region')} options={REGIONS} isGroup={isGovernorate} onPick={setRegion} onClose={() => setPicker(false)} />
     </SafeAreaView>
+  );
+}
+
+type FeaturedItem = { id: string; href: string; name: string; image?: string; sub: string };
+
+function Featured({ items }: { items: FeaturedItem[] }) {
+  return (
+    <View style={{ marginBottom: spacing.xl }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: spacing.sm }}>
+        <Ionicons name="sparkles" size={16} color={colors.goldText} />
+        <Text style={font.h3}>{t('featured.title')}</Text>
+      </View>
+      <FlatList
+        horizontal
+        data={items}
+        keyExtractor={(x) => x.id}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: spacing.md }}
+        renderItem={({ item }) => (
+          <Pressable onPress={() => router.push(item.href as never)} style={{ width: 150 }} accessibilityLabel={`${item.name}, ${t('featured.title')}`}>
+            <Photo uri={item.image} thumb style={{ width: 150, height: 150, borderRadius: radius.md, backgroundColor: colors.surface }} />
+            <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
+              {item.name}
+            </Text>
+            <Muted numberOfLines={1}>{item.sub}</Muted>
+          </Pressable>
+        )}
+      />
+    </View>
   );
 }
 

@@ -114,6 +114,8 @@ export type Place = {
   isRental: boolean;
   ownerId?: string;
   hiddenGem?: boolean;
+  /** Featured on the home feed until this time (an admin sets it when the owner asks). */
+  featuredUntil?: number;
   isNew?: boolean;
   status: ListingStatus;
   minBookingHours?: number;
@@ -169,6 +171,10 @@ export type Photographer = {
   /** The owner's ID was checked by SnapSpotter. */
   verified?: boolean;
   rating?: Rating;
+  /** On the free trial or a paid plan: Pro badge, ranks higher. */
+  pro?: boolean;
+  /** A Pro page that keeps its (optional) Featured spot on the home feed. */
+  featured?: boolean;
 };
 
 export type Studio = {
@@ -194,6 +200,10 @@ export type Studio = {
   instagram?: string;
   verified?: boolean;
   rating?: Rating;
+  /** On the free trial or a paid plan: Pro badge, ranks higher. */
+  pro?: boolean;
+  /** A Pro page that keeps its (optional) Featured spot on the home feed. */
+  featured?: boolean;
 };
 
 export type Creator = {
@@ -292,6 +302,8 @@ export type ProPage = {
   subscription: Subscription;
   views: number;
   inquiriesDuringTrial: number;
+  /** Pro only: show this page in the Featured spot on the home feed (on unless turned off). */
+  featured?: boolean;
 };
 
 export type MyPhotographerProfile = ProPage & {

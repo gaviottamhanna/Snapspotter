@@ -433,14 +433,24 @@ export function VerifiedBadge({ withLabel, size = 16 }: { withLabel?: boolean; s
   );
 }
 
-/** A name followed by the verified shield when verified. */
-export function NameLine({ name, verified, style, withLabel }: { name: string; verified?: boolean; style: object; withLabel?: boolean }) {
+/** "PRO": the page is on the free trial or a paid plan. */
+export function ProBadge() {
+  return (
+    <View accessibilityLabel={t('pro_badge.label')} style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4, backgroundColor: colors.gold }}>
+      <Text style={[font.small, { color: colors.text, fontWeight: '800', fontSize: 11, letterSpacing: 0.5 }]}>{t('pro_badge.short')}</Text>
+    </View>
+  );
+}
+
+/** A name followed by the verified shield (when verified) and the Pro badge (when Pro). */
+export function NameLine({ name, verified, pro, style, withLabel }: { name: string; verified?: boolean; pro?: boolean; style: object; withLabel?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, flexWrap: 'wrap' }}>
       <Text style={[style, { flexShrink: 1 }]} numberOfLines={2}>
         {name}
       </Text>
       {verified ? <VerifiedBadge withLabel={withLabel} /> : null}
+      {pro ? <ProBadge /> : null}
     </View>
   );
 }

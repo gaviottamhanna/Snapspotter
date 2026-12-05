@@ -8,7 +8,6 @@ import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, fo
 import * as IAP from '../../src/lib/purchases';
 import {
   BASIC_PHOTO_LIMIT,
-  PAID_PHOTO_LIMIT,
   PRICE_PHOTOGRAPHER,
   PRICE_STUDIO,
   ProKind,
@@ -139,6 +138,7 @@ export default function Subscription() {
           <Feature on text={t('pro_subscription.public_professional_page')} />
           <Feature on text={t('pro_subscription.up_to_published_photos', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })} />
           <Feature on text={t('pro_subscription.receive_inquiries_and_whatsapp_contacts')} />
+          <Feature on text={t('pro_subscription.basic_stats')} />
           <Feature on={false} text={t('pro_subscription.publish_more_photos')} />
         </Card>
       </Section>
@@ -146,8 +146,11 @@ export default function Subscription() {
       <Section title={selling ? t('pro_subscription.paid_month', { priceText: priceText }) : t('pro_subscription.pro_features')}>
         <Card style={{ borderColor: colors.primary, borderWidth: 2 }}>
           <Feature on text={t('pro_subscription.everything_in_basic')} />
-          <Feature on text={t('pro_subscription.up_to_published_photos_2', { pAID_PHOTO_LIMIT: PAID_PHOTO_LIMIT })} />
-          <Feature on text={t('pro_subscription.more_visibility_in_explore_and')} />
+          <Feature on text={t('pro_subscription.unlimited_photos')} />
+          <Feature on text={t('pro_subscription.ranks_higher')} />
+          <Feature on text={t('pro_subscription.featured_spot')} />
+          <Feature on text={t('pro_subscription.full_stats')} />
+          <Feature on text={t('pro_subscription.pro_badge')} />
           <Feature on text={t('pro_subscription.find_and_invite_creators')} />
           {!selling ? <Muted style={{ marginTop: spacing.sm }}>{t('pro_subscription.paid_plans_soon')}</Muted> : null}
         </Card>

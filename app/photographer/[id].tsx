@@ -69,7 +69,7 @@ export default function PhotographerProfile() {
       <Row style={{ alignItems: 'flex-start' }}>
         <Avatar uri={p.avatar} name={p.name} size={80} />
         <View style={{ flex: 1 }}>
-          <NameLine name={p.name} verified={p.verified} style={font.h2} withLabel />
+          <NameLine name={p.name} verified={p.verified} pro={p.pro} style={font.h2} withLabel />
           <Muted>{tJoin(p.regions, ' · ')}</Muted>
           <Text style={[font.label, { marginTop: 4 }]}>{photographerPrice(p)}</Text>
         </View>
