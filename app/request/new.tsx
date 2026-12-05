@@ -7,6 +7,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import type { RequestKind } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
+import { placeThumb } from '../../src/lib/images';
 
 const TIMES = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', 'Sunset'] as const;
 const LOCATION_SHOOTS = ['Portrait', 'Fashion', 'Wedding', 'Commercial', 'Video', 'Product', 'Other'] as const;
@@ -35,7 +36,7 @@ export default function NewRequest() {
     }
     if (kind === 'location') {
       const p = store.places.find((x) => x.id === id);
-      return p && { name: p.name, image: p.images[0], services: [...LOCATION_SHOOTS], maxPeople: p.maxPeople, min: p.minBookingHours };
+      return p && { name: p.name, image: placeThumb(p.images[0]), services: [...LOCATION_SHOOTS], maxPeople: p.maxPeople, min: p.minBookingHours };
     }
     if (kind === 'collaboration') {
       const c = store.creators.find((x) => x.id === id);

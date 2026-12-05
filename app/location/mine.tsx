@@ -8,6 +8,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import type { ListingStatus } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
+import { placeThumb } from '../../src/lib/images';
 
 const STATUS: Record<ListingStatus, { label: string; color: string }> = {
   draft: { label: t('location_mine.draft'), color: colors.textMuted },
@@ -32,7 +33,7 @@ export default function MyLocations() {
           {mine.map((l) => (
             <Card key={l.id}>
               <Row>
-                <Photo uri={l.images[0]} thumb style={{ width: 72, height: 72, borderRadius: radius.md, backgroundColor: colors.surface }} />
+                <Photo uri={placeThumb(l.images[0])} thumb style={{ width: 72, height: 72, borderRadius: radius.md, backgroundColor: colors.surface }} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={font.h3}>{l.name}</Text>
                   <Muted>

@@ -11,6 +11,7 @@ import { REGIONS, isGovernorate, type Place, type Region, regionMatches } from '
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
+import { placeThumb } from '../../src/lib/images';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
@@ -90,7 +91,7 @@ function HiddenGems({ gems }: { gems: Place[] }) {
         contentContainerStyle={{ gap: spacing.md }}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/place/${item.id}`)} style={{ width: 150 }}>
-            <Photo uri={item.images[0]} thumb style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
+            <Photo uri={placeThumb(item.images[0])} thumb style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
             <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
               {item.name}
             </Text>

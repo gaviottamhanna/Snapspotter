@@ -31,6 +31,7 @@ import type {
   Studio,
   User,
 } from '../types';
+import { placeThumb } from '../lib/images';
 
 /* ----------------------------- business rules ----------------------------- */
 // The same rules are enforced by the database (supabase/migrations); these copies
@@ -113,7 +114,7 @@ const seedState = (): State => {
       {
         id: convId,
         withName: 'Gaviotta Studios',
-        withAvatar: STUDIOS[0].images[0],
+        withAvatar: '',
         context: 'Request: Studio rental',
         messages: [
           { id: 'm1', fromMe: true, text: 'Hi! Is the white cyclorama free next Saturday morning?', at: now() - 86400000 },
@@ -127,7 +128,7 @@ const seedState = (): State => {
         kind: 'studio_rental',
         targetId: 's1',
         targetName: 'Gaviotta Studios',
-        targetImage: STUDIOS[0].images[0],
+        targetImage: '',
         direction: 'sent',
         fromName: 'You',
         serviceType: 'Studio rental',
@@ -371,6 +372,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       .then((raw) => {
         if (raw) {
           const s: State = { ...seedState(), ...JSON.parse(raw) };
+          // Older versions stored place photos as plain addresses.
+          s.myLocations = s.myLocations.map((l) => ({ ...l, images: l.images.map((i) => (typeof i === 'string' ? { url: i } : i)) }));
           s.photographer = checkTrialExpiry(s.photographer);
           s.studio = checkTrialExpiry(s.studio);
           setState(s);
@@ -1033,7 +1036,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           if (s.studio?.status === 'under_review') queue.push({ kind: 'studio', id: MY_STUDIO_ID, name: s.studio.name, subtitle: s.studio.region ?? '' });
           s.myLocations
             .filter((l) => l.status === 'under_review')
-            .forEach((l) => queue.push({ kind: 'location', id: l.id, name: l.name, image: l.images[0], subtitle: `${l.region} · ${l.type}` }));
+            .forEach((l) => queue.push({ kind: 'location', id: l.id, name: l.name, image: placeThumb(l.images[0]), subtitle: `${l.region} · ${l.type}` }));
           setReviewQueue(queue);
           setAdminStats({
             users: 1,

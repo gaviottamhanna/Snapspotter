@@ -70,10 +70,17 @@ async function main() {
       .insert(
         // Real photos from src/data/places_photos.json, with their credits (nothing for places without them).
         PLACES.filter((p) => !hasReal.has(p.id)).flatMap((p) =>
-          p.images.map((url, position) => {
-            const c = p.credits?.[position];
-            return { place_id: p.id, url, position: 100 + position, author: c?.author ?? null, license: c?.license ?? null, license_url: c?.licenseUrl ?? null, source_url: c?.sourceUrl ?? null, source: c?.source ?? null };
-          }),
+          p.images.map((img, position) => ({
+            place_id: p.id,
+            url: img.url,
+            thumb_url: img.thumbUrl ?? null,
+            position: 100 + position,
+            author: img.author ?? null,
+            license: img.license ?? null,
+            license_url: img.licenseUrl ?? null,
+            source_url: img.sourceUrl ?? null,
+            source: img.source ?? null,
+          })),
         ),
       ),
   );

@@ -1,42 +1,14 @@
-import type { Creator, Photographer, PhotoCredit, Place, Region, Studio, Coords } from '../types';
-import { avatar, img } from './imageUrls';
+import type { Creator, Photographer, Place, PlaceImage, Region, Studio, Coords } from '../types';
+import { img } from './imageUrls';
+import { REGION_CENTERS } from './regionCenters';
+import { DEMO_CREATORS, DEMO_PHOTOGRAPHERS, DEMO_STUDIOS } from './demoPeople';
 import placesPhotos from './places_photos.json';
 
 /**
  * Sample content: used in demo mode (no Supabase keys) and loaded into the database
- * by scripts/seed.ts. Images are placeholders until real photos are imported.
+ * by scripts/seed.ts. Place photos are real (scripts/import_place_photos.ts); pros upload their own.
  */
-export const REGION_CENTERS: Record<Region, Coords> = {
-  Beirut: { latitude: 33.8938, longitude: 35.5018 },
-  'Mount Lebanon': { latitude: 33.85, longitude: 35.65 },
-  Metn: { latitude: 33.88, longitude: 35.63 },
-  Keserwan: { latitude: 34.0, longitude: 35.74 },
-  Jounieh: { latitude: 33.9808, longitude: 35.6178 },
-  Byblos: { latitude: 34.1211, longitude: 35.6481 },
-  Chouf: { latitude: 33.695, longitude: 35.58 },
-  Aley: { latitude: 33.8106, longitude: 35.6 },
-  Baabda: { latitude: 33.8339, longitude: 35.5442 },
-  North: { latitude: 34.3, longitude: 35.9 },
-  Batroun: { latitude: 34.2553, longitude: 35.6581 },
-  Tripoli: { latitude: 34.4367, longitude: 35.8497 },
-  Koura: { latitude: 34.3, longitude: 35.8 },
-  Bcharre: { latitude: 34.2511, longitude: 36.0108 },
-  'Qadisha Valley': { latitude: 34.2667, longitude: 35.95 },
-  'Ehden / Zgharta': { latitude: 34.2911, longitude: 35.995 },
-  Tannourine: { latitude: 34.2081, longitude: 35.9306 },
-  Akkar: { latitude: 34.53, longitude: 36.08 },
-  Bekaa: { latitude: 33.8, longitude: 35.95 },
-  Zahle: { latitude: 33.8463, longitude: 35.902 },
-  Rashaya: { latitude: 33.5, longitude: 35.8433 },
-  'West Bekaa': { latitude: 33.62, longitude: 35.75 },
-  'Baalbek-Hermel': { latitude: 34.1, longitude: 36.3 },
-  Baalbek: { latitude: 34.0063, longitude: 36.2039 },
-  South: { latitude: 33.4, longitude: 35.4 },
-  Saida: { latitude: 33.5631, longitude: 35.3689 },
-  Jezzine: { latitude: 33.5428, longitude: 35.5847 },
-  Tyre: { latitude: 33.2705, longitude: 35.196 },
-  Nabatieh: { latitude: 33.3772, longitude: 35.4836 },
-};
+export { REGION_CENTERS };
 
 export const LEBANON_REGION = {
   latitude: 33.87,
@@ -45,7 +17,8 @@ export const LEBANON_REGION = {
   longitudeDelta: 1.6,
 };
 
-const SAMPLE_PLACES: Place[] = [
+/** Written with plain photo addresses; turned into PlaceImage below. */
+const SAMPLE_PLACES: (Omit<Place, 'images'> & { images: string[] })[] = [
   {
     id: 'p1',
     name: 'Mar Mikhael Golden Rooftop',
@@ -584,11 +557,13 @@ const SAMPLE_PHOTOGRAPHERS: Photographer[] = [
   {
     id: 'ph1',
     name: 'Gaviotta',
-    avatar: avatar('gaviotta'),
+    // TODO(owner): Gaviotta uploads a real profile photo in the app (Pro → Edit profile).
+    avatar: '',
     bio: 'Portrait and fashion photographer based in Beirut. Founder of Gaviotta Studios.',
     regions: ['Beirut', 'Mount Lebanon', 'Jounieh'],
     specialties: ['Portrait', 'Fashion', 'Product'],
-    portfolio: [img('gav1'), img('gav2'), img('gav3'), img('gav4'), img('gav5')],
+    // TODO(owner): real portfolio photos are uploaded through Pro → Portfolio (app/pro/portfolio.tsx).
+    portfolio: [],
     startingPrice: 150,
     packages: [
       { name: 'Mini portrait', price: 150, duration: '1 hour', includes: '15 edited photos' },
@@ -596,57 +571,6 @@ const SAMPLE_PHOTOGRAPHERS: Photographer[] = [
     ],
     studioId: 's1',
     coords: REGION_CENTERS.Beirut,
-  },
-  {
-    id: 'ph2',
-    name: 'Rami Haddad',
-    avatar: avatar('rami'),
-    bio: 'Wedding storyteller. 200+ weddings across Lebanon.',
-    regions: ['Byblos', 'Batroun', 'Jounieh'],
-    specialties: ['Wedding', 'Events'],
-    portfolio: [img('rami1'), img('rami2'), img('rami3')],
-    startingPrice: 1200,
-    packages: [{ name: 'Full wedding day', price: 1800, duration: '10 hours', includes: '600 photos, album' }],
-    coords: REGION_CENTERS.Byblos,
-  },
-  {
-    id: 'ph3',
-    name: 'Maya Khoury',
-    avatar: avatar('maya'),
-    bio: 'Gentle newborn and family sessions at home or in my Zahle studio.',
-    regions: ['Bekaa', 'Zahle', 'Rashaya'],
-    specialties: ['Newborn', 'Family'],
-    portfolio: [img('maya1'), img('maya2'), img('maya3')],
-    startingPrice: 120,
-    packages: [
-      { name: 'Newborn session', price: 180, duration: '3 hours', includes: '20 edited photos, props' },
-      { name: 'Family outdoor', price: 120, duration: '1 hour', includes: '25 edited photos' },
-    ],
-    coords: REGION_CENTERS.Zahle,
-  },
-  {
-    id: 'ph4',
-    name: 'Karim Saad',
-    avatar: avatar('karim'),
-    bio: 'Food and product photographer for restaurants and brands.',
-    regions: ['Beirut', 'Saida'],
-    specialties: ['Food', 'Product'],
-    portfolio: [img('karim1'), img('karim2')],
-    startingPrice: null,
-    packages: [],
-    coords: REGION_CENTERS.Saida,
-  },
-  {
-    id: 'ph5',
-    name: 'Nour El Hajj',
-    avatar: avatar('nour'),
-    bio: 'Natural light portraits and maternity in the north.',
-    regions: ['Tripoli', 'Batroun'],
-    specialties: ['Portrait', 'Family', 'Newborn'],
-    portfolio: [img('nour1'), img('nour2'), img('nour3')],
-    startingPrice: 100,
-    packages: [],
-    coords: REGION_CENTERS.Tripoli,
   },
 ];
 
@@ -656,7 +580,8 @@ const SAMPLE_STUDIOS: Studio[] = [
     name: 'Gaviotta Studios',
     address: 'Armenia St, Mar Mikhael',
     region: 'Beirut',
-    images: [img('gs1'), img('gs2'), img('gs3')],
+    // TODO(owner): real studio photos are uploaded through Pro → Portfolio.
+    images: [],
     equipment: ['Profoto B10 x3', 'Softboxes', 'Fog machine', 'Makeup station'],
     backdrops: ['White cyclorama', 'Sand', 'Olive green', 'Black'],
     hours: 'Mon–Sat 09:00 – 21:00',
@@ -667,98 +592,32 @@ const SAMPLE_STUDIOS: Studio[] = [
     photographerId: 'ph1',
     coords: { latitude: 33.8985, longitude: 35.523 },
   },
-  {
-    id: 's2',
-    name: 'Light Room Jounieh',
-    address: 'Main road, Kaslik',
-    region: 'Jounieh',
-    images: [img('lr1'), img('lr2')],
-    equipment: ['Godox AD600 x2', 'LED panels', 'Wind machine'],
-    backdrops: ['White', 'Grey', 'Pink'],
-    hours: 'Daily 10:00 – 22:00',
-    offersRental: true,
-    offersSessions: false,
-    rentalPricePerHour: 30,
-    sessionPrice: null,
-    coords: { latitude: 33.9786, longitude: 35.6155 },
-  },
-  {
-    id: 's3',
-    name: 'Bekaa Little Ones Studio',
-    address: 'Boulevard, Zahle',
-    region: 'Zahle',
-    images: [img('blo1'), img('blo2')],
-    equipment: ['Newborn props', 'Heated posing bed', 'Continuous lights'],
-    backdrops: ['Cream', 'Pastel blue', 'Floral'],
-    hours: 'Tue–Sun 10:00 – 18:00',
-    offersRental: false,
-    offersSessions: true,
-    rentalPricePerHour: null,
-    sessionPrice: 180,
-    photographerId: 'ph3',
-    coords: { latitude: 33.849, longitude: 35.905 },
-  },
 ];
 
-const SAMPLE_CREATORS: Creator[] = [
-  {
-    id: 'c1',
-    name: 'Lea Mansour',
-    avatar: avatar('lea'),
-    region: 'Beirut',
-    contentTypes: ['Fashion', 'Lifestyle'],
-    instagram: '@lea.wears',
-    tiktok: '@leawears',
-    samples: [img('lea1'), img('lea2'), img('lea3')],
-    bio: 'Beirut fashion & lifestyle. 85k on Instagram.',
-    openToCollab: true,
-  },
-  {
-    id: 'c2',
-    name: 'Hadi Eats',
-    avatar: avatar('hadi'),
-    region: 'Metn',
-    contentTypes: ['Food', 'Travel'],
-    instagram: '@hadieats',
-    samples: [img('hadi1'), img('hadi2')],
-    bio: 'Reviewing every manousheh in Lebanon.',
-    openToCollab: true,
-  },
-  {
-    id: 'c3',
-    name: 'Yara Fit',
-    avatar: avatar('yara'),
-    region: 'Batroun',
-    contentTypes: ['Fitness', 'Lifestyle'],
-    tiktok: '@yarafit',
-    samples: [img('yara1'), img('yara2')],
-    bio: 'Beach workouts and healthy living on the coast.',
-    openToCollab: true,
-  },
-];
+/** No real creators yet: they join through the app. */
+const SAMPLE_CREATORS: Creator[] = [];
 
 /**
  * Real photos of places come from src/data/places_photos.json, written by
  * scripts/import_place_photos.ts (free licences, with credits; copies in our own bucket).
- * Places without real photos and the sample pros show no photo on phones: we never use
- * random stock or other people's pictures as if they were real.
+ * Places without imported photos have none on phones (the web preview shows drawings):
+ * we never show random stock photos as if they were the place.
  */
-type ImportedPhoto = { url: string; author: string; license: string; licenseUrl: string; sourceUrl: string; source: PhotoCredit['source'] };
-const IMPORTED = placesPhotos as Record<string, ImportedPhoto[] | undefined>;
-const real = (list: string[]) => list.filter(Boolean);
+const IMPORTED = placesPhotos as Record<string, PlaceImage[] | undefined>;
 
 export const PLACES: Place[] = SAMPLE_PLACES.map((p) => {
-  const photos = IMPORTED[p.id] ?? [];
-  if (!photos.length) return { ...p, images: real(p.images) };
-  return {
-    ...p,
-    images: photos.map((x) => x.url),
-    credits: photos.map(({ author, license, licenseUrl, sourceUrl, source }) => ({ author, license, licenseUrl, sourceUrl, source })),
-  };
+  const photos = IMPORTED[p.id];
+  return { ...p, images: photos?.length ? photos : p.images.filter(Boolean).map((url) => ({ url })) };
 });
-export const PHOTOGRAPHERS: Photographer[] = SAMPLE_PHOTOGRAPHERS.map((p) => ({ ...p, portfolio: real(p.portfolio) }));
-export const STUDIOS: Studio[] = SAMPLE_STUDIOS.map((s) => ({ ...s, images: real(s.images) }));
-export const CREATORS: Creator[] = SAMPLE_CREATORS.map((c) => ({ ...c, samples: real(c.samples) }));
+
+/**
+ * Made-up photographers, studios and creators fill the app while developing (__DEV__ only).
+ * Release builds and the database seed only have the real Gaviotta pages.
+ */
+const devDemo = typeof __DEV__ !== 'undefined' && __DEV__;
+export const PHOTOGRAPHERS: Photographer[] = [...SAMPLE_PHOTOGRAPHERS, ...(devDemo ? DEMO_PHOTOGRAPHERS : [])];
+export const STUDIOS: Studio[] = [...SAMPLE_STUDIOS, ...(devDemo ? DEMO_STUDIOS : [])];
+export const CREATORS: Creator[] = [...SAMPLE_CREATORS, ...(devDemo ? DEMO_CREATORS : [])];
 
 export const findPlace = (id: string) => PLACES.find((p) => p.id === id);
 export const findPhotographer = (id: string) => PHOTOGRAPHERS.find((p) => p.id === id);

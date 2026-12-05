@@ -40,7 +40,7 @@ export function PlaceFeedCard({ place }: { place: Place }) {
   return (
     <View style={{ marginBottom: spacing.xl }}>
       <Pressable onPress={() => router.push(`/place/${place.id}`)}>
-        <Carousel images={place.images} height={420} />
+        <Carousel images={place.images.map((i) => i.url)} height={420} />
       </Pressable>
       <View style={{ position: 'absolute', top: 12, end: 12 }}>
         <SaveButton kind="place" id={place.id} light />

@@ -14,6 +14,7 @@ import type {
   Offer,
   Photographer,
   Place,
+  PlaceImage,
   PortfolioPhoto,
   ProStatus,
   Region,
@@ -91,12 +92,15 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     name: r.name,
     region: r.region as Region,
     type: r.type as Place['type'],
-    images: mine.map((p) => p.url),
-    credits: mine.map((p) =>
-      p.author && p.license && p.source_url
-        ? { author: p.author, license: p.license, sourceUrl: p.source_url, licenseUrl: p.license_url ?? undefined, source: p.source ?? undefined }
-        : null,
-    ),
+    images: mine.map((p) => ({
+      url: p.url,
+      thumbUrl: p.thumb_url ?? undefined,
+      author: p.author ?? undefined,
+      license: p.license ?? undefined,
+      licenseUrl: p.license_url ?? undefined,
+      sourceUrl: p.source_url ?? undefined,
+      source: p.source ?? undefined,
+    })),
     description: r.description,
     access: r.access,
     price: priceOf(r),
@@ -569,7 +573,7 @@ export async function startTrial(uid: string, kind: ProKind) {
 }
 
 /** Save a location listing; local photos are uploaded first. Returns the stored image URLs. */
-export async function upsertPlace(uid: string, place: Place): Promise<string[]> {
+export async function upsertPlace(uid: string, place: Place): Promise<PlaceImage[]> {
   const c = sb();
   check(
     await c.from('places').upsert({
@@ -604,12 +608,13 @@ export async function upsertPlace(uid: string, place: Place): Promise<string[]> 
   const existing = (check(await c.from('place_photos').select('id,url,storage_path').eq('place_id', place.id).eq('is_owner_upload', true)) ?? []) as {
     id: string; url: string; storage_path: string | null;
   }[];
-  const urls: string[] = [];
-  for (const [position, uri] of place.images.entries()) {
+  const saved: PlaceImage[] = [];
+  for (const [position, image] of place.images.entries()) {
+    const uri = image.url;
     const found = existing.find((e) => e.url === uri);
     if (found) {
       check(await c.from('place_photos').update({ position }).eq('id', found.id));
-      urls.push(uri);
+      saved.push(image);
       continue;
     }
     let row = { url: uri, thumb_url: null as string | null, storage_path: null as string | null };
@@ -619,14 +624,14 @@ export async function upsertPlace(uid: string, place: Place): Promise<string[]> 
       row = { url: up.url, thumb_url: up.thumbUrl, storage_path: up.path };
     }
     check(await c.from('place_photos').insert({ place_id: place.id, ...row, uploaded_by: uid, is_owner_upload: true, position }));
-    urls.push(row.url);
+    saved.push({ url: row.url, thumbUrl: row.thumb_url ?? undefined });
   }
-  const removed = existing.filter((e) => !urls.includes(e.url));
+  const removed = existing.filter((e) => !saved.some((x) => x.url === e.url));
   if (removed.length) {
     check(await c.from('place_photos').delete().in('id', removed.map((r) => r.id)));
     for (const r of removed) if (r.storage_path) await removeStoredPhoto('places', r.storage_path).catch(() => {});
   }
-  return urls;
+  return saved;
 }
 
 export async function setPlaceStatus(id: string, status: ListingStatus) {

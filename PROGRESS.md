@@ -1,0 +1,48 @@
+# SnapSpotter – progress
+
+Last updated: 2026-12-05
+
+## ✅ Done
+- **1. Supabase backend**: auth, Postgres tables with row-level security, storage buckets, realtime, local outbox for offline writes.
+- **2. RevenueCat subscriptions**: Pro plans, free trial, billing-issue banner.
+- **3. WhatsApp and Instagram contact**: "Book on WhatsApp" as the main button, +961 number checks, Instagram app with web fallback.
+- **4. Arabic and right-to-left layout**: full ar.json, Cairo font, language switch in Account.
+- **5. Weak or no internet**: cached catalog, offline bar, retry with backoff, photo caching.
+- **6. Pre-launch**: push notifications, Maps keys from env, LBP prices, privacy and terms pages, EAS config.
+- **7. Real place photos (first version)**, new villages and regions grouped by governorate.
+- **8. Database side** (committed, tested with 56 checks): private contact details revealed only to signed-in users (daily limit), reviews (only after contacting, one reply from the owner), reports with auto-hide at 3 reporters, admin warn/suspend/ban, blocks, ID verification with a private bucket, analytics without personal data, delete-account server function, admin report emails.
+- **Part D.1 Real photos import script**: `scripts/import_place_photos.ts` + `scripts/place_photo_queries.json` (30 places), Commons → Unsplash → Pexels, licence and content filters, 1600px + 400px thumbs to the `place-photos` bucket, `--force`, report. Initials avatars instead of fake faces.
+
+## 🔄 In progress: Part D, parts 2–5 (photo credits, no fake people)
+Done in this step (committed as WIP):
+- `Place.images` is now a list of `{ url, thumbUrl, author, license, licenseUrl, sourceUrl, source }` (`src/types.ts`). Lists, cards and map use the thumbnail (`placeThumb` in `src/lib/images.ts`); the place screen uses the full photo and shows "Photo: author · licence · Source" (`src/components/PhotoCredit.tsx`).
+- `avatar()` helper deleted; no picsum or pravatar on phones.
+- Made-up photographers, studios and creators moved to `src/data/demoPeople.ts`, loaded only when `__DEV__`. Gaviotta and Gaviotta Studios kept with empty photos and TODOs for the owner's own uploads.
+- Old saved locations on the phone are converted to the new photo format.
+
+Next steps:
+1. Part D.4: on photographer / studio / creator pages, hide the empty gallery from visitors and show "Add your first photos" to the owner (app/photographer/[id].tsx, app/studio/[id].tsx, app/creator/[id].tsx, pro dashboard).
+2. Delete the unused people drawings in `public/preview` and their seeds in `scripts/make_preview_images.py`.
+3. Part D.5: search the project for "picsum", "pravatar", "unsplash.it"; typecheck; check the Explore, Map, Search and Place screens in the web preview.
+4. Then continue Section 8 app screens (see below).
+
+## ⏳ Not started
+- **Section 8 – app screens** (the database part is done):
+  - Contact buttons that fetch the WhatsApp/Instagram details on tap (`reveal_contact`); the profile forms save contacts to the new `contacts` table (`src/lib/remote.ts` still writes the old columns, which were removed by the migration).
+  - Inquiry-only requests (remove offers and booking statuses).
+  - Reviews UI, ratings on cards, sort/filter by rating, "Verified only" filter and badge.
+  - Report and block buttons; admin tabs for reports, ID checks and analytics.
+  - ID verification screen (`app/verify-id.tsx`); delete account in Account.
+  - Sun and weather on places (suncalc, Open-Meteo, cached), best time, crowd level, permit note.
+  - Pro statistics screen; tracking calls; Arabic/English search synonyms for the new regions.
+- **Section 9** – Business, launch and protection (all of it).
+- README update with full setup (Supabase, RevenueCat, env vars, i18n).
+
+## ⚠️ Problems / decisions for the owner
+- **The photo import has not run yet**: this cloud environment blocks Wikimedia Commons, Unsplash and Pexels. Run `npm run import:photos` on a computer with internet and the Supabase keys in `.env`, then commit `src/data/places_photos.json`. Until then places show an empty frame on phones.
+- **Unsplash vs "no hotlinking"**: Unsplash's rules ask apps to load their images from Unsplash. The script stores copies; leave `UNSPLASH_ACCESS_KEY` empty if you'd rather not, Pexels allows copies.
+- **Pinterest**: not used. Pins are mostly other people's photos without a reuse licence. Use only photos you own or have written permission for.
+- **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
+
+## Suggestions
+- Card carousels on Explore are large (420px tall): they use the full photo instead of the 400px thumbnail so they don't look blurry. Small lists and map previews use the thumbnail as asked.

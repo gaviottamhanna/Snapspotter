@@ -24,7 +24,7 @@ export default function ListLocation() {
   const [name, setName] = useState(existing?.name ?? '');
   const [type, setType] = useState<PlaceType | null>(existing?.type ?? null);
   const [region, setRegion] = useState<Region | null>(existing?.region ?? null);
-  const [images, setImages] = useState<string[]>(existing?.images ?? []);
+  const [images, setImages] = useState<string[]>(existing?.images.map((i) => i.url) ?? []);
   const [description, setDescription] = useState(existing?.description ?? '');
   const [priceUnit, setPriceUnit] = useState<'hourly' | 'daily'>(existing?.price.kind === 'daily' ? 'daily' : 'hourly');
   const [amount, setAmount] = useState(existing && 'amount' in existing.price ? String(existing.price.amount) : '');
@@ -65,7 +65,8 @@ export default function ListLocation() {
     name: name.trim(),
     region: region!,
     type: type!,
-    images,
+    // Owner photos have no credit line; keep the stored thumbnails of photos already uploaded.
+    images: images.map((url) => existing?.images.find((i) => i.url === url) ?? { url }),
     description: description.trim(),
     access: 'private',
     price: amount ? { kind: priceUnit, amount: Number(amount) } : { kind: 'ask' },

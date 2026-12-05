@@ -78,12 +78,20 @@ export type Price =
 export type Access = 'public' | 'private' | 'permission';
 export type ListingStatus = 'draft' | 'under_review' | 'live' | 'paused';
 
-/** Who took an imported photo and under which licence (shown under the photos). */
-export type PhotoCredit = {
-  author: string;
-  license: string;
-  sourceUrl: string;
+/**
+ * A photo of a place. Imported photos (scripts/import_place_photos.ts) carry their credit:
+ * author, licence and source page, shown under the photo. Photos uploaded by the owner or a
+ * pro have only url (and thumbUrl once uploaded).
+ */
+export type PlaceImage = {
+  /** Full photo (1600px), for the place screen. */
+  url: string;
+  /** 400px version, for lists and small thumbnails. */
+  thumbUrl?: string;
+  author?: string;
+  license?: string;
   licenseUrl?: string;
+  sourceUrl?: string;
   source?: 'wikimedia' | 'unsplash' | 'pexels';
 };
 
@@ -92,9 +100,7 @@ export type Place = {
   name: string;
   region: Region;
   type: PlaceType;
-  images: string[];
-  /** Same order as `images`; null for photos uploaded by the owner or a pro. */
-  credits?: (PhotoCredit | null)[];
+  images: PlaceImage[];
   description: string;
   access: Access;
   price: Price;

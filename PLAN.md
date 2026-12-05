@@ -1,0 +1,433 @@
+# SnapSpotter – full plan
+
+The owner's requirements, copied word for word from the messages they sent. Do not change what is asked here without asking first; put ideas under "Suggestions" in PROGRESS.md.
+
+Later parts override earlier ones where they conflict (Part C replaces the first section 8; bookings happen on WhatsApp, not in the app).
+
+---
+
+## Part A – The app idea and screens (original brief)
+
+I will give u deep details for ut and the colors and the logo
+Gaviotta, أول مرة الشخص بيفتح SnapSpotter بيعمل حساب باسمه وإيميله ورقم تليفونه. بعد التسجيل، أول شاشة بيشوفها هي Explore، وفيها صور مطارح حلوة بينزل فيها متل Instagram. فوق في زر Map ليشوف شو قريب منّه، وتحت في زر واضح Book a Photographer بيفتح لائحة المصوّرين.
+
+هيدي خريطة الشاشات صفحة صفحة، بصيغة فيك تعطيها لـClaude Code. اعتبرت إنّه المصوّر والاستوديو فيهن يعملوا صفحة أساسية فيها لحدّ ٥ صور، والاشتراك بيفتح نشر صور أكتر. الشهرين المجانيين اللي حكينا عنن هني تجربة للميزات المدفوعة.
+
+الصفحات اللي بيشوفها كل مستخدم
+
+1. Create your account
+
+أول شاشة بيفتحها المستخدم الجديد.
+
+* Full name
+* Email address
+* Phone number مع اختيار رمز البلد، و+961 ظاهر كخيار افتراضي.
+* زر Create account.
+* رابط Already have an account? Log in.
+
+بعد ما يعبّي بياناته، بينتقل لتأكيد الحساب.
+
+2. Verify your account
+
+المستخدم بيأكّد حسابه، مثلاً بكود عالإيميل. بيقدر يطلب إعادة إرسال الكود أو يصحّح عنوان الإيميل إذا غلط فيه. الاسم ورقم التليفون للتسجيل، والمستخدم بيختار لاحقاً أي معلومات تواصل بدّه يعرِضها على صفحته المهنية.
+
+3. Choose how you’ll use SnapSpotter
+
+السؤال عالشاشة How will you use SnapSpotter?
+
+الخيار	شو بيفتحله
+Explore & Book	يتفرّج عالأماكن، يحفظها، ويتواصل أو يطلب حجز.
+Photographer	يعمل بورتفوليو ويستقبل طلبات تصوير.
+Studio	يعرض الاستوديو، التجهيزات، الأسعار، والخدمات.
+Influencer / Creator	يستعمل التطبيق مجاناً ويعمل صفحة Creator للتعاون.
+Location Owner	يضيف بيت، شقّة، يخت، أو أي مكان متاح للإيجار للتصوير.
+
+هيدا الاختيار بيحدّد شو بيظهر بإدارة حسابه. كلّ الأدوار فيهن يتصفّحوا نفس التطبيق. والشخص فيو يضيف دور تاني لاحقاً، متل إنتِ اللي عندِك بورتفوليو كمصوّرة وصفحة منفصلة لـGaviotta Studios ضمن نفس الحساب.
+
+4. Explore — الصفحة الرئيسية
+
+هيدي الشاشة اللي بيفوت عليها المستخدم بعد التسجيل، وكلّ مرة بيرجع يفتح التطبيق وهو مسجّل.
+
+* فوق: خانة Search places، اختيار المنطقة، وزر Map.
+* بالنص: صور كبيرة لأماكن تصوير، وحدة تحت التانية، متل تصفّح Instagram. ممكن يمرّق عالصور جوّا نفس البطاقة إذا المكان عنده أكتر من صورة.
+* على كل بطاقة: اسم المكان، المنطقة، نوعه، السعر إذا معلَن، وزر الحفظ. السعر ممكن يبين Free أو From $80/hour أو Ask for price.
+* تحت: زر Book a Photographer ظاهر بالشريط السفلي.
+
+مثلاً المستخدم بيشوف صورة rooftop ببيروت، بيحفظها، وبس يكبس عالصورة بيفتح التفاصيل. الاقتراحات ممكن تضم أماكن قريبة، أماكن جديدة، وHidden Gems in Lebanon.
+
+5. Map — الخريطة
+
+المستخدم بيفتحها من زر فوق بالـExplore. الخريطة بتبيّن الموجود حواليه، أو بمنطقة بيختارها متل راشيا أو بيروت.
+
+فيه يفلتر الخريطة بين:
+
+* Places — أماكن عامة وأماكن خاصة متاحة للتصوير.
+* Photographers — مصوّرين بيغطّوا هالمنطقة.
+* Studios — استوديوهات للتصوير أو للإيجار.
+
+بس يكبس عـpin، بتطلع بطاقة صغيرة فيها صورة، اسم، منطقة، وسعر ابتدائي إذا متوفّر. كبسة تانية بتفتح الصفحة الكاملة. إذا المستخدم ما عطى إذن للموقع، بيقدر يختار المنطقة بإيده. موقع المصوّر عالخريطة بيمثّل منطقة خدمته، والعنوان الدقيق للمكان الخاص بيظهر حسب اختيار صاحبه.
+
+6. Search Results
+
+إذا المستخدم كتب مثلاً «روفتوب بيروت» أو «newborn photographer Bekaa»، بتطلع النتائج المناسبة بقائمة. فيه يبدّل بين Places / Photographers / Studios ويضيّق البحث حسب المنطقة، نوع التصوير، أو السعر. كل نتيجة بتفتح صفحتها الخاصة.
+
+7. Place Details — تفاصيل المكان
+
+صفحة أي مكان للتصوير، سواء كان مكان للزيارة أو عقار للإيجار.
+
+القسم	شو بيظهر فيه
+الصور	Gallery بتفرجي المكان والزوايا المختلفة.
+معلومات المكان	الاسم، المنطقة، الوصف، ونوع المكان.
+الوصول	عام، خاص، أو بحاجة لإذن مسبق.
+السعر	مجاناً، سعر بالساعة، سعر بالنهار، أو اسأل عن السعر.
+التفاصيل العملية	ساعات الدخول، parking، عدد الأشخاص، وشروط التصوير.
+الأزرار	Save وShare، ومعن Get directions إذا الموقع ظاهر أو Request this location إذا المكان للإيجار.
+
+إذا المستخدم ضغط Request this location، بيبعت لصاحب المكان التاريخ، عدد الساعات، عدد الأشخاص ونوع التصوير. صاحب المكان بيرد بالسعر والتوفّر.
+
+8. Book a Photographer — لائحة المصوّرين
+
+بس الزبون يكبس الزر من تحت، بتفتح لائحة مصوّرين.
+
+* فوق في فلاتر للمنطقة، نوع التصوير، والسعر إذا المصوّر محدّده.
+* كل بطاقة فيها صورة من شغل المصوّر، اسمه، المناطق اللي بيغطّيها، اختصاصه، والسعر الابتدائي أو Ask for quote.
+* View portfolio بتفتح صفحته.
+* Request booking بتفتح نموذج الطلب.
+
+مثلاً الزبونة تختار Newborn وBekaa، بتشوف المصوّرين اللي بيقدّموا هالخدمة بهالمنطقة، وبتقارن شغلن قبل ما تبعت طلب.
+
+9. Photographer Profile — صفحة المصوّر للزبون
+
+الزبون بيشوف صورة المصوّر، اسمه، نبذة عنه، اختصاصاته، المناطق اللي بيشتغل فيها، ومعرض أعماله. إذا المصوّر عنده packages، كل باقة فيها السعر، مدّة الجلسة، وشو بيستلم الزبون. وإذا عنده استوديو على SnapSpotter، في رابط لصفحته.
+
+الأزرار الأساسية Save وMessage وRequest booking.
+
+10. Studio Profile — صفحة الاستوديو للزبون
+
+الصور هون بتفرجي المساحة نفسها، الخلفيات، الإضاءة، والتجهيزات، بالإضافة لصور من الجلسات إذا الاستوديو بيقدّم خدمة تصوير.
+
+الصفحة بتوضّح إذا الاستوديو بيقدّم Space rental أو Photography sessions أو التنين. إذا بيقدّم التنين، كل خدمة إلها سعرها وزرّها. الزبون بيقدر يكبس Request studio rental أو Request a photoshoot.
+
+11. Request a Booking — نموذج الطلب
+
+هيدي الصفحة بتفتح من بورتفوليو مصوّر، استوديو، أو مكان خاص للإيجار. النموذج بيتغيّر حسب شو عم يحجز المستخدم، وبيطلب المعلومات اللازمة مثل:
+
+* نوع الجلسة أو الخدمة.
+* التاريخ والوقت المفضّلين.
+* المدّة وعدد الأشخاص.
+* مكان التصوير إذا معروف.
+* الميزانية، اختيارياً، وأي ملاحظات إضافية.
+
+بس يكبس Send request، بيشوف Request sent. الحجز بيتأكّد بس بعد ما الطرفين يوافقوا عالسعر والموعد.
+
+12. My Requests — طلباتي
+
+بيشوف الزبون كل طلباته مع اسم الشخص أو المكان، التاريخ، والسعر إذا وصل عرض. كل طلب إله حالة واضحة، مثل Pending, Offer received, Confirmed, Declined, Cancelled أو Completed.
+
+بس يفتح الطلب، بيقدر يشوف العرض، يقبله، أو يبعت رسالة من نفس الصفحة.
+
+13. Messages — الرسائل
+
+كل محادثة بتبيّن مع مين عم يحكي المستخدم، والصفحة أو الحجز اللي بلّش منه الحكي. الزبون والمصوّر بيقدروا يتناقشوا بالسعر والفكرة. وإذا الحكي بلّش من صفحة Creator، بيظهر إنّه الطلب Collaboration inquiry.
+
+14. Saved — المحفوظات
+
+كل شي حفظه المستخدم بيضل هون، مع فلاتر Places / Photographers / Studios. مثلاً بيقدر يرجع عالـrooftop اللي عجبُه، وبعدها يفتح بورتفوليو المصوّر اللي حفظه لنفس الجلسة.
+
+15. My Account — حسابي
+
+هيدي صفحة إدارة الحساب. فيها الاسم والإيميل ورقم التليفون، الروابط للرسائل والطلبات والمحفوظات، وتغيير اللغة. كمان فيها أزرار مثل Become a Photographer أو List a Studio أو Add a Location إذا بده يضيف دور.
+
+صفحات المصوّر والاستوديو
+
+16. Create Photographer Profile
+
+المصوّر بيضيف اسمه المهني، صورته، نبذة عنه، المناطق اللي بيغطّيها، اختصاصاته، وباقات أو أسعار ابتدائية إذا بدّه يعرضها. بيقدر يحفظ الصفحة كمسودّة ويشوف Preview متل ما الزبون رح يشوفها، وبعدين يبعثها للمراجعة.
+
+17. Create Studio Profile
+
+صاحب الاستوديو بيضيف الاسم، العنوان، الصور، التجهيزات، الخلفيات، وساعات الشغل. بيختار إذا عنده إيجار مساحة أو جلسات تصوير. إذا بيقدّم الخدمتين، بيضيف تفاصيل وسعر لكل وحدة. بيقدر يربط صفحة الاستوديو ببورتفوليو المصوّر اللي بيشتغل فيه.
+
+18. Manage Portfolio — إدارة الصور
+
+المصوّر أو الاستوديو بيقدر يرفع الصور، يغيّر ترتيبها، ويختار صورة الغلاف. الحساب الأساسي بيشوف عدّاد مثل 3 of 5 photos used.
+
+إذا حاول ينشر الصورة السادسة، بتطلع رسالة:
+
+Your Basic profile includes up to 5 published photos. Start your 2-month free trial to publish more.
+
+أثناء التجربة أو الاشتراك، بيقدر ينشر أكتر من خمس صور حسب حدّ الباقة. إذا خلصت التجربة وما اشترك، الصفحات بتضل ظاهرة بخمس صور بيختارن هو، وباقي الصور بيضلّوا محفوظين عنده كمسودّات.
+
+19. Subscription & Free Trial
+
+هيدي الصفحة بتفرجي شو بياخد بالـBasic وشو بيفتحله الـPaid plan، مع تاريخ بداية التجربة ونهايتها قبل ما يفعّلها.
+
+* Basic: صفحة عامة، حتى خمس صور منشورة، واستقبال استفسارات.
+* 2-month free trial: تجربة ميزات الاشتراك، ومنها نشر صور إضافية.
+* Paid plan: بيكمّل بالميزات بعد انتهاء التجربة.
+
+إذا مشينا بالأسعار اللي حكينا عنها، فيك تبلّشي باختبار $15 بالشهر للمصوّر و**$25 بالشهر للاستوديو**. اقتراحي تكون التجربة مرّة لكل صفحة مهنية، وتبلّش بعد ما تكون الصفحة منشورة ويضغط صاحبها Start free trial، حتى يستفيد من الشهرين وصفحته عم تنشاف.
+
+20. Professional Dashboard
+
+المصوّر أو الاستوديو بيشوف طلبات جديدة، رسائل، زيارات على صفحته، وحالة الاشتراك. بيقدر يفتح الطلب ويجاوب بعرض فيه السعر والتاريخ وشو شامل، أو يقترح موعد تاني. هيدي كمان الصفحة اللي بتفرجيه قديش استفسار إجاه خلال الشهرين المجانيين.
+
+صفحات الـInfluencers وأصحاب الأماكن
+
+21. Create an Influencer Profile
+
+الـInfluencer بيفتح حساب مجاني، بيستعمل Explore والخريطة والحجز متل أي مستخدم، وبيقدر يضيف صفحة Creator إذا بدّه يظهر للتعاون. بيحط صورته، منطقته، نوع المحتوى، روابط Instagram أو TikTok، وأمثلة عن شغله. وفيه يفعّل Open to collaborations.
+
+22. Find Creators
+
+المصوّر أو الاستوديو بيفتح Find Creators من الـDashboard وبيشوف الـCreators المتاحين للتعاون. فيه يفلتر حسب المنطقة ونوع المحتوى، مثلاً fashion أو lifestyle أو food. بيضغط على صورة الـCreator ليفتح صفحته.
+
+23. Creator Profile & Collaboration Request
+
+على صفحة الـCreator في زر Invite to Collaborate. بس ينكبس، المصوّر أو الاستوديو بيحدد فكرة التعاون، التاريخ والمكان المقترحين، وإذا العرض Paid أو Barter / content exchange.
+
+مثلاً استوديو بده يصوّر حملة جديدة وعم يفتّش على Creator يطلع بالصور. بيبعتله شو الفكرة، شو مطلوب منّه، وشو العرض. الـCreator بيرد من الرسائل.
+
+24. List a Location
+
+صاحب بيت، شقّة، فيلا، يخت، أو أي مكان مناسب للتصوير بيقدر يضيف listing. بيعبّي اسم المكان، صوره، المنطقة، السعر بالساعة أو بالنهار، الحدّ الأدنى للحجز، وعدد الأشخاص المسموح فيهن.
+
+كمان بيحدّد شروطه، مثلاً إذا بيقبل تصوير تجاري، فيديو، أو فريق إنتاج، وإيمتى بيحب يشارك العنوان الدقيق. بيبعت الصفحة للمراجعة. بعد الموافقة بتظهر ضمن Places وعلى Map حسب مستوى دقّة الموقع اللي اختاره.
+
+25. My Locations — أماكني
+
+صاحب المكان بيشوف كل الأماكن اللي ضافها، مع حالة كل listing مثل Draft, Under review, Live أو Paused. بيقدر يعدّل الصور والسعر والشروط، يوقّف عرض المكان مؤقتاً، ويفتح طلبات الإيجار ويرد عليها.
+
+26. Admin Dashboard — لوحة الإدارة إلك
+
+من هون بتوافقي عالأماكن والصفحات الجديدة، بتراجعي البلاغات، وبتعدّلي التصنيفات. فيك كمان تختاري أي أماكن تظهر بقسم Hidden Gems، وتشوفي عدد الصفحات المنشورة، التجارب المجانية، والاستفسارات اللي وصلت للمصوّرين والاستوديوهات.
+
+ترتيب التنقّل اللي بقترحه للنسخة الأولى: تحت Explore · Book a Photographer · Saved · Account. فوق بالـExplore في زر Map. الرسائل والطلبات بينفتحوا من Account ومن الإشعارات. هيك تجربة الزبون بتضل بسيطة، وكل شخص بيلاقي أدوات دوره بحسابه.
+
+في قرار واحد أخدته بهالمسودة لأنّه بيغيّر تجربة التطبيق. خلّيت المصوّر والاستوديو يستقبلوا استفسارات من الصفحة المجانية ذات الخمس صور، وخلّيت الاشتراك يفتح عرض صور أكتر. هيك فيكي تفرجيهن قيمة SnapSpotter من الطلبات اللي وصلتن قبل ما تطلبي منّن يدفعوا.
+
+---
+
+## Part B – Sections 1–8 (development brief)
+
+You are working on SnapSpotter (React Native + Expo + expo-router, TypeScript), an app for finding photo spots in Lebanon and booking photographers, studios, creators and locations. Right now all data is mock data stored on the device (src/data/mock.ts, src/store/AppStore.tsx). Make these improvements in order. Commit after each section, and run `npm run typecheck` before each commit.
+
+## 1. Real backend (most important)
+- Add Supabase (auth, Postgres, storage, realtime). Put the keys in env vars (EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY) and never commit secrets.
+- Replace the mock email code (123456) with real Supabase email OTP verification.
+- Create tables for users/roles, places, photographers, studios, creators, locations, portfolio photos, booking requests, collaboration requests, messages, saved items and subscriptions. Add Row Level Security so users can only edit their own data.
+- Move photo uploads (portfolio and location listings) to Supabase Storage. Compress images before upload.
+- Make messages realtime with Supabase Realtime.
+- Keep the business rules from AppStore.tsx: 5-photo Basic limit, a 2-month free trial (one per page, only after the page is published), extra photos go back to draft when the trial ends, and private locations show only an approximate ~1 km area. Enforce these on the server too, not just in the app.
+- Move ADMIN_EMAILS to a server-side admin role.
+- Write a seed script that loads the current Lebanese sample data from mock.ts into the database.
+
+## 2. Subscriptions with app store payments (works with Whish Money Visa cards)
+- Use RevenueCat (react-native-purchases) with Apple and Google in-app subscriptions: $15/month for photographer pages, $25/month for studio pages, and a 2-month free trial.
+- Lebanese users can pay with a Whish Money Visa card added to their Apple ID or Google Play, so no direct Whish integration is needed in the app.
+- Whish cards are prepaid, so renewals can fail when the balance is low. Turn on the billing grace period, listen for billing issues through RevenueCat, and show a banner in the pro dashboard (reuse src/components/ProStatusBanner.tsx) saying: "Payment failed – top up your Whish / card balance to keep your page live." Add an Arabic version of the message too.
+- When a subscription expires, the page stays live with the first 5 photos and the rest go back to draft.
+- Update app/pro/subscription.tsx to use real products and add a "Restore purchases" button.
+- Don't add an external "Pay by Whish" web checkout link inside the app (store rules). Leave a TODO comment about it for later.
+
+## 3. WhatsApp contact
+- Lebanese clients book mostly through WhatsApp. Add an optional WhatsApp number field (+961 format, validated) to photographer, studio, creator and location profiles.
+- Show a "Chat on WhatsApp" button on the profile and place screens that opens wa.me/<number> with a pre-filled message, e.g. "Hi, I found you on SnapSpotter…". Keep in-app messages as well.
+
+## 4. Full Arabic and right-to-left (RTL) support
+- Add i18n (i18next + react-i18next + expo-localization). Move every user-facing string into en.json and ar.json and translate everything into Arabic.
+- Connect the existing language switch in app/(tabs)/account.tsx (user.language 'en' | 'ar') to i18n, and save the choice.
+- Support RTL with I18nManager.forceRTL plus a reload when switching to Arabic. Fix layouts to use start/end instead of left/right, and flip direction icons (arrows, chevrons).
+- Use a font with good Arabic support.
+- Keep the existing Arabic and colloquial search synonyms in app/search.tsx working.
+
+## 5. Weak or unstable internet (common in Lebanon)
+- Add @react-native-community/netinfo and show an "Offline – showing saved data" bar when the connection drops.
+- Cache places, profiles, saved items and messages with TanStack Query and AsyncStorage persistence, so the app opens and browses offline.
+- Queue messages and booking requests sent offline, then send them automatically when the connection returns.
+- Use expo-image with caching for all photos, request thumbnail sizes in lists, and load full size only on detail screens.
+- Add retry with backoff and clear error states everywhere instead of spinners that never stop.
+
+## 6. Before launch
+- Put real Google Maps API keys in app.json for iOS and Android (restricted keys).
+- Add push notifications (expo-notifications) for new booking requests, offers and messages.
+- Prices are in USD. Optionally show an approximate LBP amount next to them.
+- Add a privacy policy and terms screen (needed for the App Store and Play Store).
+- Set up EAS builds for iOS and Android.
+
+When you're done, update README.md with setup steps for Supabase, RevenueCat, the env vars and i18n.
+## 7. Real photos of Lebanese places and villages
+Replace the placeholder images in the place data with real, legally usable photos of each location: Rashaya (Rashaya al-Wadi, including the Citadel of Independence and the old souk), plus every village and town in the data (Batroun, Byblos, Jounieh, Zahle, Baalbek, Tyre, Tripoli, the Chouf, Beirut neighborhoods, etc.). Also add more villages that are good for photography: Douma, Bkassine, Ehden, Bcharre/Qadisha Valley, Deir el Qamar, Beiteddine, Jezzine, Anjar, Hasroun, Laqlouq, Faqra, Tannourine, Kfardebian, Saida old city, Hammana, Aley.
+
+Sources (use only these):
+1. Wikimedia Commons, via the MediaWiki API (commons.wikimedia.org/w/api.php). Use only images licensed CC0, CC BY or CC BY-SA, or public domain. Save the author name, license and the source page URL for every photo.
+2. Unsplash API and Pexels API (free licenses). Follow their attribution and API guidelines, and save the photographer name and link.
+3. Never use photos from Google Images, Instagram, Facebook or random websites.
+
+Implementation:
+- Add fields to each photo: url, author, license, sourceUrl.
+- Download the chosen photos, resize them (max ~1600px wide plus a ~400px thumbnail), and upload them to Supabase Storage. Don't hotlink.
+- Show a small credit line on the place detail screen, e.g. "Photo: <author> / <license>", linking to the source.
+- Pick 3–6 good photos per place: landmarks, streets, nature, sunset views. Skip photos where people's faces are the main subject.
+- Write the import as a re-runnable script (scripts/import_place_photos.ts) driven by a list of place names plus search terms in English and Arabic (e.g. "Rashaya", "راشيا").
+- Let photographers and location owners upload their own photos of places later, and show those first.
+## 8. Trust, safety and missing features
+- Reviews: let clients rate (1–5) and review photographers, studios, creators and locations, but only after a completed booking. Show the average rating on cards and profiles. Owners can reply once.
+- Report and block: add a report button on every profile, listing, review and chat, and a block-user option. Show reports in app/admin.tsx with actions (dismiss, hide content, suspend user).
+- Verified badge: admins can verify pros (ID check or Instagram link). Show the badge and add a "Verified only" filter.
+- Account deletion: add "Delete my account" in app/(tabs)/account.tsx that removes the user's data on the backend (required by Apple).
+- Bookings: add an availability calendar for photographers and studios, statuses (pending → accepted → confirmed → completed / cancelled), an optional deposit amount and a cancellation policy text per pro. Send reminders 24h before the shoot.
+- Place info: show golden hour and sunset times for the place's coordinates on the booking date (use the suncalc library), a weather forecast for the date (Open-Meteo API, free), "best time to visit", crowd level, and a permit/drone note field (e.g. "Drone needs permission", "Permit needed for commercial shoots").
+- Regions: add North Lebanon / Bcharre / Ehden / Qadisha, Akkar, Jezzine, Keserwan and Metn to REGIONS in src/types.ts.
+- Share and deep links: a share button on places and profiles that opens the app via the snapspotter:// scheme and universal links/app links.
+- Analytics: profile views, inquiries and saves for pros in app/pro/dashboard.tsx. Add basic app analytics (e.g. PostHog) with no personal data.
+- Onboarding: 3 short intro screens for first-time users explaining Explore, Book and List your place.
+
+---
+
+## Part C – Section 8 (revised) and Section 9
+
+## 8. Trust, safety and extra features (replaces the previous section 8)
+
+IMPORTANT: Booking does NOT happen inside the app. Users can chat in the app, but the actual booking, price agreement and payment happen on WhatsApp between the client and the pro. Do NOT build in-app booking, deposits, booking calendars or booking statuses. Keep the existing request form as a simple "inquiry" and make the main call to action "Book on WhatsApp", which opens wa.me/<number> with a pre-filled message, e.g. "Hi, I found you on SnapSpotter and I'd like to book…". Remove or simplify any screen that suggests payment or booking confirmation happens in the app.
+
+### Reviews and ratings
+- Users can rate (1–5 stars) and write a review for photographers, studios, creators and locations.
+- Because booking happens on WhatsApp, only allow a review if the user has a verified account AND contacted that pro (sent an in-app inquiry or tapped the WhatsApp button). Log those contact events in the backend.
+- One review per user per profile (editable). The pro can reply once publicly.
+- Show the average rating and review count on cards, profiles and search results, and add sort/filter by rating.
+- Users can report a review. Admins can hide it.
+
+### Report and block
+- Report button on every profile, place listing, review and chat, with reasons (fake profile, scam, no-show, harassment, inappropriate photos, wrong location, other) plus an optional note.
+- Block user: blocked users can't message you or see your contact info, and their content is hidden from you.
+- Notify admins immediately of every new report (push notification + email to ADMIN emails) so the team can act fast.
+- In app/admin.tsx: a reports list with actions (dismiss, hide content, warn, suspend, ban) and report history per user. Auto-hide content that receives 3+ reports from different users until an admin reviews it.
+
+### ID verification (required for photographers and studios)
+- Photographers and studios MUST verify their identity before their page goes live, because clients meet them in person.
+- Flow: upload a government ID (front/back) + a selfie. Store these in a PRIVATE Supabase storage bucket that only admins can access, never public. Admins approve or reject in app/admin.tsx with a reason.
+- Statuses: not_submitted → pending → verified / rejected. Show a "Verified" badge on verified profiles, and add a "Verified only" filter.
+- Creators and location owners can verify optionally to get the badge.
+- Delete ID images after approval (keep only the verification status, date and admin who approved) to protect privacy.
+
+### Delete account
+- "Delete my account" in app/(tabs)/account.tsx with a confirmation step. Delete the user's profile, photos, messages and listings on the backend (required by Apple and Google). Keep only what's legally needed, e.g. reports about scams, anonymized.
+
+### Instagram on every profile
+- Add an optional Instagram username field to photographer, studio, creator and location profiles (validate the format, strip @ and URLs).
+- Show an Instagram button on each profile that opens the Instagram app (instagram://user?username=...) or falls back to instagram.com/<username>.
+
+### Sun, weather and best time for every place
+- Live sun info on each place detail screen, using the place's coordinates and the suncalc library: current sun position (direction + height, e.g. "Sun in the west, low – soft light"), and today's sunrise, golden hour (morning and evening), sunset and blue hour, in Lebanon time (Asia/Beirut).
+- A date picker so users can check the sun times for a future shoot date.
+- Optional: a small compass arrow showing where the sun is relative to north.
+- Weather forecast for the place (Open-Meteo API, free, no key): today + next 7 days with temperature, rain chance, cloud cover and wind. Show cloud cover clearly, since it matters for photos. Cache results for offline use.
+- "Best time to visit" field per place (e.g. "Golden hour", "Spring for flowers", "Winter for snow"), set by admins or owners, plus a crowd level (quiet / medium / busy) and a permit note (e.g. "Drone needs permission", "Permit needed for commercial shoots").
+
+### Regions
+Update REGIONS in src/types.ts to cover all of Lebanon, grouped by governorate:
+- Beirut
+- Mount Lebanon: Metn, Keserwan, Jounieh, Byblos (Jbeil), Chouf, Aley, Baabda
+- North: Batroun, Tripoli, Koura, Bcharre, Qadisha Valley, Ehden/Zgharta, Tannourine
+- Akkar
+- Bekaa: Zahle, Rashaya, West Bekaa
+- Baalbek-Hermel
+- South: Saida, Jezzine, Tyre
+- Nabatieh
+Update the filters, search synonyms (English + Arabic names) and mock/seed data to match.
+
+### Analytics
+- For pros (in app/pro/dashboard.tsx): page views, unique visitors, WhatsApp button taps, Instagram taps, inquiries, saves and rating over time (last 7 / 30 / 90 days), plus which places or search terms brought people to their page.
+- For admins (in app/admin.tsx): total users by role, new signups per day, most viewed places and profiles, most searched words and regions, most used features/screens, WhatsApp taps, reports count and verification queue size.
+- Track events in the backend (or with PostHog). Never track personal data such as message contents or ID documents. Mention analytics in the privacy policy.
+## 9. Business, launch and protection
+
+### Make the subscription worth paying
+- Paid pros (photographer $15, studio $25) get: higher ranking in search and Explore, an optional "Featured" spot on the home feed (rotating), unlimited portfolio photos, full analytics, and a "Pro" badge. Free/Basic pages still work (5 photos, inquiries, WhatsApp button) but rank lower and see only basic analytics (views count).
+- Add a paid "Featured place" option for location owners and rentals (villas, yachts, rooftops).
+
+### Pre-filled pages (avoid an empty app at launch)
+- Admins can create photographer, studio and location pages in advance from app/admin.tsx (marked "Unclaimed").
+- Add a "This is my business – claim this page" button. Claiming requires phone verification + ID verification, then an admin approves it.
+- Unclaimed pages show no WhatsApp number and can't receive reviews.
+
+### Phone login
+- Add login and signup by phone number (+961) with a code sent by WhatsApp or SMS (Supabase phone auth with Twilio or a WhatsApp provider). Keep email login as an option.
+
+### Smarter search for Lebanese names
+- Search must match different spellings and Arabizi: Jbeil/Byblos/جبيل, Rashaya/Rachaya/راشيا, Batroun/البترون, Saida/Sidon/صيدا, Sour/Tyre/صور, 3anjar/Anjar/عنجر, etc. Normalize Arabic letters (أ/إ/آ → ا, ة → ه, ى → ي), ignore accents and case, and support fuzzy matching (Postgres pg_trgm).
+- Keep the list of place aliases in a database table so admins can add more.
+
+### Legal and safety warnings
+- Add a place warning field with presets: "No photography near army sites or checkpoints", "Private property – ask the owner", "Permit needed for commercial shoots", "Drone requires permission". Show warnings clearly on the place screen before directions.
+- Show a one-time notice to all users that photographing military sites is not allowed in Lebanon.
+- "Share shoot details" button on profiles: sends the pro's name, profile link, place and time to a friend through WhatsApp or the share sheet.
+
+### Protect pros' photos
+- Optional watermark (pro's name or "SnapSpotter") on portfolio images, set by the pro.
+- Serve resized images only (never originals) and disable long-press saving in the app.
+
+### Content moderation
+- Check every uploaded photo automatically for nudity and violence before it goes public (e.g. a moderation API or Supabase Edge Function). Flagged images go to the admin review queue.
+
+### Protect contact info
+- Show WhatsApp numbers and Instagram only to logged-in users. Rate-limit how many profiles' contact info one account can open per day to stop scraping.
+
+### Public web pages
+- Create public web pages for each profile and place (e.g. snapspotter.app/p/<username>, /place/<slug>) with photos, rating and an "Open in app" button, so pros can put the link in their Instagram bio and Google can find them. Make these the same links the app opens (universal links / app links).
+
+### Reliability
+- Add crash and error reporting (Sentry for Expo).
+- Add an in-app "Send feedback / report a bug" option in Account.
+
+### Later (just leave TODOs)
+- French language.
+
+---
+
+## Part D – Real photos (replaces demo images)
+
+Replace all demo images in SnapSpotter with real, legally usable photos.
+
+Right now src/data/mock.ts uses fake images:
+- line 7: img() → https://picsum.photos (random photos, not the real places)
+- line 8: avatar() → https://i.pravatar.cc (random people's faces)
+
+## 1. Real photos for every place
+For each place in src/data/mock.ts (Mar Mikhael rooftop, Raouche Rocks, Gemmayzeh Stairs, Byblos Old Port, Batroun, Rashaya Citadel, Bekaa vineyards, Baalbek Temple, Jounieh Bay, Saida Sea Castle, Chouf Cedars, Tyre beach) and every new place/village we add (Ehden, Bcharre, Qadisha Valley, Douma, Bkassine, Deir el Qamar, Beiteddine, Jezzine, Anjar, Hasroun, Laqlouq, Faqra, Tannourine, Kfardebian, Hammana, Aley, Akkar), fetch 3–5 real photos.
+
+Write a script: scripts/import_place_photos.ts
+- Input: a list of { placeId, searchTerms: ["Rashaya", "Rashaya al-Wadi", "راشيا", "Rashaya citadel"] } in scripts/place_photo_queries.json.
+- Search Wikimedia Commons with the MediaWiki API:
+  https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=<term>&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600&format=json
+- Keep ONLY images whose license (extmetadata.LicenseShortName) is CC0, CC BY, CC BY-SA or Public domain. Skip everything else.
+- Skip images smaller than 1200px wide, maps, logos, drawings, old scans and photos where people are the main subject.
+- If Commons has fewer than 3 good photos for a place, fall back to the Unsplash API and then the Pexels API (keys in env: UNSPLASH_ACCESS_KEY, PEXELS_API_KEY). Follow their attribution rules.
+- Save for each photo: url, thumbUrl, width, height, author, license, licenseUrl, sourceUrl, source ("wikimedia" | "unsplash" | "pexels").
+- Download each image, resize to 1600px (full) and 400px (thumb) as JPEG/WebP, and upload to Supabase Storage bucket "place-photos" (public). Don't hotlink to Wikimedia.
+- Write the results into the places table (or src/data/places_photos.json until the backend is ready).
+- The script must be re-runnable: skip places that already have photos unless run with --force.
+- Print a report: place → number of photos found, and places with fewer than 3 photos, so I can add photos manually.
+
+## 2. Show credits
+- Change the Place type in src/types.ts: images become an array of { url, thumbUrl, author, license, sourceUrl }.
+- Use thumbUrl in lists/cards and url on the place detail screen.
+- Show a small credit under each photo on the place screen: "Photo: <author> · <license>", tappable to open sourceUrl.
+- Update all components that use place.images.
+
+## 3. People photos: NO fake faces
+- Delete the avatar() helper and all pravatar.cc images. Never use real strangers' faces for fake photographers.
+- Remove the fake photographers, studios and creators (Rami Haddad, Maya Khoury, Karim Saad, Nour El Hajj, Lea Mansour, Hadi Eats, Yara Fit, Light Room Jounieh, Bekaa Little Ones Studio) from the data used in production. Keep them only in a dev-only demo mode (__DEV__).
+- Keep Gaviotta / Gaviotta Studios, but use real photos that I'll upload myself (leave a TODO and a placeholder).
+- Profiles without a photo show a clean placeholder: initials on a brand-colored circle (colors from src/theme.ts).
+- Real pros upload their own avatar and portfolio through the existing screens (app/pro/portfolio.tsx), stored in Supabase Storage.
+
+## 4. Portfolio and studio photos
+- Remove picsum images from studios and portfolios (e.g. gs1, gs2, gs3). Real pros fill these themselves.
+- While a portfolio is empty, show an "Add your first photos" prompt to the owner and hide the empty gallery from visitors.
+
+## 5. Check
+- Search the whole project for "picsum", "pravatar" and "unsplash.it" and make sure nothing is left outside dev demo mode.
+- Run `npm run typecheck` and check the Explore, Map, Search and Place screens on a phone.
+

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Linking, Text } from 'react-native';
 import { t } from '../i18n';
-import type { PhotoCredit as Credit } from '../types';
+import type { PlaceImage } from '../types';
 import { colors, font, spacing } from '../theme';
 
 const open = (url: string) => () => void Linking.openURL(url);
@@ -11,8 +11,10 @@ const open = (url: string) => () => void Linking.openURL(url);
  *   Commons / Pexels: "Photo: Jane Doe · CC BY-SA 4.0 · Source" (licence and source linked)
  *   Unsplash:         "Photo by Jane Doe on Unsplash" (both linked, as Unsplash requires)
  */
-export function PhotoCredit({ credit }: { credit?: Credit | null }) {
-  if (!credit) return null;
+export function PhotoCredit({ photo }: { photo?: PlaceImage | null }) {
+  // Owner uploads have no credit line.
+  if (!photo?.author || !photo.license || !photo.sourceUrl) return null;
+  const credit = { ...photo, author: photo.author, license: photo.license, sourceUrl: photo.sourceUrl };
   const style = [font.small, { color: colors.textMuted, paddingHorizontal: spacing.lg, paddingTop: spacing.xs }];
   const link = { color: colors.primary };
   if (credit.source === 'unsplash') {

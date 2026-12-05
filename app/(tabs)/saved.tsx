@@ -6,6 +6,7 @@ import { Chip, Empty, Screen, Title, formatPrice } from '../../src/components/ui
 import { useStore } from '../../src/store/AppStore';
 import { spacing } from '../../src/theme';
 import { t, tJoin, tOpt } from '../../src/i18n';
+import { placeThumb } from '../../src/lib/images';
 
 const TABS = ['Places', 'Photographers', 'Studios', 'Creators'] as const;
 
@@ -19,7 +20,7 @@ export default function Saved() {
       ? ids('place').map((id) => places.find((p) => p.id === id)).filter(Boolean).map((p) => (
           <CompactCard
             key={p!.id}
-            image={p!.images[0]}
+            image={placeThumb(p!.images[0])}
             title={p!.name}
             subtitle={t('tabs_saved.text', { region: tOpt(p!.region), type: tOpt(p!.type) })}
             meta={formatPrice(p!.price)}

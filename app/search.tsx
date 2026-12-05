@@ -7,6 +7,7 @@ import { useStore } from '../src/store/AppStore';
 import { spacing } from '../src/theme';
 import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region, regionMatches } from '../src/types';
 import { t, tJoin, tOpt } from '../src/i18n';
+import { placeThumb } from '../src/lib/images';
 
 type Tab = 'Places' | 'Photographers' | 'Studios';
 const PRICE = ['Free', 'Paid', 'Ask for price'] as const;
@@ -128,7 +129,7 @@ export default function Search() {
         (results as typeof places).map((p) => (
           <CompactCard
             key={p.id}
-            image={p.images[0]}
+            image={placeThumb(p.images[0])}
             title={p.name}
             subtitle={t('search.text', { region: tOpt(p.region), type: tOpt(p.type) })}
             meta={formatPrice(p.price)}

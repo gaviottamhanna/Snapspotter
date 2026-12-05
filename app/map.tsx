@@ -13,6 +13,7 @@ import { colors, font, radius, spacing } from '../src/theme';
 import { REGIONS, isGovernorate, type Coords, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
+import { placeThumb } from '../src/lib/images';
 
 type Layer = 'Places' | 'Photographers' | 'Studios';
 type Pin = {
@@ -81,7 +82,7 @@ export default function MapScreen() {
         title: p.name,
         subtitle: t('map.text', { region: tOpt(p.region), type: tOpt(p.type) }),
         price: formatPrice(p.price),
-        image: p.images[0],
+        image: placeThumb(p.images[0]),
         href: `/place/${p.id}`,
       }));
     if (layer === 'Photographers')
