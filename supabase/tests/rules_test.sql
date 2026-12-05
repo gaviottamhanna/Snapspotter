@@ -372,4 +372,17 @@ reset role;
 select pg_temp.check((select account_status = 'warned' from profiles where id = '00000000-0000-0000-0000-00000000000a'), 'warned');
 update profiles set account_status = 'active' where id = '00000000-0000-0000-0000-00000000000a';
 
+-- admin ID checks list
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-000000000011', 'newpro@test.lb', '{"full_name":"New Pro"}');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000011');
+select submit_verification('00000000-0000-0000-0000-000000000011/f.jpg', '00000000-0000-0000-0000-000000000011/b.jpg', '00000000-0000-0000-0000-000000000011/s.jpg');
+select pg_temp.expect_error($$select * from admin_verifications()$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select count(*) = 1 from admin_verifications() where full_name = 'New Pro' and selfie_path like '%/s.jpg'), 'admins see who is waiting, with the file paths');
+select pg_temp.check((select count(*) = 1 from admin_decide_verification('00000000-0000-0000-0000-000000000011', false, 'Photo too blurry') x(paths) where array_length(paths, 1) = 3), 'rejecting returns the 3 files to delete');
+select pg_temp.check((select count(*) = 0 from admin_verifications() where full_name = 'New Pro'), 'decided ones leave the waiting list');
+select pg_temp.check((select reason = 'Photo too blurry' and front_path is null from admin_verifications('rejected') where full_name = 'New Pro'), 'the reason is kept, the files are not');
+reset role;
+
 \echo ALL RULE TESTS PASSED
