@@ -5,7 +5,7 @@ import { Badge, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } fro
 import { backendEnabled, useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 import { Photo } from '../src/components/Photo';
-import { t, tOpt } from '../src/i18n';
+import { t, tJoin, tOpt } from '../src/i18n';
 
 const Stat = ({ label, value }: { label: string; value: number }) => (
   <Card style={{ flex: 1, padding: spacing.md }}>
@@ -70,7 +70,7 @@ export default function Admin() {
               {p.image ? <Photo uri={p.image} thumb style={{ width: 56, height: 56, borderRadius: radius.md }} /> : null}
               <View style={{ flex: 1 }}>
                 <Text style={font.h3}>{p.name || t('admin.untitled')}</Text>
-                <Muted>{p.subtitle}</Muted>
+                <Muted>{tJoin(p.subtitle.split(" · "))}</Muted>
                 <Badge
                   label={p.kind === 'photographer' ? t('admin.photographer_page') : p.kind === 'studio' ? t('admin.studio_page') : t('admin.location_listing')}
                   color={colors.accent}

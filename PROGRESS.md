@@ -38,7 +38,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - `npm run import:pages -- data/my_pages.csv` (`scripts/import_pages.ts`) with `data/pages_template.csv`: checks every row, creates the pages (and photos), writes `data/pages_invites.csv` with the invite links (kept out of git: it has phone numbers).
 - LAUNCH_CHECKLIST.md written; README rewritten with setup steps (Supabase, functions, Vault secrets, admins, scripts, languages). **Section 10 done.**
 - Section 11 started: `npm run check-i18n` (`scripts/check_i18n.ts`) fails when a text is missing in English or Arabic.
-- Next (11): find remaining hard-coded English (search filters, explore feeds, store messages), then language choice in onboarding and sign-up, then the right-to-left check of every screen.
+- 11: remaining English in screens translated (Explore feed chips and region chip, Map region title, Admin queue lines, payment error); Arabic words unified: ستوديو, إنستغرام, واتساب; Arabic note on Whish payment rewritten in standard Arabic.
+- Next (11): language choice in onboarding and sign-up, then the right-to-left check of every screen.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

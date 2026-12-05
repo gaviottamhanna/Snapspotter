@@ -56,9 +56,9 @@ export default function Explore() {
           <IconButton icon="map" label={t('tabs_explore.map')} bg={colors.primary} color={colors.white} onPress={() => router.push('/map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
-          <Chip icon="location-outline" label={region ?? t('tabs_explore.all_of_lebanon')} selected={!!region} onPress={() => setPicker(true)} />
+          <Chip icon="location-outline" label={region ? tOpt(region) : t('tabs_explore.all_of_lebanon')} selected={!!region} onPress={() => setPicker(true)} />
           {(['For you', 'New', 'Free', 'For rent'] as Feed[]).map((f) => (
-            <Chip key={f} label={f} selected={feed === f} onPress={() => setFeed(f)} />
+            <Chip key={f} label={tOpt(f)} selected={feed === f} onPress={() => setFeed(f)} />
           ))}
         </ScrollView>
       </View>

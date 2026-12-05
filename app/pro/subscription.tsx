@@ -95,7 +95,7 @@ export default function Subscription() {
       store.applyEntitlements(res.entitlements);
       Alert.alert(trial ? t('pro_subscription.trial_started') : t('pro_subscription.subscribed'), trial ? t('pro_subscription.enjoy_2_months_of_paid_2') : t('pro_subscription.thank_you_your_page_now'));
     } else if (!res.cancelled) {
-      Alert.alert(t('pro_subscription.payment_not_completed'), t('pro_subscription.using_a_whish_card_make', { again: res.error ?? 'Please try again.' }));
+      Alert.alert(t('pro_subscription.payment_not_completed'), t('pro_subscription.using_a_whish_card_make', { again: res.error ?? t('pro_subscription.please_try_again') }));
     }
   };
 

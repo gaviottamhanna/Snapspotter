@@ -154,7 +154,7 @@ export default function MapScreen() {
             style={{ flex: 1, height: 40, borderRadius: 20, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg, gap: spacing.sm }}
           >
             <Ionicons name="location-outline" size={18} color={colors.text} />
-            <Text style={font.label}>{region ?? (hasLocation ? t('map.near_me') : t('map.all_of_lebanon'))}</Text>
+            <Text style={font.label}>{region ? tOpt(region) : (hasLocation ? t('map.near_me') : t('map.all_of_lebanon'))}</Text>
             <Ionicons name="chevron-down" size={16} color={colors.textMuted} style={{ marginStart: 'auto' }} />
           </Pressable>
         </View>

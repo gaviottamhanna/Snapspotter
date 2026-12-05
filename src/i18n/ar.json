@@ -14,8 +14,8 @@
     "browse_places_save_them_and": "تصفّح الأماكن واحفظها وتواصل أو اطلب الحجز.",
     "photographer": "مصوّر",
     "build_a_portfolio_and_receive": "أنشئ معرض أعمالك واستقبل طلبات التصوير.",
-    "studio": "استوديو",
-    "show_your_studio_equipment_prices": "اعرض الاستوديو والمعدّات والأسعار والخدمات.",
+    "studio": "ستوديو",
+    "show_your_studio_equipment_prices": "اعرض الستوديو والمعدّات والأسعار والخدمات.",
     "influencer_creator": "مؤثّر / صانع محتوى",
     "use_the_app_for_free": "استخدم التطبيق مجاناً وأنشئ صفحة صانع محتوى للتعاون.",
     "location_owner": "صاحب مكان",
@@ -84,8 +84,8 @@
     "photographer_profile": "صفحة المصوّر",
     "not_started": "لم تبدأ",
     "manage_portfolio": "إدارة معرض الأعمال",
-    "studio_profile": "صفحة الاستوديو",
-    "studio_photos": "صور الاستوديو",
+    "studio_profile": "صفحة الستوديو",
+    "studio_photos": "صور الستوديو",
     "subscription_free_trial": "الاشتراك والتجربة المجانية",
     "find_creators": "ابحث عن صنّاع محتوى",
     "creator": "صانع محتوى",
@@ -98,7 +98,7 @@
     "add_a_location": "أضف مكاناً",
     "add_a_role": "أضف دوراً",
     "become_a_photographer": "كن مصوّراً",
-    "list_a_studio": "اعرض استوديو",
+    "list_a_studio": "اعرض ستوديو",
     "add_a_location_2": "أضف مكاناً",
     "create_a_creator_page": "أنشئ صفحة صانع محتوى",
     "language": "اللغة",
@@ -139,7 +139,7 @@
     "my_requests": "طلباتي",
     "messages": "الرسائل",
     "photographer_profile": "صفحة المصوّر",
-    "studio_profile": "صفحة الاستوديو",
+    "studio_profile": "صفحة الستوديو",
     "creator_profile": "صفحة صانع المحتوى",
     "manage_portfolio": "إدارة معرض الأعمال",
     "subscription": "الاشتراك",
@@ -167,7 +167,7 @@
     "nothing_to_review": "لا شيء للمراجعة.",
     "untitled": "بدون عنوان",
     "photographer_page": "صفحة مصوّر",
-    "studio_page": "صفحة استوديو",
+    "studio_page": "صفحة ستوديو",
     "location_listing": "إعلان مكان",
     "open": "فتح",
     "reject": "رفض",
@@ -262,7 +262,7 @@
   },
   "map_web": {
     "map_is_available_in_the": "الخريطة متاحة في تطبيق الهاتف",
-    "open_snapspotter_on_iphone_or": "افتح SnapSpotter على iPhone أو Android لاستكشاف الأماكن والمصوّرين والاستوديوهات على خرائط Google.",
+    "open_snapspotter_on_iphone_or": "افتح SnapSpotter على iPhone أو Android لاستكشاف الأماكن والمصوّرين والستوديوهات على خرائط Google.",
     "back": "رجوع"
   },
   "messages_id": {
@@ -274,7 +274,7 @@
   },
   "messages_index": {
     "no_messages_yet": "لا توجد رسائل بعد",
-    "message_a_photographer_studio_or": "راسل مصوّراً أو استوديو أو صاحب مكان لبدء محادثة.",
+    "message_a_photographer_studio_or": "راسل مصوّراً أو ستوديو أو صاحب مكان لبدء محادثة.",
     "collaboration_inquiry": "استفسار تعاون"
   },
   "photographer_id": {
@@ -283,7 +283,7 @@
     "message": "رسالة",
     "send_inquiry": "إرسال استفسار",
     "works_at": "يعمل في",
-    "view_studio": "عرض الاستوديو",
+    "view_studio": "عرض الستوديو",
     "packages": "الباقات",
     "portfolio": "معرض الأعمال",
     "no_published_photos_yet": "لا توجد صور منشورة بعد."
@@ -322,7 +322,7 @@
     "photo_source": "المصدر"
   },
   "pro_creator": {
-    "your_creator_page_is_free": "صفحة صانع المحتوى مجانية. يمكن للمصوّرين والاستوديوهات إيجادك ودعوتك للتعاون.",
+    "your_creator_page_is_free": "صفحة صانع المحتوى مجانية. يمكن للمصوّرين والستوديوهات إيجادك ودعوتك للتعاون.",
     "change_photo": "تغيير الصورة",
     "add_your_photo": "أضف صورتك",
     "your_region": "منطقتك",
@@ -341,7 +341,7 @@
     "your_creator_page_is_saved": "تم حفظ صفحتك.",
     "view_page": "عرض الصفحة",
     "ok": "حسناً",
-    "add_your_region_a_content": "أضف منطقتك ونوع محتوى وحساب Instagram أو TikTok (وتحقق من رقم واتساب)."
+    "add_your_region_a_content": "أضف منطقتك ونوع محتوى وحساب إنستغرام أو TikTok (وتحقق من رقم واتساب)."
   },
   "pro_creators": {
     "region": "المنطقة",
@@ -351,9 +351,9 @@
   "pro_dashboard": {
     "no_professional_page_yet": "لا توجد صفحة احترافية بعد",
     "create_photographer_page": "أنشئ صفحة مصوّر",
-    "create_studio_page": "أنشئ صفحة استوديو",
+    "create_studio_page": "أنشئ صفحة ستوديو",
     "photographer": "مصوّر",
-    "studio": "استوديو",
+    "studio": "ستوديو",
     "untitled_page": "صفحة بدون عنوان",
     "new_requests": "طلبات جديدة",
     "messages": "الرسائل",
@@ -439,7 +439,7 @@
     "add": "إضافة"
   },
   "pro_studio": {
-    "studio_name": "اسم الاستوديو",
+    "studio_name": "اسم الستوديو",
     "e_g_gaviotta_studios": "مثلاً: Gaviotta Studios",
     "address": "العنوان",
     "street_area": "الشارع، المنطقة",
@@ -453,7 +453,7 @@
     "mon_sat_09_00_21": "الإثنين–السبت 09:00 – 21:00",
     "services": "الخدمات",
     "space_rental": "استئجار المساحة",
-    "clients_rent_the_studio_for": "يستأجر العملاء الاستوديو لجلسة تصويرهم الخاصة.",
+    "clients_rent_the_studio_for": "يستأجر العملاء الستوديو لجلسة تصويرهم الخاصة.",
     "rental_price_per_hour_usd": "سعر الاستئجار بالساعة (بالدولار)",
     "leave_empty_for_ask_for": "اتركه فارغاً لعرض «اسأل عن السعر».",
     "photography_sessions": "جلسات تصوير",
@@ -461,7 +461,7 @@
     "session_price_from_usd": "سعر الجلسة ابتداءً من (بالدولار)",
     "link_my_photographer_portfolio": "اربط معرض أعمالي كمصوّر",
     "shows_a_link_to_s": "يعرض رابطاً إلى صفحة {{displayName}}.",
-    "studio_photos": "صور الاستوديو",
+    "studio_photos": "صور الستوديو",
     "of_photos_published": "{{s}} من {{s2}} صورة منشورة.",
     "your_basic_page_includes_up": "تتضمن صفحتك الأساسية حتى {{bASIC_PHOTO_LIMIT}} صور منشورة.",
     "show_the_space_backdrops_lighting": "اعرض المساحة والخلفيات والإضاءة والمعدّات.",
@@ -473,13 +473,13 @@
     "submitted_for_review": "أُرسلت للمراجعة",
     "submit_for_review": "إرسال للمراجعة",
     "submitted": "تم الإرسال",
-    "we_will_review_your_studio": "سنراجع صفحة الاستوديو ونبلغك عند نشرها.",
+    "we_will_review_your_studio": "سنراجع صفحة الستوديو ونبلغك عند نشرها.",
     "save_changes": "حفظ التغييرات",
     "to_submit_add": "للإرسال، أضف:"
   },
   "pro_subscription": {
     "no_professional_page_yet": "لا توجد صفحة احترافية بعد",
-    "create_a_photographer_or_studio": "أنشئ صفحة مصوّر أو استوديو لرؤية الباقات.",
+    "create_a_photographer_or_studio": "أنشئ صفحة مصوّر أو ستوديو لرؤية الباقات.",
     "become_a_photographer": "كن مصوّراً",
     "publish_first": "انشر أولاً",
     "your_page_must_be_published": "يجب نشر صفحتك قبل بدء التجربة.",
@@ -501,7 +501,7 @@
     "no_active_subscription_was_found": "لم يُعثر على اشتراك فعّال لحساب Apple ID / Google هذا.",
     "could_not_restore": "تعذّرت الاستعادة",
     "photographer_page": "صفحة مصوّر",
-    "studio_page": "صفحة استوديو",
+    "studio_page": "صفحة ستوديو",
     "current_plan": "الباقة الحالية",
     "basic": "أساسي",
     "free_trial": "تجربة مجانية",
@@ -535,21 +535,22 @@
     "manage_subscription": "إدارة الاشتراك",
     "paying_with_whish_money": "الدفع عبر Whish Money",
     "add_your_whish_money_visa": "أضف بطاقة Whish Money Visa إلى Apple ID (الإعدادات ← اسمك ← الدفع) أو Google Play (طرق الدفع)، ثم اشترك من هنا. بطاقات Whish مسبقة الدفع: احتفظ برصيد كافٍ للتجديد الشهري.",
-    "whish_money_visa_apple_id": "أضف بطاقة Whish Money Visa إلى Apple ID أو Google Play ثم اشترك من هنا. البطاقة مسبقة الدفع، فخلّي فيها رصيد كافي للتجديد الشهري.",
+    "whish_money_visa_apple_id": "أضف بطاقة Whish Money Visa إلى Apple ID أو Google Play ثم اشترك من هنا. البطاقة مسبقة الدفع، لذا احرص على أن يكون فيها رصيد كافٍ للتجديد الشهري.",
     "dev_simulate_trial_ending": "[تطوير] محاكاة انتهاء التجربة",
     "to": " إلى ",
     "pro_features": "ميزات Pro",
-    "paid_plans_soon": "الاشتراكات المدفوعة قريباً. حتى ذلك الحين، استفد من التجربة المجانية."
+    "paid_plans_soon": "الاشتراكات المدفوعة قريباً. حتى ذلك الحين، استفد من التجربة المجانية.",
+    "please_try_again": "حاول مرة أخرى."
   },
   "request_new": {
     "nothing_to_request": "لا شيء لطلبه",
     "invite_to_collaborate": "ادعُ للتعاون",
     "request_this_location": "استفسر عن هذا المكان",
-    "request_studio_rental": "استفسر عن استئجار الاستوديو",
+    "request_studio_rental": "استفسر عن استئجار الستوديو",
     "request_a_photoshoot": "استفسر عن جلسة تصوير",
     "request_booking": "أرسل استفساراً",
     "collaboration_idea": "فكرة التعاون",
-    "e_g_summer_campaign_for": "مثلاً: حملة صيفية للاستوديو",
+    "e_g_summer_campaign_for": "مثلاً: حملة صيفية للستوديو",
     "offer": "العرض",
     "type_of_shoot": "نوع التصوير",
     "type_of_session_or_service": "نوع الجلسة أو الخدمة",
@@ -615,7 +616,7 @@
     "active": "النشطة",
     "past": "السابقة",
     "no_requests": "لا توجد طلبات",
-    "requests_you_send_to_photographers": "تظهر هنا الاستفسارات التي ترسلها إلى المصوّرين والاستوديوهات والأماكن."
+    "requests_you_send_to_photographers": "تظهر هنا الاستفسارات التي ترسلها إلى المصوّرين والستوديوهات والأماكن."
   },
   "search": {
     "try_rooftop_beirut_or_newborn": "جرّب «سطح بيروت» أو «مصور مواليد البقاع»",
@@ -631,17 +632,17 @@
     "results_other": "{{count}} نتيجة"
   },
   "studio_id": {
-    "studio_not_found": "لم يُعثر على الاستوديو",
+    "studio_not_found": "لم يُعثر على الستوديو",
     "preview_not_published_yet": "معاينة — غير منشور بعد",
     "space_rental": "استئجار المساحة",
     "photography_sessions": "جلسات تصوير",
     "services": "الخدمات",
-    "studio_rental": "استئجار الاستوديو",
+    "studio_rental": "استئجار الستوديو",
     "rent_the_space_with_lights": "استأجر المساحة مع الإضاءة والخلفيات لجلسة تصويرك الخاصة.",
     "ask_for_price": "اسأل عن السعر",
-    "ask_about_studio_rental": "استفسر عن استئجار الاستوديو",
-    "photoshoot_at_the_studio": "جلسة تصوير في الاستوديو",
-    "the_studio_s_team_photographs": "فريق الاستوديو يصوّرك.",
+    "ask_about_studio_rental": "استفسر عن استئجار الستوديو",
+    "photoshoot_at_the_studio": "جلسة تصوير في الستوديو",
+    "the_studio_s_team_photographs": "فريق الستوديو يصوّرك.",
     "from": "ابتداءً من {{sessionPrice}}$",
     "ask_about_a_photoshoot": "استفسر عن جلسة تصوير",
     "details": "التفاصيل",
@@ -650,7 +651,7 @@
     "backdrops": "الخلفيات",
     "photographer": "المصوّر",
     "view_s_portfolio": "عرض معرض أعمال {{name}}",
-    "message_studio": "راسل الاستوديو"
+    "message_studio": "راسل الستوديو"
   },
   "c_ProStatusBanner": {
     "draft": "مسودة",
@@ -678,13 +679,13 @@
   },
   "c_contact": {
     "text": "{{title}}، {{number}}",
-    "instagram": "Instagram @{{username}}",
+    "instagram": "إنستغرام @{{username}}",
     "whatsapp_number_optional": "رقم واتساب (اختياري)",
     "clients_tap_book_on_whatsapp": "يضغط العملاء على «احجز عبر واتساب» لمراسلتك. يتم الاتفاق على الأسعار والحجوزات هناك.",
-    "instagram_optional": "Instagram (اختياري)",
+    "instagram_optional": "إنستغرام (اختياري)",
     "book_on_whatsapp": "احجز عبر واتساب",
     "whatsapp_invalid": "أدخل رقم خلوي لبناني، مثلاً 70 123 456 أو 03 123 456",
-    "instagram_invalid": "أدخل اسم المستخدم على Instagram، مثلاً ‎@yourname",
+    "instagram_invalid": "أدخل اسم المستخدم على إنستغرام، مثلاً ‎@yourname",
     "sign_in_required": "سجّل الدخول لرؤية معلومات التواصل.",
     "blocked": "هذه الصفحة غير متاحة لك.",
     "limit": "تواصلت مع صفحات كثيرة اليوم. حاول مجدداً غداً.",
@@ -799,7 +800,7 @@
     "For rent": "للإيجار",
     "Places": "الأماكن",
     "Photographers": "المصوّرون",
-    "Studios": "الاستوديوهات",
+    "Studios": "الستوديوهات",
     "Creators": "صنّاع المحتوى",
     "Paid": "مدفوع",
     "Ask for price": "اسأل عن السعر",
@@ -813,18 +814,18 @@
     "Commercial": "تجاري",
     "Video": "فيديو",
     "Other": "أخرى",
-    "Studio rental": "استئجار الاستوديو",
-    "Photoshoot at the studio": "جلسة تصوير في الاستوديو",
+    "Studio rental": "استئجار الستوديو",
+    "Photoshoot at the studio": "جلسة تصوير في الستوديو",
     "Photoshoot": "جلسة تصوير",
     "Barter / content exchange": "مقايضة / تبادل محتوى",
     "Photographer profile": "صفحة المصوّر",
-    "Studio profile": "صفحة الاستوديو",
+    "Studio profile": "صفحة الستوديو",
     "Collaboration inquiry": "استفسار تعاون",
     "All": "الكل"
   },
   "whatsapp": {
     "photographer": "مرحباً {{name}}، وجدتك على SnapSpotter وأرغب بحجز جلسة تصوير.",
-    "studio": "مرحباً {{name}}، وجدت الاستوديو على SnapSpotter وأرغب بحجزه.",
+    "studio": "مرحباً {{name}}، وجدت الستوديو على SnapSpotter وأرغب بحجزه.",
     "creator": "مرحباً {{name}}، وجدتك على SnapSpotter وأرغب بالتحدث عن تعاون.",
     "place": "مرحباً، وجدت {{name}} على SnapSpotter وأرغب بحجزه لجلسة تصوير."
   },
@@ -922,7 +923,7 @@
     "not_found": "رابط الدعوة غير صالح.",
     "already": "تم استلام هذه الصفحة من قبل.",
     "intro": "أُضيفت \"{{name}}\" إلى SnapSpotter من أجلك. استلمها لتديرها: أضف صوراً وأسعاراً ورقم واتساب.",
-    "steps": "يتحقق أحد المشرفين من أن الصفحة لك. ويوثّق المصوّرون والاستوديوهات هويتهم مرة واحدة.",
+    "steps": "يتحقق أحد المشرفين من أن الصفحة لك. ويوثّق المصوّرون والستوديوهات هويتهم مرة واحدة.",
     "button": "استلام هذه الصفحة",
     "sent": "تم إرسال الطلب",
     "sent_text": "سنعلمك عندما تصبح صفحتك جاهزة. لك شهران من Pro مجاناً.",

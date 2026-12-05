@@ -535,11 +535,12 @@
     "manage_subscription": "Manage subscription",
     "paying_with_whish_money": "Paying with Whish Money",
     "add_your_whish_money_visa": "Add your Whish Money Visa card to your Apple ID (Settings → your name → Payment) or Google Play (Payment methods), then subscribe here. Whish cards are prepaid: keep enough balance for the monthly renewal.",
-    "whish_money_visa_apple_id": "أضف بطاقة Whish Money Visa إلى Apple ID أو Google Play ثم اشترك من هنا. البطاقة مسبقة الدفع، فخلّي فيها رصيد كافي للتجديد الشهري.",
+    "whish_money_visa_apple_id": "أضف بطاقة Whish Money Visa إلى Apple ID أو Google Play ثم اشترك من هنا. البطاقة مسبقة الدفع، لذا احرص على أن يكون فيها رصيد كافٍ للتجديد الشهري.",
     "dev_simulate_trial_ending": "[Dev] Simulate trial ending",
     "to": " to ",
     "pro_features": "Pro features",
-    "paid_plans_soon": "Paid plans are coming soon. Until then, enjoy the free trial."
+    "paid_plans_soon": "Paid plans are coming soon. Until then, enjoy the free trial.",
+    "please_try_again": "Please try again."
   },
   "request_new": {
     "nothing_to_request": "Nothing to request",

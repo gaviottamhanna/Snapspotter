@@ -20,7 +20,7 @@ export async function getPackages(): Promise<Partial<Record<ProKind, Pkg>>> {
   return {};
 }
 export async function buy(_pkg: Pkg): Promise<BuyResult> {
-  return { ok: false, cancelled: false, error: 'Purchases are not available on the web.' };
+  return { ok: false, cancelled: false, error: undefined };
 }
 export async function restore(): Promise<Entitlements | null> {
   return null;
