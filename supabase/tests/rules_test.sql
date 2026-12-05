@@ -385,4 +385,10 @@ select pg_temp.check((select count(*) = 0 from admin_verifications() where full_
 select pg_temp.check((select reason = 'Photo too blurry' and front_path is null from admin_verifications('rejected') where full_name = 'New Pro'), 'the reason is kept, the files are not');
 reset role;
 
+-- page statistics over time: views per day for the whole period, today's views counted
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.check((select jsonb_array_length(s->'daily') = 7 and (s->'daily'->6->>'views')::int = 2 from page_stats('place', 'loc-a', 7) s), 'views per day for the last 7 days');
+select pg_temp.check((select jsonb_array_length(s->'daily') = 90 and s ? 'period_rating' and s ? 'period_reviews' from page_stats('place', 'loc-a', 90) s), '90-day statistics');
+reset role;
+
 \echo ALL RULE TESTS PASSED
