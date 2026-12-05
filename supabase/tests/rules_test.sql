@@ -279,4 +279,48 @@ reset role;
 select pg_temp.check((select user_id = '00000000-0000-0000-0000-00000000000a' from push_tokens where token = 'ExponentPushToken[abc]'), 'a token moves to the account that registers it last');
 select pg_temp.check((select (value)::int > 0 from app_settings where key = 'usd_lbp_rate'), 'LBP rate setting exists');
 
+-- unclaimed pages, invites and claims
+insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-00000000000f', 'claimer@test.lb', now(), '{"full_name":"Claimer"}');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$select admin_create_page('photographer', 'X', 'Beirut')$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+create temp table new_page as select * from admin_create_page('photographer', 'Lens of Tyre', 'Tyre', '@tyre.lens', '96170111222');
+grant select on new_page to authenticated;
+select admin_add_page_photo('photographer', (select page_id from new_page), 'https://x/p1.jpg', null, 'c/p1.jpg', 0);
+select pg_temp.check((select status = 'unclaimed' and whatsapp = '96170111222' and instagram = 'tyre.lens' from admin_pages() a where a.page_id = (select page_id from new_page)), 'admin creates an unclaimed page');
+select admin_mark_invited((select code from new_page));
+select pg_temp.check((select status = 'invited' from admin_pages() a where a.page_id = (select page_id from new_page)), 'invite sent is tracked');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select count(*) = 1 from photographers where id = (select page_id from new_page)), 'an unclaimed page is public');
+select pg_temp.check((select whatsapp is null and instagram = 'tyre.lens' from reveal_contact('photographer', (select page_id from new_page), 'instagram')), 'an unclaimed page shows no WhatsApp');
+select pg_temp.check((select not can_review('photographer', (select page_id from new_page))), 'an unclaimed page cannot be reviewed');
+select pg_temp.check((select name = 'Lens of Tyre' and not claimed from open_invite((select code from new_page))), 'invite link opens the page');
+select pg_temp.check((select count(*) = 0 from page_invites), 'only admins see invites');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_error($$select request_claim((select code from new_page))$$, 'HAS_PAGE');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000f');
+select request_claim((select code from new_page));
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select status = 'claim_requested' and open_count = 1 from admin_pages() a where a.page_id = (select page_id from new_page)), 'claim request and opens are tracked');
+select pg_temp.expect_error($$select admin_decide_claim((select code from new_page), true)$$, 'ID_NOT_VERIFIED');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000f');
+select submit_verification('00000000-0000-0000-0000-00000000000f/f.jpg', '00000000-0000-0000-0000-00000000000f/b.jpg', '00000000-0000-0000-0000-00000000000f/s.jpg');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select admin_decide_verification('00000000-0000-0000-0000-00000000000f', true);
+select pg_temp.check((select admin_decide_claim((select code from new_page), true) = 'ph-00000000-0000-0000-0000-00000000000f'), 'admin approves the claim');
+reset role;
+select pg_temp.check((select owner_id = '00000000-0000-0000-0000-00000000000f' from photographers where id = 'ph-00000000-0000-0000-0000-00000000000f'), 'the page moves to the new owner');
+select pg_temp.check((select count(*) = 1 from portfolio_photos where page_id = 'ph-00000000-0000-0000-0000-00000000000f' and owner_id = '00000000-0000-0000-0000-00000000000f'), 'photos move with the page');
+select pg_temp.check((select whatsapp = '96170111222' and owner_id = '00000000-0000-0000-0000-00000000000f' from contacts where page_id = 'ph-00000000-0000-0000-0000-00000000000f'), 'contacts move with the page');
+select pg_temp.check((select plan = 'trial' and trial_end > now() + interval '55 days' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-00000000000f'), 'a claimed page gets 2 months of Pro');
+select pg_temp.check((select claimed_at is not null from page_invites where code = (select code from new_page)), 'claim is recorded');
+
 \echo ALL RULE TESTS PASSED
