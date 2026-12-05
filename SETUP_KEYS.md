@@ -1,0 +1,114 @@
+# Setting up the keys (for the owner)
+
+The app reads its keys from a file called `.env` in the project folder. This guide shows how to
+create each account, find each key and paste it into `.env`. You don't need to know how to code.
+
+**Before you start**
+1. In the project folder, make a copy of `.env.example` and name the copy `.env`.
+2. Open `.env` in any text editor (TextEdit on Mac: Format → Make Plain Text).
+3. Each line looks like `NAME=`. Paste the key right after the `=` with no spaces or quotes.
+4. When you're done, run `npm run check-env` to see which keys are still missing.
+
+**Never** send `.env` to anyone, put it in a chat, or upload it. It is already excluded from GitHub.
+
+| Service | What it's for | Cost | Needed? |
+|---|---|---|---|
+| Supabase | Accounts, database, photos | Free plan; Pro $25/month for daily backups | Yes |
+| Google Maps | The map on phones | Free monthly credit (enough for a new app) | Yes for the map |
+| RevenueCat | Pro subscriptions in the stores | Free until $2,500/month of revenue | Only when you sell Pro |
+| Expo / EAS | Building the app, push notifications | Free plan | Yes to publish |
+| Sentry | Crash reports | Free plan | Optional |
+| PostHog | Usage statistics | Free up to 1 million events/month | Optional |
+| Pexels | Extra place photos (import script) | Free | Optional |
+| Unsplash | Extra place photos (import script) | Free | Optional (see note) |
+
+Prices are what the services list today; check their pricing pages before you rely on them.
+
+---
+
+## 1. Supabase (accounts, database, photos)
+
+1. Go to <https://supabase.com> → **Start your project** → sign up (GitHub or email).
+2. Click **New project**. Name: `snapspotter`. Choose a strong database password and save it in
+   your password manager. Region: **Europe (Frankfurt)** (closest to Lebanon). Click **Create new project**.
+3. Wait about 2 minutes. Then open **Project Settings** (gear icon, bottom left) → **API** (or **Data API** / **API Keys**).
+4. Copy **Project URL** → paste after `EXPO_PUBLIC_SUPABASE_URL=`.
+5. Copy the **anon / public** key → paste after `EXPO_PUBLIC_SUPABASE_ANON_KEY=`.
+6. Copy the **service_role** key (click **Reveal**) → paste after `SUPABASE_SERVICE_ROLE_KEY=`.
+   This key can read and change everything: it is only for the scripts on your computer.
+7. Set up the database (once): see README → "Supabase" (it runs the files in `supabase/migrations`).
+
+## 2. Google Maps (the map on iPhone and Android)
+
+1. Go to <https://console.cloud.google.com> and sign in with your Google account.
+2. Top bar → project menu → **New project** → name it `SnapSpotter` → **Create**.
+3. Left menu → **Billing** → link a card. (Google asks for one even for the free credit.)
+4. Left menu → **APIs & Services** → **Library**. Search and click **Enable** for:
+   **Maps SDK for iOS** and **Maps SDK for Android**.
+5. **APIs & Services** → **Credentials** → **+ Create credentials** → **API key**. Do it twice (one per phone type).
+6. Click the first key → name it `iOS app` →
+   - **Application restrictions**: **iOS apps** → **Add** → `com.gaviotta.snapspotter`
+   - **API restrictions**: **Restrict key** → tick **Maps SDK for iOS** → **Save**
+   - Copy the key → paste after `GOOGLE_MAPS_IOS_KEY=`.
+7. Click the second key → name it `Android app` →
+   - **Application restrictions**: **Android apps** → **Add** → package `com.gaviotta.snapspotter`
+     and the SHA-1 fingerprint (run `npx eas credentials` → Android → it shows the SHA-1)
+   - **API restrictions**: **Restrict key** → tick **Maps SDK for Android** → **Save**
+   - Copy the key → paste after `GOOGLE_MAPS_ANDROID_KEY=`.
+8. Optional but recommended: **Billing** → **Budgets & alerts** → **Create budget** of $10 so you get an email if usage grows.
+
+## 3. Expo / EAS (building the app and push notifications)
+
+1. Sign up at <https://expo.dev/signup>.
+2. On your computer, in the project folder, run `npx eas login`, then `npx eas init`.
+3. It prints a **Project ID** (also on expo.dev → your project → **Project ID**) → paste after `EAS_PROJECT_ID=`.
+4. For cloud builds, add the same keys on expo.dev → your project → **Environment variables**
+   (EAS builds don't read your `.env` file). Mark the Supabase service role key as **Secret**, or better, don't add it at all: the app doesn't need it.
+
+## 4. RevenueCat (Pro subscriptions) – only when you're ready to sell
+
+Do this after your Apple and Google developer accounts and bank details are ready (see PAYOUTS.md).
+
+1. Sign up at <https://app.revenuecat.com/signup>. **Create new project** → `SnapSpotter`.
+2. **+ Add app** → **App Store** → bundle ID `com.gaviotta.snapspotter` (it asks for an App Store Connect
+   in-app purchase key; RevenueCat's screen links to Apple's steps).
+3. **+ Add app** → **Play Store** → package `com.gaviotta.snapspotter` (it asks for a Google service account; follow the link on that screen).
+4. In App Store Connect and Google Play Console, create the two monthly subscriptions:
+   `snapspotter_photographer_monthly` ($15) and `snapspotter_studio_monthly` ($25), each with a 2-month free trial.
+5. In RevenueCat: **Products** → import them. **Entitlements** → create `photographer_pro` and `studio_pro`,
+   attach one product to each.
+6. **API keys** (left menu) → copy the **App Store** public key (starts with `appl_`) → `REVENUECAT_IOS_KEY=`;
+   copy the **Play Store** public key (starts with `goog_`) → `REVENUECAT_ANDROID_KEY=`.
+7. Change `SUBSCRIPTIONS_ENABLED=false` to `SUBSCRIPTIONS_ENABLED=true`.
+
+## 5. Sentry (crash reports) – optional
+
+1. Sign up at <https://sentry.io/signup/> (free **Developer** plan).
+2. **Create project** → platform **React Native** → name `snapspotter` → **Create project**.
+3. Copy the **DSN** it shows (looks like `https://…@….ingest.sentry.io/…`) → paste after `SENTRY_DSN=`.
+   (Later: **Settings** → **Projects** → snapspotter → **Client Keys (DSN)**.)
+4. For readable crash reports from store builds: **Settings** → **Auth Tokens** → **Create New Token** →
+   paste after `SENTRY_AUTH_TOKEN=`; put your organisation slug in `SENTRY_ORG=` and `snapspotter` in `SENTRY_PROJECT=`.
+
+## 6. PostHog (usage statistics) – optional
+
+The app already has its own statistics for pros and admins. PostHog is extra.
+1. Sign up at <https://eu.posthog.com/signup> (EU hosting).
+2. After creating the project, go to **Settings** → **Project** → copy **Project API key** (starts with `phc_`)
+   → paste after `POSTHOG_KEY=`. Leave `POSTHOG_HOST=https://eu.i.posthog.com`.
+
+## 7. Pexels and Unsplash (extra place photos) – optional
+
+Only used by `npm run import:photos` when Wikimedia Commons has fewer than 3 good photos of a place.
+- **Pexels**: <https://www.pexels.com/api/> → **Get started** → sign in → fill in the short form →
+  copy **Your API key** → `PEXELS_API_KEY=`.
+- **Unsplash**: <https://unsplash.com/developers> → **Register as a developer** → **Your apps** →
+  **New Application** → accept the terms → copy **Access Key** → `UNSPLASH_ACCESS_KEY=`.
+  Note: Unsplash's rules ask apps to show photos from Unsplash's own servers, while our import keeps
+  copies. Leave this key empty if you'd rather avoid that (Pexels allows copies).
+
+---
+
+## Check
+
+Run `npm run check-env`. It shows ✓ for each key that is set and ✗ for missing ones, without showing the keys.
