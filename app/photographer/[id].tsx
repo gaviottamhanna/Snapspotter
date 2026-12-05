@@ -14,10 +14,12 @@ import type { Photographer } from '../../src/types';
 import { REGION_CENTERS } from '../../src/data/mock';
 import { Photo } from '../../src/components/Photo';
 import { t, tJoin, tOpt } from '../../src/i18n';
+import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 
 export default function PhotographerProfile() {
   const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
   const store = useStore();
+  useViewSource('photographer');
   const { width } = useWindowDimensions();
 
   let p: Photographer | undefined = store.photographers.find((x) => x.id === id);
@@ -39,7 +41,10 @@ export default function PhotographerProfile() {
     };
   }
   useEffect(() => {
-    if (p && preview !== '1') store.recordView('photographer', p.id);
+    if (p && preview !== '1') {
+      store.recordView('photographer', p.id);
+      store.track({ kind: 'view', pageKind: 'photographer', pageId: p.id, ...takeViewSource() });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p?.id]);
   if (!p) return <Empty icon="camera-outline" title={t('photographer_id.photographer_not_found')} />;

@@ -1,8 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { SafetyActions } from '../../src/components/Safety';
 import { SunWeather } from '../../src/components/SunWeather';
 import { ReviewsSection } from '../../src/components/Reviews';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Linking, Platform, Share, Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
@@ -23,9 +24,15 @@ const ACCESS = {
 
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { places, myLocations } = useStore();
+  const { places, myLocations, track } = useStore();
   const place = places.find((p) => p.id === id) ?? myLocations.find((p) => p.id === id);
   const [photoIndex, setPhotoIndex] = useState(0);
+  useViewSource(`place:${id}`);
+  useEffect(() => {
+    if (place && !myLocations.some((l) => l.id === place.id))
+      track({ kind: 'view', pageKind: 'place', pageId: place.id, region: place.region, ...takeViewSource() });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place?.id]);
   if (!place) return <Empty icon="image-outline" title={t('place_id.place_not_found')} />;
 
   const directions = () => {

@@ -5,6 +5,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
 import { language as appLanguage, t, tOpt } from '../i18n';
 import { formatDay as formatDayText } from '../components/ui';
+import { demoAdminAnalytics, demoPageStats } from './demoStats';
 import { newId } from '../lib/ids';
 import { onReconnect } from '../lib/network';
 import { DEFAULT_USD_LBP_RATE, priceDisplay } from '../lib/price';
@@ -217,6 +218,10 @@ type Store = State & {
   isSaved: (kind: SavedKind, id: string) => boolean;
   toggleSave: (kind: SavedKind, id: string) => void;
   recordView: (kind: ProKind, id: string) => void;
+  /** Analytics: page views (with where they came from), searches and screens used. Counts only. */
+  track: (e: remote.TrackEvent) => void;
+  pageStats: (kind: 'photographer' | 'studio' | 'creator' | 'place', id: string, days: number) => Promise<remote.PageStats>;
+  adminAnalytics: (days: number) => Promise<remote.AdminAnalytics>;
   // requests & messages
   createRequest: (r: Omit<BookingRequest, 'id' | 'status' | 'createdAt' | 'direction' | 'fromName'>) => string;
   openConversation: (withName: string, withAvatar: string, context: string, isCollaboration?: boolean, target?: ConversationTarget) => string;
@@ -868,6 +873,19 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           saved: was ? x.saved.filter((i) => !(i.kind === kind && i.id === id)) : [{ kind, id }, ...x.saved],
         }));
         send('saved', { kind, id: serverId(kind, id), saved: !was });
+      },
+      track: (e) => {
+        if (!backendEnabled) return;
+        if (e.pageId && [MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, MY_CREATOR_ID].includes(e.pageId)) return;
+        void remote.track(e).catch(() => {});
+      },
+      pageStats: async (kind, id, days) => {
+        if (isLive) return remote.pageStats(kind, serverId(kind, id), days);
+        return demoPageStats(kind === 'photographer' || kind === 'studio' ? proOf(kind)?.views ?? 0 : 0, days, s.reviews.filter((r) => r.pageId === id));
+      },
+      adminAnalytics: async (days) => {
+        if (isLive) return remote.adminAnalytics(days);
+        return demoAdminAnalytics(s);
       },
       recordView: (kind, id) => {
         if (isLive && id !== MY_PHOTOGRAPHER_ID && id !== MY_STUDIO_ID) void remote.recordView(kind, id).catch(() => {});

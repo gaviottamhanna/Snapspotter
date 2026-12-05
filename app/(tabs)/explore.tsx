@@ -13,11 +13,13 @@ import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
 import { placeName } from '../../src/lib/localized';
+import { useViewSource } from '../../src/lib/viewSource';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
 export default function Explore() {
-  const { places } = useStore();
+  const { places, track } = useStore();
+  useViewSource('explore', () => track({ kind: 'feature', source: 'explore' }));
   const [region, setRegion] = useState<Region | null>(null);
   const [picker, setPicker] = useState(false);
   const [feed, setFeed] = useState<Feed>('For you');

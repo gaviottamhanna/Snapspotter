@@ -1149,3 +1149,90 @@ export async function fetchRatings(): Promise<Map<string, Rating>> {
   const rows = check(await sb().from('review_stats').select('page_kind,page_id,average,count')) as any[];
   return new Map(rows.map((r) => [`${r.page_kind}:${r.page_id}`, { average: Number(r.average), count: r.count }]));
 }
+
+/* --------------------------------- analytics --------------------------------- */
+// Counts only: no message text, no ID documents, and the visitor is a daily hashed id
+// (see supabase/migrations/20261205000700_trust_safety.sql, part 8a).
+
+export type TrackKind = 'view' | 'search' | 'feature';
+export type TrackEvent = { kind: TrackKind; pageKind?: string; pageId?: string; source?: string; term?: string; region?: string };
+
+export async function track(e: TrackEvent) {
+  await sb().rpc('track', {
+    p_kind: e.kind,
+    p_page_kind: e.pageKind ?? null,
+    p_page_id: e.pageId ?? null,
+    p_source: e.source ?? null,
+    p_term: e.term ?? null,
+    p_region: e.region ?? null,
+  });
+}
+
+export type PageStats = {
+  views: number;
+  visitors: number;
+  whatsapp: number;
+  instagram: number;
+  inquiries: number;
+  saves: number;
+  rating: number | null;
+  reviews: number;
+  periodRating: number | null;
+  periodReviews: number;
+  daily: { day: string; views: number }[];
+  sources: { source: string; count: number }[];
+  terms: { term: string; count: number }[];
+};
+
+export async function pageStats(kind: string, id: string, days: number): Promise<PageStats> {
+  const s = (check(await sb().rpc('page_stats', { p_kind: kind, p_id: id, p_days: days })) ?? {}) as any;
+  const n = (v: unknown) => (v == null ? null : Number(v));
+  return {
+    views: s.views ?? 0,
+    visitors: s.visitors ?? 0,
+    whatsapp: s.whatsapp ?? 0,
+    instagram: s.instagram ?? 0,
+    inquiries: s.inquiries ?? 0,
+    saves: s.saves ?? 0,
+    rating: n(s.rating),
+    reviews: s.reviews ?? 0,
+    periodRating: n(s.period_rating),
+    periodReviews: s.period_reviews ?? 0,
+    daily: s.daily ?? [],
+    sources: s.sources ?? [],
+    terms: s.terms ?? [],
+  };
+}
+
+export type AdminAnalytics = {
+  usersByRole: Record<string, number>;
+  users: number;
+  signups: { day: string; count: number }[];
+  topPages: { kind: string; id: string; views: number }[];
+  topSearches: { term: string; count: number }[];
+  topRegions: { region: string; count: number }[];
+  features: Record<string, number>;
+  whatsappTaps: number;
+  inquiries: number;
+  reportsOpen: number;
+  reports: number;
+  verificationQueue: number;
+};
+
+export async function adminAnalytics(days: number): Promise<AdminAnalytics> {
+  const a = (check(await sb().rpc('admin_analytics', { p_days: days })) ?? {}) as any;
+  return {
+    usersByRole: a.users_by_role ?? {},
+    users: a.users ?? 0,
+    signups: a.signups ?? [],
+    topPages: a.top_pages ?? [],
+    topSearches: a.top_searches ?? [],
+    topRegions: a.top_regions ?? [],
+    features: a.features ?? {},
+    whatsappTaps: a.whatsapp_taps ?? 0,
+    inquiries: a.inquiries ?? 0,
+    reportsOpen: a.reports_open ?? 0,
+    reports: a.reports ?? 0,
+    verificationQueue: a.verification_queue ?? 0,
+  };
+}

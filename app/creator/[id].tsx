@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import { takeViewSource } from '../../src/lib/viewSource';
+import React, { useEffect } from 'react';
 import { Linking, Text, View, useWindowDimensions } from 'react-native';
 import { Photo } from '../../src/components/Photo';
 import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
@@ -15,9 +16,13 @@ import { t, tOpt } from '../../src/i18n';
 
 export default function CreatorProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { creators, user } = useStore();
+  const { creators, user, track } = useStore();
   const { width } = useWindowDimensions();
   const c = creators.find((x) => x.id === id);
+  useEffect(() => {
+    if (c && c.id !== MY_CREATOR_ID) track({ kind: 'view', pageKind: 'creator', pageId: c.id, ...takeViewSource() });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [c?.id]);
   if (!c) return <Empty icon="sparkles-outline" title={t('creator_id.creator_not_found')} />;
   const isMe = c.id === MY_CREATOR_ID;
   const canInvite = !isMe && !!user && (user.roles.includes('photographer') || user.roles.includes('studio'));

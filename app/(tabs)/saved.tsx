@@ -8,11 +8,13 @@ import { spacing } from '../../src/theme';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
 import { placeName } from '../../src/lib/localized';
+import { useViewSource } from '../../src/lib/viewSource';
 
 const TABS = ['Places', 'Photographers', 'Studios', 'Creators'] as const;
 
 export default function Saved() {
-  const { saved, places, photographers, studios, creators } = useStore();
+  const { saved, places, photographers, studios, creators, track } = useStore();
+  useViewSource('saved', () => track({ kind: 'feature', source: 'saved' }));
   const [tab, setTab] = useState<(typeof TABS)[number]>('Places');
 
   const ids = (k: string) => saved.filter((s) => s.kind === k).map((s) => s.id);

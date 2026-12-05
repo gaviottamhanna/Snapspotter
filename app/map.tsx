@@ -15,6 +15,7 @@ import { Photo } from '../src/components/Photo';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
 import { placeName } from '../src/lib/localized';
+import { useViewSource } from '../src/lib/viewSource';
 
 type Layer = 'Places' | 'Photographers' | 'Studios';
 type Pin = {
@@ -42,7 +43,8 @@ const PIN_COLORS: Record<Layer, string> = {
 };
 
 export default function MapScreen() {
-  const { places, photographers, studios } = useStore();
+  const { places, photographers, studios, track } = useStore();
+  useViewSource('map', () => track({ kind: 'feature', source: 'map' }));
   const mapRef = useRef<MapView>(null);
   const [layer, setLayer] = useState<Layer>('Places');
   const [selected, setSelected] = useState<Pin | null>(null);

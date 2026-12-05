@@ -13,10 +13,12 @@ import { ReviewsSection } from '../../src/components/Reviews';
 import { colors, font, spacing } from '../../src/theme';
 import type { Studio } from '../../src/types';
 import { t, tOpt } from '../../src/i18n';
+import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 
 export default function StudioProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const store = useStore();
+  useViewSource('studio');
   let s: Studio | undefined = store.studios.find((x) => x.id === id);
   // Preview my own studio page before it is published.
   if (!s && id === MY_STUDIO_ID && store.studio) {
@@ -39,7 +41,10 @@ export default function StudioProfile() {
     };
   }
   useEffect(() => {
-    if (s) store.recordView('studio', s.id);
+    if (s) {
+      store.recordView('studio', s.id);
+      store.track({ kind: 'view', pageKind: 'studio', pageId: s.id, ...takeViewSource() });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s?.id]);
   if (!s) return <Empty icon="business-outline" title={t('studio_id.studio_not_found')} />;

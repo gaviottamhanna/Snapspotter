@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { sortByRating } from '../src/lib/rating';
 import type { Rating } from '../src/types';
 import { TextInput, View } from 'react-native';
@@ -11,6 +11,7 @@ import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region, regionMatches } from '.
 import { t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
 import { placeName } from '../src/lib/localized';
+import { setViewSource, useViewSource } from '../src/lib/viewSource';
 
 type Tab = 'Places' | 'Photographers' | 'Studios';
 const PRICE = ['Free', 'Paid', 'Ask for price'] as const;
@@ -57,7 +58,8 @@ const matches = (haystack: string, q: string) => {
 };
 
 export default function Search() {
-  const { places, photographers, studios } = useStore();
+  const { places, photographers, studios, track } = useStore();
+  useViewSource('search', () => track({ kind: 'feature', source: 'search' }));
   const [q, setQ] = useState('');
   const initialTab: Tab = /photographer|مصور/i.test(q) ? 'Photographers' : 'Places';
   const [tab, setTab] = useState<Tab>(initialTab);
@@ -68,6 +70,16 @@ export default function Search() {
   const [fourUp, setFourUp] = useState(false);
   const [topRated, setTopRated] = useState(false);
   const rated = (x: { rating?: { average: number } }) => !fourUp || (x.rating?.average ?? 0) >= 4;
+
+  // Pages opened from here count "search" and the words typed; searches are counted once typing stops.
+  useEffect(() => {
+    setViewSource('search', q);
+    const words = q.trim();
+    if (words.length < 2 && !region) return;
+    const id = setTimeout(() => track({ kind: 'search', term: words || undefined, region: region ?? undefined }), 1500);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, region]);
 
   const results = useMemo(() => sortByRating<{ rating?: Rating }>(topRated, unsorted()), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios]);
   function unsorted() {
