@@ -1,28 +1,15 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Platform, Switch, Text, View } from 'react-native';
-import { Avatar, Badge, Button, Card, Chip, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Alert, Switch, Text, View } from 'react-native';
+import { Avatar, Badge, Button, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
-import { Language, language, setAppLanguage, t } from '../../src/i18n';
+import { t } from '../../src/i18n';
+import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 
 export default function Account() {
   const store = useStore();
 
-  // Switching language restarts the app so the whole layout can flip to right-to-left.
-  const chooseLanguage = (next: Language) => {
-    if (next === language) return;
-    const apply = () => {
-      store.setLanguage(next);
-      // Give the profile write a moment to reach the outbox before the reload.
-      setTimeout(() => void setAppLanguage(next), 150);
-    };
-    if (Platform.OS === 'web') return apply();
-    Alert.alert(t('account_language.restart_title'), t('account_language.restart_text'), [
-      { text: t('tabs_account.cancel'), style: 'cancel' },
-      { text: t('account_language.restart'), onPress: apply },
-    ]);
-  };
   const { user, requests, conversations, photographer, studio, creator, myLocations, isAdmin } = store;
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ fullName: user?.fullName ?? '', email: user?.email ?? '', phone: user?.phone ?? '' });
@@ -152,10 +139,7 @@ export default function Account() {
       </Section>
 
       <Section title={t('tabs_account.language')}>
-        <Row>
-          <Chip label={t('account_language.english')} selected={language === 'en'} onPress={() => chooseLanguage('en')} />
-          <Chip label={t('account_language.arabic')} selected={language === 'ar'} onPress={() => chooseLanguage('ar')} />
-        </Row>
+        <LanguageSwitch />
       </Section>
 
       {isAdmin && (

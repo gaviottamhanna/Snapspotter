@@ -5,6 +5,7 @@ import { Button, Field, Muted, PickerSheet, Screen, styles as ui } from '../../s
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
+import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 
 export const COUNTRY_CODES = ['+961', '+1', '+33', '+44', '+49', '+61', '+966', '+971', '+974', '+965', '+20', '+962', '+90'] as const;
 
@@ -40,7 +41,8 @@ export default function SignUp() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen>
-        <View style={{ alignItems: 'center', marginVertical: spacing.xxl }}>
+        <LanguageSwitch style={{ alignSelf: 'flex-end' }} />
+        <View style={{ alignItems: 'center', marginTop: spacing.lg, marginBottom: spacing.xxl }}>
           <Image source={require('../../assets/logo.png')} style={{ width: 96, height: 110 }} resizeMode="contain" accessibilityLabel={t('auth_signup.snapspotter_logo')} />
           <Text style={[font.h2, { marginTop: spacing.md }]}>{t('auth_signup.snapspotter')}</Text>
           <Muted>{t('auth_signup.discover_places_to_shoot_in')}</Muted>
@@ -82,8 +84,8 @@ export default function SignUp() {
           {t('legal.agree')}{' '}
           <Text style={{ color: colors.primary }} onPress={() => router.push('/legal/terms')}>
             {t('legal.terms')}
-          </Text>{' '}
-          {t('legal.and')}{' '}
+          </Text>
+          {t('legal.and')}
           <Text style={{ color: colors.primary }} onPress={() => router.push('/legal/privacy')}>
             {t('legal.privacy')}
           </Text>

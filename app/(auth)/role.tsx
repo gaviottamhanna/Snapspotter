@@ -7,6 +7,7 @@ import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Role } from '../../src/types';
 import { t } from '../../src/i18n';
+import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 
 export const ROLE_OPTIONS: { role: Role; title: string; text: string; icon: IconName; setup?: string }[] = [
   { role: 'explorer', title: t('auth_role.explore_book'), text: t('auth_role.browse_places_save_them_and'), icon: 'compass-outline' },
@@ -32,6 +33,7 @@ export default function ChooseRole() {
 
   return (
     <Screen>
+      <LanguageSwitch style={{ alignSelf: 'flex-end', marginBottom: spacing.md }} />
       <Title sub={t('auth_role.everyone_can_browse_the_whole')}>
         {t('auth_role.how_will_you_use_snapspotter')}</Title>
       <View style={{ gap: spacing.md }}>

@@ -5,6 +5,7 @@ import { Button, Field, Screen, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
+import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 
 export default function Login() {
   const { logIn } = useStore();
@@ -13,6 +14,7 @@ export default function Login() {
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   return (
     <Screen>
+      <LanguageSwitch style={{ alignSelf: 'flex-end', marginBottom: spacing.md }} />
       <Title sub={t('auth_login.we_ll_send_a_code')}>{t('auth_login.welcome_back')}</Title>
       <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" />
       <Button
