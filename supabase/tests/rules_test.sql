@@ -516,4 +516,25 @@ select pg_temp.check(not exists(select 1 from portfolio_photos where url = 'mod-
 update app_settings set value = '"off"' where key = 'photo_moderation';
 reset role;
 
+-- public links (slugs)
+select pg_temp.check(public.slugify('Zahlé Old Souk!') = 'zahle-old-souk', 'slug from a name');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.check((select slug is not null from photographers where id = 'ph-00000000-0000-0000-0000-00000000000a'), 'pages have a link');
+update photographers set slug = 'stolen' where id = 'ph-00000000-0000-0000-0000-00000000000a';
+select pg_temp.check((select slug <> 'stolen' from photographers where id = 'ph-00000000-0000-0000-0000-00000000000a'), 'users cannot change their link');
+select pg_temp.check((select slug = 'villa' from places_public where id = 'loc-a'), 'place link from its first name, readable in places_public');
+reset role;
+insert into places (id, owner_id, name, region, type, access, lat, lng, exact_location_visible, status)
+  values ('loc-slug2', '00000000-0000-0000-0000-00000000000a', 'Batroun Old Port', 'Batroun', 'Beach', 'public', 34.25, 35.65, true, 'draft');
+select pg_temp.check((select slug = 'batroun-old-port' from places where id = 'loc-slug2'), 'place link from its name');
+insert into places (id, owner_id, name, region, type, access, lat, lng, exact_location_visible, status)
+  values ('loc-slug3', '00000000-0000-0000-0000-00000000000a', 'مرفأ', 'Batroun', 'Beach', 'public', 34.25, 35.65, true, 'draft');
+select pg_temp.check((select slug like 'place%' from places where id = 'loc-slug3'), 'Arabic-only name gets a plain link');
+insert into places (id, owner_id, name, region, type, access, lat, lng, exact_location_visible, status)
+  values ('loc-slug4', '00000000-0000-0000-0000-00000000000a', 'Batroun  Old-Port', 'Batroun', 'Beach', 'public', 34.25, 35.65, true, 'draft');
+select pg_temp.check((select slug = 'batroun-old-port-2' from places where id = 'loc-slug4'), 'same name gets -2');
+update places set name = 'Renamed Port' where id = 'loc-slug2';
+select pg_temp.check((select slug = 'batroun-old-port' from places where id = 'loc-slug2'), 'link stays when the name changes');
+delete from places where id in ('loc-slug2', 'loc-slug3', 'loc-slug4');
+
 \echo ALL RULE TESTS PASSED
