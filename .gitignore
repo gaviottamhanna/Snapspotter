@@ -46,3 +46,6 @@ yarn-error.*
 !.env.example
 supabase/.temp/
 supabase/.branches/
+
+# Your own photos for npm run import:my-photos (uploaded to Supabase, not kept in git)
+/photos/

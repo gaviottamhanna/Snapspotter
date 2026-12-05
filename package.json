@@ -63,7 +63,8 @@
     "import:photos": "tsx scripts/import_place_photos.ts",
     "test:db": "supabase/tests/run.sh",
     "test": "tsx --test src/lib/__tests__/*.test.ts src/i18n/__tests__/*.test.ts scripts/__tests__/*.test.ts",
-    "check-env": "tsx scripts/check_env.ts"
+    "check-env": "tsx scripts/check_env.ts",
+    "import:my-photos": "tsx scripts/import_my_photos.ts"
   },
   "private": true
 }

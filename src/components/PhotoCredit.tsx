@@ -13,11 +13,11 @@ const open = (url: string) => () => void Linking.openURL(url);
  */
 export function PhotoCredit({ photo }: { photo?: PlaceImage | null }) {
   // Owner uploads have no credit line.
-  if (!photo?.author || !photo.license || !photo.sourceUrl) return null;
-  const credit = { ...photo, author: photo.author, license: photo.license, sourceUrl: photo.sourceUrl };
+  if (!photo?.author || !photo.license) return null;
+  const credit = { ...photo, author: photo.author, license: photo.license };
   const style = [font.small, { color: colors.textMuted, paddingHorizontal: spacing.lg, paddingTop: spacing.xs }];
   const link = { color: colors.primary };
-  if (credit.source === 'unsplash') {
+  if (credit.source === 'unsplash' && credit.sourceUrl) {
     const [before, after] = t('place_id.photo_unsplash', { author: '\u0000' }).split('\u0000');
     return (
       <Text style={style} numberOfLines={2}>
@@ -41,11 +41,15 @@ export function PhotoCredit({ photo }: { photo?: PlaceImage | null }) {
         </Text>
       ) : (
         credit.license
-      )}{' '}
-      ·{' '}
-      <Text style={link} onPress={open(credit.sourceUrl)} accessibilityRole="link">
-        {t('place_id.photo_source')}
-      </Text>
+      )}
+      {credit.sourceUrl ? (
+        <>
+          {' · '}
+          <Text style={link} onPress={open(credit.sourceUrl)} accessibilityRole="link">
+            {t('place_id.photo_source')}
+          </Text>
+        </>
+      ) : null}
     </Text>
   );
 }

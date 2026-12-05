@@ -32,7 +32,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - 10.B done: PAYOUTS.md (Apple and Google bank and tax steps, bank questions, fallback options); with SUBSCRIPTIONS_ENABLED=false the subscription screen shows only Basic and the free trial (no store sales).
 - 10.C: profile photo can now be set on the Portfolio screen (next to cover, reorder, publish, delete, multi-pick, which already worked).
 - Fixed (part of section 8): profile and place forms save WhatsApp/Instagram to the private `contacts` table; visitors' WhatsApp and Instagram buttons fetch the details on tap through `reveal_contact` (sign-in, blocks, daily limit). Files: `src/lib/remote.ts`, `src/components/contact.tsx`.
-- Now: `scripts/import_my_photos.ts` and PHOTOS.md.
+- `npm run import:my-photos` (`scripts/import_my_photos.ts`): folder per page/place, avatar and cover files, resize, upload, credit to the owner; PHOTOS.md explains it. Owner photos show a credit without a source link. **10.C done.**
+- Now: 10.D – unclaimed pages, invite links, admin page list, CSV import, LAUNCH_CHECKLIST.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
