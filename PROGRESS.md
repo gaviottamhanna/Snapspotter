@@ -46,7 +46,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - 11 Arabic screen check (web preview): place pages, map, search, requests, messages, account, pro dashboard and forms, listing form, legal pages. Fixed: text boxes take the right-to-left direction (search hint quotes were misplaced); Arabic lines starting with a Latin word ("SnapSpotter …") get a right-to-left mark (`rtlText`, also on the legal pages); request dates are stored as 2026-12-12 and shown in the app language (`formatDay`); counted texts use the Arabic plural forms (محادثة واحدة، محادثتان، 3 محادثات، 11 محادثة).
 - **Section 11 done** (left for later, noted): the automatic "New request: …" chat message is English (rewritten with the inquiry-only change in Section 8); photographers' own bios and packages are in whatever language they write.
 - Section 12 started: Jest + React Native Testing Library set up (`npm run test:app`, tests in `tests/`, phone-only modules mocked in `tests/setup.ts`, `tests/render.tsx` renders the store like the app). First test: sign up, wrong/right code, roles, log out, log in (`tests/auth.test.tsx`).
-- Next (12): tests for creating a pro page, the 5-photo limit, trial/subscription rules, WhatsApp button, language switch (report/block test comes with the report/block screens of Section 8); then TESTING.md.
+- 12 tests: `tests/proPage.test.tsx` — create a photographer page, review, publish; 5-photo limit (6th photo is a draft, can't publish until one is unpublished); trial only after publishing, 2 months, once per page, back to Basic keeps all photos with only 5 published. 7 tests pass.
+- Next (12): tests for the WhatsApp button, language switch (report/block test comes with the report/block screens of Section 8); then TESTING.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

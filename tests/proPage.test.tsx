@@ -17,7 +17,7 @@ describe('creating a pro page', () => {
   it('saves a photographer page, sends it for review and publishes it after approval', async () => {
     const { result } = await signedInPhotographer();
     await act(async () =>
-      result.current.savePhotographer({ displayName: 'Rami Haddad', bio: 'Weddings in Beirut', regions: ['Beirut'], specialties: ['Weddings'], startingPrice: '150' }),
+      result.current.savePhotographer({ displayName: 'Rami Haddad', bio: 'Weddings in Beirut', regions: ['Beirut'], specialties: ['Wedding'], startingPrice: '150' }),
     );
     expect(result.current.photographer?.displayName).toBe('Rami Haddad');
     expect(result.current.photographer?.subscription.plan).toBe('basic');
@@ -33,7 +33,7 @@ describe('creating a pro page', () => {
 describe('the 5-photo limit on Basic', () => {
   it('publishes the first 5 photos and keeps the 6th as a draft', async () => {
     const { result } = await signedInPhotographer();
-    await act(async () => result.current.savePhotographer({ displayName: 'Rami', regions: ['Beirut'], specialties: ['Weddings'] }));
+    await act(async () => result.current.savePhotographer({ displayName: 'Rami', regions: ['Beirut'], specialties: ['Wedding'] }));
     for (let i = 0; i < BASIC_PHOTO_LIMIT + 1; i++) await act(async () => result.current.addPhoto('photographer', `file:///photo${i}.jpg`));
 
     const photos = result.current.photographer!.photos;
