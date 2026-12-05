@@ -351,4 +351,25 @@ select pg_temp.check((select count(*) = 0 from my_blocks()), 'unblock');
 select pg_temp.expect_error($$select block_content_owner('user', '00000000-0000-0000-0000-00000000000b')$$, 'cannot block yourself');
 reset role;
 
+-- admin reports tab: grouped per item, with names and the person's report history
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000d');
+insert into reports (target_kind, target_id, reason, note) values ('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 'fake_profile', 'Stolen photos');
+select pg_temp.expect_error($$select * from admin_reports()$$, 'Admins only');
+select pg_temp.expect_error($$select * from admin_user_reports('00000000-0000-0000-0000-00000000000a')$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e');
+insert into reports (target_kind, target_id, reason) values ('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 'scam');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select report_count = 2 and target_label = 'Pro Photo' and user_name = 'Pro' and reasons @> array['scam', 'fake_profile'] and notes = array['Stolen photos'] and user_report_count >= 5
+  from admin_reports() where target_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'reports about one page are grouped, with names, reasons, notes and history');
+select pg_temp.check((select count(*) = 0 from admin_reports() where target_id = 'loc-a'), 'handled reports are not in the open list');
+select pg_temp.check((select count(*) = 1 from admin_reports('all') where target_id = 'loc-a' and status = 'dismissed'), 'but are in the full list');
+select pg_temp.check((select count(*) >= 5 from admin_user_reports('00000000-0000-0000-0000-00000000000a')), 'report history per person');
+select admin_moderate((select report_id from admin_reports() where target_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'warn');
+select pg_temp.check((select count(*) = 0 from admin_reports() where target_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'acting closes the grouped reports');
+reset role;
+select pg_temp.check((select account_status = 'warned' from profiles where id = '00000000-0000-0000-0000-00000000000a'), 'warned');
+update profiles set account_status = 'active' where id = '00000000-0000-0000-0000-00000000000a';
+
 \echo ALL RULE TESTS PASSED
