@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { proFirst, sortByRating } from '../src/lib/rating';
@@ -27,7 +28,8 @@ const both = (list: (string | undefined)[]) => {
 const matches = (haystack: string, q: string) => matchesQuery(haystack, q, (term) => term.startsWith('photographer') || term.startsWith('studio'));
 
 export default function Search() {
-  const { places, photographers, studios, track } = useStore();
+  const { places, photographers, studios, track, loadSearchAliases, searchPlacesFuzzy, searchAliases } = useStore();
+  useQuery({ queryKey: ['search-aliases'], queryFn: loadSearchAliases, staleTime: 6 * 3_600_000 });
   useViewSource('search', () => track({ kind: 'feature', source: 'search' }));
   const [q, setQ] = useState('');
   const initialTab: Tab = /photographer|مصور/i.test(q) ? 'Photographers' : 'Places';
@@ -50,14 +52,28 @@ export default function Search() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, region]);
 
+  // The server also finds places with spelling mistakes in long texts (pg_trgm); waits until typing stops.
+  const [debounced, setDebounced] = useState('');
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(q.trim()), 400);
+    return () => clearTimeout(id);
+  }, [q]);
+  const fuzzy = useQuery({
+    queryKey: ['search-places', debounced],
+    queryFn: () => searchPlacesFuzzy(debounced),
+    enabled: tab === 'Places' && debounced.length >= 3,
+    staleTime: 300_000,
+  });
+  const serverHits = useMemo(() => new Set(debounced === q.trim() ? fuzzy.data ?? [] : []), [fuzzy.data, debounced, q]);
+
   // Default order: Pro pages first (Section 9); "Top rated" orders by stars only.
-  const results = useMemo(() => (topRated ? sortByRating<{ rating?: Rating }>(true, unsorted()) : proFirst<{ pro?: boolean; featuredUntil?: number }>(unsorted())), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios]);
+  const results = useMemo(() => (topRated ? sortByRating<{ rating?: Rating }>(true, unsorted()) : proFirst<{ pro?: boolean; featuredUntil?: number }>(unsorted())), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios, serverHits, searchAliases]);
   function unsorted() {
     if (tab === 'Places')
       return places.filter(
         (p) =>
           rated(p) &&
-          matches(`${p.name} ${p.nameAr ?? ''} ${both([p.region, governorateOf(p.region), p.type])} ${p.description} ${p.descriptionAr ?? ''}`, q) &&
+          (serverHits.has(p.id) || matches(`${p.name} ${p.nameAr ?? ''} ${both([p.region, governorateOf(p.region), p.type])} ${p.description} ${p.descriptionAr ?? ''}`, q)) &&
           regionMatches(region, p.region) &&
           (!kind || p.type === kind) &&
           (!price ||

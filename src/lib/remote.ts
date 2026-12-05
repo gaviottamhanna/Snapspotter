@@ -1332,3 +1332,28 @@ export async function adminAnalytics(days: number): Promise<AdminAnalytics> {
     verificationQueue: a.verification_queue ?? 0,
   };
 }
+
+/* ---------------------------- smarter search (Section 9) ---------------------------- */
+
+export type SearchAlias = { id: string; alias: string; target: string };
+
+/** Other names admins added (the app has its built-in list too). */
+export async function searchAliases(): Promise<SearchAlias[]> {
+  const rows = check(await sb().from('search_aliases').select('id, alias, target').order('target').limit(2000)) as any[];
+  return rows.map((r) => ({ id: r.id, alias: r.alias, target: r.target }));
+}
+
+export async function addSearchAlias(alias: string, aliasNorm: string, target: string): Promise<SearchAlias> {
+  const r = check(await sb().from('search_aliases').insert({ alias, alias_norm: aliasNorm, target }).select('id, alias, target').single()) as any;
+  return { id: r.id, alias: r.alias, target: r.target };
+}
+
+export async function deleteSearchAlias(id: string): Promise<void> {
+  check(await sb().from('search_aliases').delete().eq('id', id));
+}
+
+/** Fuzzy place search on the server (pg_trgm): ids of live places, best first. */
+export async function searchPlaces(terms: string[][]): Promise<string[]> {
+  const rows = check(await sb().rpc('search_places', { p_terms: terms.slice(0, 8), p_limit: 50 })) as any[];
+  return rows.map((r) => r.place_id as string);
+}

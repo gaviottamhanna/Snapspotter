@@ -166,7 +166,8 @@
     "pro_stats": "Statistics",
     "admin_stats": "Statistics",
     "place_info": "Visitor info",
-    "admin_featured": "Featured places"
+    "admin_featured": "Featured places",
+    "admin_aliases": "Search names"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1389,5 +1390,26 @@
     "error_no_key": "This map isn't switched on yet: the Google Places key is missing on the server.",
     "error_failed": "Couldn't load the places. Check your internet and try again.",
     "open": "Studios, photographers & heritage map"
+  },
+  "admin_aliases": {
+    "menu": "Search names",
+    "menu_text": "Other spellings search should understand",
+    "intro": "Teach search another name: Arabizi (3anjar), Arabic, French or a nickname. People searching for it will also find the place or region it points to. Spelling mistakes, Arabic letter forms and accents are handled already.",
+    "alias": "Other name",
+    "target": "Means (the word in the app, in English)",
+    "target_help": "Use the place name, region or word as it is written in English in the app, e.g. pigeon rocks, byblos, wedding.",
+    "add": "Add name",
+    "not_added": "Not added",
+    "fill_both": "Fill in both fields.",
+    "same": "The two names are the same.",
+    "exists": "This name is already in the list.",
+    "added_one": "Added by admins ({{count}})",
+    "added_other": "Added by admins ({{count}})",
+    "none": "None yet.",
+    "remove": "Remove “{{alias}}”?",
+    "remove_short": "Remove",
+    "built_in_one": "Built into the app ({{count}})",
+    "built_in_other": "Built into the app ({{count}})",
+    "filter": "Filter"
   }
 }

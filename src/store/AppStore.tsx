@@ -12,6 +12,7 @@ import { DEFAULT_USD_LBP_RATE, priceDisplay } from '../lib/price';
 import { registerForPush, unregisterPush } from '../lib/push';
 import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
+import { BUILT_IN_ALIASES, normalize, searchTerms, setExtraAliases } from '../lib/searchText';
 import { phoneE164 } from '../lib/contactFormat';
 import { backendEnabled, supabase } from '../lib/supabase';
 import { outbox, type Job } from '../lib/sync';
@@ -85,6 +86,8 @@ type State = {
   placeInfoOverrides: Record<string, remote.PlaceInfo>;
   /** Demo mode: featured places (until when) and feature requests, kept on the phone. */
   placeFeatured: Record<string, number>;
+  /** Other search names added by admins (cached from the server, or kept here in demo mode). */
+  searchAliases: remote.SearchAlias[];
   featureRequests: { placeId: string; note?: string; status: 'open' | 'done' | 'declined'; createdAt: number }[];
   /** Demo mode: the phone number was confirmed with a code. */
   demoPhoneVerified: boolean;
@@ -126,6 +129,7 @@ const blankState = (): State => ({
   hiddenGemOverrides: {},
   placeInfoOverrides: {},
   placeFeatured: {},
+  searchAliases: [],
   featureRequests: [],
   demoPhoneVerified: false,
   showLbp: false,
@@ -289,6 +293,12 @@ type Store = State & {
   adminFeaturedPlaces: () => Promise<remote.AdminFeatured[]>;
   adminFeaturePlace: (placeId: string, days: number) => Promise<void>;
   adminDeclineFeature: (requestId: string) => Promise<void>;
+  // smarter search
+  loadSearchAliases: () => Promise<remote.SearchAlias[]>;
+  addSearchAlias: (alias: string, target: string) => Promise<{ ok: true } | { ok: false; error: string }>;
+  deleteSearchAlias: (id: string) => Promise<void>;
+  /** Server fuzzy search: ids of places matching the words (empty in demo mode, where the app matches by itself). */
+  searchPlacesFuzzy: (q: string) => Promise<string[]>;
   // trust and safety
   report: (target: SafetyTarget, reason: remote.ReportReason, note?: string) => Promise<remote.SafetyResult>;
   block: (target: SafetyTarget, alsoHide?: string[]) => Promise<remote.SafetyResult>;
@@ -474,6 +484,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (hydrated.current) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => {});
   }, [state]);
+
+  // Search uses the names admins added as well as the built-in list.
+  useEffect(() => setExtraAliases(state.searchAliases ?? []), [state.searchAliases]);
 
   /* --------------------------- sync queue handlers -------------------------- */
 
@@ -1525,6 +1538,37 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       adminDeclineFeature: async (requestId) => {
         if (isLive) return remote.adminDeclineFeature(requestId);
         update((x) => ({ ...x, featureRequests: x.featureRequests.map((r) => (`demo-${r.placeId}` === requestId && r.status === 'open' ? { ...r, status: 'declined' } : r)) }));
+      },
+      loadSearchAliases: async () => {
+        if (!isLive) return s.searchAliases;
+        const list = await remote.searchAliases();
+        update((x) => ({ ...x, searchAliases: list }));
+        return list;
+      },
+      addSearchAlias: async (alias, target) => {
+        if (!isAdmin) return { ok: false, error: t('admin.admins_only') };
+        const a = alias.trim();
+        const to = normalize(target);
+        const norm = normalize(a);
+        if (!norm || !to) return { ok: false, error: t('admin_aliases.fill_both') };
+        if (norm === to) return { ok: false, error: t('admin_aliases.same') };
+        if (s.searchAliases.some((x) => normalize(x.alias) === norm) || BUILT_IN_ALIASES.some((x) => normalize(x.alias) === norm))
+          return { ok: false, error: t('admin_aliases.exists') };
+        try {
+          const row = isLive ? await remote.addSearchAlias(a, norm, to) : { id: `demo-${Date.now()}`, alias: a, target: to };
+          update((x) => ({ ...x, searchAliases: [...x.searchAliases, row] }));
+          return { ok: true };
+        } catch (e) {
+          return { ok: false, error: /duplicate|unique/i.test(errorText(e)) ? t('admin_aliases.exists') : errorText(e) };
+        }
+      },
+      deleteSearchAlias: async (id) => {
+        if (isLive) await remote.deleteSearchAlias(id);
+        update((x) => ({ ...x, searchAliases: x.searchAliases.filter((a) => a.id !== id) }));
+      },
+      searchPlacesFuzzy: async (q) => {
+        if (!isLive || normalize(q).length < 3) return [];
+        return remote.searchPlaces(searchTerms(q));
       },
       setPlaceInfo: async (placeId, info) => {
         if (!isAdmin) return { ok: false, error: t('admin.admins_only') };
