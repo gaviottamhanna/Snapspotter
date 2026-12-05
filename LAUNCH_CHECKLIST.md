@@ -18,7 +18,8 @@ PHOTOS.md (your photos), README.md (technical setup).
 - [ ] Edge functions deployed: `send-push`, `delete-account`, RevenueCat webhook (README)
 - [ ] Vault secrets for push notifications (`project_url`, `service_role_key`) (README)
 - [ ] Google Maps keys for iOS and Android, each restricted to `com.gaviotta.snapspotter`
-- [ ] Budget alert on Google Cloud
+- [ ] Budget alert and daily cap on Google Cloud
+- [ ] Supabase on the **Pro** plan (daily backups), own email sender (SMTP) and rate limits (SETUP_KEYS.md → 2b, BACKUPS.md)
 - [ ] Optional: Sentry DSN, PostHog key
 - [ ] Same keys added to EAS → Environment variables (not the service role key)
 - [ ] `npm run check-env` shows no missing app keys

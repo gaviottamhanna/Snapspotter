@@ -11,6 +11,7 @@ const KEYS: Key[] = [
   { name: 'EXPO_PUBLIC_SUPABASE_URL', group: 'Supabase (database, sign-in)', required: 'app' },
   { name: 'EXPO_PUBLIC_SUPABASE_ANON_KEY', group: 'Supabase (database, sign-in)', required: 'app' },
   { name: 'SUPABASE_SERVICE_ROLE_KEY', group: 'Scripts (seed, imports)', required: 'script' },
+  { name: 'SUPABASE_DB_URL', group: 'Scripts (backups)', required: 'script' },
   { name: 'GOOGLE_MAPS_IOS_KEY', group: 'Google Maps', required: 'feature' },
   { name: 'GOOGLE_MAPS_ANDROID_KEY', group: 'Google Maps', required: 'feature' },
   { name: 'REVENUECAT_IOS_KEY', group: 'Subscriptions (RevenueCat)', required: 'feature' },
