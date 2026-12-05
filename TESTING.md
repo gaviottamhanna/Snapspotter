@@ -26,6 +26,10 @@ what happened, and a screenshot.
 - [ ] First launch follows the phone's language (Arabic phone → Arabic app, right to left)
 - [ ] English / العربية switch on the sign-up screen changes the language right away
 - [ ] Sign up with name, email, phone (+961) → code arrives by email → app opens
+- [ ] Sign up choosing **SMS**: the code arrives by text to the phone number (try 03… and 70… numbers) → app opens
+- [ ] Sign up choosing **WhatsApp**: the code arrives on WhatsApp → app opens; "Wrong number? Change it" goes back to the form
+- [ ] Log in with **SMS** and with **WhatsApp** using the same phone: both open the same account
+- [ ] Before Twilio is connected (SETUP_KEYS.md 2c): choosing SMS or WhatsApp says the codes aren't available yet and to choose Email
 - [ ] Wrong code is refused with a clear message; "resend code" waits before it can be pressed again
 - [ ] Choose roles (explorer, photographer, studio, place owner, creator)
 - [ ] Log out, log in again with the email code

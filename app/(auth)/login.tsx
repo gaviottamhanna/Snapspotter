@@ -1,37 +1,62 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Pressable, Text } from 'react-native';
-import { Button, Field, Screen, Title } from '../../src/components/ui';
-import { useStore } from '../../src/store/AppStore';
-import { colors, font, spacing, weight } from '../../src/theme';
-import { t } from '../../src/i18n';
+import { Alert, Pressable, Text, View } from 'react-native';
+import { CodeChannelPicker } from '../../src/components/CodeChannel';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
+import { Button, Field, PickerSheet, Screen, Title, styles as ui } from '../../src/components/ui';
+import { t } from '../../src/i18n';
+import { phoneE164 } from '../../src/lib/contactFormat';
+import { backendEnabled, useStore, type CodeChannel } from '../../src/store/AppStore';
+import { colors, font, radius, spacing, weight } from '../../src/theme';
+import { COUNTRY_CODES } from './signup';
 
+/** Log in with a code by email, SMS or WhatsApp (the person chooses). */
 export default function Login() {
   const { logIn } = useStore();
+  const [channel, setChannel] = useState<CodeChannel>('email');
   const [email, setEmail] = useState('');
+  const [code, setCode] = useState('+961');
+  const [phone, setPhone] = useState('');
+  const [picker, setPicker] = useState(false);
   const [busy, setBusy] = useState(false);
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const ok = channel === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) : !!phoneE164(code, phone);
+
+  const submit = async () => {
+    setBusy(true);
+    const res = await logIn(channel === 'email' ? email.trim().toLowerCase() : { channel, countryCode: code, phone: phone.trim() });
+    setBusy(false);
+    if (!res.ok) return Alert.alert(t('auth_login.could_not_log_in'), res.error);
+    // Demo mode signs straight in; with a server, the code screen comes next.
+    if (backendEnabled) router.push('/verify');
+  };
+
   return (
     <Screen>
       <LanguageSwitch style={{ alignSelf: 'flex-end', marginBottom: spacing.md }} />
-      <Title sub={t('auth_login.we_ll_send_a_code')}>{t('auth_login.welcome_back')}</Title>
-      <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" />
-      <Button
-        title={busy ? t('auth_login.sending_code') : t('auth_login.log_in')}
-        disabled={!ok || busy}
-        onPress={async () => {
-          setBusy(true);
-          const res = await logIn(email.trim().toLowerCase());
-          setBusy(false);
-          if (!res.ok) Alert.alert(t('auth_login.could_not_log_in'), res.error);
-        }}
-      />
+      <Title sub={t('auth_login.we_ll_send_a_code_any')}>{t('auth_login.welcome_back')}</Title>
+      <CodeChannelPicker value={channel} onChange={setChannel} />
+      {channel === 'email' ? (
+        <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" />
+      ) : (
+        <>
+          <Text style={[font.label, { marginBottom: 6 }]}>{t('auth_signup.phone_number')}</Text>
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <Pressable onPress={() => setPicker(true)} style={[ui.input, { justifyContent: 'center', borderRadius: radius.md, height: 50 }]}>
+              <Text style={font.body}>{code} ▾</Text>
+            </Pressable>
+            <View style={{ flex: 1 }}>
+              <Field value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" placeholder="70 123 456" />
+            </View>
+          </View>
+        </>
+      )}
+      <Button title={busy ? t('auth_login.sending_code') : t('auth_login.log_in')} disabled={!ok || busy} onPress={submit} />
       <Pressable onPress={() => router.replace('/signup')} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
         <Text style={font.body}>
           {t('auth_login.new_to_snapspotter')}{' '}<Text style={{ color: colors.primary, ...weight('700') }}>{t('auth_login.create_account')}</Text>
         </Text>
       </Pressable>
+      <PickerSheet visible={picker} title={t('auth_signup.country_code')} options={COUNTRY_CODES} onPick={(v) => v && setCode(v)} onClose={() => setPicker(false)} />
     </Screen>
   );
 }

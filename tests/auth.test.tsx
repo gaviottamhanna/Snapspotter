@@ -30,4 +30,28 @@ describe('sign up and log in', () => {
     await act(async () => expect(await result.current.verify(DEMO_CODE)).toBe(true));
     expect(result.current.user?.email).toBe('lea@example.com');
   });
+
+  it('the person chooses SMS or WhatsApp for the code, and can log back in with the phone', async () => {
+    const { result } = await renderStore();
+    await act(async () => {
+      const res = await result.current.signUp({ fullName: 'Lea Haddad', email: 'lea@example.com', countryCode: '+961', phone: '03 123 456' }, 'whatsapp');
+      expect(res.ok).toBe(true);
+    });
+    expect(result.current.codeSentTo()).toEqual({ channel: 'whatsapp', to: '+9613123456' });
+    await act(async () => expect(await result.current.verify(DEMO_CODE)).toBe(true));
+    await act(async () => result.current.logOut());
+    await act(async () => expect((await result.current.logIn({ channel: 'sms', countryCode: '+961', phone: '3123456' })).ok).toBe(true));
+    expect(result.current.codeSentTo()).toEqual({ channel: 'sms', to: '+9613123456' });
+    // Same phone, same account on this phone.
+    expect(result.current.user?.email).toBe('lea@example.com');
+    expect(result.current.user?.verified).toBe(true);
+  });
+
+  it('refuses a phone number that cannot get a code', async () => {
+    const { result } = await renderStore();
+    await act(async () => {
+      expect((await result.current.signUp({ fullName: 'Lea', email: 'lea@example.com', countryCode: '+961', phone: '12' }, 'sms')).ok).toBe(false);
+      expect((await result.current.logIn({ channel: 'whatsapp', countryCode: '+961', phone: '1' })).ok).toBe(false);
+    });
+  });
 });

@@ -12,6 +12,7 @@ import { DEFAULT_USD_LBP_RATE, priceDisplay } from '../lib/price';
 import { registerForPush, unregisterPush } from '../lib/push';
 import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
+import { phoneE164 } from '../lib/contactFormat';
 import { backendEnabled, supabase } from '../lib/supabase';
 import { outbox, type Job } from '../lib/sync';
 import type {
@@ -52,6 +53,10 @@ export { backendEnabled, purchasesEnabled };
 export const MY_PHOTOGRAPHER_ID = 'me-photographer';
 export const MY_STUDIO_ID = 'me-studio';
 export const MY_CREATOR_ID = 'me-creator';
+
+/** How a sign-in code is sent: the person chooses. */
+export type CodeChannel = 'email' | 'sms' | 'whatsapp';
+type PendingAuth = { channel: CodeChannel; to: string; signup: boolean; meta?: Record<string, string> };
 
 export const photoLimit = (p: ProPage) => (p.subscription.plan === 'basic' ? BASIC_PHOTO_LIMIT : PAID_PHOTO_LIMIT);
 export const publishedCount = (p: ProPage) => p.photos.filter((x) => x.published).length;
@@ -199,11 +204,15 @@ type Store = State & {
   /** Live mode: loading state of the shared listings (cached on the phone for offline use). */
   catalogStatus: { loading: boolean; error: string | null; retry: () => void };
   // auth
-  signUp: (u: Pick<User, 'fullName' | 'email' | 'countryCode' | 'phone'>) => Promise<AuthResult>;
+  /** Create an account; the 6-digit code goes by email (default), SMS or WhatsApp, as the person chooses. */
+  signUp: (u: Pick<User, 'fullName' | 'email' | 'countryCode' | 'phone'>, channel?: CodeChannel) => Promise<AuthResult>;
+  /** Where the last code went, for the code screen ("We sent a code to …"). */
+  codeSentTo: () => { channel: CodeChannel; to: string } | null;
   verify: (code: string) => Promise<boolean>;
   resendCode: () => Promise<AuthResult>;
   changeEmail: (email: string) => Promise<AuthResult>;
-  logIn: (email: string) => Promise<AuthResult>;
+  /** Log in with an email address, or a phone number with the code by SMS or WhatsApp. */
+  logIn: (target: string | { channel: 'sms' | 'whatsapp'; countryCode: string; phone: string }) => Promise<AuthResult>;
   logOut: () => void;
   setRoles: (roles: Role[]) => void;
   addRole: (role: Role) => void;
@@ -326,7 +335,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const stateRef = useRef(state);
   stateRef.current = state;
   /** The email waiting for its code (live mode), and whether it is a new sign-up. */
-  const pendingAuth = useRef<{ email: string; signup: boolean; meta?: Record<string, string> } | null>(null);
+  const pendingAuth = useRef<PendingAuth | null>(null);
 
   const update = useCallback((fn: (s: State) => State) => setState(fn), []);
   const uidOrThrow = () => {
@@ -616,12 +625,15 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, [update]);
 
-  const sendCode = useCallback(async (email: string, signup: boolean, meta?: Record<string, string>): Promise<AuthResult> => {
-    pendingAuth.current = { email, signup, meta };
+  const sendCode = useCallback(async (p: PendingAuth): Promise<AuthResult> => {
+    pendingAuth.current = p;
     if (!supabase) return { ok: true };
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: signup, data: meta } });
+    const options = { shouldCreateUser: p.signup, data: p.meta };
+    const { error } =
+      p.channel === 'email' ? await supabase.auth.signInWithOtp({ email: p.to, options }) : await supabase.auth.signInWithOtp({ phone: p.to, options: { ...options, channel: p.channel } });
     if (error) {
-      if (!signup && /signups? not allowed|not found/i.test(error.message)) return { ok: false, error: t('store.no_account') };
+      if (!p.signup && /signups? not allowed|not found/i.test(error.message)) return { ok: false, error: p.channel === 'email' ? t('store.no_account') : t('store.no_account_phone') };
+      if (p.channel !== 'email' && /provider|sms|phone.*(disabled|not enabled)|unsupported/i.test(error.message)) return { ok: false, error: t('store.phone_codes_off') };
       return { ok: false, error: error.message };
     }
     return { ok: true };
@@ -799,8 +811,11 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
       /* ---------------------------------- auth ---------------------------------- */
 
-      signUp: async (u) => {
-        const res = await sendCode(u.email, true, { full_name: u.fullName, country_code: u.countryCode, phone: u.phone });
+      signUp: async (u, channel = 'email') => {
+        const meta = { full_name: u.fullName, country_code: u.countryCode, phone: u.phone, email: u.email };
+        const phone = phoneE164(u.countryCode, u.phone);
+        if (channel !== 'email' && !phone) return { ok: false, error: t('auth_signup.enter_valid_phone') };
+        const res = await sendCode({ channel, to: channel === 'email' ? u.email : phone!, signup: true, meta });
         if (res.ok) update((x) => ({ ...x, user: { ...u, verified: false, roles: [], language: x.user?.language ?? appLanguage } }));
         return res;
       },
@@ -811,9 +826,11 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           update((x) => (x.user ? { ...x, user: { ...x.user, verified: true } } : x));
           return true;
         }
-        const email = pendingAuth.current?.email ?? s.user?.email;
-        if (!email) return false;
-        const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
+        const p = pendingAuth.current ?? (s.user?.email ? { channel: 'email' as const, to: s.user.email, signup: false } : null);
+        if (!p) return false;
+        // SMS and WhatsApp codes are both checked as phone codes.
+        const { data, error } =
+          p.channel === 'email' ? await supabase.auth.verifyOtp({ email: p.to, token, type: 'email' }) : await supabase.auth.verifyOtp({ phone: p.to, token, type: 'sms' });
         if (error || !data.user) return false;
         pendingAuth.current = null;
         const authUid = data.user.id;
@@ -825,33 +842,51 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         return true;
       },
       resendCode: async () => {
-        const p = pendingAuth.current ?? (s.user ? { email: s.user.email, signup: true } : null);
+        const p = pendingAuth.current ?? (s.user ? { channel: 'email' as const, to: s.user.email, signup: true } : null);
         if (!p) return { ok: false, error: t('store.enter_email_first') };
-        return sendCode(p.email, p.signup, 'meta' in p ? p.meta : undefined);
+        return sendCode(p);
       },
       changeEmail: async (email) => {
         const p = pendingAuth.current;
-        const res = await sendCode(email, p?.signup ?? true, p?.meta);
+        const res = await sendCode({ channel: 'email', to: email, signup: p?.signup ?? true, meta: p?.meta && { ...p.meta, email } });
         if (res.ok) update((x) => (x.user ? { ...x, user: { ...x.user, email } } : x));
         return res;
       },
-      logIn: async (email) => {
+      codeSentTo: () => {
+        const p = pendingAuth.current;
+        return p ? { channel: p.channel, to: p.to } : s.user?.email ? { channel: 'email', to: s.user.email } : null;
+      },
+      logIn: async (target) => {
+        const byPhone = typeof target !== 'string';
+        const email = byPhone ? '' : target;
+        const phone = byPhone ? phoneE164(target.countryCode, target.phone) : null;
+        if (byPhone && !phone) return { ok: false, error: t('auth_signup.enter_valid_phone') };
         if (!supabase) {
-          // Demo mode: sign straight in (keeps this device's data if it's the same email).
+          // Demo mode: sign straight in (keeps this device's data if it's the same email or phone).
+          pendingAuth.current = byPhone ? { channel: target.channel, to: phone!, signup: false } : { channel: 'email', to: email, signup: false };
           update((x) => {
-            if (x.user && x.user.email.toLowerCase() === email.toLowerCase()) return { ...x, user: { ...x.user, verified: true } };
-            return {
-              ...x,
-              user: { fullName: email.split('@')[0], email, countryCode: '+961', phone: '', verified: true, roles: ['explorer'], language: x.user?.language ?? appLanguage },
-            };
+            const same = x.user && (byPhone ? phoneE164(x.user.countryCode, x.user.phone) === phone : x.user.email.toLowerCase() === email.toLowerCase());
+            if (x.user && same) return { ...x, user: { ...x.user, verified: true } };
+            const fresh = byPhone
+              ? { fullName: '', email: '', countryCode: target.countryCode, phone: target.phone }
+              : { fullName: email.split('@')[0], email, countryCode: '+961', phone: '' };
+            return { ...x, user: { ...fresh, verified: true, roles: ['explorer'], language: x.user?.language ?? appLanguage } };
           });
           return { ok: true };
         }
-        const res = await sendCode(email, false);
+        const res = await sendCode(byPhone ? { channel: target.channel, to: phone!, signup: false } : { channel: 'email', to: email, signup: false });
         if (res.ok) {
           update((x) => ({
             ...x,
-            user: { fullName: '', email, countryCode: '+961', phone: '', verified: false, roles: [], language: x.user?.language ?? appLanguage },
+            user: {
+              fullName: '',
+              email,
+              countryCode: byPhone ? target.countryCode : '+961',
+              phone: byPhone ? target.phone : '',
+              verified: false,
+              roles: [],
+              language: x.user?.language ?? appLanguage,
+            },
           }));
         }
         return res;

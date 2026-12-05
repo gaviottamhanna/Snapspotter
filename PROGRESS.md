@@ -73,12 +73,15 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Admins set visitor info on any place: place page → **Edit visitor info** (admins only, `app/place-info.tsx`): best time, crowd level, permit, warning, with Arabic versions; an empty field removes it. Saved to the server (admins may update any place; 2 database tests) or on the phone in demo mode. 1 app test.
 - Decided by the owner (5 Dec 2026): statistics stay on their own screens (Pro dashboard → Statistics, Admin → Statistics).
 - **✅ Section 8 done.** 40 app tests, 37 logic tests and all database tests pass.
-- **Next: Section 9**, in the plan's order: paid ranking and Featured, pre-filled (unclaimed) pages, phone login, smarter search (alias table + fuzzy), warnings with presets + military notice + share shoot details, then the rest.
+- 9 phone login: people choose how the 6-digit code comes — **Email, SMS or WhatsApp** (owner's answer) — on sign-up and log-in (`src/components/CodeChannel.tsx`). Phone numbers are put in international form (03 123 456 → +9613123456, `phoneE164`). SMS and WhatsApp go through Supabase phone sign-in with **Twilio Verify** (SETUP_KEYS.md 2c: Twilio account, WhatsApp sender, geo limits against SMS fraud, paste 3 values in Supabase); until it's connected the app says to choose Email. A phone sign-up keeps the email typed in the form (migration `20261205001700_phone_login.sql`, tested). Fixed: logging in with a server now opens the code screen. Privacy policy names Twilio. 2 app tests + 1 unit test.
+- Next in Section 9: paid ranking and Featured, then smarter search (alias table + fuzzy), warnings with presets + military notice + share shoot details, photo protection, moderation, public web pages, feedback, French TODO. (Pre-filled pages, invite links, contact limits and Sentry already exist from Sections 10–12; I'll check them against the Section 9 wording.)
 
 ## ⏳ Not started
 - **Section 9** – Business, launch and protection (all of it).
 
 ## ⚠️ Problems / decisions for the owner
+- **SMS / WhatsApp codes need a Twilio account** (paid per code; SMS to Lebanon costs more than WhatsApp) and a WhatsApp sender approved by Meta: SETUP_KEYS.md 2c. Email codes work without it.
+- An account made with a phone code and one made with an email are separate accounts (Supabase links them only after verifying both). People log in the way they signed up; SMS and WhatsApp always reach the same account.
 - **The photo import has not run yet**: this cloud environment blocks Wikimedia Commons, Unsplash and Pexels. Run `npm run import:photos` on a computer with internet and the Supabase keys in `.env`, then commit `src/data/places_photos.json`. Until then places show an empty frame on phones.
 - **Unsplash vs "no hotlinking"**: Unsplash's rules ask apps to load their images from Unsplash. The script stores copies; leave `UNSPLASH_ACCESS_KEY` empty if you'd rather not, Pexels allows copies.
 - **Pinterest**: not used. Pins are mostly other people's photos without a reuse licence. Use only photos you own or have written permission for.

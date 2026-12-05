@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { formatWhatsApp, normalizeInstagram, normalizeWhatsApp } from '../contactFormat';
+import { formatWhatsApp, normalizeInstagram, normalizeWhatsApp, phoneE164 } from '../contactFormat';
 
 test('normalizes Lebanese mobile numbers', () => {
   assert.equal(normalizeWhatsApp('03 123 456'), '9613123456');
@@ -25,4 +25,12 @@ test('cleans Instagram usernames', () => {
   assert.equal(normalizeInstagram('bad name'), null);
   assert.equal(normalizeInstagram('a..b'), null);
   assert.equal(normalizeInstagram(''), null);
+});
+
+test('phone numbers for sign-in codes', () => {
+  assert.equal(phoneE164('+961', '03 123 456'), '+9613123456');
+  assert.equal(phoneE164('+961', '70-123-456'), '+96170123456');
+  assert.equal(phoneE164('+961', '+33 6 12 34 56 78'), '+33612345678');
+  assert.equal(phoneE164('+44', '0044 7700 900123'), '+447700900123');
+  assert.equal(phoneE164('+961', '12'), null);
 });

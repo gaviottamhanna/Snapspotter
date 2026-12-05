@@ -42,3 +42,16 @@ export function normalizeInstagram(input: string): string | null {
   return IG_USER.test(s) ? s : null;
 }
 
+
+/**
+ * A phone number for sign-in codes, in international form (+9613123456), or null when it can't be one.
+ * Lebanese numbers are often written with a leading 0 ("03 123 456"): the 0 is dropped after the country code.
+ * A number typed with its own + or 00 prefix keeps it.
+ */
+export function phoneE164(countryCode: string, phone: string): string | null {
+  const raw = phone.trim();
+  let digits: string;
+  if (/^(\+|00)/.test(raw)) digits = raw.replace(/^00/, '').replace(/\D/g, '');
+  else digits = countryCode.replace(/\D/g, '') + raw.replace(/\D/g, '').replace(/^0+/, '');
+  return digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
+}

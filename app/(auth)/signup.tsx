@@ -6,6 +6,9 @@ import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
+import { CodeChannelPicker } from '../../src/components/CodeChannel';
+import type { CodeChannel } from '../../src/store/AppStore';
+import { phoneE164 } from '../../src/lib/contactFormat';
 
 export const COUNTRY_CODES = ['+961', '+1', '+33', '+44', '+49', '+61', '+966', '+971', '+974', '+965', '+20', '+962', '+90'] as const;
 
@@ -20,11 +23,12 @@ export default function SignUp() {
   const [picker, setPicker] = useState(false);
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [channel, setChannel] = useState<CodeChannel>('email');
 
   const errors = {
     fullName: fullName.trim().length < 2 ? t('auth_signup.enter_full_name') : undefined,
     email: !emailOk(email) ? t('auth_signup.enter_valid_email') : undefined,
-    phone: phone.replace(/\D/g, '').length < 6 ? t('auth_signup.enter_valid_phone') : undefined,
+    phone: phone.replace(/\D/g, '').length < 6 || !phoneE164(code, phone) ? t('auth_signup.enter_valid_phone') : undefined,
   };
   const valid = !errors.fullName && !errors.email && !errors.phone;
 
@@ -32,7 +36,7 @@ export default function SignUp() {
     setTouched(true);
     if (!valid) return;
     setBusy(true);
-    const res = await signUp({ fullName: fullName.trim(), email: email.trim().toLowerCase(), countryCode: code, phone: phone.trim() });
+    const res = await signUp({ fullName: fullName.trim(), email: email.trim().toLowerCase(), countryCode: code, phone: phone.trim() }, channel);
     setBusy(false);
     if (!res.ok) return Alert.alert(t('auth_signup.code_not_sent'), res.error);
     router.replace('/verify');
@@ -78,6 +82,8 @@ export default function SignUp() {
             />
           </View>
         </View>
+
+        <CodeChannelPicker value={channel} onChange={setChannel} />
 
         <Button title={busy ? t('auth_signup.sending_code') : t('auth_signup.create_account')} disabled={busy} onPress={submit} style={{ marginTop: spacing.sm }} />
         <Muted style={{ marginTop: spacing.md, textAlign: 'center' }}>

@@ -17,7 +17,7 @@ Short version for both stores:
 | Data | Why | Linked to the user? | Optional? | Where in the code |
 |---|---|---|---|---|
 | Name, email | Account, sign-in codes, support | Yes | No | sign-up (`app/(auth)/signup.tsx`) |
-| Phone number | Account; pros' WhatsApp number for "Book on WhatsApp" | Yes | Account phone: no. WhatsApp: optional | sign-up, pro forms, `contacts` table |
+| Phone number | Account (also to send sign-in codes by SMS or WhatsApp through Twilio, if the person chooses); pros' WhatsApp number for "Book on WhatsApp" | Yes | Account phone: no. WhatsApp: optional | sign-up, pro forms, `contacts` table |
 | Instagram username | Shown on pro pages | Yes | Yes | pro forms |
 | Photos | Portfolio, studio and place photos the user uploads, profile photo | Yes | Yes | `src/lib/upload.ts` |
 | ID photos and selfie | Identity verification of photographers and studios | Yes | Required for pros only | private `verifications` bucket; deleted after the decision |

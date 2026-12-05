@@ -397,6 +397,11 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 update places set warning = 'spam' where id = 'loc-a';
 reset role;
 select pg_temp.check((select warning = 'Army post nearby' from places where id = 'loc-a'), 'others cannot change visitor info');
+-- phone login: an account made by SMS/WhatsApp code keeps the email typed in the form
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000f1', null, '{"full_name":"Phone Person","email":"Phone@Test.lb","country_code":"+961","phone":"03123456"}');
+select pg_temp.check((select email = 'phone@test.lb' and full_name = 'Phone Person' and phone = '03123456' from profiles where id = '00000000-0000-0000-0000-0000000000f1'), 'phone sign-up keeps the typed email');
 reset role;
 
 \echo ALL RULE TESTS PASSED

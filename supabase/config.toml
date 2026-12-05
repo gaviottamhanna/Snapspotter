@@ -25,6 +25,19 @@ content_path = "./supabase/templates/otp.html"
 subject = "Your SnapSpotter code"
 content_path = "./supabase/templates/otp.html"
 
+# Codes by SMS and WhatsApp (Section 9): Twilio Verify, see SETUP_KEYS.md section 2c. The keys are
+# read from the environment of the machine running `supabase start` and never committed.
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+max_frequency = "60s"
+
+[auth.sms.twilio_verify]
+enabled = false
+account_sid = "env(TWILIO_ACCOUNT_SID)"
+message_service_sid = "env(TWILIO_VERIFY_SERVICE_SID)"
+auth_token = "env(TWILIO_AUTH_TOKEN)"
+
 # Limits against spam sign-ups and code guessing. Set the same values in the hosted project:
 # Dashboard → Authentication → Rate Limits. (Sending more than a few emails an hour needs your
 # own email sender: Dashboard → Authentication → Emails → SMTP Settings, see SETUP_KEYS.md.)
@@ -35,3 +48,5 @@ email_sent = 60
 sign_in_sign_ups = 30
 # Code checks per 5 minutes, per IP address (stops guessing the 6-digit code).
 token_verifications = 30
+# Text messages (SMS or WhatsApp codes) the whole project may send per hour.
+sms_sent = 30

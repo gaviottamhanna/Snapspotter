@@ -1,13 +1,13 @@
 {
   "auth_login": {
-    "we_ll_send_a_code": "We'll send a code to your email to log you in.",
     "welcome_back": "Welcome back",
     "email_address": "Email address",
     "sending_code": "Sending code…",
     "log_in": "Log in",
     "could_not_log_in": "Could not log in",
     "new_to_snapspotter": "New to SnapSpotter?",
-    "create_account": "Create account"
+    "create_account": "Create account",
+    "we_ll_send_a_code_any": "We'll send you a code by email, SMS or WhatsApp to log you in."
   },
   "auth_role": {
     "explore_book": "Explore & Book",
@@ -48,7 +48,6 @@
     "email_address": "Email address",
     "save_and_send_new_code": "Save and send new code",
     "code_not_sent": "Code not sent",
-    "we_sent_a_6_digit": "We sent a 6-digit code to",
     "wrong_email_change_it": "Wrong email? Change it",
     "demo_code": "Demo code:",
     "checking": "Checking…",
@@ -57,7 +56,11 @@
     "a_new_code_was_sent": "A new code was sent to {{email}}.",
     "resend_code_in_s": "Resend code in {{cooldown}}s",
     "resend_code": "Resend code",
-    "wrong_code": "That code is not correct or has expired. Please try again."
+    "wrong_code": "That code is not correct or has expired. Please try again.",
+    "sent_by_email": "We sent a 6-digit code by email to",
+    "sent_by_sms": "We sent a 6-digit code by SMS to",
+    "sent_by_whatsapp": "We sent a 6-digit code on WhatsApp to",
+    "wrong_number_change_it": "Wrong number? Change it"
   },
   "tabs__layout": {
     "explore": "Explore",
@@ -745,7 +748,9 @@
     "not_approved": "Not approved",
     "not_rejected": "Not rejected",
     "no_account": "No account uses this email. Create an account instead.",
-    "rate_limit": "You're doing that too often. Please wait a little and try again."
+    "rate_limit": "You're doing that too often. Please wait a little and try again.",
+    "no_account_phone": "No account uses this phone number. If you signed up with your email, choose Email. Or create an account.",
+    "phone_codes_off": "Codes by SMS and WhatsApp aren't available yet. Please choose Email."
   },
   "context": {
     "request": "Request: {{service}}"
@@ -1298,5 +1303,13 @@
     "save": "Save",
     "not_saved": "Not saved",
     "not_found": "This place was not found"
+  },
+  "auth_channel": {
+    "label": "Send my code by",
+    "email": "Email",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "sms_note": "We'll text a 6-digit code to your phone number.",
+    "whatsapp_note": "We'll send a 6-digit code to your phone number on WhatsApp."
   }
 }

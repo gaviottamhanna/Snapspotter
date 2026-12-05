@@ -80,6 +80,39 @@ which is fine for testing but not for launch.
 These match `supabase/config.toml`. Messages, inquiries, reports, reviews and new listings have their
 own limits inside the database (`supabase/migrations/20261205001000_rate_limits.sql`), nothing to set.
 
+## 2c. Codes by SMS and WhatsApp (Twilio, connected in Supabase)
+
+People choose how they get their 6-digit code: **Email**, **SMS** or **WhatsApp**. Email works with the
+steps above. SMS and WhatsApp need a **Twilio** account; until it is connected the app tells people
+"Codes by SMS and WhatsApp aren't available yet. Please choose Email." No Twilio key goes in the app
+or in `.env` for the app: you paste them in Supabase only.
+
+Cost: Twilio charges per code sent (a small fee per successful check plus the SMS or WhatsApp
+message). SMS to Lebanese numbers costs noticeably more than WhatsApp. Check the prices for Lebanon on
+<https://www.twilio.com/en-us/verify/pricing> before launch.
+
+1. Go to <https://www.twilio.com>, **Sign up**, then **Upgrade** the account (a trial account can only
+   send to numbers you verified yourself).
+2. Twilio Console → **Verify** → **Services** → **Create new** → name `SnapSpotter`, tick **SMS** and
+   **WhatsApp**, code length **6**. Copy the **Service SID** (starts with `VA`).
+3. **WhatsApp** needs a WhatsApp sender approved by Meta: Twilio Console → **Messaging** → **Senders** →
+   **WhatsApp senders** → **Create new sender** and follow the steps (a Facebook Business account and a
+   phone number that is not already on WhatsApp; approval can take a few days). Then in your Verify
+   service → **WhatsApp** → choose that sender.
+4. **Stop SMS fraud** (important): Twilio Console → **Verify** → **Settings** → **Geo permissions**: turn
+   on only Lebanon and the countries in the app's country list (+1, +33, +44, +49, +61, +966, +971, +974,
+   +965, +20, +962, +90). Turn on **Fraud Guard** if offered.
+5. On the Twilio Console home page copy the **Account SID** and **Auth Token**.
+6. Supabase → **Authentication** → **Sign In / Providers** → **Phone** → turn on **Enable phone provider**,
+   SMS provider **Twilio Verify**, paste Account SID, Auth Token and the Verify Service SID → **Save**.
+   "SMS OTP expiry": **900** seconds, "SMS OTP length": **6**.
+7. Supabase → **Authentication** → **Rate Limits** → **SMS messages sent per hour**: **30** to start
+   (raise it as you grow).
+8. Try it on your phone: Log in → **SMS** → your number, then **WhatsApp**.
+
+Note: an account made with a phone code and one made with an email are separate. People log in the
+way they signed up; SMS and WhatsApp always reach the same account (both use the phone number).
+
 ## 3. Expo / EAS (building the app and push notifications)
 
 1. Sign up at <https://expo.dev/signup>.
