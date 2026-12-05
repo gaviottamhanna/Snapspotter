@@ -86,6 +86,8 @@ type State = {
   /** Demo mode: featured places (until when) and feature requests, kept on the phone. */
   placeFeatured: Record<string, number>;
   featureRequests: { placeId: string; note?: string; status: 'open' | 'done' | 'declined'; createdAt: number }[];
+  /** Demo mode: the phone number was confirmed with a code. */
+  demoPhoneVerified: boolean;
   /** Show an approximate LBP amount next to USD prices (a setting on this phone). */
   showLbp: boolean;
   billingIssue: Partial<Record<ProKind, boolean>>;
@@ -125,6 +127,7 @@ const blankState = (): State => ({
   placeInfoOverrides: {},
   placeFeatured: {},
   featureRequests: [],
+  demoPhoneVerified: false,
   showLbp: false,
   billingIssue: {},
   blocked: [],
@@ -212,6 +215,11 @@ type Store = State & {
   // auth
   /** Create an account; the 6-digit code goes by email (default), SMS or WhatsApp, as the person chooses. */
   signUp: (u: Pick<User, 'fullName' | 'email' | 'countryCode' | 'phone'>, channel?: CodeChannel) => Promise<AuthResult>;
+  /** Has this account confirmed a phone number with a code (needed to claim a page)? */
+  phoneVerified: () => Promise<boolean>;
+  /** Confirm a phone number on a signed-in account: a code goes to it by SMS. */
+  startPhoneCheck: (countryCode: string, phone: string) => Promise<AuthResult>;
+  confirmPhoneCheck: (code: string) => Promise<boolean>;
   /** Where the last code went, for the code screen ("We sent a code to …"). */
   codeSentTo: () => { channel: CodeChannel; to: string } | null;
   verify: (code: string) => Promise<boolean>;
@@ -351,6 +359,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   stateRef.current = state;
   /** The email waiting for its code (live mode), and whether it is a new sign-up. */
   const pendingAuth = useRef<PendingAuth | null>(null);
+  /** The phone number being confirmed from the claim screen. */
+  const phoneCheck = useRef<string | null>(null);
 
   const update = useCallback((fn: (s: State) => State) => setState(fn), []);
   const uidOrThrow = () => {
@@ -843,7 +853,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         const token = code.trim();
         if (!supabase) {
           if (token !== DEMO_CODE) return false;
-          update((x) => (x.user ? { ...x, user: { ...x.user, verified: true } } : x));
+          const byPhone = pendingAuth.current?.channel === 'sms' || pendingAuth.current?.channel === 'whatsapp';
+          update((x) => (x.user ? { ...x, demoPhoneVerified: x.demoPhoneVerified || byPhone, user: { ...x.user, verified: true } } : x));
           return true;
         }
         const p = pendingAuth.current ?? (s.user?.email ? { channel: 'email' as const, to: s.user.email, signup: false } : null);
@@ -871,6 +882,33 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         const res = await sendCode({ channel: 'email', to: email, signup: p?.signup ?? true, meta: p?.meta && { ...p.meta, email } });
         if (res.ok) update((x) => (x.user ? { ...x, user: { ...x.user, email } } : x));
         return res;
+      },
+      phoneVerified: async () => {
+        if (!supabase) return stateRef.current.demoPhoneVerified;
+        const { data } = await supabase.auth.getUser();
+        return !!data.user?.phone_confirmed_at;
+      },
+      startPhoneCheck: async (countryCode, phone) => {
+        const e164 = phoneE164(countryCode, phone);
+        if (!e164) return { ok: false, error: t('auth_signup.enter_valid_phone') };
+        phoneCheck.current = e164;
+        if (!supabase) return { ok: true };
+        const { error } = await supabase.auth.updateUser({ phone: e164 });
+        if (error) return { ok: false, error: /provider|sms|unsupported/i.test(error.message) ? t('store.phone_codes_off') : error.message };
+        return { ok: true };
+      },
+      confirmPhoneCheck: async (code) => {
+        const phone = phoneCheck.current;
+        if (!phone) return false;
+        if (!supabase) {
+          if (code.trim() !== DEMO_CODE) return false;
+          update((x) => ({ ...x, demoPhoneVerified: true }));
+          return true;
+        }
+        const { error } = await supabase.auth.verifyOtp({ phone, token: code.trim(), type: 'phone_change' });
+        if (error) return false;
+        phoneCheck.current = null;
+        return true;
       },
       codeSentTo: () => {
         const p = pendingAuth.current;

@@ -908,7 +908,7 @@ export async function openInvite(code: string): Promise<{ kind: PageKind; id: st
 export async function requestClaim(code: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const { error } = await sb().rpc('request_claim', { p_code: code });
   if (!error) return { ok: true };
-  const known = ['ALREADY_CLAIMED', 'CLAIM_PENDING', 'HAS_PAGE', 'SIGN_IN_REQUIRED', 'ACCOUNT_SUSPENDED', 'INVITE_NOT_FOUND'].find((k) => error.message.includes(k));
+  const known = ['ALREADY_CLAIMED', 'CLAIM_PENDING', 'HAS_PAGE', 'SIGN_IN_REQUIRED', 'ACCOUNT_SUSPENDED', 'INVITE_NOT_FOUND', 'PHONE_NOT_VERIFIED'].find((k) => error.message.includes(k));
   return { ok: false, error: known ?? error.message };
 }
 

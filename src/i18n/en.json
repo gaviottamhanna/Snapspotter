@@ -973,7 +973,21 @@
     "INVITE_NOT_FOUND": "This invite link is not valid.",
     "failed": "Could not send the request",
     "view_page": "See the page",
-    "verify_id": "Verify my ID"
+    "verify_id": "Verify my ID",
+    "steps_all": "To claim it: confirm your phone number, verify your ID, then send the request. A SnapSpotter admin checks it and moves the page to your account.",
+    "step_phone": "1. Confirm your phone number",
+    "step_phone_text": "We'll text you a 6-digit code.",
+    "send_code": "Send code",
+    "code_not_sent": "Code not sent",
+    "code_label": "6-digit code",
+    "confirm_code": "Confirm",
+    "phone_done": "Phone number confirmed",
+    "step_id": "2. Verify your ID",
+    "step_id_text": "An ID photo (front and back) and a selfie, checked privately by SnapSpotter and deleted after the check.",
+    "id_pending": "Your ID is being checked. You can send the request now.",
+    "id_done": "ID verified",
+    "phone_first": "Confirm your phone number first.",
+    "PHONE_NOT_VERIFIED": "Confirm your phone number first (step 1)."
   },
   "update": {
     "title": "Please update SnapSpotter",
