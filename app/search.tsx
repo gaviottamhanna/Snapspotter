@@ -7,7 +7,8 @@ import { CompactCard, StudioCompact, photographerPrice } from '../src/components
 import { Chip, ChipSelect, Empty, Muted, Screen, formatPrice, styles as ui } from '../src/components/ui';
 import { useStore } from '../src/store/AppStore';
 import { spacing } from '../src/theme';
-import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region, regionMatches } from '../src/types';
+import { PLACE_TYPES, REGIONS, SPECIALTIES, type Region, governorateOf, regionMatches } from '../src/types';
+import { matchesQuery } from '../src/lib/searchText';
 import { t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
 import { placeName } from '../src/lib/localized';
@@ -16,46 +17,14 @@ import { setViewSource, useViewSource } from '../src/lib/viewSource';
 type Tab = 'Places' | 'Photographers' | 'Studios';
 const PRICE = ['Free', 'Paid', 'Ask for price'] as const;
 
-/** Synonyms so Arabic / colloquial searches match. */
-const SYNONYMS: Record<string, string> = {
-  روفتوب: 'rooftop',
-  بيروت: 'beirut',
-  بحر: 'beach',
-  شط: 'beach',
-  البقاع: 'bekaa',
-  بقاع: 'bekaa',
-  جبيل: 'byblos',
-  البترون: 'batroun',
-  بترون: 'batroun',
-  راشيا: 'rashaya',
-  صيدا: 'saida',
-  صور: 'tyre',
-  طرابلس: 'tripoli',
-  جونيه: 'jounieh',
-  زحلة: 'zahle',
-  بعلبك: 'baalbek',
-  الشوف: 'chouf',
-  عرس: 'wedding',
-  مولود: 'newborn',
-  ستوديو: 'studio',
-  استوديو: 'studio',
-  مصور: 'photographer',
-};
-
-const tokens = (q: string) =>
-  q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((t) => SYNONYMS[t] ?? t);
-
 /** Data values in English (what the synonyms map to) plus their labels in the app language. */
-const both = (values: string[]) => `${values.join(' ')} ${tJoin(values, ' ')}`;
-
-const matches = (haystack: string, q: string) => {
-  const h = haystack.toLowerCase();
-  return tokens(q).every((t) => h.includes(t) || t.startsWith('photographer') || t.startsWith('studio'));
+const both = (list: (string | undefined)[]) => {
+  const values = list.filter((v): v is string => !!v); // an old, unknown region has no governorate
+  return `${values.join(' ')} ${tJoin(values, ' ')}`;
 };
+
+// "photographer" / "studio" pick the tab rather than filter the list.
+const matches = (haystack: string, q: string) => matchesQuery(haystack, q, (term) => term.startsWith('photographer') || term.startsWith('studio'));
 
 export default function Search() {
   const { places, photographers, studios, track } = useStore();
@@ -87,7 +56,7 @@ export default function Search() {
       return places.filter(
         (p) =>
           rated(p) &&
-          matches(`${p.name} ${p.nameAr ?? ''} ${both([p.region, p.type])} ${p.description} ${p.descriptionAr ?? ''}`, q) &&
+          matches(`${p.name} ${p.nameAr ?? ''} ${both([p.region, governorateOf(p.region), p.type])} ${p.description} ${p.descriptionAr ?? ''}`, q) &&
           regionMatches(region, p.region) &&
           (!kind || p.type === kind) &&
           (!price ||
@@ -96,7 +65,7 @@ export default function Search() {
     if (tab === 'Photographers')
       return photographers.filter(
         (p) =>
-          matches(`${p.name} ${both([...p.regions, ...p.specialties])} ${p.bio}`, q) &&
+          matches(`${p.name} ${both([...p.regions, ...p.regions.map(governorateOf), ...p.specialties])} ${p.bio}`, q) &&
           (!region || p.regions.some((r) => regionMatches(region, r))) &&
           (!kind || p.specialties.includes(kind as never)) &&
           (!verifiedOnly || !!p.verified) &&
@@ -105,7 +74,7 @@ export default function Search() {
       );
     return studios.filter(
       (s) =>
-        matches(`${s.name} ${both([s.region])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
+        matches(`${s.name} ${both([s.region, governorateOf(s.region)])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
         regionMatches(region, s.region) &&
         (!verifiedOnly || !!s.verified) &&
         rated(s) &&
