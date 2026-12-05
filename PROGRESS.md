@@ -47,7 +47,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Section 11 done** (left for later, noted): the automatic "New request: …" chat message is English (rewritten with the inquiry-only change in Section 8); photographers' own bios and packages are in whatever language they write.
 - Section 12 started: Jest + React Native Testing Library set up (`npm run test:app`, tests in `tests/`, phone-only modules mocked in `tests/setup.ts`, `tests/render.tsx` renders the store like the app). First test: sign up, wrong/right code, roles, log out, log in (`tests/auth.test.tsx`).
 - 12 tests: `tests/proPage.test.tsx` — create a photographer page, review, publish; 5-photo limit (6th photo is a draft, can't publish until one is unpublished); trial only after publishing, 2 months, once per page, back to Basic keeps all photos with only 5 published. 7 tests pass.
-- Next (12): tests for the WhatsApp button, language switch (report/block test comes with the report/block screens of Section 8); then TESTING.md.
+- 12 tests: WhatsApp button (opens wa.me with number and message, hidden without a number, private number fetched on tap, refusal explained) and Instagram button (app, else website) in `tests/whatsapp*.test.tsx`; language switch (saves Arabic, right-to-left, restart) in `tests/language.test.tsx`. 14 tests pass.
+- Next (12): TESTING.md (report/block test comes with the report/block screens of Section 8).
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

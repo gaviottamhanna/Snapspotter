@@ -23,3 +23,9 @@ jest.mock('react-native-purchases', () => ({
 }));
 // Real random ids (the default expo-crypto test mock returns the same id every time).
 jest.mock('expo-crypto', () => ({ ...jest.requireActual('expo-crypto'), randomUUID: () => require('node:crypto').randomUUID() }));
+// Icons draw nothing in tests (the icon font loader needs a phone).
+jest.mock('@expo/vector-icons', () => {
+  const { Text } = require('react-native');
+  const Icon = ({ name }: { name: string }) => require('react').createElement(Text, null, `[${name}]`);
+  return { Ionicons: Icon, MaterialIcons: Icon, MaterialCommunityIcons: Icon, FontAwesome: Icon };
+});
