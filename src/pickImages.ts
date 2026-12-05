@@ -1,11 +1,12 @@
 import * as ImagePicker from 'expo-image-picker';
 import { Alert } from 'react-native';
+import { t } from './i18n';
 
 /** Opens the photo library and returns the chosen image URIs. */
 export async function pickImages(multiple = true): Promise<string[]> {
   const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!perm.granted) {
-    Alert.alert('Photos access needed', 'Allow SnapSpotter to access your photos in Settings to upload images.');
+    Alert.alert(t('photos_permission.title'), t('photos_permission.text'));
     return [];
   }
   const res = await ImagePicker.launchImageLibraryAsync({

@@ -414,7 +414,6 @@
     "start_free_trial": "ابدأ التجربة المجانية",
     "saved_as_drafts": "حُفظت كمسودات",
     "photo_s_were_saved_as": "حُفظت {{limit}} صورة كمسودات لأنك بلغت حدّ {{limit2}} صور منشورة.",
-    "photos_used": "صور مستخدمة",
     "basic_plan_drafts_stay_saved": "الباقة الأساسية. تبقى المسودات محفوظة ولا يراها غيرك.",
     "free_trial_active_publish_more": "التجربة المجانية فعّالة — انشر المزيد من الصور.",
     "paid_plan": "باقة مدفوعة.",
@@ -427,7 +426,12 @@
     "draft": "مسودة",
     "delete_photo": "حذف الصورة؟",
     "cancel": "إلغاء",
-    "delete": "حذف"
+    "delete": "حذف",
+    "used_of_limit": "{{used}} من {{limit}} صور مستخدمة",
+    "profile_photo": "صورة الملف الشخصي",
+    "profile_photo_hint": "صورة واضحة لك، تظهر على صفحتك وفي البحث.",
+    "change": "تغيير",
+    "add": "إضافة"
   },
   "pro_studio": {
     "studio_name": "اسم الاستوديو",
@@ -850,5 +854,9 @@
     "add_first_title": "أضف صورك الأولى",
     "add_first_text": "لن يرى الزوار معرضك قبل أن تضيف صوراً. اعرض أفضل أعمالك.",
     "add_photos": "إضافة صور"
+  },
+  "photos_permission": {
+    "title": "نحتاج إذن الوصول إلى الصور",
+    "text": "اسمح لـ SnapSpotter بالوصول إلى صورك من الإعدادات لرفع الصور."
   }
 }

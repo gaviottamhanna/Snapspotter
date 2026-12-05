@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
-import { Badge, Button, Empty, Muted, Row, Screen } from '../../src/components/ui';
+import { Avatar, Badge, Button, Empty, Muted, Row, Screen } from '../../src/components/ui';
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -45,8 +45,7 @@ export default function ManagePortfolio() {
   return (
     <Screen edges={[]}>
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, marginBottom: spacing.lg }}>
-        <Text style={font.h2}>
-          {used} of {limit} {t('pro_portfolio.photos_used')}</Text>
+        <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, limit })}</Text>
         <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
           <View style={{ width: `${Math.min(100, (used / limit) * 100)}%`, height: 8, backgroundColor: used >= limit ? colors.warning : colors.primary }} />
         </View>
@@ -67,6 +66,25 @@ export default function ManagePortfolio() {
           />
         ) : null}
       </View>
+
+      {kind === 'photographer' && store.photographer ? (
+        <Row style={{ marginBottom: spacing.lg }}>
+          <Avatar uri={store.photographer.avatar} name={store.photographer.displayName} size={64} />
+          <View style={{ flex: 1 }}>
+            <Text style={font.label}>{t('pro_portfolio.profile_photo')}</Text>
+            <Muted>{t('pro_portfolio.profile_photo_hint')}</Muted>
+          </View>
+          <Button
+            title={store.photographer.avatar ? t('pro_portfolio.change') : t('pro_portfolio.add')}
+            small
+            variant="secondary"
+            onPress={async () => {
+              const [uri] = await pickImages(false);
+              if (uri) store.savePhotographer({ avatar: uri });
+            }}
+          />
+        </Row>
+      ) : null}
 
       <Button title={t('pro_portfolio.upload_photos')} icon="cloud-upload-outline" onPress={upload} />
       <Muted style={{ marginVertical: spacing.md }}>{t('pro_portfolio.tap_to_choose_the_cover')}</Muted>

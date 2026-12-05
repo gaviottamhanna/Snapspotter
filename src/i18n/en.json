@@ -414,7 +414,6 @@
     "start_free_trial": "Start free trial",
     "saved_as_drafts": "Saved as drafts",
     "photo_s_were_saved_as": "{{limit}} photo(s) were saved as drafts because you reached your limit of {{limit2}} published photos.",
-    "photos_used": "photos used",
     "basic_plan_drafts_stay_saved": "Basic plan. Drafts stay saved and are only visible to you.",
     "free_trial_active_publish_more": "Free trial active — publish more photos.",
     "paid_plan": "Paid plan.",
@@ -427,7 +426,12 @@
     "draft": "Draft",
     "delete_photo": "Delete photo?",
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "used_of_limit": "{{used}} of {{limit}} photos used",
+    "profile_photo": "Profile photo",
+    "profile_photo_hint": "A clear photo of you, shown on your page and in search.",
+    "change": "Change",
+    "add": "Add"
   },
   "pro_studio": {
     "studio_name": "Studio name",
@@ -838,5 +842,9 @@
     "add_first_title": "Add your first photos",
     "add_first_text": "Visitors only see your gallery once it has photos. Show your best work.",
     "add_photos": "Add photos"
+  },
+  "photos_permission": {
+    "title": "Photos access needed",
+    "text": "Allow SnapSpotter to access your photos in Settings to upload images."
   }
 }

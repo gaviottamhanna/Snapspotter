@@ -30,7 +30,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - Section 10.A done so far: `.env.example` with every key explained, keys read in `app.config.ts` (Maps keys removed from app.json), `src/lib/config.ts`, `npm run check-env`, optional Sentry and PostHog (`src/lib/monitoring.ts`), `SUBSCRIPTIONS_ENABLED` flag.
 - SETUP_KEYS.md written (step-by-step for every account, which are free). **10.A done.**
 - 10.B done: PAYOUTS.md (Apple and Google bank and tax steps, bank questions, fallback options); with SUBSCRIPTIONS_ENABLED=false the subscription screen shows only Basic and the free trial (no store sales).
-- Now: 10.C – photo upload flow (avatar, cover, portfolio), scripts/import_my_photos.ts, PHOTOS.md.
+- 10.C: profile photo can now be set on the Portfolio screen (next to cover, reorder, publish, delete, multi-pick, which already worked).
+- Now: fixing profile saving for the new private contacts table (profile forms still wrote WhatsApp/Instagram to columns the section 8 migration removed, so saving a profile would fail on the live backend). Files: src/lib/remote.ts. Then scripts/import_my_photos.ts and PHOTOS.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
