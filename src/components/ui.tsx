@@ -334,7 +334,8 @@ export function PickerSheet<T extends string>({
 
 /* --------------------------------- display -------------------------------- */
 
-const AVATAR_COLORS = ['#2F7F33', '#B5523B', '#3B6FD8', '#C2477F', '#8A6A1F', '#5B4BA8', '#1F6F78', '#D98B1A'];
+/** Brand colours (src/theme.ts) dark enough for white initials. */
+const AVATAR_COLORS = [colors.primary, colors.primaryDark, colors.accent, colors.goldText, colors.info];
 
 /** Profile photo, or the person's initials on a colour picked from their name when there is none. */
 export function Avatar({ uri, size = 48, name }: { uri?: string; size?: number; name?: string }) {

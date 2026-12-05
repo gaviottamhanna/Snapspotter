@@ -13,20 +13,21 @@ Last updated: 2026-12-05
 - **8. Database side** (committed, tested with 56 checks): private contact details revealed only to signed-in users (daily limit), reviews (only after contacting, one reply from the owner), reports with auto-hide at 3 reporters, admin warn/suspend/ban, blocks, ID verification with a private bucket, analytics without personal data, delete-account server function, admin report emails.
 - **Part D.1 Real photos import script**: `scripts/import_place_photos.ts` + `scripts/place_photo_queries.json` (30 places), Commons → Unsplash → Pexels, licence and content filters, 1600px + 400px thumbs to the `place-photos` bucket, `--force`, report. Initials avatars instead of fake faces.
 
-## 🔄 In progress: Part D, parts 2–5 (photo credits, no fake people)
-Done in this step (committed as WIP):
+## ✅ Part D, parts 2–5 (photo credits, no fake people)
+Done:
 - `Place.images` is now a list of `{ url, thumbUrl, author, license, licenseUrl, sourceUrl, source }` (`src/types.ts`). Lists, cards and map use the thumbnail (`placeThumb` in `src/lib/images.ts`); the place screen uses the full photo and shows "Photo: author · licence · Source" (`src/components/PhotoCredit.tsx`).
 - `avatar()` helper deleted; no picsum or pravatar on phones.
 - Made-up photographers, studios and creators moved to `src/data/demoPeople.ts`, loaded only when `__DEV__`. Gaviotta and Gaviotta Studios kept with empty photos and TODOs for the owner's own uploads.
 - Old saved locations on the phone are converted to the new photo format.
-
 - Empty galleries: visitors see no gallery; the owner sees "Add your first photos" (`src/components/AddPhotosPrompt.tsx` on photographer, studio and creator pages).
-
 - Removed the generated people drawings from `public/preview`; no "picsum", "pravatar" or "unsplash.it" left in the code (only in tests that check for them).
+- Checked Explore, Search, Map, Place, Gaviotta and Gaviotta Studios in the web preview: no errors. Initials use the brand colours.
 
-Next steps:
-1. Part D.5: check the Explore, Map, Search and Place screens in the web preview.
-2. Then Section 10 (owner's manual tasks), Section 11 (full Arabic), Section 12 (launch essentials), then the rest of Section 8 and Section 9.
+**Part D is done** apart from running the import (owner, see Problems).
+
+## 🔄 In progress
+Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
+- Now: Section 10.A – .env.example, SETUP_KEYS.md, `npm run check-env`, optional keys.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
