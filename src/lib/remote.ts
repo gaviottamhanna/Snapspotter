@@ -52,7 +52,7 @@ type PlaceRow = {
   parking: boolean | null; max_people: number | null; rules: string | null; lat: number; lng: number;
   exact_location_visible: boolean; is_rental: boolean; hidden_gem: boolean; is_new: boolean; status: ListingStatus;
   min_booking_hours: number | null; allows_commercial: boolean | null; allows_video: boolean | null; allows_crew: boolean | null;
-  whatsapp?: string | null; instagram?: string | null;
+  best_time?: string | null; crowd?: Place['crowd'] | null; permit_note?: string | null;
 };
 type PlacePhotoRow = {
   id: string;
@@ -119,9 +119,48 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     allowsCommercial: r.allows_commercial ?? undefined,
     allowsVideo: r.allows_video ?? undefined,
     allowsCrew: r.allows_crew ?? undefined,
-    whatsapp: r.whatsapp ?? undefined,
-    instagram: r.instagram ?? undefined,
+    bestTime: r.best_time ?? undefined,
+    crowd: r.crowd ?? undefined,
+    permitNote: r.permit_note ?? undefined,
   };
+}
+
+/* -------------------------------- contacts -------------------------------- */
+// WhatsApp and Instagram live in their own table (migration 20261205000700). Visitors only
+// learn whether a page has them; the numbers come from reveal_contact() when tapped.
+
+export type ContactKind = 'photographer' | 'studio' | 'creator' | 'place';
+type Flags = Map<string, { has_whatsapp: boolean; has_instagram: boolean }>;
+const flagKey = (kind: ContactKind, id: string) => `${kind}:${id}`;
+const flagsOf = (flags: Flags, kind: ContactKind, id: string) => {
+  const f = flags.get(flagKey(kind, id));
+  return { hasWhatsapp: !!f?.has_whatsapp, hasInstagram: !!f?.has_instagram };
+};
+
+/** Saves the owner's own WhatsApp number and Instagram name for one page. */
+export async function saveContact(kind: ContactKind, id: string, whatsapp?: string | null, instagram?: string | null) {
+  check(
+    await sb()
+      .from('contacts')
+      .upsert({ page_kind: kind, page_id: id, whatsapp: whatsapp || null, instagram: instagram || null }, { onConflict: 'page_kind,page_id' }),
+  );
+}
+
+export type RevealError = 'SIGN_IN_REQUIRED' | 'BLOCKED' | 'CONTACT_LIMIT' | 'OFFLINE' | 'OTHER';
+
+/** The WhatsApp number / Instagram name of a page, for signed-in users (logged and rate-limited by the server). */
+export async function revealContact(
+  kind: ContactKind,
+  id: string,
+  channel: 'whatsapp' | 'instagram',
+): Promise<{ ok: true; whatsapp?: string; instagram?: string } | { ok: false; error: RevealError }> {
+  const { data, error } = await sb().rpc('reveal_contact', { p_kind: kind, p_id: id, p_channel: channel });
+  if (error) {
+    const known = (['SIGN_IN_REQUIRED', 'BLOCKED', 'CONTACT_LIMIT'] as const).find((k) => error.message.includes(k));
+    return { ok: false, error: known ?? (/fetch|network/i.test(error.message) ? 'OFFLINE' : 'OTHER') };
+  }
+  const row = (data as { whatsapp: string | null; instagram: string | null }[] | null)?.[0];
+  return { ok: true, whatsapp: row?.whatsapp ?? undefined, instagram: row?.instagram ?? undefined };
 }
 
 const photosFor = (rows: PortfolioRow[], kind: ProKind, id: string, cover?: string | null) => {
@@ -146,20 +185,22 @@ export async function fetchSettings(): Promise<{ usdLbpRate: number | null }> {
 
 export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
-  const [places, placePhotos, phs, sts, crs, portfolio] = await Promise.all([
+  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
     c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
     c.from('studios').select('*').eq('status', 'published').then(check),
     c.from('creators').select('*').eq('open_to_collab', true).then(check),
     c.from('portfolio_photos').select('id,page_kind,page_id,url,thumb_url,storage_path,published,position').eq('published', true).then(check),
+    c.from('contact_flags').select('page_kind,page_id,has_whatsapp,has_instagram').then(check),
   ]);
   const pf = portfolio as PortfolioRow[];
+  const flags: Flags = new Map((contactFlags as any[]).map((f) => [flagKey(f.page_kind, f.page_id), f]));
   // My own pages are shown from local state (they update instantly), so skip them here.
   const notMine = (r: { owner_id: string | null }) => !myUid || r.owner_id !== myUid;
   return {
     fetchedAt: Date.now(),
-    places: (places as PlaceRow[]).filter(notMine).map((r) => placeFromRow(r, placePhotos as PlacePhotoRow[])),
+    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id) })),
     photographers: (phs as any[]).filter(notMine).map(
       (r): Photographer => ({
         id: r.id,
@@ -172,8 +213,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         startingPrice: num(r.starting_price),
         packages: r.packages ?? [],
         studioId: r.studio_id ?? undefined,
-        whatsapp: r.whatsapp ?? undefined,
-        instagram: r.instagram ?? undefined,
+        ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
       }),
     ),
@@ -192,8 +232,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         rentalPricePerHour: num(r.rental_price_per_hour),
         sessionPrice: num(r.session_price),
         photographerId: r.photographer_id ?? undefined,
-        whatsapp: r.whatsapp ?? undefined,
-        instagram: r.instagram ?? undefined,
+        ...flagsOf(flags, 'studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
     ),
@@ -204,8 +243,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         avatar: r.avatar_url ?? '',
         region: (r.region ?? 'Beirut') as Region,
         contentTypes: r.content_types,
-        instagram: r.instagram ?? undefined,
-        whatsapp: r.whatsapp ?? undefined,
+        ...flagsOf(flags, 'creator', r.id),
         tiktok: r.tiktok ?? undefined,
         samples: r.samples,
         bio: r.bio,
@@ -245,7 +283,7 @@ const portfolioOf = (rows: PortfolioRow[], kind: ProKind, id: string): Portfolio
 
 export async function fetchMine(uid: string): Promise<Mine> {
   const c = sb();
-  const [profile, admin, ph, st, cr, subs, portfolio, places, placePhotos, saved, bookings, collabs, convs, msgs] =
+  const [profile, admin, ph, st, cr, subs, portfolio, places, placePhotos, saved, bookings, collabs, convs, msgs, myContacts] =
     await Promise.all([
       c.from('profiles').select('*').eq('id', uid).single().then(check),
       c.from('admins').select('user_id').eq('user_id', uid).then(check),
@@ -261,7 +299,12 @@ export async function fetchMine(uid: string): Promise<Mine> {
       c.from('collaboration_requests').select('*').order('created_at', { ascending: false }).then(check),
       c.from('conversations').select('*').order('created_at', { ascending: false }).then(check),
       c.from('messages').select('*').order('created_at', { ascending: true }).limit(2000).then(check),
+      c.from('contacts').select('page_kind,page_id,whatsapp,instagram').eq('owner_id', uid).then(check),
     ]);
+  const contactOf = (kind: ContactKind, id?: string) => {
+    const r = (myContacts as any[]).find((x) => x.page_kind === kind && x.page_id === id);
+    return { whatsapp: (r?.whatsapp as string | null) ?? undefined, instagram: (r?.instagram as string | null) ?? undefined };
+  };
   const p = profile as any;
   const pf = portfolio as PortfolioRow[];
   const sub = (kind: ProKind, id: string) => (subs as SubRow[]).find((s) => s.page_kind === kind && s.page_id === id);
@@ -283,8 +326,7 @@ export async function fetchMine(uid: string): Promise<Mine> {
     specialties: phr.specialties,
     startingPrice: phr.starting_price != null ? String(phr.starting_price) : '',
     packages: phr.packages ?? [],
-    whatsapp: phr.whatsapp ?? undefined,
-    instagram: phr.instagram ?? undefined,
+    ...contactOf('photographer', phr.id),
   };
   const studio: MyStudioProfile | null = str && {
     status: str.status as ProStatus,
@@ -304,15 +346,14 @@ export async function fetchMine(uid: string): Promise<Mine> {
     rentalPricePerHour: str.rental_price_per_hour != null ? String(str.rental_price_per_hour) : '',
     sessionPrice: str.session_price != null ? String(str.session_price) : '',
     linkPhotographer: !!str.photographer_id,
-    whatsapp: str.whatsapp ?? undefined,
-    instagram: str.instagram ?? undefined,
+    ...contactOf('studio', str.id),
   };
   const creator: MyCreatorProfile | null = crr && {
     avatar: crr.avatar_url ?? undefined,
     region: crr.region,
     contentTypes: crr.content_types,
-    instagram: crr.instagram ?? '',
-    whatsapp: crr.whatsapp ?? undefined,
+    instagram: contactOf('creator', crr.id).instagram ?? '',
+    whatsapp: contactOf('creator', crr.id).whatsapp,
     tiktok: crr.tiktok ?? '',
     bio: crr.bio,
     samples: crr.samples,
@@ -406,9 +447,10 @@ export async function fetchMine(uid: string): Promise<Mine> {
     photographer,
     studio,
     creator,
-    myLocations: (places as PlaceRow[]).map((r) =>
-      placeFromRow(r, (placePhotos as PlacePhotoRow[]).map((x) => ({ ...x, is_owner_upload: true }))),
-    ),
+    myLocations: (places as PlaceRow[]).map((r) => ({
+      ...placeFromRow(r, (placePhotos as PlacePhotoRow[]).map((x) => ({ ...x, is_owner_upload: true }))),
+      ...contactOf('place', r.id),
+    })),
     saved: (saved as any[]).map((s) => ({ kind: s.kind as SavedKind, id: s.item_id })),
     requests,
     conversations,
@@ -457,13 +499,12 @@ export async function upsertPhotographer(uid: string, p: MyPhotographerProfile, 
         starting_price: num(p.startingPrice),
         packages: p.packages,
         studio_id: linkedStudio ? pageId('studio', uid) : null,
-        whatsapp: p.whatsapp || null,
-        instagram: p.instagram || null,
         lat: REGION_CENTERS[r].latitude,
         lng: REGION_CENTERS[r].longitude,
         cover_photo_id: p.coverId ?? null,
       }),
   );
+  await saveContact('photographer', pageId('photographer', uid), p.whatsapp, p.instagram);
 }
 
 export async function upsertStudio(uid: string, s: MyStudioProfile) {
@@ -485,13 +526,12 @@ export async function upsertStudio(uid: string, s: MyStudioProfile) {
         rental_price_per_hour: num(s.rentalPricePerHour),
         session_price: num(s.sessionPrice),
         photographer_id: s.linkPhotographer ? pageId('photographer', uid) : null,
-        whatsapp: s.whatsapp || null,
-        instagram: s.instagram || null,
         lat: REGION_CENTERS[r].latitude,
         lng: REGION_CENTERS[r].longitude,
         cover_photo_id: s.coverId ?? null,
       }),
   );
+  await saveContact('studio', pageId('studio', uid), s.whatsapp, s.instagram);
 }
 
 export async function upsertCreator(uid: string, name: string, c: MyCreatorProfile) {
@@ -505,14 +545,13 @@ export async function upsertCreator(uid: string, name: string, c: MyCreatorProfi
         avatar_url: c.avatar ? await ensureRemote(uid, c.avatar) : null,
         region: c.region,
         content_types: c.contentTypes,
-        instagram: c.instagram || null,
-        whatsapp: c.whatsapp || null,
         tiktok: c.tiktok || null,
         bio: c.bio,
         samples: await Promise.all(c.samples.map((x) => ensureRemote(uid, x))),
         open_to_collab: c.openToCollab,
       }),
   );
+  await saveContact('creator', pageId('creator', uid), c.whatsapp, c.instagram ? c.instagram.replace(/^@/, '').toLowerCase() : null);
 }
 
 export async function setPageStatus(uid: string, kind: ProKind, status: ProStatus) {
@@ -600,10 +639,12 @@ export async function upsertPlace(uid: string, place: Place): Promise<PlaceImage
       allows_commercial: place.allowsCommercial ?? null,
       allows_video: place.allowsVideo ?? null,
       allows_crew: place.allowsCrew ?? null,
-      whatsapp: place.whatsapp ?? null,
-      instagram: place.instagram ?? null,
+      best_time: place.bestTime ?? null,
+      crowd: place.crowd ?? null,
+      permit_note: place.permitNote ?? null,
     }),
   );
+  await saveContact('place', place.id, place.whatsapp, place.instagram);
   // Replace the owner's photos with the current list, uploading new ones.
   const existing = (check(await c.from('place_photos').select('id,url,storage_path').eq('place_id', place.id).eq('is_owner_upload', true)) ?? []) as {
     id: string; url: string; storage_path: string | null;

@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Linking, Platform, Share, Text, View } from 'react-native';
-import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
+import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { PhotoCredit } from '../../src/components/PhotoCredit';
@@ -86,17 +86,17 @@ export default function PlaceDetails() {
         </Section>
 
         <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
-          <WhatsAppButton number={place.whatsapp} message={whatsappMessage.place(place.name)} />
+          <WhatsAppButton page={{ ...place, kind: 'place' }} message={whatsappMessage.place(place.name)} />
           {place.isRental ? (
             <Button
               title={t('place_id.send_inquiry')}
               icon="mail-outline"
-              variant={place.whatsapp ? 'secondary' : 'primary'}
+              variant={pageHasWhatsApp({ ...place, kind: 'place' }) ? 'secondary' : 'primary'}
               onPress={() => router.push({ pathname: '/request/new', params: { kind: 'location', id: place.id } })}
             />
           ) : null}
           {place.exactLocationVisible ? <Button title={t('place_id.get_directions')} icon="navigate-outline" variant={place.isRental ? 'secondary' : 'primary'} onPress={directions} /> : null}
-          <InstagramButton username={place.instagram} />
+          <InstagramButton page={{ ...place, kind: 'place' }} />
           <Button
             title={t('place_id.share')}
             icon="share-outline"

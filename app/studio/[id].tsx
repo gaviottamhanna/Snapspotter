@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
-import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
+import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, withLbp } from '../../src/components/ui';
@@ -67,8 +67,8 @@ export default function StudioProfile() {
         </Row>
 
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
-          {!isPreview ? <WhatsAppButton number={studio.whatsapp} message={whatsappMessage.studio(studio.name)} /> : null}
-          <InstagramButton username={studio.instagram} />
+          {!isPreview ? <WhatsAppButton page={{ ...studio, kind: 'studio' }} message={whatsappMessage.studio(studio.name)} /> : null}
+          <InstagramButton page={{ ...studio, kind: 'studio' }} />
         </View>
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
@@ -87,7 +87,7 @@ export default function StudioProfile() {
                 </Text>
                 <Button
                   title={t('studio_id.ask_about_studio_rental')}
-                  variant={studio.whatsapp ? 'secondary' : 'primary'}
+                  variant={pageHasWhatsApp({ ...studio, kind: 'studio' }) ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_rental', id: studio.id } })}
                 />
@@ -102,7 +102,7 @@ export default function StudioProfile() {
                 </Text>
                 <Button
                   title={t('studio_id.ask_about_a_photoshoot')}
-                  variant={studio.whatsapp ? 'secondary' : 'primary'}
+                  variant={pageHasWhatsApp({ ...studio, kind: 'studio' }) ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_session', id: studio.id } })}
                 />

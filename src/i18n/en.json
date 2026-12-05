@@ -675,7 +675,14 @@
     "instagram_optional": "Instagram (optional)",
     "book_on_whatsapp": "Book on WhatsApp",
     "whatsapp_invalid": "Enter a Lebanese mobile number, e.g. 70 123 456 or 03 123 456",
-    "instagram_invalid": "Enter your Instagram username, e.g. @yourname"
+    "instagram_invalid": "Enter your Instagram username, e.g. @yourname",
+    "sign_in_required": "Sign in to see contact details.",
+    "blocked": "This page is not available to you.",
+    "limit": "You've contacted many pages today. Try again tomorrow.",
+    "offline": "You're offline. Connect to the internet and try again.",
+    "failed": "Something went wrong. Please try again.",
+    "not_available": "Contact not available",
+    "instagram_profile": "Instagram"
   },
   "c_ui": {
     "all_of_lebanon": "All of Lebanon",

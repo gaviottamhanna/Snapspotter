@@ -124,6 +124,13 @@ export type Place = {
   whatsapp?: string;
   /** Instagram username without @. */
   instagram?: string;
+  /** From the server: the page has a WhatsApp number / Instagram (fetched when tapped). */
+  hasWhatsapp?: boolean;
+  hasInstagram?: boolean;
+  /** Visitor info: best time to come, how busy it gets, permits needed. */
+  bestTime?: string;
+  crowd?: 'quiet' | 'medium' | 'busy';
+  permitNote?: string;
 };
 
 export type Package = { name: string; price: number; duration: string; includes: string };
@@ -140,6 +147,8 @@ export type Photographer = {
   packages: Package[];
   studioId?: string;
   coords: Coords;
+  hasWhatsapp?: boolean;
+  hasInstagram?: boolean;
   /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
   whatsapp?: string;
   /** Instagram username without @. */
@@ -161,6 +170,8 @@ export type Studio = {
   sessionPrice: number | null;
   photographerId?: string;
   coords: Coords;
+  hasWhatsapp?: boolean;
+  hasInstagram?: boolean;
   /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
   whatsapp?: string;
   /** Instagram username without @. */
@@ -176,6 +187,8 @@ export type Creator = {
   instagram?: string;
   whatsapp?: string;
   tiktok?: string;
+  hasWhatsapp?: boolean;
+  hasInstagram?: boolean;
   samples: string[];
   bio: string;
   openToCollab: boolean;

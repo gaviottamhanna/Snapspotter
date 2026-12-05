@@ -1,23 +1,77 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { formatWhatsApp, normalizeInstagram, normalizeWhatsApp, openInstagram, openWhatsApp } from '../lib/contact';
 import { colors, font, radius, spacing } from '../theme';
 import { Field } from './ui';
 import { t } from '../i18n';
+import { revealContact, type ContactKind } from '../lib/remote';
+import { backendEnabled } from '../lib/supabase';
 
 export const WHATSAPP_GREEN = '#1FAF38'; // 3:1+ with white bold text; WhatsApp's own #25D366 is too light
 
+/** A page whose contact details may be shown: known values (my own page, demo data) or server flags. */
+export type ContactPage = {
+  kind: ContactKind;
+  id: string;
+  whatsapp?: string;
+  instagram?: string;
+  hasWhatsapp?: boolean;
+  hasInstagram?: boolean;
+};
+
+// Details fetched once per page while the app is open.
+const revealed = new Map<string, { whatsapp?: string; instagram?: string }>();
+
+/**
+ * Contact details are private: on the live backend they are fetched only when a signed-in
+ * user taps, and the server logs the tap and applies a daily limit (reveal_contact).
+ */
+async function getContact(page: ContactPage, channel: 'whatsapp' | 'instagram') {
+  const known = channel === 'whatsapp' ? page.whatsapp : page.instagram;
+  if (known || !backendEnabled) return known;
+  const key = `${page.kind}:${page.id}`;
+  const cached = revealed.get(key)?.[channel];
+  if (cached) return cached;
+  const res = await revealContact(page.kind, page.id, channel);
+  if (!res.ok) {
+    const msg = {
+      SIGN_IN_REQUIRED: t('c_contact.sign_in_required'),
+      BLOCKED: t('c_contact.blocked'),
+      CONTACT_LIMIT: t('c_contact.limit'),
+      OFFLINE: t('c_contact.offline'),
+      OTHER: t('c_contact.failed'),
+    }[res.error];
+    Alert.alert(t('c_contact.not_available'), msg);
+    return undefined;
+  }
+  revealed.set(key, { whatsapp: res.whatsapp, instagram: res.instagram });
+  return channel === 'whatsapp' ? res.whatsapp : res.instagram;
+}
+
+const hasWhatsApp = (p: ContactPage) => !!p.whatsapp || !!p.hasWhatsapp;
+const hasInstagram = (p: ContactPage) => !!p.instagram || !!p.hasInstagram;
+export const pageHasWhatsApp = hasWhatsApp;
+
 /** Main call to action: booking and prices are agreed on WhatsApp, not in the app. */
-export function WhatsAppButton({ number, message, title = t('c_contact.book_on_whatsapp'), onOpened }: { number?: string; message: string; title?: string; onOpened?: () => void }) {
-  if (!number) return null;
+export function WhatsAppButton({ page, message, title = t('c_contact.book_on_whatsapp'), onOpened }: { page: ContactPage; message: string; title?: string; onOpened?: () => void }) {
+  const [busy, setBusy] = useState(false);
+  if (!hasWhatsApp(page)) return null;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t('c_contact.text', { title: title, number: formatWhatsApp(number) })}
+      accessibilityLabel={page.whatsapp ? t('c_contact.text', { title: title, number: formatWhatsApp(page.whatsapp) }) : title}
+      disabled={busy}
       onPress={async () => {
-        onOpened?.();
-        await openWhatsApp(number, message);
+        setBusy(true);
+        try {
+          const number = await getContact(page, 'whatsapp');
+          if (!number) return;
+          onOpened?.();
+          await openWhatsApp(number, message);
+        } finally {
+          setBusy(false);
+        }
       }}
       style={({ pressed }) => ({
         flexDirection: 'row',
@@ -28,24 +82,34 @@ export function WhatsAppButton({ number, message, title = t('c_contact.book_on_w
         borderRadius: radius.md,
         minHeight: 50,
         paddingHorizontal: spacing.lg,
-        opacity: pressed ? 0.85 : 1,
+        opacity: pressed || busy ? 0.85 : 1,
       })}
     >
-      <Ionicons name="logo-whatsapp" size={22} color="#FFFFFF" />
+      {busy ? <ActivityIndicator color="#FFFFFF" /> : <Ionicons name="logo-whatsapp" size={22} color="#FFFFFF" />}
       <Text style={[font.label, { color: '#FFFFFF', fontSize: 16 }]}>{title}</Text>
     </Pressable>
   );
 }
 
-export function InstagramButton({ username, onOpened }: { username?: string; onOpened?: () => void }) {
-  if (!username) return null;
+export function InstagramButton({ page, onOpened }: { page: ContactPage; onOpened?: () => void }) {
+  const [busy, setBusy] = useState(false);
+  if (!hasInstagram(page)) return null;
+  const label = page.instagram ? `@${page.instagram}` : t('c_contact.instagram_profile');
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={t('c_contact.instagram', { username: username })}
+      accessibilityLabel={page.instagram ? t('c_contact.instagram', { username: page.instagram }) : label}
+      disabled={busy}
       onPress={async () => {
-        onOpened?.();
-        await openInstagram(username);
+        setBusy(true);
+        try {
+          const username = await getContact(page, 'instagram');
+          if (!username) return;
+          onOpened?.();
+          await openInstagram(username);
+        } finally {
+          setBusy(false);
+        }
       }}
       style={({ pressed }) => ({
         flexDirection: 'row',
@@ -57,11 +121,11 @@ export function InstagramButton({ username, onOpened }: { username?: string; onO
         borderRadius: radius.md,
         minHeight: 44,
         paddingHorizontal: spacing.lg,
-        opacity: pressed ? 0.8 : 1,
+        opacity: pressed || busy ? 0.8 : 1,
       })}
     >
       <Ionicons name="logo-instagram" size={20} color={colors.text} />
-      <Text style={font.label}>@{username}</Text>
+      <Text style={font.label}>{label}</Text>
     </Pressable>
   );
 }

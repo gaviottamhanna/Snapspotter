@@ -679,7 +679,14 @@
     "instagram_optional": "Instagram (اختياري)",
     "book_on_whatsapp": "احجز عبر واتساب",
     "whatsapp_invalid": "أدخل رقم خلوي لبناني، مثلاً 70 123 456 أو 03 123 456",
-    "instagram_invalid": "أدخل اسم المستخدم على Instagram، مثلاً ‎@yourname"
+    "instagram_invalid": "أدخل اسم المستخدم على Instagram، مثلاً ‎@yourname",
+    "sign_in_required": "سجّل الدخول لرؤية معلومات التواصل.",
+    "blocked": "هذه الصفحة غير متاحة لك.",
+    "limit": "تواصلت مع صفحات كثيرة اليوم. حاول مجدداً غداً.",
+    "offline": "أنت غير متصل. اتصل بالإنترنت وحاول مجدداً.",
+    "failed": "حدث خطأ. حاول مجدداً.",
+    "not_available": "التواصل غير متاح",
+    "instagram_profile": "إنستغرام"
   },
   "c_ui": {
     "all_of_lebanon": "كل لبنان",

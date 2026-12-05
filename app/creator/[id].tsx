@@ -41,8 +41,8 @@ export default function CreatorProfile() {
       <Body style={{ marginTop: spacing.md }}>{c.bio}</Body>
 
       <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
-        {!isMe ? <WhatsAppButton number={c.whatsapp} title={t('creator_id.chat_on_whatsapp')} message={whatsappMessage.creator(c.name)} /> : null}
-        <InstagramButton username={c.instagram ? handle(c.instagram) : undefined} />
+        {!isMe ? <WhatsAppButton page={{ ...c, kind: 'creator' }} title={t('creator_id.chat_on_whatsapp')} message={whatsappMessage.creator(c.name)} /> : null}
+        <InstagramButton page={{ ...c, kind: 'creator', instagram: c.instagram ? handle(c.instagram) : undefined }} />
       </View>
 
       {canInvite ? (
