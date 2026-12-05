@@ -402,6 +402,37 @@ reset role;
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000f1', null, '{"full_name":"Phone Person","email":"Phone@Test.lb","country_code":"+961","phone":"03123456"}');
 select pg_temp.check((select email = 'phone@test.lb' and full_name = 'Phone Person' and phone = '03123456' from profiles where id = '00000000-0000-0000-0000-0000000000f1'), 'phone sign-up keeps the typed email');
+-- Section 9: Pro perks
+reset role;
+update subscriptions set plan = 'basic' where page_id = 'ph-00000000-0000-0000-0000-00000000000a';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.check((select (s->>'limited')::boolean and (s->>'whatsapp')::int = 0 and s ? 'views' from page_stats('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 30) s), 'Basic page sees only views');
+select pg_temp.check(public.photo_limit('photographer', 'ph-00000000-0000-0000-0000-00000000000a') = 5, 'Basic keeps 5 photos');
+select pg_temp.expect_error($$select page_stats_full('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 30)$$, 'permission denied');
+reset role;
+update subscriptions set plan = 'paid' where page_id = 'ph-00000000-0000-0000-0000-00000000000a';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select featured from pro_pages where page_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'anyone sees Pro pages, featured by default');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.check((select not (s->>'limited')::boolean and s ? 'sources' from page_stats('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 30) s), 'Pro page sees everything');
+select pg_temp.check(public.photo_limit('photographer', 'ph-00000000-0000-0000-0000-00000000000a') = 1000, 'Pro has no practical photo limit');
+update photographers set featured = false where id = 'ph-00000000-0000-0000-0000-00000000000a';
+select pg_temp.check((select not featured from pro_pages where page_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'a Pro can turn off the Featured spot');
+-- featured places
+reset role;
+update places set status = 'live' where id = 'loc-a';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$select request_place_feature('loc-a')$$, 'NOT_YOUR_LIVE_PLACE');
+select pg_temp.expect_error($$select admin_feature_place('loc-a', 30)$$, 'Admins only');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.check(request_place_feature('loc-a', 'Weekends please') = request_place_feature('loc-a'), 'one open feature request per place');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select count(*) = 1 from admin_featured_places() where place_id = 'loc-a' and note = 'Weekends please'), 'admin sees the request');
+select admin_feature_place('loc-a', 30);
+select pg_temp.check((select featured_until > now() + interval '29 days' from featured_places where place_id = 'loc-a'), 'place featured for 30 days');
+select pg_temp.check((select status = 'done' from feature_requests where place_id = 'loc-a'), 'request closed');
+select admin_feature_place('loc-a', 0);
+select pg_temp.check((select count(*) = 0 from featured_places where place_id = 'loc-a'), 'featuring stopped');
 reset role;
 
 \echo ALL RULE TESTS PASSED
