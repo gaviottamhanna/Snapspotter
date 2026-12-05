@@ -45,7 +45,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - 11 database: `supabase/migrations/20261205000900_place_arabic.sql` adds name_ar, description_ar, rules_ar, best_time_ar, permit_note_ar, warning, warning_ar to places (and to `places_public`); read and saved in `src/lib/remote.ts`; `npm run seed` loads the Arabic texts; database tests pass. The listing form (`app/location/new.tsx`) has an optional "In Arabic" part (name, description, rules).
 - 11 Arabic screen check (web preview): place pages, map, search, requests, messages, account, pro dashboard and forms, listing form, legal pages. Fixed: text boxes take the right-to-left direction (search hint quotes were misplaced); Arabic lines starting with a Latin word ("SnapSpotter …") get a right-to-left mark (`rtlText`, also on the legal pages); request dates are stored as 2026-12-12 and shown in the app language (`formatDay`); counted texts use the Arabic plural forms (محادثة واحدة، محادثتان، 3 محادثات، 11 محادثة).
 - **Section 11 done** (left for later, noted): the automatic "New request: …" chat message is English (rewritten with the inquiry-only change in Section 8); photographers' own bios and packages are in whatever language they write.
-- Next: Section 12 (launch essentials), starting with Jest tests and TESTING.md.
+- Section 12 started: Jest + React Native Testing Library set up (`npm run test:app`, tests in `tests/`, phone-only modules mocked in `tests/setup.ts`, `tests/render.tsx` renders the store like the app). First test: sign up, wrong/right code, roles, log out, log in (`tests/auth.test.tsx`).
+- Next (12): tests for creating a pro page, the 5-photo limit, trial/subscription rules, WhatsApp button, language switch (report/block test comes with the report/block screens of Section 8); then TESTING.md.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

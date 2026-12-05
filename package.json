@@ -46,9 +46,14 @@
     "suncalc": "^2.1.4"
   },
   "devDependencies": {
+    "@react-native/jest-preset": "^0.88.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
     "@types/suncalc": "^1.9.2",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
     "sharp": "^0.34.5",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
@@ -66,7 +71,18 @@
     "check-env": "tsx scripts/check_env.ts",
     "import:my-photos": "tsx scripts/import_my_photos.ts",
     "import:pages": "tsx scripts/import_pages.ts",
-    "check-i18n": "tsx scripts/check_i18n.ts"
+    "check-i18n": "tsx scripts/check_i18n.ts",
+    "test:app": "jest --forceExit",
+    "test:all": "npm test && npm run test:app && npm run check-i18n"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.tsx"
+    ],
+    "setupFiles": [
+      "<rootDir>/tests/setup.ts"
+    ]
+  }
 }
