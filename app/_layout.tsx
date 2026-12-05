@@ -10,6 +10,7 @@ import { initMonitoring, withMonitoring } from '../src/lib/monitoring';
 import { handleNotificationTaps } from '../src/lib/push';
 import { persistOptions, queryClient } from '../src/lib/query';
 import { AppStoreProvider, useStore } from '../src/store/AppStore';
+import { UpdateGate } from '../src/components/UpdateGate';
 import { colors } from '../src/theme';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { I18nextProvider } from 'react-i18next';
@@ -117,7 +118,9 @@ function RootLayout() {
           <AppStoreProvider>
             <StatusBar style="dark" />
             <OfflineBar />
-            <Gate />
+            <UpdateGate>
+              <Gate />
+            </UpdateGate>
           </AppStoreProvider>
         </SafeAreaProvider>
       </PersistQueryClientProvider>

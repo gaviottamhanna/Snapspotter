@@ -83,6 +83,19 @@ from the logo with `python3 scripts/make_assets.py <logo.jpg>`.
 | `npm run typecheck`, `npm test` | Type check and unit tests |
 | `supabase/tests/run.sh` | Database rule tests on a local Postgres |
 
+## Updates after launch
+
+- **Small fixes** (texts, screens, bugs in the app's JavaScript): `npx eas update --channel production
+  --message "Fix …"`. Phones download it in the background and use it the next time the app opens.
+  No store review. Test first with `--channel preview` on a preview build.
+- **Bigger changes** (a new native package, permissions, app icon, Expo SDK upgrade): raise `version`
+  in `app.json` (e.g. 1.0.0 → 1.1.0), `npx eas build`, submit to the stores. Updates are only sent to
+  builds with the same version, so an update can never break an older build.
+- **Forcing old versions to update**: in Supabase → Table Editor → `app_settings` → `min_version`, set
+  e.g. `{"ios": "1.1.0", "android": "1.1.0"}`. Phones below it show "Please update SnapSpotter" with a
+  button to the store (`store_urls`; add the App Store link once the app is published). Only do this
+  when the new version is live in **both** stores.
+
 ## Languages
 All texts are in `src/i18n/en.json` and `src/i18n/ar.json` (Arabic with right-to-left layout and the
 Cairo font). Add every new text to both files.

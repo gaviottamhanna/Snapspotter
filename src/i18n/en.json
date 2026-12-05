@@ -939,5 +939,10 @@
     "failed": "Could not send the request",
     "view_page": "See the page",
     "verify_id": "Verify my ID"
+  },
+  "update": {
+    "title": "Please update SnapSpotter",
+    "text": "This version is too old to keep working. Update to the latest version to continue — it only takes a minute.",
+    "button": "Update now"
   }
 }

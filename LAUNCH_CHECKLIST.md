@@ -79,6 +79,7 @@ Do each in **English and Arabic**, on an **iPhone** and an **Android phone**:
 - [ ] Admin: approve a page, Pages and invites, claim approval
 
 ## 8. Build and publish
+- [ ] After the app is live: put the App Store link in Supabase → `app_settings` → `store_urls` (README → Updates after launch)
 - [ ] `npx eas build --platform all --profile production`
 - [ ] Upload with `npx eas submit` (or Transporter / Play Console)
 - [ ] TestFlight and Google closed testing with a few friends first

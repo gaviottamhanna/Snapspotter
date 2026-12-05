@@ -21,6 +21,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   return {
     ...(config as ExpoConfig),
     plugins,
+    // Over-the-air updates (expo-updates): small JavaScript fixes reach phones without a store
+    // review (`npx eas update`). Each update only goes to builds with the same app version, so a
+    // change that needs new native code must raise "version" in app.json and go through the stores.
+    runtimeVersion: { policy: 'appVersion' },
+    ...(projectId ? { updates: { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD', fallbackToCacheTimeout: 0 } } : {}),
     ios: { ...config.ios, config: { ...config.ios?.config, ...(iosMapsKey ? { googleMapsApiKey: iosMapsKey } : {}) } },
     android: { ...config.android, config: { ...config.android?.config, ...(androidMapsKey ? { googleMaps: { apiKey: androidMapsKey } } : {}) } },
     extra: {
