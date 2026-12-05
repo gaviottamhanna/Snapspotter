@@ -21,3 +21,5 @@ jest.mock('react-native-purchases', () => ({
   LOG_LEVEL: { WARN: 'WARN', DEBUG: 'DEBUG' },
   PURCHASES_ERROR_CODE: { PURCHASE_CANCELLED_ERROR: '1' },
 }));
+// Real random ids (the default expo-crypto test mock returns the same id every time).
+jest.mock('expo-crypto', () => ({ ...jest.requireActual('expo-crypto'), randomUUID: () => require('node:crypto').randomUUID() }));
