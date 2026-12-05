@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Badge, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } from '../src/components/ui';
@@ -17,6 +17,12 @@ const Stat = ({ label, value }: { label: string; value: number }) => (
 /** Admin dashboard: approvals, Hidden Gems and stats. Admins are set on the server (public.admins). */
 export default function Admin() {
   const store = useStore();
+  // Notifications open /admin?tab=reports (or tab=verification): go straight to that screen.
+  const { tab } = useLocalSearchParams<{ tab?: string }>();
+  useEffect(() => {
+    if (tab === 'reports') router.push('/admin-reports');
+    if (tab === 'verification') router.push('/admin-verifications' as never);
+  }, [tab]);
   const [error, setError] = useState<string>();
   const [loading, setLoading] = useState(true);
   const load = useCallback(() => {
