@@ -23,6 +23,7 @@ Tick each line. If something fails, write down: phone, language, what you did, w
 what happened, and a screenshot.
 
 ### Getting started
+- [ ] Map → aperture button: the photo map opens on Lebanon; no shops or restaurants from Google; studios purple, photographers blue, heritage brown; Studios | Photographers | Heritage | All filter; tapping a marker shows name, address, rating and Get directions (opens Google Maps); works in Arabic too
 - [ ] First launch follows the phone's language (Arabic phone → Arabic app, right to left)
 - [ ] English / العربية switch on the sign-up screen changes the language right away
 - [ ] Sign up with name, email, phone (+961) → code arrives by email → app opens

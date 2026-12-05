@@ -73,6 +73,7 @@ function Gate() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="map" options={{ headerShown: false }} />
+      <Stack.Screen name="photo-map" options={{ headerShown: false }} />
       <Stack.Screen name="search" options={{ title: t('_layout.search') }} />
       <Stack.Screen name="place/[id]" options={{ headerTransparent: true, title: '' }} />
       <Stack.Screen name="photographer/[id]" options={{ title: '' }} />

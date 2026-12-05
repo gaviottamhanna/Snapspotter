@@ -1,0 +1,138 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { RatingLine } from '../src/components/Reviews';
+import { Button, Chip, IconButton, Muted } from '../src/components/ui';
+import { dirIcon, t } from '../src/i18n';
+import { HIDE_POI_STYLE, LEBANON_CAMERA, MAP_FILTERS, PhotoMapError, directionsUrl, fetchPhotoMap, filterPlaces, type Category, type MapFilter, type MapPlace } from '../src/lib/photoMap';
+import { colors, font, radius, spacing } from '../src/theme';
+
+/** One color and one icon per kind, so the kinds differ by shape too (not by color alone). */
+export const KIND_STYLE: Record<Category, { color: string; icon: keyof typeof Ionicons.glyphMap }> = {
+  studio: { color: '#7B4FD6', icon: 'business' },
+  photographer: { color: colors.info, icon: 'camera' },
+  heritage: { color: '#B5651D', icon: 'library' },
+};
+
+function Pin({ kind, selected }: { kind: Category; selected: boolean }) {
+  const s = KIND_STYLE[kind];
+  const size = selected ? 38 : 30;
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: s.color, borderWidth: 2, borderColor: colors.white, alignItems: 'center', justifyContent: 'center' }}>
+      <Ionicons name={s.icon} size={selected ? 20 : 15} color={colors.white} />
+    </View>
+  );
+}
+
+/**
+ * Lebanon photo map (PLAN.md Part H): only photography studios, photographers and heritage sites
+ * from Google Places; Google's own shops and restaurants are hidden.
+ */
+export default function PhotoMap() {
+  const q = useQuery({ queryKey: ['photo-map'], queryFn: fetchPhotoMap, staleTime: 60 * 60_000, retry: 1 });
+  const [filter, setFilter] = useState<MapFilter>('all');
+  const [selected, setSelected] = useState<MapPlace | null>(null);
+  // Custom markers draw once, then stop redrawing (Android shows them blank if they never draw).
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => {
+    setDrawn(false);
+    const id = setTimeout(() => setDrawn(true), 800);
+    return () => clearTimeout(id);
+  }, [filter, q.data]);
+
+  const all = q.data?.places ?? [];
+  const shown = useMemo(() => filterPlaces(all, filter), [all, filter]);
+  const count = (f: MapFilter) => filterPlaces(all, f).length;
+  const errorCode = q.error instanceof PhotoMapError ? q.error.code : q.error ? 'FAILED' : null;
+
+  return (
+    <View style={{ flex: 1 }}>
+      <MapView
+        style={{ flex: 1 }}
+        provider={PROVIDER_GOOGLE}
+        initialCamera={LEBANON_CAMERA}
+        customMapStyle={HIDE_POI_STYLE}
+        showsPointsOfInterests={false}
+        toolbarEnabled={false}
+        onPress={() => setSelected(null)}
+      >
+        {shown.map((p) => (
+          <Marker
+            key={p.id}
+            coordinate={{ latitude: p.lat, longitude: p.lng }}
+            tracksViewChanges={!drawn || selected?.id === p.id}
+            accessibilityLabel={`${p.name}, ${t(`photo_map.kind_${p.category}`)}`}
+            onPress={(e) => {
+              e.stopPropagation();
+              setSelected(p);
+            }}
+          >
+            <Pin kind={p.category} selected={selected?.id === p.id} />
+          </Marker>
+        ))}
+      </MapView>
+
+      <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}>
+          <IconButton icon={dirIcon('arrow-back')} label={t('map.back')} bg={colors.white} onPress={() => router.back()} />
+          <View style={{ flex: 1, height: 40, borderRadius: 20, backgroundColor: colors.white, justifyContent: 'center', paddingHorizontal: spacing.lg }}>
+            <Text style={font.label}>{t('photo_map.title')}</Text>
+          </View>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm }}>
+          {MAP_FILTERS.map((f) => (
+            <Chip
+              key={f}
+              label={q.data ? t('photo_map.filter_count', { label: t(`photo_map.filter_${f}`), count: count(f) }) : t(`photo_map.filter_${f}`)}
+              icon={f === 'all' ? 'layers-outline' : (`${KIND_STYLE[f].icon}-outline` as never)}
+              selected={filter === f}
+              onPress={() => {
+                setFilter(f);
+                setSelected(null);
+              }}
+            />
+          ))}
+        </ScrollView>
+        {q.isLoading ? <ActivityIndicator style={{ marginTop: spacing.sm }} /> : null}
+        {errorCode ? (
+          <View style={{ marginHorizontal: spacing.lg, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.white }}>
+            <Text style={font.label}>{t(`photo_map.error_${errorCode.toLowerCase()}`)}</Text>
+            {errorCode === 'FAILED' ? <Button small variant="ghost" title={t('photo_map.try_again')} onPress={() => void q.refetch()} /> : null}
+          </View>
+        ) : null}
+      </SafeAreaView>
+
+      {selected ? (
+        <SafeAreaView edges={['bottom']} style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+          <View
+            accessibilityViewIsModal
+            style={{ margin: spacing.lg, backgroundColor: colors.white, borderRadius: radius.lg, padding: spacing.lg, gap: 6, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 12, elevation: 6 }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Pin kind={selected.category} selected={false} />
+              <Text style={[font.h3, { flex: 1 }]} numberOfLines={2}>
+                {selected.name}
+              </Text>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('photo_map.close')} hitSlop={10} onPress={() => setSelected(null)}>
+                <Ionicons name="close" size={22} color={colors.textMuted} />
+              </Pressable>
+            </View>
+            <Muted>{t(`photo_map.kind_${selected.category}`)}</Muted>
+            {selected.address ? <Text style={font.body}>{selected.address}</Text> : null}
+            {selected.rating != null ? <RatingLine rating={{ average: selected.rating, count: selected.ratingCount }} /> : <Muted>{t('photo_map.no_rating')}</Muted>}
+            <Button title={t('photo_map.directions')} icon="navigate-outline" small style={{ marginTop: spacing.sm }} onPress={() => void Linking.openURL(directionsUrl(selected))} />
+            {selected.mapsUrl ? (
+              <Pressable onPress={() => void Linking.openURL(selected.mapsUrl!)}>
+                <Muted style={{ textAlign: 'center', marginTop: 4 }}>{t('photo_map.on_google_maps')}</Muted>
+              </Pressable>
+            ) : null}
+          </View>
+        </SafeAreaView>
+      ) : null}
+    </View>
+  );
+}

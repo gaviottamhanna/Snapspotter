@@ -113,6 +113,23 @@ message). SMS to Lebanese numbers costs noticeably more than WhatsApp. Check the
 Note: an account made with a phone code and one made with an email are separate. People log in the
 way they signed up; SMS and WhatsApp always reach the same account (both use the phone number).
 
+## 2d. Google Places (the "Studios, photographers & heritage" map)
+
+The photo map (Map → the aperture button) loads photography studios, photographers and heritage sites
+from Google Places. The key is read from an environment variable **on the server** (`GOOGLE_PLACES_KEY`),
+so it is never inside the app and can't be copied from it.
+
+1. Google Cloud console (same project as the maps) → **APIs & Services** → **Library** → enable
+   **Places API (New)**.
+2. **Credentials** → **+ Create credentials** → **API key**. Click it → **API restrictions** → **Restrict
+   key** → tick only **Places API (New)** → **Save**. (No app restriction: only the server uses it.)
+3. **Quotas** for Places API (New): set a daily cap (for example 500 requests a day) so a bug can't run up
+   a bill. The app asks Google about 12 times per refresh and keeps the answer a day.
+4. Put the key on the server (Terminal, in the project folder):
+   `npx supabase secrets set GOOGLE_PLACES_KEY=<your key>` then `npx supabase functions deploy places-search`.
+5. Open the app → Map → the aperture button: studios (purple), photographers (blue) and heritage sites
+   (brown) appear. Until the key is set the map says it isn't switched on yet.
+
 ## 3. Expo / EAS (building the app and push notifications)
 
 1. Sign up at <https://expo.dev/signup>.

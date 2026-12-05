@@ -1355,5 +1355,25 @@
     "decline": "Decline",
     "failed": "Not saved",
     "none": "No requests and no featured places."
+  },
+  "photo_map": {
+    "title": "Studios, photographers & heritage",
+    "filter_studio": "Studios",
+    "filter_photographer": "Photographers",
+    "filter_heritage": "Heritage",
+    "filter_all": "All",
+    "filter_count": "{{label}} ({{count}})",
+    "kind_studio": "Photography studio",
+    "kind_photographer": "Photographer",
+    "kind_heritage": "Heritage / historical site",
+    "no_rating": "No Google rating yet",
+    "directions": "Get directions",
+    "on_google_maps": "Open in Google Maps",
+    "close": "Close",
+    "try_again": "Try again",
+    "error_no_server": "This map needs the SnapSpotter server (it is off in demo mode).",
+    "error_no_key": "This map isn't switched on yet: the Google Places key is missing on the server.",
+    "error_failed": "Couldn't load the places. Check your internet and try again.",
+    "open": "Studios, photographers & heritage map"
   }
 }

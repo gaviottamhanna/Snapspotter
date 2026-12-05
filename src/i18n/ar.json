@@ -1427,5 +1427,25 @@
     "decline": "رفض",
     "failed": "لم يُحفظ",
     "none": "لا طلبات ولا أماكن مميّزة."
+  },
+  "photo_map": {
+    "title": "استوديوهات ومصوّرون ومواقع تراثية",
+    "filter_studio": "الاستوديوهات",
+    "filter_photographer": "المصوّرون",
+    "filter_heritage": "التراث",
+    "filter_all": "الكل",
+    "filter_count": "{{label}} ({{count}})",
+    "kind_studio": "ستوديو تصوير",
+    "kind_photographer": "مصوّر",
+    "kind_heritage": "موقع تراثي / تاريخي",
+    "no_rating": "لا تقييم على Google بعد",
+    "directions": "احصل على الاتجاهات",
+    "on_google_maps": "افتح في خرائط Google",
+    "close": "إغلاق",
+    "try_again": "حاول مجدداً",
+    "error_no_server": "تحتاج هذه الخريطة إلى خادم SnapSpotter (متوقّف في الوضع التجريبي).",
+    "error_no_key": "هذه الخريطة غير مفعّلة بعد: مفتاح Google Places غير موجود على الخادم.",
+    "error_failed": "تعذّر تحميل الأماكن. تحقّق من الإنترنت وحاول مجدداً.",
+    "open": "خريطة الاستوديوهات والمصوّرين والتراث"
   }
 }

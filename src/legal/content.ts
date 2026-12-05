@@ -44,7 +44,7 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'Services we use',
-        body: 'Supabase (database, sign-in and photo storage), Twilio (sends sign-in codes by SMS or WhatsApp when you choose them), Apple App Store and Google Play with RevenueCat (subscriptions; we never see your card details), Expo (push notifications), Google Maps (maps), Open-Meteo (weather), and a crash and analytics service. They process data only to provide their service to us. Bookings, prices and payments between users happen on WhatsApp, which has its own privacy policy.',
+        body: 'Supabase (database, sign-in and photo storage), Twilio (sends sign-in codes by SMS or WhatsApp when you choose them), Apple App Store and Google Play with RevenueCat (subscriptions; we never see your card details), Expo (push notifications), Google Maps and Google Places (maps, and the studios / photographers / heritage map), Open-Meteo (weather), and a crash and analytics service. They process data only to provide their service to us. Bookings, prices and payments between users happen on WhatsApp, which has its own privacy policy.',
       },
       {
         heading: 'How long we keep data',
@@ -90,7 +90,7 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'الخدمات التي نستخدمها',
-        body: 'Supabase (قاعدة البيانات وتسجيل الدخول وتخزين الصور)، وTwilio (يرسل رموز الدخول برسالة نصية أو على واتساب عندما تختار ذلك)، وApp Store وGoogle Play مع RevenueCat (الاشتراكات؛ لا نرى تفاصيل بطاقتك أبداً)، وExpo (الإشعارات)، وخرائط Google، وOpen-Meteo (الطقس)، وخدمة للأعطال والإحصاءات. تعالج هذه الجهات البيانات فقط لتقديم خدمتها لنا. الحجوزات والأسعار والدفع بين المستخدمين تتم عبر واتساب، وله سياسة خصوصية خاصة به.',
+        body: 'Supabase (قاعدة البيانات وتسجيل الدخول وتخزين الصور)، وTwilio (يرسل رموز الدخول برسالة نصية أو على واتساب عندما تختار ذلك)، وApp Store وGoogle Play مع RevenueCat (الاشتراكات؛ لا نرى تفاصيل بطاقتك أبداً)، وExpo (الإشعارات)، وخرائط Google وGoogle Places (الخرائط وخريطة الاستوديوهات والمصوّرين والتراث)، وOpen-Meteo (الطقس)، وخدمة للأعطال والإحصاءات. تعالج هذه الجهات البيانات فقط لتقديم خدمتها لنا. الحجوزات والأسعار والدفع بين المستخدمين تتم عبر واتساب، وله سياسة خصوصية خاصة به.',
       },
       {
         heading: 'مدة الاحتفاظ بالبيانات',
