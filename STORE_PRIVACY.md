@@ -108,12 +108,11 @@ Apple asks apps where people post content to have all of the following. Status i
 | Requirement | Status |
 |---|---|
 | Filter objectionable content / moderation | ✅ New pro pages and listings wait for admin approval (Admin → review queue); admins can hide content; content reported by 3 different people is hidden automatically until an admin checks it (database, `reports`) |
-| A way to **report** content and users | ⏳ Database ready (`reports` table, reasons: fake profile, scam, no-show, harassment, inappropriate photos, wrong location, other); report buttons on pages, photos, reviews and messages come with Section 8 |
-| A way to **block** abusive users | ⏳ Database ready (`blocks`: blocked users can't message you or see your WhatsApp); block button comes with Section 8 |
-| Act on reports within 24 hours | You (admin): check Admin → Reports every day; Section 8 adds the reports tab |
+| A way to **report** content and users | ✅ "Report" at the bottom of every photographer, studio, creator and place page; in chats (⋯ menu) and by pressing and holding a message. Reasons: fake profile, scam, no-show, harassment, inappropriate photos, wrong location, other, with an optional note (`src/components/Safety.tsx`, `reports` table). Report button on reviews comes with the reviews screens |
+| A way to **block** abusive users | ✅ "Block" on pages, places and in chats: blocked users can't message you or see your WhatsApp/Instagram, and their pages, places and chats disappear for you. Account → Blocked people lists them, with Unblock |
+| Act on reports within 24 hours | You (admin): check Admin → Reports every day; ⏳ the reports tab in Admin is being built (Section 8) |
 | Published **contact** information | ✅ Account → Help and contact: support email, WhatsApp (if set) and FAQ in Arabic and English; also readable before signing in. Set `SUPPORT_EMAIL` / `SUPPORT_WHATSAPP` or change them in `app_settings.support` |
 | Terms that forbid objectionable content | ✅ Terms of Use (Account → Terms), shown at sign-up |
-| Account deletion in the app | ✅ Database function and edge function `delete-account`; ⏳ button in Account comes with Section 8 |
+| Account deletion in the app | ✅ Account → Delete my account: lists what is deleted, warns to cancel a store subscription first, type DELETE (or حذف) and confirm (`app/delete-account.tsx`, edge function `delete-account`) |
 
-**Do not submit to Apple before the ⏳ lines are done**: Apple rejects apps with user content that
-lack report and block buttons.
+**Do not submit to Apple before the ⏳ line is done** (the admin reports tab), so you can act on reports quickly.

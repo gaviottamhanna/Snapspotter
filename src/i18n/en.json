@@ -155,7 +155,9 @@
     "pages_invites": "Pages and invites",
     "new_page": "Add a page",
     "claim": "Claim your page",
-    "help": "Help"
+    "help": "Help",
+    "blocked_people": "Blocked people",
+    "delete_account": "Delete account"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1016,5 +1018,28 @@
     "unblock_failed": "Couldn't unblock. Please try again.",
     "chat_menu": "More options",
     "report_message_hint": "Press and hold to report this message"
+  },
+  "delete_account": {
+    "title": "Delete my account",
+    "intro": "This permanently deletes your SnapSpotter account. It can't be undone.",
+    "what_1": "Your profile, name, email and phone number",
+    "what_2": "Your photographer, studio or creator pages and all their photos",
+    "what_3": "Your place listings and their photos",
+    "what_4": "Your saved items, messages and inquiries",
+    "what_5": "Your ID photos, if you sent any",
+    "kept": "Reviews you wrote are deleted too. Reports you sent are kept without your name, so our team can still act on them, as the privacy policy explains.",
+    "subscription_title": "You have a Pro subscription",
+    "subscription_text": "Deleting your account does not stop the payments. Cancel it first in the App Store (Settings → your name → Subscriptions) or Google Play (Play Store → Payments and subscriptions).",
+    "type_label": "To confirm, type DELETE",
+    "type_placeholder": "DELETE",
+    "button": "Delete my account",
+    "confirm_title": "Delete your account?",
+    "confirm_text": "Everything listed will be deleted. This can't be undone.",
+    "done_title": "Account deleted",
+    "done_text": "Your account and data were deleted. Thank you for using SnapSpotter.",
+    "failed_title": "Not deleted",
+    "failed_text": "We couldn't delete your account. Check your internet and try again, or contact us from Help.",
+    "menu": "Delete my account",
+    "safety_section": "Privacy and safety"
   }
 }

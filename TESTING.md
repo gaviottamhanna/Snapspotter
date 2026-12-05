@@ -6,7 +6,7 @@
 |---|---|
 | `npm run typecheck` | The code has no type mistakes |
 | `npm test` | Small helpers: phone numbers, invites, photo import, CSV import, keys check |
-| `npm run test:app` | App flows: sign-up / log-in, creating a pro page, the 5-photo limit, trial and subscription rules, WhatsApp and Instagram buttons, language switch |
+| `npm run test:app` | App flows: sign-up / log-in, creating a pro page, the 5-photo limit, trial and subscription rules, WhatsApp and Instagram buttons, language switch, report / block / unblock, delete account |
 | `npm run check-i18n` | Every text exists in English and Arabic |
 | `npm run test:db` | Database rules (needs a local Postgres, see README) |
 | `npm run test:all` | `npm test`, `test:app` and `check-i18n` together |
@@ -56,9 +56,12 @@ what happened, and a screenshot.
 - [ ] Studio page, creator page, location listing (with the optional Arabic name and description)
 
 ### Safety
-- [ ] Report a page, a photo and a review (once the report screens are built, Section 8)
-- [ ] Block a user: they can no longer message you or see your WhatsApp
-- [ ] Delete account (Account): data is removed and you are signed out
+- [ ] Report a page and a place (button at the bottom): pick a reason, add a note, "Thank you" appears
+- [ ] In a chat: ⋯ → Report; press and hold one of their messages → report it
+- [ ] Block from a page and from a chat: the page / chat disappears; on the other phone, that person can't message you or see your WhatsApp
+- [ ] Account → Blocked people lists them; Unblock brings their page back
+- [ ] Report a review (once the reviews screens are built, Section 8)
+- [ ] Account → Delete my account: Delete stays grey until you type DELETE (or حذف); after confirming you are signed out, and logging in with the same email starts a new empty account
 
 ### Admin (with an admin account)
 - [ ] Review queue: approve / reject pages and listings

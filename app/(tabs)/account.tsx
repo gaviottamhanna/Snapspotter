@@ -148,6 +148,11 @@ export default function Account() {
         </Section>
       )}
 
+      <Section title={t('delete_account.safety_section')}>
+        <ListItem icon="ban-outline" title={t('safety.blocked_people')} onPress={() => router.push('/blocked')} />
+        <ListItem icon="trash-outline" title={t('delete_account.menu')} onPress={() => router.push('/delete-account')} />
+      </Section>
+
       <Section title={t('legal.about')}>
         <ListItem icon="help-buoy-outline" title={t('tabs_account.help')} onPress={() => router.push('/help')} />
         <ListItem icon="shield-checkmark-outline" title={t('legal.privacy')} onPress={() => router.push('/legal/privacy')} />
