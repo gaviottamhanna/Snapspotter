@@ -7,6 +7,7 @@ import { SaveButton, photographerPrice } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
+import { SafetyActions } from '../../src/components/Safety';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Photographer } from '../../src/types';
 import { REGION_CENTERS } from '../../src/data/mock';
@@ -132,6 +133,9 @@ export default function PhotographerProfile() {
         </Section>
       ) : id === MY_PHOTOGRAPHER_ID ? (
         <AddPhotosPrompt onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />
+      ) : null}
+      {id !== MY_PHOTOGRAPHER_ID && !isPreview ? (
+        <SafetyActions target={{ kind: 'photographer', id: p.id, name: p.name }} alsoHide={p.studioId ? [p.studioId] : []} afterBlock={() => router.back()} />
       ) : null}
     </Screen>
   );

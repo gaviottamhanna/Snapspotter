@@ -76,7 +76,12 @@ type State = {
   /** Show an approximate LBP amount next to USD prices (a setting on this phone). */
   showLbp: boolean;
   billingIssue: Partial<Record<ProKind, boolean>>;
+  /** People I blocked, and the pages / places / conversations of theirs to hide right away. */
+  blocked: BlockedEntry[];
 };
+
+export type BlockedEntry = { userId: string; name: string; blockedAt: number; hide: string[] };
+export type SafetyTarget = { kind: remote.ReportKind; id: string; name: string };
 
 const emptyPro = (): ProPage => ({
   status: 'draft',
@@ -102,6 +107,7 @@ const blankState = (): State => ({
   hiddenGemOverrides: {},
   showLbp: false,
   billingIssue: {},
+  blocked: [],
 });
 
 /** Demo mode starts with one sample conversation so Messages and My Requests aren't empty. */
@@ -237,6 +243,13 @@ type Store = State & {
   approve: (what: 'photographer' | 'studio' | 'location', id?: string) => void;
   reject: (what: 'photographer' | 'studio' | 'location', id?: string) => void;
   toggleHiddenGem: (placeId: string) => void;
+  // trust and safety
+  report: (target: SafetyTarget, reason: remote.ReportReason, note?: string) => Promise<remote.SafetyResult>;
+  block: (target: SafetyTarget, alsoHide?: string[]) => Promise<remote.SafetyResult>;
+  isBlockedContent: (id: string) => boolean;
+  listBlocked: () => Promise<remote.BlockedPerson[]>;
+  unblock: (userId: string) => Promise<boolean>;
+  deleteAccount: () => Promise<boolean>;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -721,8 +734,12 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       return { id, withName, withAvatar, context, isCollaboration, messages: [] };
     };
 
+    const hiddenIds = new Set(s.blocked.flatMap((b) => b.hide));
+    const visible = <T extends { id: string }>(xs: T[]) => (hiddenIds.size ? xs.filter((x) => !hiddenIds.has(x.id)) : xs);
+
     return {
       ...s,
+      conversations: visible(s.conversations),
       ready,
       isAdmin,
       pendingWrites,
@@ -731,10 +748,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         error: catalogQuery.error && !catalog ? errorText(catalogQuery.error) : null,
         retry: () => void catalogQuery.refetch(),
       },
-      places,
-      photographers,
-      studios,
-      creators,
+      places: visible(places),
+      photographers: visible(photographers),
+      studios: visible(studios),
+      creators: visible(creators),
       refresh,
       reviewQueue,
       adminStats,
@@ -1091,6 +1108,79 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         updatePro(what as ProKind, (p) => ({ ...p, status: 'draft' }));
+      },
+
+      /* ----------------------------- trust and safety ----------------------------- */
+
+      report: async (target, reason, note) => {
+        if (!s.user?.verified) return { ok: false, error: 'SIGN_IN_REQUIRED' };
+        if (!isLive) return { ok: true };
+        return remote.report(target.kind, serverId(target.kind as ConversationTarget['kind'], target.id), reason, note);
+      },
+      block: async (target, alsoHide = []) => {
+        if (!s.user?.verified) return { ok: false, error: 'SIGN_IN_REQUIRED' };
+        if ([MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, MY_CREATOR_ID].includes(target.id) || s.myLocations.some((l) => l.id === target.id))
+          return { ok: false, error: 'SELF' };
+        if (isLive) {
+          const res = await remote.blockOwner(target.kind, target.id);
+          if (!res.ok) return res;
+        }
+        const entry: BlockedEntry = {
+          userId: isLive ? '' : `demo:${target.kind}:${target.id}`,
+          name: target.name,
+          blockedAt: now(),
+          hide: [target.id, ...alsoHide],
+        };
+        update((x) => ({ ...x, blocked: [...x.blocked, entry] }));
+        if (isLive) {
+          // The server now hides their pages; refresh, and learn their user id for "Unblock".
+          void refreshCatalog();
+          void remote
+            .myBlocks()
+            .then((list) => {
+              const known = new Set(stateRef.current.blocked.map((b) => b.userId));
+              const fresh = list.filter((b) => !known.has(b.userId)).sort((a, b) => b.blockedAt - a.blockedAt)[0];
+              if (fresh)
+                update((x) => ({ ...x, blocked: x.blocked.map((b) => (b === entry || (b.userId === '' && b.blockedAt === entry.blockedAt) ? { ...b, userId: fresh.userId } : b)) }));
+            })
+            .catch(() => {});
+        }
+        return { ok: true };
+      },
+      isBlockedContent: (id) => hiddenIds.has(id),
+      listBlocked: async () => {
+        const local = s.blocked.map((b) => ({ userId: b.userId, name: b.name, blockedAt: b.blockedAt }));
+        if (!isLive) return local;
+        try {
+          return await remote.myBlocks();
+        } catch {
+          return local.filter((b) => b.userId);
+        }
+      },
+      unblock: async (userId) => {
+        if (isLive) {
+          try {
+            await remote.unblock(userId);
+          } catch {
+            return false;
+          }
+          void refreshCatalog();
+        }
+        update((x) => ({ ...x, blocked: x.blocked.filter((b) => b.userId !== userId) }));
+        return true;
+      },
+      deleteAccount: async () => {
+        if (isLive) {
+          try {
+            await remote.deleteAccount();
+          } catch {
+            return false;
+          }
+          outbox.clear();
+          void unregisterPush().finally(() => supabase?.auth.signOut());
+        }
+        update(() => blankState());
+        return true;
       },
       toggleHiddenGem: (placeId) => {
         const current = places.find((p) => p.id === placeId)?.hiddenGem ?? false;

@@ -8,6 +8,7 @@ import { SaveButton } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
+import { SafetyActions } from '../../src/components/Safety';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { t, tOpt } from '../../src/i18n';
 
@@ -71,6 +72,7 @@ export default function CreatorProfile() {
       ) : isMe ? (
         <AddPhotosPrompt onPress={() => router.push('/pro/creator')} />
       ) : null}
+      {!isMe ? <SafetyActions target={{ kind: 'creator', id: c.id, name: c.name }} afterBlock={() => router.back()} /> : null}
     </Screen>
   );
 }

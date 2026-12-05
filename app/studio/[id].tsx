@@ -8,6 +8,7 @@ import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Sect
 import { REGION_CENTERS } from '../../src/data/mock';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
+import { SafetyActions } from '../../src/components/Safety';
 import { colors, font, spacing } from '../../src/theme';
 import type { Studio } from '../../src/types';
 import { t, tOpt } from '../../src/i18n';
@@ -136,6 +137,9 @@ export default function StudioProfile() {
           style={{ marginTop: spacing.lg }}
           onPress={() => router.push(`/messages/${store.openConversation(studio.name, studio.images[0] ?? '', 'Studio profile', false, { kind: 'studio', id: studio.id })}`)}
         />
+        {id !== MY_STUDIO_ID ? (
+          <SafetyActions target={{ kind: 'studio', id: studio.id, name: studio.name }} alsoHide={studio.photographerId ? [studio.photographerId] : []} afterBlock={() => router.back()} />
+        ) : null}
       </View>
     </Screen>
   );
