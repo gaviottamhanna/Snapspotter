@@ -285,6 +285,10 @@ insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) value
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 select pg_temp.expect_error($$select admin_create_page('photographer', 'X', 'Beirut')$$, 'Admins only');
 reset role;
+-- the service role (import script) may create pages
+set request.jwt.claims = '{"role":"service_role"}';
+select pg_temp.check((select count(*) = 1 from admin_create_page('place', 'Imported spot', 'Batroun', null, null, 'Beach')), 'the import script can create pages');
+reset request.jwt.claims;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
 create temp table new_page as select * from admin_create_page('photographer', 'Lens of Tyre', 'Tyre', '@tyre.lens', '96170111222');
 grant select on new_page to authenticated;

@@ -36,6 +36,14 @@ create policy page_invites_admin on public.page_invites for all using (public.is
 /* ------------------------------- admin tools ------------------------------- */
 
 -- Creates an unclaimed page and its invite. Returns the page id and the invite code.
+-- Admins, or scripts using the service role key (scripts/import_pages.ts). The role is read from
+-- the request's token: inside security-definer functions current_user is always the owner.
+create or replace function public.admin_or_server() returns boolean language sql stable as $$
+  select public.is_admin()
+    or coalesce(nullif(current_setting('request.jwt.claim.role', true), ''),
+                nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') = 'service_role';
+$$;
+
 create or replace function public.admin_create_page(
   p_kind text, p_name text, p_region text, p_instagram text default null, p_whatsapp text default null,
   p_type text default null, p_lat double precision default null, p_lng double precision default null)
@@ -44,7 +52,7 @@ declare
   new_id text;
   short text := substr(replace(gen_random_uuid()::text, '-', ''), 1, 10);
 begin
-  if not public.is_admin() then raise exception 'Admins only' using errcode = '42501'; end if;
+  if not public.admin_or_server() then raise exception 'Admins only' using errcode = '42501'; end if;
   if coalesce(trim(p_name), '') = '' then raise exception 'Name is required'; end if;
   if p_kind = 'photographer' then
     new_id := 'ph-u-' || short;
@@ -74,7 +82,7 @@ end $$;
 create or replace function public.admin_add_page_photo(p_kind text, p_id text, p_url text, p_thumb text, p_path text, p_position int default 0)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_admin() then raise exception 'Admins only' using errcode = '42501'; end if;
+  if not public.admin_or_server() then raise exception 'Admins only' using errcode = '42501'; end if;
   if p_kind = 'place' then
     insert into place_photos (place_id, url, thumb_url, storage_path, uploaded_by, is_owner_upload, position)
     values (p_id, p_url, p_thumb, p_path, auth.uid(), true, p_position);

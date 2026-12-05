@@ -49,3 +49,7 @@ supabase/.branches/
 
 # Your own photos for npm run import:my-photos (uploaded to Supabase, not kept in git)
 /photos/
+
+# Your page lists and invite links hold people's phone numbers: keep them out of git
+/data/*.csv
+!/data/pages_template.csv
