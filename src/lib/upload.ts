@@ -53,3 +53,15 @@ export async function uploadPhoto(bucket: Bucket, userId: string, photoId: strin
 export async function removeStoredPhoto(bucket: Bucket, path: string) {
   await sb().storage.from(bucket).remove([path, path.replace(/\.jpg$/, '_thumb.jpg')]);
 }
+
+/**
+ * ID photos go to the private "id-documents" bucket, under "<user id>/". Only admins can open them
+ * (with short-lived signed links) and they are deleted after the decision. No thumbnail, no public link.
+ */
+export async function uploadIdDocument(userId: string, name: 'front' | 'back' | 'selfie', localUri: string): Promise<string> {
+  const full = await compress(localUri, FULL_WIDTH, 0.85);
+  const path = `${userId}/${name}-${Date.now()}.jpg`;
+  const { error } = await sb().storage.from('id-documents').upload(path, await bytes(full), { contentType: 'image/jpeg', upsert: true });
+  if (error) throw error;
+  return path;
+}

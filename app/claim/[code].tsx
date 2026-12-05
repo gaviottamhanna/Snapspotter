@@ -34,7 +34,7 @@ export default function Claim() {
         icon="paper-plane-outline"
         title={t('claim.sent')}
         text={t('claim.sent_text')}
-        action={invite.kind !== 'place' ? <Button title={t('claim.verify_id')} onPress={() => router.replace('/verify-id' as never)} /> : undefined}
+        action={invite.kind !== 'place' ? <Button title={t('claim.verify_id')} onPress={() => router.replace('/verify-id')} /> : undefined}
       />
     );
   }

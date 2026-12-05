@@ -27,7 +27,7 @@ import type {
 } from '../types';
 import { REGION_CENTERS } from '../data/mock';
 import { sb } from './supabase';
-import { isLocalUri, removeStoredPhoto, uploadPhoto } from './upload';
+import { isLocalUri, removeStoredPhoto, uploadIdDocument, uploadPhoto } from './upload';
 
 export type ProKind = 'photographer' | 'studio';
 
@@ -994,4 +994,79 @@ export async function adminUserReports(userId: string): Promise<UserReport[]> {
 
 export async function adminModerate(reportId: string, action: ModerationAction, days = 7) {
   check(await sb().rpc('admin_moderate', { p_report: reportId, p_action: action, p_days: days }));
+}
+
+/* ------------------------------ ID verification ------------------------------ */
+
+export type VerificationStatus = 'not_submitted' | 'pending' | 'verified' | 'rejected';
+export type MyVerification = { status: VerificationStatus; reason: string | null; submittedAt: number | null; decidedAt: number | null };
+
+export async function myVerification(uid: string): Promise<MyVerification> {
+  const row = check(await sb().from('verifications').select('status,reason,submitted_at,decided_at').eq('user_id', uid).maybeSingle()) as {
+    status: VerificationStatus;
+    reason: string | null;
+    submitted_at: string | null;
+    decided_at: string | null;
+  } | null;
+  if (!row) return { status: 'not_submitted', reason: null, submittedAt: null, decidedAt: null };
+  return {
+    status: row.status,
+    reason: row.reason,
+    submittedAt: row.submitted_at ? Date.parse(row.submitted_at) : null,
+    decidedAt: row.decided_at ? Date.parse(row.decided_at) : null,
+  };
+}
+
+/** Upload the three photos to the private bucket, then send them for checking. */
+export async function submitVerification(uid: string, uris: { front: string; back: string; selfie: string }) {
+  const [front, back, selfie] = await Promise.all([
+    uploadIdDocument(uid, 'front', uris.front),
+    uploadIdDocument(uid, 'back', uris.back),
+    uploadIdDocument(uid, 'selfie', uris.selfie),
+  ]);
+  check(await sb().rpc('submit_verification', { p_front: front, p_back: back, p_selfie: selfie }));
+}
+
+export type AdminVerification = {
+  userId: string;
+  name: string;
+  email: string;
+  roles: string[];
+  pages: string[];
+  status: VerificationStatus;
+  files: { front: string | null; back: string | null; selfie: string | null };
+  reason: string | null;
+  submittedAt: number | null;
+};
+
+export async function adminVerifications(status: VerificationStatus | 'all' = 'pending'): Promise<AdminVerification[]> {
+  const rows = (check(await sb().rpc('admin_verifications', { p_status: status })) ?? []) as any[];
+  return rows.map((r) => ({
+    userId: r.user_id,
+    name: r.full_name ?? '',
+    email: r.email ?? '',
+    roles: r.roles ?? [],
+    pages: r.pages ?? [],
+    status: r.status,
+    files: { front: r.front_path, back: r.back_path, selfie: r.selfie_path },
+    reason: r.reason,
+    submittedAt: r.submitted_at ? Date.parse(r.submitted_at) : null,
+  }));
+}
+
+/** Links to the private ID photos, valid for 10 minutes. */
+export async function idDocumentLinks(paths: string[]): Promise<Record<string, string>> {
+  if (!paths.length) return {};
+  const { data, error } = await sb().storage.from('id-documents').createSignedUrls(paths, 600);
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path ?? '', d.signedUrl as string]));
+}
+
+/** Approve or reject (reason required), then delete the ID photos from storage. */
+export async function adminDecideVerification(userId: string, approve: boolean, reason?: string) {
+  const paths = (check(await sb().rpc('admin_decide_verification', { p_user: userId, p_approve: approve, p_reason: reason ?? null })) ?? []) as string[];
+  if (paths.length) {
+    const { error } = await sb().storage.from('id-documents').remove(paths);
+    if (error) throw new Error(`Decision saved, but the ID photos could not be deleted: ${error.message}`);
+  }
 }

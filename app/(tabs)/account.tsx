@@ -66,6 +66,12 @@ export default function Account() {
       {(has('photographer') || has('studio')) && (
         <Section title={t('tabs_account.professional')}>
           <ListItem icon="speedometer-outline" title={t('tabs_account.professional_dashboard')} onPress={() => router.push('/pro/dashboard')} />
+          <ListItem
+            icon={store.verification.status === 'verified' ? 'shield-checkmark' : 'shield-checkmark-outline'}
+            title={t('_layout.verify_id')}
+            subtitle={t(`verify_id.status_${store.verification.status}`)}
+            onPress={() => router.push('/verify-id')}
+          />
           {has('photographer') && (
             <>
               <ListItem

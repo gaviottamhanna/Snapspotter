@@ -78,6 +78,8 @@ type State = {
   billingIssue: Partial<Record<ProKind, boolean>>;
   /** People I blocked, and the pages / places / conversations of theirs to hide right away. */
   blocked: BlockedEntry[];
+  /** My ID check. Demo mode also keeps the chosen photos so the admin screen can show them. */
+  verification: remote.MyVerification & { demoFiles?: { front: string; back: string; selfie: string } };
 };
 
 export type BlockedEntry = { userId: string; name: string; blockedAt: number; hide: string[] };
@@ -108,6 +110,7 @@ const blankState = (): State => ({
   showLbp: false,
   billingIssue: {},
   blocked: [],
+  verification: { status: 'not_submitted', reason: null, submittedAt: null, decidedAt: null },
 });
 
 /** Demo mode starts with one sample conversation so Messages and My Requests aren't empty. */
@@ -250,6 +253,11 @@ type Store = State & {
   listBlocked: () => Promise<remote.BlockedPerson[]>;
   unblock: (userId: string) => Promise<boolean>;
   deleteAccount: () => Promise<boolean>;
+  // ID verification
+  refreshVerification: () => Promise<void>;
+  submitVerification: (uris: { front: string; back: string; selfie: string }) => Promise<AuthResult>;
+  adminVerifications: () => Promise<remote.AdminVerification[]>;
+  decideVerification: (userId: string, approve: boolean, reason?: string) => Promise<AuthResult>;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -1168,6 +1176,64 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
         update((x) => ({ ...x, blocked: x.blocked.filter((b) => b.userId !== userId) }));
         return true;
+      },
+      refreshVerification: async () => {
+        if (!isLive) return;
+        try {
+          const v = await remote.myVerification(uidOrThrow());
+          update((x) => ({ ...x, verification: v }));
+        } catch {
+          // keep the last known status (offline)
+        }
+      },
+      submitVerification: async (uris) => {
+        if (!s.user?.verified) return { ok: false, error: t('safety.error_sign_in_required') };
+        if (isLive) {
+          try {
+            await remote.submitVerification(uidOrThrow(), uris);
+          } catch (e) {
+            return { ok: false, error: refusalMessage({ type: 'verification' }, e) };
+          }
+        }
+        update((x) => ({
+          ...x,
+          verification: { status: 'pending', reason: null, submittedAt: now(), decidedAt: null, demoFiles: isLive ? undefined : uris },
+        }));
+        return { ok: true };
+      },
+      adminVerifications: async () => {
+        if (isLive) return remote.adminVerifications('pending');
+        const v = s.verification;
+        if (v.status !== 'pending' || !s.user) return [];
+        return [
+          {
+            userId: 'me',
+            name: s.user.fullName,
+            email: s.user.email,
+            roles: s.user.roles,
+            pages: [s.photographer?.displayName, s.studio?.name].filter((x): x is string => !!x),
+            status: 'pending',
+            files: v.demoFiles ?? { front: null, back: null, selfie: null },
+            reason: null,
+            submittedAt: v.submittedAt,
+          },
+        ];
+      },
+      decideVerification: async (userId, approve, reason) => {
+        if (!approve && !reason?.trim()) return { ok: false, error: t('admin_ids.reason_needed') };
+        if (isLive) {
+          try {
+            await remote.adminDecideVerification(userId, approve, reason?.trim());
+          } catch (e) {
+            return { ok: false, error: errorText(e) };
+          }
+          return { ok: true };
+        }
+        update((x) => ({
+          ...x,
+          verification: { status: approve ? 'verified' : 'rejected', reason: approve ? null : reason!.trim(), submittedAt: x.verification.submittedAt, decidedAt: now() },
+        }));
+        return { ok: true };
       },
       deleteAccount: async () => {
         if (isLive) {

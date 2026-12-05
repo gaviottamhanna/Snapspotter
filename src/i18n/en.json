@@ -158,7 +158,8 @@
     "help": "Help",
     "blocked_people": "Blocked people",
     "delete_account": "Delete account",
-    "admin_reports": "Reports"
+    "admin_reports": "Reports",
+    "verify_id": "Verify your ID"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1086,5 +1087,34 @@
     "kind_conversation": "Chat",
     "kind_photo": "Photo",
     "kind_user": "Account"
+  },
+  "verify_id": {
+    "status_not_submitted": "Not verified yet",
+    "status_not_submitted_text": "Photographers and studios verify their identity before their page goes live. It takes 2 minutes.",
+    "status_pending": "Being checked",
+    "pending_text": "Sent on {{date}}. We usually check within 24 hours and will send you a notification.",
+    "status_pending_text": "We usually check within 24 hours.",
+    "status_verified": "Verified",
+    "status_verified_text": "Your page shows the verified badge.",
+    "status_rejected": "Not accepted",
+    "status_rejected_text": "Please send new photos.",
+    "reason": "Reason: {{reason}}",
+    "how_title": "Send 3 photos",
+    "how_text": "Use your Lebanese ID card or passport. Make sure the text is readable, with no glare and nothing covered.",
+    "front": "ID — front",
+    "front_hint": "The side with your photo",
+    "back": "Done",
+    "back_hint": "For a passport: the page with your details again",
+    "selfie": "Selfie",
+    "selfie_hint": "Your face, clearly visible, no sunglasses",
+    "take_photo": "Take a photo",
+    "choose_photo": "Choose from photos",
+    "camera_title": "Camera access needed",
+    "camera_text": "Allow SnapSpotter to use the camera in your phone settings to take the photos.",
+    "privacy": "These photos are stored privately. Only SnapSpotter's verification team can see them, never other users, and they are deleted as soon as we decide. We keep only the result.",
+    "send": "Send for verification",
+    "not_sent": "Not sent",
+    "sent_title": "Sent",
+    "sent_text": "Thank you. We'll check your ID within 24 hours and send you a notification."
   }
 }

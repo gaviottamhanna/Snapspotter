@@ -1,5 +1,6 @@
 {
   "CFBundleDisplayName": "SnapSpotter",
   "NSLocationWhenInUseUsageDescription": "يستخدم SnapSpotter موقعك لعرض أماكن التصوير والمصوّرين والستوديوهات القريبة منك، ولتحديد المكان بدقة عندما تعرض مكاناً.",
-  "NSPhotoLibraryUsageDescription": "يحتاج SnapSpotter إلى الوصول إلى صورك لتتمكن من رفعها إلى معرض أعمالك أو إعلان مكانك."
+  "NSPhotoLibraryUsageDescription": "يحتاج SnapSpotter إلى الوصول إلى صورك لتتمكن من رفعها إلى معرض أعمالك أو إعلان مكانك.",
+  "NSCameraUsageDescription": "يستخدم SnapSpotter الكاميرا لالتقاط صور هويّتك وصورة سيلفي عند التحقّق من هويّتك."
 }
