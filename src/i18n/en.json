@@ -159,7 +159,8 @@
     "blocked_people": "Blocked people",
     "delete_account": "Delete account",
     "admin_reports": "Reports",
-    "verify_id": "Verify your ID"
+    "verify_id": "Verify your ID",
+    "admin_ids": "ID checks"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1116,5 +1117,22 @@
     "not_sent": "Not sent",
     "sent_title": "Sent",
     "sent_text": "Thank you. We'll check your ID within 24 hours and send you a notification."
+  },
+  "admin_ids": {
+    "intro": "People waiting for an ID check. Compare the selfie with the ID photo and the name with their account. The photos are deleted as soon as you decide; only the result is kept.",
+    "none": "Nobody is waiting.",
+    "pages": "Pages: {{pages}}",
+    "sent": "Sent {{date}}",
+    "check": "Check: same face, readable name, not expired, the name matches the account.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reason_label": "Reason (the person sees it)",
+    "reason_needed": "Please give a reason for the rejection.",
+    "reason_blurry": "Photos are blurry or cut off",
+    "reason_mismatch": "The selfie doesn't match the ID",
+    "reason_expired": "The ID has expired",
+    "reason_not_id": "This is not an ID card or passport",
+    "menu": "ID checks",
+    "menu_text": "Approve or reject identity verifications"
   }
 }

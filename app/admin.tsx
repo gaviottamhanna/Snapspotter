@@ -21,7 +21,7 @@ export default function Admin() {
   const { tab } = useLocalSearchParams<{ tab?: string }>();
   useEffect(() => {
     if (tab === 'reports') router.push('/admin-reports');
-    if (tab === 'verification') router.push('/admin-verifications' as never);
+    if (tab === 'verification') router.push('/admin-verifications');
   }, [tab]);
   const [error, setError] = useState<string>();
   const [loading, setLoading] = useState(true);
@@ -68,6 +68,7 @@ export default function Admin() {
         onPress={() => router.push('/admin-pages')}
       />
       <ListItem icon="flag-outline" title={t('admin_reports.menu')} subtitle={t('admin_reports.menu_text')} onPress={() => router.push('/admin-reports')} />
+      <ListItem icon="id-card-outline" title={t('admin_ids.menu')} subtitle={t('admin_ids.menu_text')} onPress={() => router.push('/admin-verifications')} />
 
       <Section title={t('admin.waiting_for_approval')}>
         {loading ? <Muted>{t('admin.loading')}</Muted> : store.reviewQueue.length === 0 ? <Muted>{t('admin.nothing_to_review')}</Muted> : null}

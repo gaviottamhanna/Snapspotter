@@ -96,6 +96,7 @@ function Gate() {
       <Stack.Screen name="admin" options={{ title: t('_layout.admin_dashboard') }} />
       <Stack.Screen name="admin-pages" options={{ title: t('_layout.pages_invites') }} />
       <Stack.Screen name="admin-reports" options={{ title: t('_layout.admin_reports') }} />
+      <Stack.Screen name="admin-verifications" options={{ title: t('_layout.admin_ids') }} />
       <Stack.Screen name="admin-page-new" options={{ title: t('_layout.new_page') }} />
       <Stack.Screen name="claim/[code]" options={{ title: t('_layout.claim') }} />
       <Stack.Screen name="help" options={{ title: t('_layout.help') }} />
