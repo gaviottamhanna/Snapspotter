@@ -16,7 +16,14 @@ PHOTOS.md (your photos), README.md (technical setup).
 ## 2. Keys (SETUP_KEYS.md)
 - [ ] Supabase project created; URL, anon key and service role key in `.env`
 - [ ] Database set up: migrations applied (README → Supabase)
-- [ ] Edge functions deployed: `send-push`, `delete-account`, RevenueCat webhook (README)
+- [ ] Edge functions deployed: `send-push`, `delete-account`, RevenueCat webhook, `places-search`,
+      `moderate-photo`, `public-page` (README)
+- [ ] Google Places key on the server (`GOOGLE_PLACES_KEY`, SETUP_KEYS.md → 2d): without it the photo map
+      shows only the 8 main heritage sites, no studios or photographers
+- [ ] Google Cloud Vision key on the server (`GOOGLE_VISION_KEY`, SETUP_KEYS.md → 2e): without it new photos
+      wait for you to check them by hand in Admin
+- [ ] Website and app links (SETUP_KEYS.md → 2f): domain on Netlify, `npm run site:redirects`,
+      `PUBLIC_SITE_URL`, `APPLE_TEAM_ID` and `ANDROID_SHA256` on the server
 - [ ] Vault secrets for push notifications (`project_url`, `service_role_key`) (README)
 - [ ] Google Maps keys for iOS and Android, each restricted to `com.gaviotta.snapspotter`
 - [ ] Budget alert and daily cap on Google Cloud
@@ -86,6 +93,6 @@ Do each in **English and Arabic**, on an **iPhone** and an **Android phone**:
 - [ ] TestFlight and Google closed testing with a few friends first
 - [ ] Submit for review; answer reviewer questions quickly
 
-## Still being built (code side, not your task)
-Sections 8, 9, 11 and 12 of PLAN.md are in progress: see PROGRESS.md. Some items above (ID
-verification screen, reports, phone login, universal links, update prompt) depend on them.
+## Code status
+All of PLAN.md is built and tested (see PROGRESS.md). Nothing on this list waits for code: every
+open box above is an account, a key, content, a lawyer's review or a test on real phones.

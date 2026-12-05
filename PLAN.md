@@ -554,3 +554,30 @@ Requirements:
 - Clicking a marker shows a popup with name, address, rating and a
   "Get directions" link
 - Read the API key from an environment variable
+
+## Owner's request, 5 Dec 2026 – launch check and photo map
+
+Check the SnapSpotter app and get it ready for launch. Please:
+
+1. Photo map (app/photo-map.tsx):
+   - Add fixed heritage markers that always show, even without
+     the Google Places key: Baalbek, Byblos, Tyre, Anjar,
+     Beiteddine, Qadisha Valley, Saida Sea Castle, Jeita Grotto
+   - Make sure the map shows ONLY studios, photographers and
+     heritage places (no other Google places)
+   - Show a clear message in English and Arabic when the key
+     is missing
+
+2. Run all tests (app, logic, database) and fix anything that fails.
+
+3. Run `npm run check-env` and tell me which keys are still missing,
+   in simple words, in order of importance.
+
+4. Go through LAUNCH_CHECKLIST.md and tell me:
+   - What is still missing in the code
+   - What I must do myself (accounts, keys, payments)
+   - What blocks sending the app to Apple and Google
+
+5. Update PROGRESS.md with what you did.
+
+Explain everything simply. I am the owner, not a developer.

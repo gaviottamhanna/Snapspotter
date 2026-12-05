@@ -3,6 +3,13 @@
 Last updated: 2026-12-05
 
 ## ✅ Done
+- **Launch check (owner's request, 5 Dec 2026, PLAN.md last part)**:
+  - Photo map: the 8 main heritage sites (Baalbek, Byblos, Tyre, Anjar, Beiteddine, Qadisha Valley, Saida Sea Castle, Jeita Grotto) are always on the map, in English and Arabic, even without the Google Places key (`supabase/functions/places-search/places.ts` → `HERITAGE_SITES`). A Google result for the same site is not pinned twice.
+  - Google results that are shops, restaurants, hotels and similar are now dropped on the server (Google's "types" are checked), so the map shows only studios, photographers and heritage places. Google's own map pins were already hidden.
+  - Without the key (or the server) the map says so in English and Arabic, says the 8 heritage sites are still shown, and does not retry in vain.
+  - All tests pass: logic 61, app 62, database (all rule tests).
+  - LAUNCH_CHECKLIST.md: added the Places and Vision keys, the 3 newer server functions and the website step; replaced the outdated "still being built" part (all code is done).
+  - A demo of the app (web version, sample data) is online as a private Claude page the owner can open and share.
 - **Fix**: the bottom tab labels ("Book a Photographer" and others) were cut off at the bottom. The tab bar is now taller and respects the phone's home bar.
 - **1. Supabase backend**: auth, Postgres tables with row-level security, storage buckets, realtime, local outbox for offline writes.
 - **2. RevenueCat subscriptions**: Pro plans, free trial, billing-issue banner.
@@ -27,6 +34,7 @@ Done:
 **Part D is done** apart from running the import (owner, see Problems).
 
 ## 🔄 In progress
+- Nothing. (The notes below are the history of Section 10.)
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
 - Section 10.A done so far: `.env.example` with every key explained, keys read in `app.config.ts` (Maps keys removed from app.json), `src/lib/config.ts`, `npm run check-env`, optional Sentry and PostHog (`src/lib/monitoring.ts`), `SUBSCRIPTIONS_ENABLED` flag.
 - SETUP_KEYS.md written (step-by-step for every account, which are free). **10.A done.**
