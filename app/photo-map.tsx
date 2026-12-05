@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { RatingLine } from '../src/components/Reviews';
 import { Button, Chip, IconButton, Muted } from '../src/components/ui';
 import { dirIcon, t } from '../src/i18n';
-import { HIDE_POI_STYLE, LEBANON_CAMERA, MAP_FILTERS, PhotoMapError, directionsUrl, fetchPhotoMap, filterPlaces, type Category, type MapFilter, type MapPlace } from '../src/lib/photoMap';
+import { HIDE_POI_STYLE, LEBANON_CAMERA, MAP_FILTERS, PhotoMapError, directionsUrl, fetchPhotoMap, filterPlaces, heritagePlaces, withHeritage, type Category, type MapFilter, type MapPlace } from '../src/lib/photoMap';
 import { colors, font, radius, spacing } from '../src/theme';
 
 /** One color and one icon per kind, so the kinds differ by shape too (not by color alone). */
@@ -29,11 +29,18 @@ function Pin({ kind, selected }: { kind: Category; selected: boolean }) {
 }
 
 /**
- * Lebanon photo map (PLAN.md Part H): only photography studios, photographers and heritage sites
- * from Google Places; Google's own shops and restaurants are hidden.
+ * Lebanon photo map (PLAN.md Part H): only photography studios, photographers and heritage sites.
+ * Our 8 main heritage sites always show; studios, photographers and more heritage sites come from
+ * Google Places once its key is on the server. Google's own shops and restaurants are hidden.
  */
 export default function PhotoMap() {
-  const q = useQuery({ queryKey: ['photo-map'], queryFn: fetchPhotoMap, staleTime: 60 * 60_000, retry: 1 });
+  const q = useQuery({
+    queryKey: ['photo-map'],
+    queryFn: fetchPhotoMap,
+    staleTime: 60 * 60_000,
+    // A missing key or server won't fix itself: say so at once. Network trouble: try once more.
+    retry: (n, e) => n < 1 && !(e instanceof PhotoMapError && e.code !== 'FAILED'),
+  });
   const [filter, setFilter] = useState<MapFilter>('all');
   const [selected, setSelected] = useState<MapPlace | null>(null);
   // Custom markers draw once, then stop redrawing (Android shows them blank if they never draw).
@@ -44,7 +51,8 @@ export default function PhotoMap() {
     return () => clearTimeout(id);
   }, [filter, q.data]);
 
-  const all = q.data?.places ?? [];
+  // Heritage sites first and always, even if Google Places is not switched on or fails.
+  const all = useMemo(() => withHeritage(q.data?.places ?? [], heritagePlaces((k) => t(`photo_map.site_${k}`))), [q.data]);
   const shown = useMemo(() => filterPlaces(all, filter), [all, filter]);
   const count = (f: MapFilter) => filterPlaces(all, f).length;
   const errorCode = q.error instanceof PhotoMapError ? q.error.code : q.error ? 'FAILED' : null;
@@ -87,7 +95,7 @@ export default function PhotoMap() {
           {MAP_FILTERS.map((f) => (
             <Chip
               key={f}
-              label={q.data ? t('photo_map.filter_count', { label: t(`photo_map.filter_${f}`), count: count(f) }) : t(`photo_map.filter_${f}`)}
+              label={!q.isLoading ? t('photo_map.filter_count', { label: t(`photo_map.filter_${f}`), count: count(f) }) : t(`photo_map.filter_${f}`)}
               icon={f === 'all' ? 'layers-outline' : (`${KIND_STYLE[f].icon}-outline` as never)}
               selected={filter === f}
               onPress={() => {
@@ -101,6 +109,7 @@ export default function PhotoMap() {
         {errorCode ? (
           <View style={{ marginHorizontal: spacing.lg, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.white }}>
             <Text style={font.label}>{t(`photo_map.error_${errorCode.toLowerCase()}`)}</Text>
+            <Muted>{t('photo_map.heritage_still_shown')}</Muted>
             {errorCode === 'FAILED' ? <Button small variant="ghost" title={t('photo_map.try_again')} onPress={() => void q.refetch()} /> : null}
           </View>
         ) : null}
@@ -123,7 +132,7 @@ export default function PhotoMap() {
             </View>
             <Muted>{t(`photo_map.kind_${selected.category}`)}</Muted>
             {selected.address ? <Text style={font.body}>{selected.address}</Text> : null}
-            {selected.rating != null ? <RatingLine rating={{ average: selected.rating, count: selected.ratingCount }} /> : <Muted>{t('photo_map.no_rating')}</Muted>}
+            {selected.fixed ? null : selected.rating != null ? <RatingLine rating={{ average: selected.rating, count: selected.ratingCount }} /> : <Muted>{t('photo_map.no_rating')}</Muted>}
             <Button title={t('photo_map.directions')} icon="navigate-outline" small style={{ marginTop: spacing.sm }} onPress={() => void Linking.openURL(directionsUrl(selected))} />
             {selected.mapsUrl ? (
               <Pressable onPress={() => void Linking.openURL(selected.mapsUrl!)}>

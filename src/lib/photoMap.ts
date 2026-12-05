@@ -3,11 +3,12 @@
  * from Google Places. The Google key stays on the server (Edge Function `places-search`, which reads
  * GOOGLE_PLACES_KEY from its environment); the app keeps the answer for a day.
  */
-import type { Category, MapPlace } from '../../supabase/functions/places-search/places';
+import { HERITAGE_SITES, heritagePlaces, withHeritage, type Category, type MapPlace } from '../../supabase/functions/places-search/places';
 import { cached } from './cache';
 import { backendEnabled, sb } from './supabase';
 
 export type { Category, MapPlace };
+export { HERITAGE_SITES, heritagePlaces, withHeritage };
 export type MapFilter = Category | 'all';
 export const MAP_FILTERS: readonly MapFilter[] = ['studio', 'photographer', 'heritage', 'all'];
 
@@ -38,5 +39,6 @@ export async function fetchPhotoMap(): Promise<{ places: MapPlace[]; fetchedAt: 
 export const filterPlaces = (places: MapPlace[], f: MapFilter) => (f === 'all' ? places : places.filter((p) => p.category === f));
 
 /** Google Maps directions to the place (opens the Maps app when installed). */
-export const directionsUrl = (p: Pick<MapPlace, 'id' | 'lat' | 'lng'>) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&destination_place_id=${encodeURIComponent(p.id)}`;
+export const directionsUrl = (p: Pick<MapPlace, 'id' | 'lat' | 'lng' | 'fixed'>) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` +
+  (p.fixed ? '' : `&destination_place_id=${encodeURIComponent(p.id)}`);

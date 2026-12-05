@@ -1395,10 +1395,19 @@
     "on_google_maps": "Open in Google Maps",
     "close": "Close",
     "try_again": "Try again",
-    "error_no_server": "This map needs the SnapSpotter server (it is off in demo mode).",
-    "error_no_key": "This map isn't switched on yet: the Google Places key is missing on the server.",
+    "error_no_server": "Studios and photographers can't be shown yet: the app isn't connected to the SnapSpotter server.",
+    "error_no_key": "Studios and photographers can't be shown yet: the Google Places key is missing.",
     "error_failed": "Couldn't load the places. Check your internet and try again.",
-    "open": "Studios, photographers & heritage map"
+    "open": "Studios, photographers & heritage map",
+    "heritage_still_shown": "The 8 main heritage sites are still on the map.",
+    "site_baalbek": "Baalbek",
+    "site_byblos": "Byblos",
+    "site_tyre": "Tyre",
+    "site_anjar": "Anjar",
+    "site_beiteddine": "Beiteddine",
+    "site_qadisha": "Qadisha Valley",
+    "site_saida_castle": "Saida Sea Castle",
+    "site_jeita": "Jeita Grotto"
   },
   "admin_aliases": {
     "menu": "Search names",
