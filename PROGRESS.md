@@ -71,6 +71,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Admin statistics screen (`app/admin-stats.tsx`, Admin → Statistics): 7/30/90 days; users, inquiries, WhatsApp taps, reports (open ones link to Reports), ID checks waiting (links to ID checks); sign-ups per day chart (Lebanon days; migration `20261205001600`); users by role; most viewed pages; top searches and regions; most used parts of the app. The views chart is now a shared `DayBars` component.
 - ✅ Search synonyms (`src/lib/searchText.ts`, used by Search): every region of the new list by its other spellings and Arabic name (Jbeil/Jbail → Byblos, Rachaya → Rashaya, Sidon → Saida, Sour → Tyre, Kesrouan → Keserwan, البقاع الغربي → West Bekaa, …) plus common words (بحر/شط → beach, عرس → wedding…). Arabic letters are evened out (أ/إ/آ → ا, ة → ه, ى → ي, vowel marks dropped), accents and case ignored; a word also matches as typed. A governorate finds the places in its districts ("North" finds Batroun). 3 unit tests. The fuzzy version with an admin-editable alias table is Section 9.
 - ✅ Admins set visitor info on any place: place page → **Edit visitor info** (admins only, `app/place-info.tsx`): best time, crowd level, permit, warning, with Arabic versions; an empty field removes it. Saved to the server (admins may update any place; 2 database tests) or on the phone in demo mode. 1 app test.
+- Decided by the owner (5 Dec 2026): statistics stay on their own screens (Pro dashboard → Statistics, Admin → Statistics).
 - **✅ Section 8 done.** 40 app tests, 37 logic tests and all database tests pass.
 - **Next: Section 9**, in the plan's order: paid ranking and Featured, pre-filled (unclaimed) pages, phone login, smarter search (alias table + fuzzy), warnings with presets + military notice + share shoot details, then the rest.
 
@@ -84,6 +85,5 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
 
 ## Suggestions
-- Statistics are on their own screens (Pro dashboard → Statistics, Admin → Statistics) rather than inside the dashboard screens themselves, so the dashboards stay short; the plan says "in app/pro/dashboard.tsx" / "in app/admin.tsx". Say if you want them inline instead.
 - Section 10.B: the subscription screen also holds the free-trial button, so with `SUBSCRIPTIONS_ENABLED=false` it stays reachable but shows only Basic and the free trial (no prices or buy buttons), instead of being hidden completely.
 - Card carousels on Explore are large (420px tall): they use the full photo instead of the 400px thumbnail so they don't look blurry. Small lists and map previews use the thumbnail as asked.
