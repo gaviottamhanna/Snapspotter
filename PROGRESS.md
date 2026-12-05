@@ -26,7 +26,7 @@ Done in this step (committed as WIP):
 
 Next steps:
 1. Part D.5: check the Explore, Map, Search and Place screens in the web preview.
-2. Then Section 10 (owner's manual tasks), then Section 11 (full Arabic), then the rest of Section 8 and Section 9.
+2. Then Section 10 (owner's manual tasks), Section 11 (full Arabic), Section 12 (launch essentials), then the rest of Section 8 and Section 9.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

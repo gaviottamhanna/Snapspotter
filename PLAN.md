@@ -500,3 +500,33 @@ The whole app must work fully in Arabic AND English. The user picks the language
 ### Content in both languages
 - Places, regions, categories, specialties and filters get names in both languages (name_en, name_ar), e.g. Rashaya / راشيا, Byblos / جبيل, Batroun / البترون, Tyre / صور, Saida / صيدا, Baalbek / بعلبك, Zahle / زحلة, Qadisha Valley / وادي قاديشا.
 - Place descriptions, "best time", warnings and permit notes have Arabic and English versions.
+
+---
+
+## Part G – Section 12: Final launch essentials
+
+Commit and push after each item and update PROGRESS.md.
+
+### Testing
+- Add basic automated tests (Jest + React Native Testing Library) for the important flows: signup/login, creating a pro page, the 5-photo limit, trial/subscription rules, report/block, the WhatsApp button and the language switch.
+- Write TESTING.md: a manual checklist for testing on a real iPhone and Android phone, in English and Arabic, with weak internet and offline.
+
+### Store approval
+- Fill in Apple's App Privacy labels and Google Play's Data Safety form. Write the answers in STORE_PRIVACY.md (what data we collect: location, photos, phone, ID for verification, analytics).
+- Apple requires apps with user content to have reporting, blocking, moderation and a contact email. Confirm all of these work.
+- Prepare a demo account for Apple/Google reviewers and write the login details in STORE_REVIEW.md (not in the code).
+
+### Legal pages
+- Privacy Policy and Terms of Use screens + web pages in Arabic and English, covering ID verification, photos, location, WhatsApp contact, reviews, the fact that bookings and payments between users happen outside the app (SnapSpotter isn't responsible), and account deletion. Mark them as drafts for a lawyer to review.
+
+### Cost and abuse protection
+- Restrict the Google Maps keys to the app's bundle ID / package name. Add caching so the app doesn't call Maps and weather too often.
+- Rate limits on signup, login codes, messages, reports and reviews to stop spam.
+- Turn on Supabase daily backups and write how to restore them in BACKUPS.md.
+
+### Updates after launch
+- Add expo-updates so small fixes can be sent to users without a new store review.
+- Show "Please update the app" when a version is too old (minimum version stored in the database).
+
+### Support
+- A "Contact us / Help" screen with a support email and WhatsApp number, plus a simple FAQ in Arabic and English.
