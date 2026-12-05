@@ -39,6 +39,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       posthogKey: env('POSTHOG_KEY'),
       posthogHost: env('POSTHOG_HOST') || 'https://eu.i.posthog.com',
       subscriptionsEnabled: env('SUBSCRIPTIONS_ENABLED') === 'true',
+      supportEmail: env('SUPPORT_EMAIL'),
+      supportWhatsapp: env('SUPPORT_WHATSAPP'),
     },
   };
 };

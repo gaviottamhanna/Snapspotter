@@ -9,7 +9,8 @@ PHOTOS.md (your photos), README.md (technical setup).
 - [ ] Google Play developer account ($25 once): <https://play.google.com/console/signup>
       (new personal accounts must run a closed test with testers for 14 days before going public)
 - [ ] Expo account and `npx eas init` (SETUP_KEYS.md → 3)
-- [ ] A support email address for the stores and the app (e.g. support@your-domain)
+- [ ] A support email address for the stores and the app (e.g. support@your-domain), in `.env` as
+      `SUPPORT_EMAIL` (and `SUPPORT_WHATSAPP` if you want a WhatsApp help line)
 - [ ] The domain `snapspotter.app` (or another) for the web pages, invite links and email
 
 ## 2. Keys (SETUP_KEYS.md)

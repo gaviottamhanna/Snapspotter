@@ -109,7 +109,8 @@
     "admin": "Admin",
     "admin_dashboard": "Admin dashboard",
     "log_out": "Log out",
-    "log_out_2": "Log out?"
+    "log_out_2": "Log out?",
+    "help": "Help and contact"
   },
   "tabs_explore": {
     "snapspotter": "SnapSpotter",
@@ -153,7 +154,8 @@
     "admin_dashboard": "Admin dashboard",
     "pages_invites": "Pages and invites",
     "new_page": "Add a page",
-    "claim": "Claim your page"
+    "claim": "Claim your page",
+    "help": "Help"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -944,5 +946,33 @@
     "title": "Please update SnapSpotter",
     "text": "This version is too old to keep working. Update to the latest version to continue — it only takes a minute.",
     "button": "Update now"
+  },
+  "help": {
+    "title": "Help",
+    "contact_title": "Contact us",
+    "contact_text": "Questions, a problem with a page, or something to report? We usually reply within a day.",
+    "email": "Email us",
+    "whatsapp": "WhatsApp us",
+    "email_subject": "SnapSpotter help",
+    "whatsapp_message": "Hi SnapSpotter, I need help with: ",
+    "faq": "Frequently asked questions",
+    "q1": "How do I book a photographer, studio or place?",
+    "a1": "Open their page and tap \"Book on WhatsApp\". You agree on the date, price and payment directly with them on WhatsApp. SnapSpotter doesn't take bookings or payments.",
+    "q2": "Is SnapSpotter free?",
+    "a2": "Yes, exploring places and contacting people is free. Photographers and studios get a free Basic page with 5 published photos; Pro plans add more photos and features, with a 2-month free trial.",
+    "q3": "How do I create a photographer or studio page?",
+    "a3": "Go to Account → Become a Photographer (or List a Studio), fill in your page and photos, and send it for review. Our team checks it, usually within a day, and then it goes live.",
+    "q4": "Why do I need to verify my ID?",
+    "a4": "Photographers and studios verify their identity once, so clients know they're dealing with a real person. Your ID photos are seen only by our verification team and deleted after the decision.",
+    "q5": "Can I take photos anywhere?",
+    "a5": "Respect private property and ask the owner first. Some places need a permit or a ticket (see the place page). Photographing military sites, checkpoints and army positions is not allowed in Lebanon.",
+    "q6": "Someone didn't show up, or it looks like a scam. What do I do?",
+    "a6": "Report the page or the user from their page or your conversation, and block them if needed. Agree on details in writing and be careful with deposits: payments happen outside the app and SnapSpotter can't refund them.",
+    "q7": "Someone made a page about my business. Can I take it over?",
+    "a7": "Yes. Use the invite link you received, or contact us from this screen. After checking your identity, the page moves to your account with 2 months of Pro.",
+    "q8": "How do I change the language?",
+    "a8": "Account → Language → English or العربية. The app restarts to switch the layout.",
+    "q9": "How do I delete my account?",
+    "a9": "Account → Delete account. Your profile, pages, photos and messages are deleted. If you subscribed, also cancel the subscription in your App Store or Google Play settings."
   }
 }

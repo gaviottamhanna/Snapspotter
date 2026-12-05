@@ -25,8 +25,8 @@ function Gate() {
 
   useEffect(() => {
     if (!ready) return;
-    // The privacy policy and terms are readable before signing up.
-    if (segments[0] === 'legal') return;
+    // The privacy policy, terms and help are readable before signing up.
+    if (segments[0] === 'legal' || segments[0] === 'help') return;
     const inAuth = segments[0] === '(auth)';
     const screen = segments[1];
     // An invite link opened before signing up: remember it and open it once the account is ready.
@@ -97,6 +97,7 @@ function Gate() {
       <Stack.Screen name="admin-pages" options={{ title: t('_layout.pages_invites') }} />
       <Stack.Screen name="admin-page-new" options={{ title: t('_layout.new_page') }} />
       <Stack.Screen name="claim/[code]" options={{ title: t('_layout.claim') }} />
+      <Stack.Screen name="help" options={{ title: t('_layout.help') }} />
       <Stack.Screen name="legal/privacy" options={{ title: t('legal.privacy') }} />
       <Stack.Screen name="legal/terms" options={{ title: t('legal.terms') }} />
     </Stack>

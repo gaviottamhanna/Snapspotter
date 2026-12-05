@@ -13,6 +13,8 @@ type Extra = {
   posthogKey?: string;
   posthogHost?: string;
   subscriptionsEnabled?: boolean;
+  supportEmail?: string;
+  supportWhatsapp?: string;
 };
 
 const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
@@ -29,5 +31,8 @@ export const config = {
    * Store subscriptions (RevenueCat). Off until the store products and bank details are set up
    * (PAYOUTS.md): the subscription screen is hidden; the free trial and Basic plan keep working.
    */
+  /** Help screen. The database (app_settings.support) can change them without a new app version. */
+  supportEmail: extra.supportEmail || 'support@snapspotter.app',
+  supportWhatsapp: extra.supportWhatsapp || '',
   subscriptionsEnabled: extra.subscriptionsEnabled === true || process.env.EXPO_PUBLIC_SUBSCRIPTIONS_ENABLED === 'true',
 };

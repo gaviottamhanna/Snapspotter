@@ -183,12 +183,12 @@ const photosFor = (rows: PortfolioRow[], kind: ProKind, id: string, cover?: stri
 export type Catalog = { places: Place[]; photographers: Photographer[]; studios: Studio[]; creators: Creator[]; fetchedAt: number };
 
 /** Public app settings (admins change them in the app_settings table). */
-export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minVersion: unknown; storeUrls: unknown }> {
+export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minVersion: unknown; storeUrls: unknown; support: unknown }> {
   const { data, error } = await sb().from('app_settings').select('key,value');
   if (error) throw error;
   const get = (k: string) => data?.find((r) => r.key === k)?.value;
   const rate = Number(get('usd_lbp_rate'));
-  return { usdLbpRate: rate > 0 ? rate : null, minVersion: get('min_version'), storeUrls: get('store_urls') };
+  return { usdLbpRate: rate > 0 ? rate : null, minVersion: get('min_version'), storeUrls: get('store_urls'), support: get('support') };
 }
 
 /** Public listings: live places, published pages and creators open to collaborations. */

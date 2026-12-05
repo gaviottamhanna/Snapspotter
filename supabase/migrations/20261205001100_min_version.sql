@@ -8,3 +8,9 @@ insert into public.app_settings (key, value) values
   ('min_version', '{"ios": "1.0.0", "android": "1.0.0"}'),
   ('store_urls', '{"ios": "", "android": "https://play.google.com/store/apps/details?id=com.gaviotta.snapspotter"}')
 on conflict (key) do nothing;
+
+-- Help screen contacts (Account → Help). Empty values fall back to SUPPORT_EMAIL / SUPPORT_WHATSAPP
+-- built into the app. whatsapp: Lebanese mobile as 961XXXXXXXX.
+insert into public.app_settings (key, value) values
+  ('support', '{"email": "", "whatsapp": ""}')
+on conflict (key) do nothing;

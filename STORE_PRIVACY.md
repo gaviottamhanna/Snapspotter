@@ -111,7 +111,7 @@ Apple asks apps where people post content to have all of the following. Status i
 | A way to **report** content and users | ⏳ Database ready (`reports` table, reasons: fake profile, scam, no-show, harassment, inappropriate photos, wrong location, other); report buttons on pages, photos, reviews and messages come with Section 8 |
 | A way to **block** abusive users | ⏳ Database ready (`blocks`: blocked users can't message you or see your WhatsApp); block button comes with Section 8 |
 | Act on reports within 24 hours | You (admin): check Admin → Reports every day; Section 8 adds the reports tab |
-| Published **contact** information | ⏳ Help / Contact screen with support email and WhatsApp (Section 12); the email is also in the privacy policy |
+| Published **contact** information | ✅ Account → Help and contact: support email, WhatsApp (if set) and FAQ in Arabic and English; also readable before signing in. Set `SUPPORT_EMAIL` / `SUPPORT_WHATSAPP` or change them in `app_settings.support` |
 | Terms that forbid objectionable content | ✅ Terms of Use (Account → Terms), shown at sign-up |
 | Account deletion in the app | ✅ Database function and edge function `delete-account`; ⏳ button in Account comes with Section 8 |
 

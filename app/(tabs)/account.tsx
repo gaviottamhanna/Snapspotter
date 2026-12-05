@@ -149,6 +149,7 @@ export default function Account() {
       )}
 
       <Section title={t('legal.about')}>
+        <ListItem icon="help-buoy-outline" title={t('tabs_account.help')} onPress={() => router.push('/help')} />
         <ListItem icon="shield-checkmark-outline" title={t('legal.privacy')} onPress={() => router.push('/legal/privacy')} />
         <ListItem icon="document-text-outline" title={t('legal.terms')} onPress={() => router.push('/legal/terms')} />
       </Section>
