@@ -73,7 +73,8 @@
     "import:pages": "tsx scripts/import_pages.ts",
     "check-i18n": "tsx scripts/check_i18n.ts",
     "test:app": "jest --forceExit",
-    "test:all": "npm test && npm run test:app && npm run check-i18n"
+    "test:all": "npm test && npm run test:app && npm run check-i18n",
+    "legal:web": "tsx scripts/build_legal_pages.ts"
   },
   "private": true,
   "jest": {

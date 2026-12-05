@@ -35,8 +35,11 @@ PHOTOS.md (your photos), README.md (technical setup).
 ## 4. Legal
 - [ ] Privacy policy and terms read and adapted by a lawyer (in the app: Account → Privacy / Terms;
       files in `src/legal/content.ts`)
-- [ ] Privacy policy and terms published at a web address (the stores ask for the link)
-- [ ] Your name or company and contact address filled in where the policy says so
+- [ ] Privacy policy and terms published at a web address (the stores ask for the link): they are
+      built into the website as `/privacy.html` and `/terms.html` (`npm run legal:web` after any change)
+- [ ] Your name or company and address filled in: `OPERATOR_EN` / `OPERATOR_AR` in `src/legal/content.ts`
+- [ ] After the lawyer's review: set `LEGAL_DRAFT = false` in `src/legal/content.ts` (removes the "draft"
+      notice), run `npm run legal:web`
 
 ## 5. Content: your photos and the first 30 pages
 - [ ] Place photos imported (`npm run import:photos` on a computer with internet), checked, and

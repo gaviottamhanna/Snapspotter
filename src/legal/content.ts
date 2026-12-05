@@ -7,6 +7,14 @@
 export type LegalDoc = { title: string; updated: string; sections: { heading: string; body: string }[] };
 
 export const CONTACT_EMAIL = 'privacy@snapspotter.app';
+/**
+ * DRAFT: these texts were written to match the app, not by a lawyer. While this is true, the app
+ * and the web pages show a "draft" notice. Set it to false once a lawyer has reviewed them.
+ */
+export const LEGAL_DRAFT = true;
+/** TODO(owner): your full name or company name and address, as the lawyer advises. */
+export const OPERATOR_EN = '[Owner or company name, address in Lebanon]';
+export const OPERATOR_AR = '[اسم المالك أو الشركة، العنوان في لبنان]';
 const UPDATED = '2026-12-05';
 
 export const privacy: Record<'en' | 'ar', LegalDoc> = {
@@ -16,7 +24,7 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
     sections: [
       {
         heading: 'Who we are',
-        body: 'SnapSpotter is an app for finding photo locations, photographers, studios and creators in Lebanon. This policy explains what we collect, why, and the choices you have. We follow Lebanese Law No. 81 of 2018 on electronic transactions and personal data.',
+        body: `SnapSpotter is an app for finding photo locations, photographers, studios and creators in Lebanon. This policy explains what we collect, why, and the choices you have. We follow Lebanese Law No. 81 of 2018 on electronic transactions and personal data. SnapSpotter is operated by ${OPERATOR_EN}.`,
       },
       {
         heading: 'What we collect',
@@ -28,11 +36,11 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'Analytics and crash reports',
-        body: 'We count how the app is used (for example page views, searches, taps on "Book on WhatsApp") to show professionals their statistics and to improve the app. These counts do not include your name, email, phone number or message content. If the app crashes, a technical report (device model, app version, error) is sent so we can fix it.',
+        body: 'We count how the app is used (for example page views, searches, taps on "Book on WhatsApp") to show professionals their statistics and to improve the app. These counts do not include your name, email, phone number or message content. When you tap a WhatsApp or Instagram button, we record that your account asked for that contact, to apply a daily limit and stop spam. If the app crashes, a technical report (device model, app version, error) is sent so we can fix it.',
       },
       {
         heading: 'What other people see',
-        body: 'Published pages, photos, reviews and places are public inside the app. Private places show only an approximate area (about 1 km) until the owner shares the exact address. WhatsApp and Instagram details are shown only to signed-in users, and never to people you have blocked.',
+        body: 'Published pages, photos, reviews and places are public inside the app. Private places show only an approximate area (about 1 km) until the owner shares the exact address. WhatsApp and Instagram details are shown only to signed-in users, and never to people you have blocked. Reviews show your name and the date. When you contact someone on WhatsApp, they see your WhatsApp number, as with any WhatsApp message.',
       },
       {
         heading: 'Services we use',
@@ -62,7 +70,7 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
     sections: [
       {
         heading: 'من نحن',
-        body: 'SnapSpotter تطبيق لإيجاد أماكن التصوير والمصوّرين والستوديوهات وصنّاع المحتوى في لبنان. توضح هذه السياسة ما نجمعه ولماذا والخيارات المتاحة لك. نلتزم بالقانون اللبناني رقم 81 لعام 2018 المتعلق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي.',
+        body: `SnapSpotter تطبيق لإيجاد أماكن التصوير والمصوّرين والستوديوهات وصنّاع المحتوى في لبنان. توضح هذه السياسة ما نجمعه ولماذا والخيارات المتاحة لك. نلتزم بالقانون اللبناني رقم 81 لعام 2018 المتعلق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي. يدير SnapSpotter ${OPERATOR_AR}.`,
       },
       {
         heading: 'ما الذي نجمعه',
@@ -74,11 +82,11 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'الإحصاءات وتقارير الأعطال',
-        body: 'نحصي طريقة استخدام التطبيق (مثل مشاهدات الصفحات وعمليات البحث والضغط على «احجز عبر واتساب») لنعرض للمحترفين إحصاءاتهم ولتحسين التطبيق. لا تتضمن هذه الأرقام اسمك أو بريدك أو رقم هاتفك أو محتوى رسائلك. إذا تعطّل التطبيق، يُرسل تقرير تقني (نوع الجهاز، إصدار التطبيق، الخطأ) لنصلحه.',
+        body: 'نحصي طريقة استخدام التطبيق (مثل مشاهدات الصفحات وعمليات البحث والضغط على «احجز عبر واتساب») لنعرض للمحترفين إحصاءاتهم ولتحسين التطبيق. لا تتضمن هذه الأرقام اسمك أو بريدك أو رقم هاتفك أو محتوى رسائلك. عندما تضغط زر واتساب أو إنستغرام، نسجّل أن حسابك طلب وسيلة التواصل هذه، لتطبيق حدّ يومي ومنع الإزعاج. إذا تعطّل التطبيق، يُرسل تقرير تقني (نوع الجهاز، إصدار التطبيق، الخطأ) لنصلحه.',
       },
       {
         heading: 'ما يراه الآخرون',
-        body: 'الصفحات والصور والتقييمات والأماكن المنشورة عامة داخل التطبيق. الأماكن الخاصة تُظهر منطقة تقريبية فقط (حوالي 1 كم) إلى أن يشارك المالك العنوان الدقيق. تظهر معلومات واتساب وInstagram للمستخدمين المسجّلين فقط، ولا تظهر أبداً لمن قمت بحظرهم.',
+        body: 'الصفحات والصور والتقييمات والأماكن المنشورة عامة داخل التطبيق. الأماكن الخاصة تُظهر منطقة تقريبية فقط (حوالي 1 كم) إلى أن يشارك المالك العنوان الدقيق. تظهر معلومات واتساب وإنستغرام للمستخدمين المسجّلين فقط، ولا تظهر أبداً لمن قمت بحظرهم. تُظهر التقييمات اسمك وتاريخها. عندما تتواصل مع أحد عبر واتساب، يرى رقمك على واتساب كما في أي رسالة واتساب.',
       },
       {
         heading: 'الخدمات التي نستخدمها',
@@ -119,7 +127,7 @@ export const terms: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'What you publish',
-        body: 'Only upload photos you took or have the right to use. You keep the rights to your photos and allow SnapSpotter to show them in the app and on its web pages. No nudity, violence, hate, scams, fake profiles or misleading listings. We may remove content or suspend accounts that break these rules, and uploads are checked automatically.',
+        body: 'Only upload photos you took or have the right to use. You keep the rights to your photos and allow SnapSpotter to show them in the app and on its web pages. No nudity, violence, hate, scams, fake profiles or misleading listings. We may remove content or suspend accounts that break these rules, and uploads may be checked automatically.',
       },
       {
         heading: 'Places and safety',
@@ -132,6 +140,14 @@ export const terms: Record<'en' | 'ar', LegalDoc> = {
       {
         heading: 'Subscriptions for professionals',
         body: 'Basic pages are free with up to 5 published photos. Paid plans (photographer $15/month, studio $25/month, prices may show in your currency) are billed by the App Store or Google Play and renew automatically until you cancel at least 24 hours before the end of the period. Each page can use one 2-month free trial, after it is published. When a plan ends, your page stays visible with 5 photos and the rest are kept as drafts. Refunds follow Apple\'s and Google\'s rules.',
+      },
+      {
+        heading: 'Payments between users',
+        body: 'Prices, deposits and payments for shoots, studio time or places are agreed and paid directly between users, outside the app. SnapSpotter does not hold money, guarantee payments or handle refunds between users. Agree on the details in writing (for example on WhatsApp) before you pay.',
+      },
+      {
+        heading: 'Ending your account',
+        body: 'You can delete your account at any time in Account → Delete account. Your pages, photos and messages are then removed (see the privacy policy). Subscriptions are managed by Apple or Google: cancel them in your store settings, deleting the account does not cancel them. We may suspend or close accounts that break these terms.',
       },
       {
         heading: 'Liability',
@@ -161,7 +177,7 @@ export const terms: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'ما تنشره',
-        body: 'ارفع فقط الصور التي التقطتها أو يحق لك استخدامها. تبقى حقوق صورك لك وتسمح لـ SnapSpotter بعرضها في التطبيق وصفحاته على الويب. ممنوع العري والعنف والكراهية والاحتيال والحسابات المزيفة والإعلانات المضللة. قد نحذف المحتوى أو نوقف الحسابات المخالفة، ويتم فحص الصور المرفوعة تلقائياً.',
+        body: 'ارفع فقط الصور التي التقطتها أو يحق لك استخدامها. تبقى حقوق صورك لك وتسمح لـ SnapSpotter بعرضها في التطبيق وصفحاته على الويب. ممنوع العري والعنف والكراهية والاحتيال والحسابات المزيفة والإعلانات المضللة. قد نحذف المحتوى أو نوقف الحسابات المخالفة، وقد تُفحص الصور المرفوعة تلقائياً.',
       },
       {
         heading: 'الأماكن والسلامة',
@@ -174,6 +190,14 @@ export const terms: Record<'en' | 'ar', LegalDoc> = {
       {
         heading: 'اشتراكات المحترفين',
         body: 'الصفحات الأساسية مجانية مع حتى 5 صور منشورة. الباقات المدفوعة (مصوّر 15$ شهرياً، ستوديو 25$ شهرياً، وقد تظهر الأسعار بعملتك) تُحتسب عبر App Store أو Google Play وتتجدد تلقائياً ما لم تُلغِها قبل 24 ساعة على الأقل من نهاية الفترة. لكل صفحة تجربة مجانية واحدة لمدة شهرين بعد نشرها. عند انتهاء الباقة تبقى صفحتك ظاهرة مع 5 صور وتُحفظ البقية كمسودات. يخضع الاسترداد لقواعد Apple وGoogle.',
+      },
+      {
+        heading: 'الدفع بين المستخدمين',
+        body: 'يتم الاتفاق على أسعار جلسات التصوير ووقت الستوديو والأماكن والعرابين والدفعات ودفعها مباشرة بين المستخدمين، خارج التطبيق. لا يحتفظ SnapSpotter بأي أموال ولا يضمن الدفعات ولا يتولّى الاسترداد بين المستخدمين. اتفق على التفاصيل كتابةً (مثلاً عبر واتساب) قبل أن تدفع.',
+      },
+      {
+        heading: 'إنهاء حسابك',
+        body: 'يمكنك حذف حسابك في أي وقت من الحساب ← حذف الحساب. عندها تُحذف صفحاتك وصورك ورسائلك (راجع سياسة الخصوصية). تدير Apple أو Google الاشتراكات: ألغِها من إعدادات المتجر، فحذف الحساب لا يلغيها. قد نوقف أو نغلق الحسابات التي تخالف هذه الشروط.',
       },
       {
         heading: 'المسؤولية',

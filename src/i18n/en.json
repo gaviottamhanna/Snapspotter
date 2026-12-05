@@ -862,7 +862,8 @@
     "updated": "Last updated {{date}}",
     "about": "About",
     "agree": "By creating an account you agree to the",
-    "and": " and the "
+    "and": " and the ",
+    "draft": "Draft: this text is being reviewed by a lawyer and may change before launch."
   },
   "c_photos": {
     "add_first_title": "Add your first photos",
