@@ -19,7 +19,7 @@ try {
   // no .env: use the shell's environment
 }
 
-const BUCKETS = ['portfolio', 'place-photos'];
+const BUCKETS = ['portfolio', 'places', 'place-photos'];
 
 async function main() {
   const url = process.env.SUPABASE_URL ?? process.env.EXPO_PUBLIC_SUPABASE_URL;

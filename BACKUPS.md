@@ -52,12 +52,12 @@ Ask a developer to help the first time. To restore into a **new, empty** Supabas
 
 ## 3. Photos (recommended weekly)
 
-- `npm run backup:photos` → copies all portfolio and place photos to `backups/photos-YYYY-MM-DD/`.
+- `npm run backup:photos` → copies all portfolio, place and imported place photos to `backups/photos-YYYY-MM-DD/`.
 - `npm run backup:photos -- /Volumes/MyDisk/snapspotter-photos` → copies to an external disk; run it
   again with the **same folder** later and it only downloads the new photos.
 - ID documents are **not** copied: they are private and deleted after verification.
 
-To put photos back: Supabase → **Storage** → the bucket (`portfolio` or `place-photos`) → **Upload**
+To put photos back: Supabase → **Storage** → the bucket (`portfolio`, `places` or `place-photos`) → **Upload**
 the folders from your backup, keeping the same folder names (the database points to those paths).
 
 ## 4. Calendar

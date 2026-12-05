@@ -342,4 +342,13 @@ do $$ begin for i in 1..12 loop insert into reports (target_kind, target_id, rea
 reset role;
 select pg_temp.check((select count(*) = 12 from reports where target_id like 'admin-%'), 'admins are not rate limited');
 
+-- block from a page without knowing the owner's id; list and unblock
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select block_content_owner('place', 'loc-a');
+select pg_temp.check((select count(*) = 1 and bool_and(name = 'Pro') from my_blocks()), 'block the owner of a page, listed with their name');
+delete from blocks where blocked = (select user_id from my_blocks() limit 1);
+select pg_temp.check((select count(*) = 0 from my_blocks()), 'unblock');
+select pg_temp.expect_error($$select block_content_owner('user', '00000000-0000-0000-0000-00000000000b')$$, 'cannot block yourself');
+reset role;
+
 \echo ALL RULE TESTS PASSED

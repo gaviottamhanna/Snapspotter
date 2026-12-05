@@ -195,7 +195,7 @@ export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minV
 
 export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
-  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags] = await Promise.all([
+  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
     c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
@@ -203,11 +203,14 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     c.from('creators').select('*').eq('open_to_collab', true).then(check),
     c.from('portfolio_photos').select('id,page_kind,page_id,url,thumb_url,storage_path,published,position').eq('published', true).then(check),
     c.from('contact_flags').select('page_kind,page_id,has_whatsapp,has_instagram').then(check),
+    // People I blocked: their pages and places are hidden from me.
+    myUid ? c.from('blocks').select('blocked').then(check) : Promise.resolve([]),
   ]);
   const pf = portfolio as PortfolioRow[];
   const flags: Flags = new Map((contactFlags as any[]).map((f) => [flagKey(f.page_kind, f.page_id), f]));
   // My own pages are shown from local state (they update instantly), so skip them here.
-  const notMine = (r: { owner_id: string | null }) => !myUid || r.owner_id !== myUid;
+  const blocked = new Set(((blocks ?? []) as { blocked: string }[]).map((b) => b.blocked));
+  const notMine = (r: { owner_id: string | null }) => (!myUid || r.owner_id !== myUid) && !(r.owner_id && blocked.has(r.owner_id));
   return {
     fetchedAt: Date.now(),
     places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id) })),
@@ -861,4 +864,57 @@ export async function requestClaim(code: string): Promise<{ ok: true } | { ok: f
   if (!error) return { ok: true };
   const known = ['ALREADY_CLAIMED', 'CLAIM_PENDING', 'HAS_PAGE', 'SIGN_IN_REQUIRED', 'ACCOUNT_SUSPENDED', 'INVITE_NOT_FOUND'].find((k) => error.message.includes(k));
   return { ok: false, error: known ?? error.message };
+}
+
+/* ---------------------------- reports and blocks ---------------------------- */
+
+export type ReportKind = 'photographer' | 'studio' | 'creator' | 'place' | 'review' | 'message' | 'conversation' | 'photo' | 'user';
+export const REPORT_REASONS = ['fake_profile', 'scam', 'no_show', 'harassment', 'inappropriate_photos', 'wrong_location', 'other'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+export type SafetyResult = { ok: true } | { ok: false; error: 'SIGN_IN_REQUIRED' | 'SELF' | 'RATE_LIMIT' | 'NO_OWNER' | 'OFFLINE' | 'OTHER' };
+
+function safetyError(e: unknown): SafetyResult {
+  const msg = e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e);
+  if (/RATE_LIMIT/.test(msg)) return { ok: false, error: 'RATE_LIMIT' };
+  if (/yourself/.test(msg)) return { ok: false, error: 'SELF' };
+  if (/NO_OWNER/.test(msg)) return { ok: false, error: 'NO_OWNER' };
+  if (/Not signed in|JWT|row-level security/i.test(msg)) return { ok: false, error: 'SIGN_IN_REQUIRED' };
+  if (/fetch|network|Failed to/i.test(msg)) return { ok: false, error: 'OFFLINE' };
+  return { ok: false, error: 'OTHER' };
+}
+
+/** Report content. Reporting the same thing twice counts as done. Admins are notified at once. */
+export async function report(kind: ReportKind, id: string, reason: ReportReason, note?: string): Promise<SafetyResult> {
+  try {
+    const { error } = await sb().from('reports').insert({ target_kind: kind, target_id: id, reason, note: note?.trim() || null });
+    if (error && error.code !== '23505') throw error;
+    return { ok: true };
+  } catch (e) {
+    return safetyError(e);
+  }
+}
+
+/** Block the person behind a page, review, message or chat. */
+export async function blockOwner(kind: ReportKind, id: string): Promise<SafetyResult> {
+  try {
+    check(await sb().rpc('block_content_owner', { p_kind: kind, p_id: id }));
+    return { ok: true };
+  } catch (e) {
+    return safetyError(e);
+  }
+}
+
+export type BlockedPerson = { userId: string; name: string; blockedAt: number };
+export async function myBlocks(): Promise<BlockedPerson[]> {
+  const rows = (check(await sb().rpc('my_blocks')) ?? []) as { user_id: string; name: string; blocked_at: string }[];
+  return rows.map((r) => ({ userId: r.user_id, name: r.name, blockedAt: Date.parse(r.blocked_at) }));
+}
+export async function unblock(userId: string) {
+  check(await sb().from('blocks').delete().eq('blocked', userId));
+}
+
+/** Deletes the account and its data on the server (edge function delete-account). */
+export async function deleteAccount() {
+  const { error } = await sb().functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
+  if (error) throw error;
 }
