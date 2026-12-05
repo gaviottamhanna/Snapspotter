@@ -1014,6 +1014,7 @@
     "unblock_title": "Unblock {{name}}?",
     "unblock_text": "They will be able to message you and see your pages again.",
     "unblock_failed": "Couldn't unblock. Please try again.",
-    "chat_menu": "More options"
+    "chat_menu": "More options",
+    "report_message_hint": "Press and hold to report this message"
   }
 }

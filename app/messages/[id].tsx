@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import React, { useRef, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge, Empty, Muted } from '../../src/components/ui';
-import { useStore } from '../../src/store/AppStore';
+import { useStore, type SafetyTarget } from '../../src/store/AppStore';
+import { ReportSheet, useBlock } from '../../src/components/Safety';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { contextLabel, isRTL, t } from '../../src/i18n';
 
@@ -12,6 +13,8 @@ export default function Thread() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { conversations, sendMessage, requests } = useStore();
   const [text, setText] = useState('');
+  const [reporting, setReporting] = useState<SafetyTarget | null>(null);
+  const block = useBlock();
   const listRef = useRef<FlatList>(null);
   const c = conversations.find((x) => x.id === id);
   if (!c) return <Empty icon="chatbubbles-outline" title={t('messages_id.conversation_not_found')} />;
@@ -24,9 +27,27 @@ export default function Thread() {
     setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 50);
   };
 
+  const person: SafetyTarget = { kind: 'conversation', id: c.id, name: c.withName };
+  const menu = () =>
+    Alert.alert(c.withName, undefined, [
+      { text: t('safety.report'), onPress: () => setReporting(person) },
+      { text: t('safety.block'), style: 'destructive', onPress: () => block(person, [], () => router.back()) },
+      { text: t('safety.cancel'), style: 'cancel' },
+    ]);
+
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
-      <Stack.Screen options={{ title: c.withName }} />
+      <Stack.Screen
+        options={{
+          title: c.withName,
+          headerRight: () => (
+            <Pressable accessibilityLabel={t('safety.chat_menu')} hitSlop={10} onPress={menu}>
+              <Ionicons name="ellipsis-horizontal-circle-outline" size={24} color={colors.text} />
+            </Pressable>
+          ),
+        }}
+      />
+      <ReportSheet target={reporting} onClose={() => setReporting(null)} afterBlock={() => router.back()} />
       <Pressable
         disabled={!request}
         onPress={() => request && router.push(`/requests/${request.id}`)}
@@ -42,7 +63,10 @@ export default function Thread() {
         contentContainerStyle={{ padding: spacing.lg, gap: spacing.sm }}
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: false })}
         renderItem={({ item }) => (
-          <View
+          <Pressable
+            disabled={item.fromMe}
+            accessibilityHint={item.fromMe ? undefined : t('safety.report_message_hint')}
+            onLongPress={() => setReporting({ kind: 'message', id: item.id, name: c.withName })}
             style={{
               alignSelf: item.fromMe ? 'flex-end' : 'flex-start',
               backgroundColor: item.fromMe ? colors.primary : colors.surface,
@@ -53,7 +77,7 @@ export default function Thread() {
             }}
           >
             <Text style={[font.body, { color: item.fromMe ? colors.white : colors.text }]}>{item.text}</Text>
-          </View>
+          </Pressable>
         )}
       />
       <SafeAreaView edges={['bottom']} style={{ flexDirection: 'row', gap: spacing.sm, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.border }}>
