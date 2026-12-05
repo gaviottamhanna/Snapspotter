@@ -453,4 +453,24 @@ select admin_feature_place('loc-a', 0);
 select pg_temp.check((select count(*) = 0 from featured_places where place_id = 'loc-a'), 'featuring stopped');
 reset role;
 
+-- smarter search (pg_trgm + aliases)
+update places set name = 'Batroun Old Port', name_ar = 'مرفأ البترون', description = 'Fishing boats at sunset', status = 'live' where id = 'loc-a';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check(exists(select 1 from search_places('[["batroon"]]') where place_id = 'loc-a'), 'a typo still finds the place');
+select pg_temp.check(exists(select 1 from search_places('[["البترون"], ["sunset"]]') where place_id = 'loc-a'), 'Arabic name plus another word');
+select pg_temp.check(exists(select 1 from search_places('[["مرفا"]]') where place_id = 'loc-a'), 'Arabic letters evened out (مرفأ = مرفا)');
+select pg_temp.check(not exists(select 1 from search_places('[["batroon"], ["wedding"]]') where place_id = 'loc-a'), 'every word must match');
+select pg_temp.check(not exists(select 1 from search_places('[["tripoli"]]') where place_id = 'loc-a'), 'unrelated word does not match');
+select pg_temp.check((select count(*) = 0 from search_places('"nope"')), 'bad input returns nothing');
+select pg_temp.expect_error($$insert into search_aliases (alias, alias_norm, target) values ('Raouché', 'raouche', 'pigeon rocks')$$, 'row-level security');
+reset role;
+set role anon;
+select pg_temp.check(exists(select 1 from search_places('[["batroun"]]') where place_id = 'loc-a'), 'visitors can search');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+insert into search_aliases (alias, alias_norm, target) values ('Raouché', 'raouche', 'pigeon rocks');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select target = 'pigeon rocks' from search_aliases where alias_norm = 'raouche'), 'everyone reads the names admins added');
+reset role;
+
 \echo ALL RULE TESTS PASSED

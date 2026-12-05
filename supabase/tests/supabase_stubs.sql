@@ -16,6 +16,8 @@ alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql immutable as $$ select string_to_array(name, '/') $$;
 create publication supabase_realtime;
 create schema cron;
+create schema extensions;
+grant usage on schema extensions to anon, authenticated, service_role;
 create function cron.schedule(name text, sched text, cmd text) returns bigint language sql as $$ select 1::bigint $$;
 create extension if not exists pgcrypto;
 -- Supabase grants table access to these roles by default; RLS decides the rows.
