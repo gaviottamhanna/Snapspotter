@@ -3,11 +3,35 @@
 // Called every minute by pg_cron (migration 20261205000500) with the service role key.
 // Deploy:  supabase functions deploy send-push --no-verify-jwt
 // Optional secret for higher Expo limits: supabase secrets set EXPO_ACCESS_TOKEN=<token>
+// Admin emails for new reports and ID checks (optional, via Resend):
+//   supabase secrets set RESEND_API_KEY=<key> ADMIN_EMAIL_FROM="SnapSpotter <alerts@your-domain>"
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const db = createClient(Deno.env.get('SUPABASE_URL')!, SERVICE_KEY, { auth: { persistSession: false } });
 const EXPO_TOKEN = Deno.env.get('EXPO_ACCESS_TOKEN');
+const RESEND_KEY = Deno.env.get('RESEND_API_KEY');
+const EMAIL_FROM = Deno.env.get('ADMIN_EMAIL_FROM');
+
+/** Admin notifications also go out by email, so a report is seen even with the phone off. */
+async function emailAdmins(rows: Row[]) {
+  if (!RESEND_KEY || !EMAIL_FROM) return;
+  const adminRows = rows.filter((r) => r.kind === 'admin');
+  if (!adminRows.length) return;
+  const { data: admins } = await db.from('admins').select('user_id');
+  const ids = new Set((admins ?? []).map((a) => a.user_id));
+  for (const r of adminRows) {
+    if (!ids.has(r.user_id)) continue; // warnings to users are push only
+    const { data } = await db.auth.admin.getUserById(r.user_id);
+    const to = data.user?.email;
+    if (!to) continue;
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: EMAIL_FROM, to, subject: r.data?.title ?? 'SnapSpotter admin', text: `${r.data?.body ?? ''}\n\nOpen the app: Account → Admin dashboard.` }),
+    }).catch(() => {});
+  }
+}
 const MAX_ATTEMPTS = 5;
 
 type Row = { id: number; user_id: string; kind: string; data: Record<string, string>; attempts: number };
@@ -66,6 +90,7 @@ Deno.serve(async (req) => {
   if (error) return new Response(error.message, { status: 500 });
   if (!rows?.length) return Response.json({ sent: 0 });
 
+  await emailAdmins(rows as Row[]);
   const users = [...new Set(rows.map((r) => r.user_id))];
   const [{ data: tokens }, { data: profiles }] = await Promise.all([
     db.from('push_tokens').select('token,user_id').in('user_id', users),

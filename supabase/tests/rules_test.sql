@@ -48,9 +48,25 @@ select pg_temp.check((select count(*) = 0 from subscriptions), 'others cannot re
 select pg_temp.check((select count(*) = 0 from photographers), 'unpublished page is hidden from others');
 select pg_temp.expect_error($$select admin_review('photographer', 'ph-a', true)$$, 'Admins only');
 
--- admin publishes
+-- admin publishes, but only once the owner's ID is verified
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.expect_error($$select admin_review('photographer', 'ph-a', true)$$, 'ID_NOT_VERIFIED');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select submit_verification('00000000-0000-0000-0000-00000000000a/f.jpg', '00000000-0000-0000-0000-00000000000a/b.jpg', '00000000-0000-0000-0000-00000000000a/s.jpg');
+select pg_temp.check((select status = 'pending' from verifications), 'ID submitted for review');
+select pg_temp.expect_error($$select submit_verification('someone-else/f.jpg', 'x/b.jpg', 'x/s.jpg')$$, 'own folder');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select count(*) = 0 from verifications), 'others cannot see a verification');
+select pg_temp.expect_error($$select admin_decide_verification('00000000-0000-0000-0000-00000000000a', true)$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.expect_error($$select admin_decide_verification('00000000-0000-0000-0000-00000000000a', false)$$, 'reason');
+select pg_temp.check(array_length(admin_decide_verification('00000000-0000-0000-0000-00000000000a', true), 1) = 3, 'approval returns the 3 files to delete');
+select pg_temp.check((select status = 'verified' and front_path is null and back_path is null and selfie_path is null
+  and decided_by = '00000000-0000-0000-0000-00000000000c' and decided_at is not null from verifications), 'verified: files forgotten, decision kept');
 select admin_review('photographer', 'ph-a', true);
 
 -- trial: once per page, then 60 photos
@@ -146,10 +162,106 @@ select pg_temp.check((select count(*) = 5 from portfolio_photos where published)
 select pg_temp.check(apply_store_event('00000000-0000-0000-0000-00000000000b', 'studio', 'RENEWAL', 'NORMAL', now(), 'APP_STORE', 'x') = 'no page', 'event for a user without that page is ignored');
 
 -- contact fields
-select pg_temp.expect_error($$update places set whatsapp = '96101123456' where id = 'loc-a'$$, 'whatsapp_format');
-select pg_temp.expect_error($$update places set instagram = 'Bad Name' where id = 'loc-a'$$, 'instagram_format');
-update places set whatsapp = '96170123456', instagram = 'villa.chouf' where id = 'loc-a';
-select pg_temp.check((select whatsapp = '96170123456' from places_public where id = 'loc-a'), 'whatsapp saved and readable');
+-- contact details: only through reveal_contact
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_error($$insert into contacts (page_kind, page_id, whatsapp) values ('place', 'loc-a', '96101123456')$$, 'whatsapp_check');
+insert into contacts (page_kind, page_id, whatsapp, instagram) values ('place', 'loc-a', '96170123456', 'villa.chouf');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$insert into contacts (page_kind, page_id, whatsapp) values ('studio', 'loc-a', '96170123456')$$, 'Not your page');
+select pg_temp.check((select count(*) = 0 from contacts), 'nobody else reads contact rows');
+select pg_temp.check((select has_whatsapp and has_instagram from contact_flags where page_id = 'loc-a'), 'others see that WhatsApp exists');
+select pg_temp.check(not can_review('place', 'loc-a'), 'no review before contacting');
+select pg_temp.check((select whatsapp = '96170123456' from reveal_contact('place', 'loc-a')), 'signed-in user gets the number');
+select pg_temp.check((select count(*) = 1 from contact_events where page_id = 'loc-a' and kind = 'whatsapp'), 'the WhatsApp tap is logged');
+reset role;
+select pg_temp.as_user('');
+select pg_temp.expect_error($$select * from reveal_contact('place', 'loc-a')$$, 'SIGN_IN_REQUIRED');
+reset role;
+
+-- reviews
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check(can_review('place', 'loc-a'), 'contact makes a review possible');
+insert into reviews (page_kind, page_id, rating, text) values ('place', 'loc-a', 4, 'Lovely light');
+select pg_temp.expect_error($$insert into reviews (page_kind, page_id, rating) values ('place', 'loc-a', 5)$$, 'duplicate');
+update reviews set rating = 5, text = 'Even better' where page_id = 'loc-a';
+select pg_temp.expect_error($$update reviews set reply = 'thanks' where page_id = 'loc-a'$$, 'Only the rating');
+select pg_temp.expect_error($$insert into reviews (page_kind, page_id, rating) values ('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 3)$$, 'REVIEW_NOT_ALLOWED');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+update reviews set reply = 'Thank you!' where page_id = 'loc-a';
+select pg_temp.expect_error($$update reviews set reply = 'again' where page_id = 'loc-a'$$, 'REPLY_EXISTS');
+select pg_temp.expect_error($$update reviews set hidden = true where page_id = 'loc-a'$$, 'REPLY_EXISTS');
+reset role;
+select pg_temp.check((select average = 5 and count = 1 from review_stats where page_id = 'loc-a'), 'average and count');
+
+-- blocks
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+insert into blocks (blocked) values ('00000000-0000-0000-0000-00000000000b');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$select * from reveal_contact('place', 'loc-a')$$, 'BLOCKED');
+select pg_temp.expect_error($$insert into messages (conversation_id, text) values ('10000000-0000-0000-0000-000000000001', 'hi')$$, 'BLOCKED');
+select pg_temp.expect_error($$insert into conversations (target_kind, target_id) values ('place', 'loc-a')$$, 'BLOCKED');
+reset role;
+delete from blocks;
+
+-- reports: 3 different people hide content; admins act
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000d', 'd@test.lb'), ('00000000-0000-0000-0000-00000000000e', 'e@test.lb');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+insert into reports (target_kind, target_id, reason) values ('place', 'loc-a', 'scam');
+select pg_temp.expect_error($$insert into reports (target_kind, target_id, reason) values ('place', 'loc-a', 'other')$$, 'duplicate');
+select pg_temp.check((select target_user = '00000000-0000-0000-0000-00000000000a' from reports), 'report knows who is responsible');
+reset role;
+select pg_temp.check((select count(*) >= 1 from notifications where kind = 'admin' and user_id = '00000000-0000-0000-0000-00000000000c'), 'admins are notified of reports');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000d');
+insert into reports (target_kind, target_id, reason, note) values ('place', 'loc-a', 'wrong_location', 'Not here');
+reset role;
+select pg_temp.check((select not hidden from places where id = 'loc-a'), 'two reports do not hide');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e');
+insert into reports (target_kind, target_id, reason) values ('place', 'loc-a', 'scam');
+select pg_temp.check((select count(*) = 0 from places_public where id = 'loc-a'), 'three reports hide the place from others');
+select pg_temp.expect_error($$select admin_moderate((select id from reports limit 1), 'dismiss')$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.check((select count(*) = 1 from places_public where id = 'loc-a'), 'the owner still sees a hidden place');
+select pg_temp.expect_error($$update places set hidden = false where id = 'loc-a'$$, 'Only an admin');
+select pg_temp.expect_error($$update profiles set account_status = 'warned' where id = auth.uid()$$, 'Only an admin');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select admin_moderate((select id from reports where reporter_id = '00000000-0000-0000-0000-00000000000b'), 'dismiss');
+select pg_temp.check((select not hidden from places where id = 'loc-a'), 'dismissing unhides');
+select pg_temp.check((select count(*) = 0 from reports where status = 'open'), 'all reports about it are closed');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000d');
+insert into reviews (page_kind, page_id, rating) select 'place', 'loc-a', 1 where false; -- d never contacted
+insert into reports (target_kind, target_id, reason) values ('review', (select id::text from reviews limit 1), 'harassment');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select admin_moderate((select id from reports where target_kind = 'review'), 'suspend', 7);
+reset role;
+select pg_temp.check((select account_status = 'suspended' and suspended_until > now() from profiles where id = '00000000-0000-0000-0000-00000000000b'), 'review author suspended');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$insert into messages (conversation_id, text) values ('10000000-0000-0000-0000-000000000001', 'hi')$$, 'ACCOUNT_SUSPENDED');
+reset role;
+select pg_temp.check((select count(*) = 0 from review_stats where page_id = 'loc-a'), 'a suspended author''s reviews stop counting');
+update profiles set account_status = 'active', suspended_until = null where id = '00000000-0000-0000-0000-00000000000b';
+
+-- analytics: counts without personal data
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select track('view', 'place', 'loc-a', 'search', 'Villa Chouf', 'Chouf');
+select track('view', 'place', 'loc-a', 'map');
+select pg_temp.expect_error($$select page_stats('place', 'loc-a', 30)$$, 'Not your page');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select track('view', 'place', 'loc-a'); -- the owner's own view does not count
+select pg_temp.check((select (s->>'views')::int = 2 and (s->>'visitors')::int = 1 and (s->>'whatsapp')::int = 1
+  and s->'terms'->0->>'term' = 'villa chouf' from page_stats('place', 'loc-a', 30) s), 'page statistics');
+reset role;
+select pg_temp.check((select count(*) = 0 from analytics_events where visitor ~ '0000'), 'visitor ids are hashed');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select (a->>'users')::int >= 3 and (a->>'whatsapp_taps')::int = 1 from admin_analytics(30) a), 'admin analytics');
+reset role;
 
 -- notifications queued by triggers
 select pg_temp.check((select count(*) >= 1 from notifications where kind = 'approved' and user_id = '00000000-0000-0000-0000-00000000000a'), 'approval notifies the page owner');
