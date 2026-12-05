@@ -49,7 +49,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - 12 tests: `tests/proPage.test.tsx` — create a photographer page, review, publish; 5-photo limit (6th photo is a draft, can't publish until one is unpublished); trial only after publishing, 2 months, once per page, back to Basic keeps all photos with only 5 published. 7 tests pass.
 - 12 tests: WhatsApp button (opens wa.me with number and message, hidden without a number, private number fetched on tap, refusal explained) and Instagram button (app, else website) in `tests/whatsapp*.test.tsx`; language switch (saves Arabic, right-to-left, restart) in `tests/language.test.tsx`. 14 tests pass.
 - 12: TESTING.md written (automatic test commands + manual checklist for iPhone and Android, English and Arabic, weak internet and offline). **Testing item done** (report/block test comes with the report/block screens of Section 8).
-- Next (12): STORE_PRIVACY.md (Apple App Privacy + Google Data safety answers), check reporting/blocking/moderation/contact email, STORE_REVIEW.md.
+- 12: STORE_PRIVACY.md written: what the app collects (checked against the code), the answers for Apple App Privacy and Google Data safety, and Apple's user-content rules checklist. Moderation (approval queue, auto-hide after 3 reports) and terms work; **report and block buttons, delete-account button and the contact screen are still missing** (Section 8 / Help screen) — the app must not be sent to Apple before they exist.
+- Next (12): STORE_REVIEW.md (demo account steps, reviewer notes), then the legal pages update.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

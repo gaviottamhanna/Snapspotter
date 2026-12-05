@@ -52,7 +52,7 @@ PHOTOS.md (your photos), README.md (technical setup).
 - [ ] App name, subtitle, description and keywords in English and Arabic
 - [ ] Screenshots: iPhone 6.9" and 6.5", Android phone (from the real app with real photos)
 - [ ] App icon and feature graphic (Google)
-- [ ] Apple App Privacy answers and Google Data safety form (what the app collects: account details,
+- [ ] Apple App Privacy answers and Google Data safety form: copy the answers from STORE_PRIVACY.md (account details,
       phone, photos, approximate location, ID for verification, usage statistics)
 - [ ] Age rating questionnaires
 - [ ] A demo account for the store reviewers (email and code), written only in the store review notes
