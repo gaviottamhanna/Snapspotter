@@ -36,7 +36,16 @@ export default function ListLocation() {
   const [hours, setHours] = useState(existing?.hours ?? '');
   const [parking, setParking] = useState(existing?.parking ?? false);
   const [rules, setRules] = useState(existing?.rules ?? '');
-  const [ar, setAr] = useState({ name: existing?.nameAr ?? '', description: existing?.descriptionAr ?? '', rules: existing?.rulesAr ?? '' });
+  const [ar, setAr] = useState({
+    name: existing?.nameAr ?? '',
+    description: existing?.descriptionAr ?? '',
+    rules: existing?.rulesAr ?? '',
+    bestTime: existing?.bestTimeAr ?? '',
+    permitNote: existing?.permitNoteAr ?? '',
+    warning: existing?.warningAr ?? '',
+  });
+  const [visit, setVisit] = useState({ bestTime: existing?.bestTime ?? '', permitNote: existing?.permitNote ?? '', warning: existing?.warning ?? '' });
+  const [crowd, setCrowd] = useState<Place['crowd'] | null>(existing?.crowd ?? null);
   const [commercial, setCommercial] = useState(existing?.allowsCommercial ?? true);
   const [video, setVideo] = useState(existing?.allowsVideo ?? true);
   const [crew, setCrew] = useState(existing?.allowsCrew ?? false);
@@ -81,6 +90,13 @@ export default function ListLocation() {
     nameAr: ar.name.trim() || undefined,
     descriptionAr: ar.description.trim() || undefined,
     rulesAr: ar.rules.trim() || undefined,
+    bestTime: visit.bestTime.trim() || undefined,
+    permitNote: visit.permitNote.trim() || undefined,
+    warning: visit.warning.trim() || undefined,
+    crowd: crowd ?? undefined,
+    bestTimeAr: ar.bestTime.trim() || undefined,
+    permitNoteAr: ar.permitNote.trim() || undefined,
+    warningAr: ar.warning.trim() || undefined,
     coords: pin ?? REGION_CENTERS[region!],
     exactLocationVisible: addressShare === ADDRESS_SHARE[0],
     isRental: true,
@@ -143,11 +159,28 @@ export default function ListLocation() {
         <Field label={t('location_new.other_rules')} value={rules} onChangeText={setRules} multiline placeholder={t('location_new.e_g_no_smoke_bombs')} />
       </Section>
 
+      <Section title={t('location_new.visitor_info')}>
+        <Field label={t('place_id.best_time')} value={visit.bestTime} onChangeText={(v) => setVisit({ ...visit, bestTime: v })} placeholder={t('location_new.best_time_hint')} />
+        <Muted style={{ marginBottom: 6 }}>{t('place_id.crowd')}</Muted>
+        <ChipSelect
+          options={['quiet', 'medium', 'busy'] as const}
+          value={crowd ?? null}
+          onChange={setCrowd}
+          labelOf={(c) => t(`place_id.crowd_${c}`)}
+        />
+        <View style={{ height: spacing.lg }} />
+        <Field label={t('place_id.permit')} value={visit.permitNote} onChangeText={(v) => setVisit({ ...visit, permitNote: v })} placeholder={t('location_new.permit_hint')} />
+        <Field label={t('place_id.warning')} value={visit.warning} onChangeText={(v) => setVisit({ ...visit, warning: v })} multiline placeholder={t('location_new.warning_hint')} />
+      </Section>
+
       <Section title={t('location_new.arabic_version')}>
         <Muted style={{ marginBottom: spacing.sm }}>{t('location_new.arabic_version_hint')}</Muted>
         <Field label={t('location_new.name_ar')} value={ar.name} onChangeText={(v) => setAr({ ...ar, name: v })} style={rtlInput} />
         <Field label={t('location_new.description_ar')} value={ar.description} onChangeText={(v) => setAr({ ...ar, description: v })} multiline style={rtlInput} />
         <Field label={t('location_new.rules_ar')} value={ar.rules} onChangeText={(v) => setAr({ ...ar, rules: v })} multiline style={rtlInput} />
+        <Field label={t('location_new.best_time_ar')} value={ar.bestTime} onChangeText={(v) => setAr({ ...ar, bestTime: v })} style={rtlInput} />
+        <Field label={t('location_new.permit_ar')} value={ar.permitNote} onChangeText={(v) => setAr({ ...ar, permitNote: v })} style={rtlInput} />
+        <Field label={t('location_new.warning_ar')} value={ar.warning} onChangeText={(v) => setAr({ ...ar, warning: v })} multiline style={rtlInput} />
       </Section>
 
       <Section title={t('location_new.contact')}>

@@ -673,6 +673,8 @@ export async function upsertPlace(uid: string, place: Place): Promise<PlaceImage
       rules_ar: place.rulesAr || null,
       best_time_ar: place.bestTimeAr || null,
       permit_note_ar: place.permitNoteAr || null,
+      warning: place.warning || null,
+      warning_ar: place.warningAr || null,
     }),
   );
   await saveContact('place', place.id, place.whatsapp, place.instagram);

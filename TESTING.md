@@ -55,6 +55,12 @@ what happened, and a screenshot.
 - [ ] Subscription screen: with subscriptions off, only Basic and the trial show (no prices)
 - [ ] Studio page, creator page, location listing (with the optional Arabic name and description)
 
+### Places: light and weather
+- [ ] A place page shows sunrise, golden hours, sunset and blue hours; compare today's sunset with your phone's weather app (Lebanon time)
+- [ ] Pick another day: times change; days within a week show the forecast (clouds %, rain %, wind)
+- [ ] Turn on airplane mode, open a place you opened before: the last forecast still shows; a new place says the forecast is unavailable, sun times still show
+- [ ] The compass sun points roughly where the sun really is (stand outside, face north)
+
 ### Safety
 - [ ] Report a page and a place (button at the bottom): pick a reason, add a note, "Thank you" appears
 - [ ] In a chat: ⋯ → Report; press and hold one of their messages → report it

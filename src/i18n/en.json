@@ -261,7 +261,14 @@
     "arabic_version_hint": "Shown to people using the app in Arabic. Leave empty to show the texts above.",
     "name_ar": "Name in Arabic",
     "description_ar": "Description in Arabic",
-    "rules_ar": "Rules in Arabic"
+    "rules_ar": "Rules in Arabic",
+    "visitor_info": "Visitor info",
+    "best_time_hint": "e.g. Golden hour, spring for flowers",
+    "permit_hint": "e.g. Permit needed for commercial shoots",
+    "warning_hint": "e.g. Private property – ask the owner",
+    "best_time_ar": "Best time (Arabic)",
+    "permit_ar": "Permits (Arabic)",
+    "warning_ar": "Warning (Arabic)"
   },
   "map": {
     "text": "{{region}} · {{type}}",
