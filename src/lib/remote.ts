@@ -1250,9 +1250,19 @@ export async function requestPlaceFeature(placeId: string, note?: string) {
   check(await sb().rpc('request_place_feature', { p_place: placeId, p_note: note ?? null }));
 }
 
-export async function myFeatureRequests(): Promise<{ placeId: string; status: string; createdAt: number }[]> {
-  const rows = check(await sb().from('feature_requests').select('place_id,status,created_at').order('created_at', { ascending: false })) as any[];
-  return rows.map((r) => ({ placeId: r.place_id, status: r.status, createdAt: new Date(r.created_at).getTime() }));
+export type FeatureStatus = { requests: { placeId: string; status: string; createdAt: number }[]; featured: Record<string, number> };
+
+/** My feature requests and which of my places are featured now (until when). */
+export async function myFeatureStatus(placeIds: string[]): Promise<FeatureStatus> {
+  const c = sb();
+  const [rows, feats] = await Promise.all([
+    c.from('feature_requests').select('place_id,status,created_at').order('created_at', { ascending: false }).then(check),
+    placeIds.length ? c.from('featured_places').select('place_id,featured_until').in('place_id', placeIds).then(check) : Promise.resolve([]),
+  ]);
+  return {
+    requests: (rows as any[]).map((r) => ({ placeId: r.place_id, status: r.status, createdAt: new Date(r.created_at).getTime() })),
+    featured: Object.fromEntries((feats as any[]).map((f) => [f.place_id, new Date(f.featured_until).getTime()])),
+  };
 }
 
 export type AdminFeatured = {

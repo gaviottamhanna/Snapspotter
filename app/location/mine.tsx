@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
-import React from 'react';
-import { Text, View } from 'react-native';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import React, { useState } from 'react';
+import { Alert, Text, View } from 'react-native';
 import { RequestRow } from '../../src/components/RequestRow';
-import { Badge, Button, Card, Empty, Muted, Row, Screen, Section, formatPrice } from '../../src/components/ui';
+import { Badge, Button, Card, Empty, Field, Muted, Row, Screen, Section, formatDate, formatPrice } from '../../src/components/ui';
+import type { FeatureStatus } from '../../src/lib/remote';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { ListingStatus } from '../../src/types';
@@ -18,8 +20,38 @@ const STATUS: Record<ListingStatus, { label: string; color: string }> = {
   paused: { label: t('location_mine.paused'), color: colors.info },
 };
 
+/** Featured status of one live place, or "Get featured". */
+function FeatureRow({ placeId, status, onAsk }: { placeId: string; status?: FeatureStatus; onAsk: () => void }) {
+  const until = status?.featured[placeId];
+  const open = status?.requests.some((r) => r.placeId === placeId && r.status === 'open');
+  return (
+    <View style={{ marginTop: spacing.sm }}>
+      {until ? (
+        <Muted>{t('location_mine.featured_until', { date: formatDate(until) })}</Muted>
+      ) : open ? (
+        <Muted>{t('location_mine.feature_asked')}</Muted>
+      ) : (
+        <Button title={t('location_mine.get_featured')} icon="sparkles-outline" small variant="ghost" onPress={onAsk} />
+      )}
+    </View>
+  );
+}
+
 export default function MyLocations() {
   const store = useStore();
+  const qc = useQueryClient();
+  const feature = useQuery({ queryKey: ['feature-status', store.myLocations.length], queryFn: () => store.myFeatureStatus() });
+  const [asking, setAsking] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+  const ask = async () => {
+    if (!asking) return;
+    const res = await store.requestPlaceFeature(asking, note);
+    if (!res.ok) return Alert.alert(t('location_mine.feature_not_sent'), res.error);
+    setAsking(null);
+    setNote('');
+    await qc.invalidateQueries({ queryKey: ['feature-status'] });
+    Alert.alert(t('location_mine.feature_sent_title'), t('location_mine.feature_sent_text'));
+  };
   const mine = store.myLocations;
   const ids = new Set(mine.map((l) => l.id));
   const requests = store.requests.filter((r) => r.kind === 'location' && ids.has(r.targetId) && r.direction === 'received');
@@ -53,10 +85,23 @@ export default function MyLocations() {
                 {l.status === 'live' ? <Button title={t('location_mine.view')} small variant="secondary" style={{ flex: 1 }} onPress={() => router.push(`/place/${l.id}`)} /> : null}
                 {l.status === 'live' ? <Button title={t('location_mine.stats')} small variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/pro/stats', params: { kind: 'place', id: l.id } })} /> : null}
               </Row>
+              {l.status === 'live' ? <FeatureRow placeId={l.id} status={feature.data} onAsk={() => setAsking(l.id)} /> : null}
             </Card>
           ))}
         </View>
       )}
+
+      {asking ? (
+        <Card style={{ marginTop: spacing.lg, gap: spacing.sm }}>
+          <Text style={font.h3}>{t('location_mine.get_featured')}</Text>
+          <Muted>{t('location_mine.feature_explain')}</Muted>
+          <Field label={t('location_mine.feature_note')} value={note} onChangeText={setNote} multiline maxLength={500} />
+          <Row>
+            <Button title={t('safety.cancel')} small variant="ghost" style={{ flex: 1 }} onPress={() => setAsking(null)} />
+            <Button title={t('location_mine.feature_send')} small style={{ flex: 1 }} onPress={ask} />
+          </Row>
+        </Card>
+      ) : null}
 
       <Section title={t('location_mine.rental_requests')}>
         {requests.length ? requests.map((r) => <RequestRow key={r.id} r={r} />) : <Muted>{t('location_mine.requests_for_your_places_will')}</Muted>}

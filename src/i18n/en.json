@@ -218,7 +218,16 @@
     "view": "View",
     "rental_requests": "Rental requests",
     "requests_for_your_places_will": "Requests for your places will appear here.",
-    "stats": "Statistics"
+    "stats": "Statistics",
+    "get_featured": "Get featured",
+    "featured_until": "Featured on the home screen until {{date}}",
+    "feature_asked": "Feature request sent. The SnapSpotter team will contact you.",
+    "feature_explain": "Featured places appear in the Featured row on the home screen and first in Explore. The SnapSpotter team will contact you about the price and dates; nothing is paid in the app.",
+    "feature_note": "Anything we should know? (optional)",
+    "feature_send": "Send request",
+    "feature_not_sent": "Request not sent",
+    "feature_sent_title": "Request sent",
+    "feature_sent_text": "The SnapSpotter team will contact you soon."
   },
   "location_new": {
     "location_needed": "Location needed",
@@ -579,7 +588,13 @@
     "to": " to ",
     "pro_features": "Pro features",
     "paid_plans_soon": "Paid plans are coming soon. Until then, enjoy the free trial.",
-    "please_try_again": "Please try again."
+    "please_try_again": "Please try again.",
+    "basic_stats": "Statistics: page views",
+    "unlimited_photos": "Unlimited published photos",
+    "ranks_higher": "Shown higher in search and lists",
+    "featured_spot": "A turn in the Featured row on the home screen (you can turn it off)",
+    "full_stats": "Full statistics: visitors, taps, inquiries, how people found you",
+    "pro_badge": "PRO badge on your page"
   },
   "request_new": {
     "nothing_to_request": "Nothing to ask about",
@@ -1266,7 +1281,10 @@
     "source_other": "Other",
     "search_words": "Search words that led to you",
     "unavailable": "Statistics are not available right now",
-    "privacy": "Statistics are counted without names: you see totals, never who viewed your page."
+    "privacy": "Statistics are counted without names: you see totals, never who viewed your page.",
+    "upgrade_title": "See everything with Pro",
+    "upgrade_text": "On Basic you see how many people viewed your page. Pro shows unique visitors, WhatsApp and Instagram taps, inquiries, saves, views per day, and how people found you.",
+    "upgrade": "See Pro"
   },
   "admin_stats": {
     "menu": "Statistics",
@@ -1311,5 +1329,14 @@
     "whatsapp": "WhatsApp",
     "sms_note": "We'll text a 6-digit code to your phone number.",
     "whatsapp_note": "We'll send a 6-digit code to your phone number on WhatsApp."
+  },
+  "pro_badge": {
+    "short": "PRO",
+    "label": "Pro page"
+  },
+  "featured": {
+    "title": "Featured",
+    "photographer": "Photographer",
+    "studio": "Studio"
   }
 }

@@ -277,7 +277,7 @@ type Store = State & {
   setFeatured: (kind: ProKind, on: boolean) => void;
   /** Location owner: ask to have a live place featured. */
   requestPlaceFeature: (placeId: string, note?: string) => Promise<{ ok: true } | { ok: false; error: string }>;
-  myFeatureRequests: () => Promise<{ placeId: string; status: string; createdAt: number }[]>;
+  myFeatureStatus: () => Promise<remote.FeatureStatus>;
   adminFeaturedPlaces: () => Promise<remote.AdminFeatured[]>;
   adminFeaturePlace: (placeId: string, days: number) => Promise<void>;
   adminDeclineFeature: (requestId: string) => Promise<void>;
@@ -1450,7 +1450,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         );
         return { ok: true };
       },
-      myFeatureRequests: async () => (isLive ? remote.myFeatureRequests() : s.featureRequests),
+      myFeatureStatus: async () =>
+        isLive
+          ? remote.myFeatureStatus(s.myLocations.map((l) => l.id))
+          : { requests: s.featureRequests, featured: Object.fromEntries(Object.entries(s.placeFeatured).filter(([, until]) => until > Date.now())) },
       adminFeaturedPlaces: async () => {
         if (isLive) return remote.adminFeaturedPlaces();
         const ids = new Set([...s.featureRequests.filter((r) => r.status === 'open').map((r) => r.placeId), ...Object.keys(s.placeFeatured).filter((k) => s.placeFeatured[k] > Date.now())]);
