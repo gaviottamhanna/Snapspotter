@@ -3,6 +3,7 @@
 Last updated: 2026-12-05
 
 ## ✅ Done
+- **Fix**: the bottom tab labels ("Book a Photographer" and others) were cut off at the bottom. The tab bar is now taller and respects the phone's home bar.
 - **1. Supabase backend**: auth, Postgres tables with row-level security, storage buckets, realtime, local outbox for offline writes.
 - **2. RevenueCat subscriptions**: Pro plans, free trial, billing-issue banner.
 - **3. WhatsApp and Instagram contact**: "Book on WhatsApp" as the main button, +961 number checks, Instagram app with web fallback.
