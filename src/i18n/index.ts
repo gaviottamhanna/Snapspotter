@@ -17,6 +17,9 @@ import { I18nManager, Platform } from 'react-native';
 import ar from './ar.json';
 import en from './en.json';
 
+// TODO (PLAN.md Section 9, "Later"): French. Add 'fr' here, a src/i18n/fr.json with every key of
+// en.json (npm run check-i18n compares them), the language choice in Account → Language, French
+// legal texts in src/legal/content.ts, and French names in the search aliases (src/lib/searchText.ts).
 export type Language = 'en' | 'ar';
 const KEY = 'snapspotter-language';
 

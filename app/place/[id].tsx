@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { placeName, placeText } from '../../src/lib/localized';
 import { placeLink } from '../../src/lib/shootDetails';
+import { ClaimThisPage } from '../../src/components/ClaimThisPage';
 
 const ACCESS = {
   public: { label: t('place_id.public_open_to_everyone'), color: colors.success },
@@ -155,6 +156,7 @@ export default function PlaceDetails() {
             onPress={() => router.push({ pathname: '/place-info', params: { id: place.id } })}
           />
         ) : null}
+        {place.unclaimed ? <ClaimThisPage kind="place" id={place.id} /> : null}
         <ReviewsSection kind="place" id={place.id} name={placeName(place)} isOwner={myLocations.some((l) => l.id === place.id)} />
         {!myLocations.some((l) => l.id === place.id) ? (
           <SafetyActions

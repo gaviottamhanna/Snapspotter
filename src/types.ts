@@ -117,6 +117,8 @@ export type Place = {
   /** Featured on the home feed until this time (an admin sets it when the owner asks). */
   /** Short public link: snapspotter.app/place/<slug>. */
   slug?: string;
+  /** Made by an admin and not claimed yet. */
+  unclaimed?: boolean;
   featuredUntil?: number;
   isNew?: boolean;
   status: ListingStatus;
@@ -180,6 +182,8 @@ export type Photographer = {
   watermark?: Watermark;
   /** Short public link: snapspotter.app/p/<slug>. */
   slug?: string;
+  /** Made by an admin and not claimed yet: shows "This is my business – claim this page". */
+  unclaimed?: boolean;
 };
 
 export type Studio = {
@@ -212,6 +216,8 @@ export type Studio = {
   watermark?: Watermark;
   /** Short public link: snapspotter.app/p/<slug>. */
   slug?: string;
+  /** Made by an admin and not claimed yet: shows "This is my business – claim this page". */
+  unclaimed?: boolean;
 };
 
 export type Creator = {

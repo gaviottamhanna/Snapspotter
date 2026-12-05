@@ -16,6 +16,7 @@ import { Photo, ProtectedPhoto, watermarkText } from '../../src/components/Photo
 import { t, tJoin, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { ShareShoot } from '../../src/components/ShareShoot';
+import { ClaimThisPage } from '../../src/components/ClaimThisPage';
 
 export default function PhotographerProfile() {
   const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
@@ -142,6 +143,7 @@ export default function PhotographerProfile() {
       ) : id === MY_PHOTOGRAPHER_ID ? (
         <AddPhotosPrompt onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />
       ) : null}
+      {p.unclaimed && !isPreview ? <ClaimThisPage kind="photographer" id={p.id} /> : null}
       {!isPreview || id === MY_PHOTOGRAPHER_ID ? <ReviewsSection kind="photographer" id={p.id} name={p.name} isOwner={id === MY_PHOTOGRAPHER_ID} /> : null}
       {id !== MY_PHOTOGRAPHER_ID && !isPreview ? (
         <SafetyActions target={{ kind: 'photographer', id: p.id, name: p.name }} alsoHide={p.studioId ? [p.studioId] : []} afterBlock={() => router.back()} />

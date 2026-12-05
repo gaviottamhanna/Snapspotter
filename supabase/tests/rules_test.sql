@@ -537,4 +537,37 @@ update places set name = 'Renamed Port' where id = 'loc-slug2';
 select pg_temp.check((select slug = 'batroun-old-port' from places where id = 'loc-slug2'), 'link stays when the name changes');
 delete from places where id in ('loc-slug2', 'loc-slug3', 'loc-slug4');
 
+-- feedback
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+insert into feedback (kind, message, app_version, platform) values ('bug', 'Map is slow in Zahle', '1.0.0', 'ios 18');
+select pg_temp.check((select count(*) = 0 from feedback), 'people cannot read feedback (theirs or others)');
+select pg_temp.expect_error($$insert into feedback (kind, message) values ('rant', 'hello there')$$, 'check constraint');
+select pg_temp.expect_error($$insert into feedback (kind, message, user_id) values ('bug', 'pretend', '00000000-0000-0000-0000-00000000000a')$$, 'row-level security');
+select pg_temp.expect_error($$select * from admin_feedback()$$, 'Admins only');
+reset role;
+set role anon;
+select pg_temp.expect_error($$insert into feedback (kind, message) values ('bug', 'anon spam')$$, 'row-level security');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check(exists(select 1 from admin_feedback() where message = 'Map is slow in Zahle' and kind = 'bug'), 'admin sees feedback with the sender');
+update feedback set status = 'done' where message = 'Map is slow in Zahle';
+select pg_temp.check(not exists(select 1 from admin_feedback('new') where message = 'Map is slow in Zahle'), 'admin marks it done');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+do $$ begin for i in 1..9 loop insert into feedback (kind, message) values ('idea', 'idea ' || i); end loop; end $$;
+select pg_temp.expect_error($$insert into feedback (kind, message) values ('idea', 'one too many')$$, 'FEEDBACK_LIMIT');
+reset role;
+
+-- claim button on unclaimed pages
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+create temp table claim_page as select * from admin_create_page('studio', 'Cedar Light Studio', 'Bcharre');
+reset role;
+grant all on claim_page to anon, authenticated;
+select set_config('request.jwt.claim.sub', '', false);
+set role anon;
+select pg_temp.check(exists(select 1 from claimable_pages where page_kind = 'studio' and page_id = (select page_id from claim_page)), 'visitors see the page can be claimed');
+select pg_temp.check(claim_code_for_page('studio', (select page_id from claim_page)) = (select code from claim_page), 'the claim button finds its code');
+select pg_temp.expect_error($$select claim_code_for_page('photographer', 'ph-00000000-0000-0000-0000-00000000000a')$$, 'NOT_CLAIMABLE');
+select pg_temp.check((select count(*) = 0 from page_invites), 'visitors cannot list invite codes');
+reset role;
+
 \echo ALL RULE TESTS PASSED

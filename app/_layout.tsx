@@ -106,6 +106,8 @@ function Gate() {
       <Stack.Screen name="place-info" options={{ title: t('_layout.place_info') }} />
       <Stack.Screen name="admin-featured" options={{ title: t('_layout.admin_featured') }} />
       <Stack.Screen name="p/[slug]" options={{ title: t('_layout.p_slug') }} />
+      <Stack.Screen name="feedback" options={{ title: t('_layout.feedback') }} />
+      <Stack.Screen name="admin-feedback" options={{ title: t('_layout.admin_feedback') }} />
       <Stack.Screen name="admin-photos" options={{ title: t('_layout.admin_photos') }} />
       <Stack.Screen name="admin-aliases" options={{ title: t('_layout.admin_aliases') }} />
       <Stack.Screen name="admin-stats" options={{ title: t('_layout.admin_stats') }} />

@@ -198,7 +198,7 @@ export async function fetchSettings(): Promise<{ usdLbpRate: number | null; minV
 
 export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
-  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows, ratings, proRows, featuredRows] = await Promise.all([
+  const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows, ratings, proRows, featuredRows, claimableRows] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
     c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
@@ -214,8 +214,12 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     // Pro pages (trial or paid) and places featured now. Optional: an older database has neither.
     c.from('pro_pages').select('page_kind,page_id,featured').then((r) => (r.error ? [] : r.data)),
     c.from('featured_places').select('place_id,featured_until').then((r) => (r.error ? [] : r.data)),
+    // Unclaimed pages made by admins (claim button). Optional too.
+    c.from('claimable_pages').select('page_kind,page_id').then((r) => (r.error ? [] : r.data)),
   ]);
   const proMap = new Map(((proRows ?? []) as { page_kind: string; page_id: string; featured: boolean }[]).map((r) => [`${r.page_kind}:${r.page_id}`, r.featured]));
+  const claimable = new Set(((claimableRows ?? []) as { page_kind: string; page_id: string }[]).map((r) => `${r.page_kind}:${r.page_id}`));
+  const unclaimed = (kind: string, id: string) => (claimable.has(`${kind}:${id}`) ? { unclaimed: true } : {});
   const proOf = (kind: string, id: string) => (proMap.has(`${kind}:${id}`) ? { pro: true, featured: proMap.get(`${kind}:${id}`) } : {});
   const featuredUntil = new Map(((featuredRows ?? []) as { place_id: string; featured_until: string }[]).map((r) => [r.place_id, new Date(r.featured_until).getTime()]));
   const verifiedSet = new Set(((verifiedRows ?? []) as { user_id: string }[]).map((v) => v.user_id));
@@ -228,7 +232,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const notMine = (r: { owner_id: string | null }) => (!myUid || r.owner_id !== myUid) && !(r.owner_id && blocked.has(r.owner_id));
   return {
     fetchedAt: Date.now(),
-    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id), rating: ratingOf('place', r.id), featuredUntil: featuredUntil.get(r.id) })),
+    places: (places as PlaceRow[]).filter(notMine).map((r) => ({ ...placeFromRow(r, placePhotos as PlacePhotoRow[]), ...flagsOf(flags, 'place', r.id), rating: ratingOf('place', r.id), featuredUntil: featuredUntil.get(r.id), ...unclaimed('place', r.id) })),
     photographers: (phs as any[]).filter(notMine).map(
       (r): Photographer => ({
         id: r.id,
@@ -245,6 +249,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         rating: ratingOf('photographer', r.id),
         watermark: r.watermark ?? 'off',
         slug: r.slug ?? undefined,
+        ...unclaimed('photographer', r.id),
         ...proOf('photographer', r.id),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
@@ -270,6 +275,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         rating: ratingOf('studio', r.id),
         watermark: r.watermark ?? 'off',
         slug: r.slug ?? undefined,
+        ...unclaimed('studio', r.id),
         ...proOf('studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
       }),
@@ -1419,4 +1425,41 @@ export async function adminPhotoQueue(): Promise<QueuedPhoto[]> {
 export async function adminDecidePhoto(table: PhotoTable, id: string, approve: boolean): Promise<void> {
   const path = check(await sb().rpc('admin_decide_photo', { p_table: table, p_id: id, p_approve: approve })) as string | null;
   if (!approve && path) await removeStoredPhoto(table === 'portfolio_photos' ? 'portfolio' : 'places', path).catch(() => {});
+}
+
+/* ---------------------------- feedback (Section 9) ---------------------------- */
+
+export type FeedbackKind = 'bug' | 'idea' | 'other';
+export type FeedbackInput = { kind: FeedbackKind; message: string; appVersion?: string; platform?: string; language?: string };
+export type AdminFeedback = FeedbackInput & { id: string; status: 'new' | 'done'; createdAt: number; name: string | null; email: string | null };
+
+export async function sendFeedback(f: FeedbackInput): Promise<void> {
+  check(
+    await sb().from('feedback').insert({ kind: f.kind, message: f.message, app_version: f.appVersion ?? null, platform: f.platform ?? null, language: f.language ?? null }),
+  );
+}
+
+export async function adminFeedback(status: 'new' | 'done' | null): Promise<AdminFeedback[]> {
+  const rows = check(await sb().rpc('admin_feedback', { p_status: status })) as any[];
+  return rows.map((r) => ({
+    id: r.id,
+    kind: r.kind,
+    message: r.message,
+    appVersion: r.app_version ?? undefined,
+    platform: r.platform ?? undefined,
+    language: r.language ?? undefined,
+    status: r.status,
+    createdAt: new Date(r.created_at).getTime(),
+    name: r.name,
+    email: r.email,
+  }));
+}
+
+export async function adminSetFeedbackStatus(id: string, status: 'new' | 'done'): Promise<void> {
+  check(await sb().from('feedback').update({ status }).eq('id', id));
+}
+
+/** The claim code of an unclaimed page ("This is my business – claim this page"). */
+export async function claimCodeForPage(kind: 'photographer' | 'studio' | 'place', id: string): Promise<string> {
+  return check(await sb().rpc('claim_code_for_page', { p_kind: kind, p_id: id })) as string;
 }

@@ -169,7 +169,9 @@
     "admin_featured": "Featured places",
     "admin_aliases": "Search names",
     "admin_photos": "Photo checks",
-    "p_slug": "SnapSpotter"
+    "p_slug": "SnapSpotter",
+    "feedback": "Feedback",
+    "admin_feedback": "Feedback"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1484,5 +1486,41 @@
   "public_link": {
     "not_found": "Page not found",
     "not_found_text": "This page may have been removed, or it isn't live yet."
+  },
+  "feedback": {
+    "menu": "Send feedback / report a bug",
+    "intro": "Tell us what went wrong or what would make SnapSpotter better. We read every message.",
+    "bug": "Bug",
+    "idea": "Idea",
+    "other": "Other",
+    "what_happened": "What happened?",
+    "your_message": "Your message",
+    "bug_hint": "What did you tap, what did you expect, what happened instead?",
+    "idea_hint": "Your idea or comment",
+    "sent_with": "Sent with: app {{version}}, {{platform}}",
+    "send": "Send",
+    "thanks": "Thank you!",
+    "thanks_text": "We got your message. If we need more details we'll email you.",
+    "not_sent": "Not sent",
+    "by_email": "Send by email",
+    "too_short": "Write a few words first.",
+    "sign_in": "Sign in to send feedback, or send it by email.",
+    "limit": "You've sent a lot of messages today. Please try again tomorrow or email us."
+  },
+  "admin_feedback": {
+    "menu": "Feedback",
+    "menu_text": "Bug reports and ideas from users",
+    "new": "New",
+    "done": "Done",
+    "empty": "Nothing here",
+    "reply": "Reply by email",
+    "mark_done": "Mark done",
+    "mark_new": "Mark as new"
+  },
+  "claim_button": {
+    "title": "Is this your business?",
+    "text": "This page was made by SnapSpotter so people can find you. Claim it to manage it: confirm your phone number and ID, then we move it to your account.",
+    "button": "This is my business – claim this page",
+    "unavailable": "Can't claim this page"
   }
 }

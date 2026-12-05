@@ -91,6 +91,8 @@ type State = {
   searchAliases: remote.SearchAlias[];
   /** Demo mode: automatic photo checks switched on (live: app_settings photo_moderation). */
   demoPhotoModeration: boolean;
+  /** Demo mode: feedback sent from this phone (live: the feedback table). */
+  demoFeedback: remote.AdminFeedback[];
   featureRequests: { placeId: string; note?: string; status: 'open' | 'done' | 'declined'; createdAt: number }[];
   /** Demo mode: the phone number was confirmed with a code. */
   demoPhoneVerified: boolean;
@@ -134,6 +136,7 @@ const blankState = (): State => ({
   placeFeatured: {},
   searchAliases: [],
   demoPhotoModeration: false,
+  demoFeedback: [],
   featureRequests: [],
   demoPhoneVerified: false,
   showLbp: false,
@@ -310,6 +313,10 @@ type Store = State & {
   setPhotoModeration: (on: boolean) => Promise<void>;
   adminPhotoQueue: () => Promise<remote.QueuedPhoto[]>;
   adminDecidePhoto: (table: remote.PhotoTable, id: string, approve: boolean) => Promise<void>;
+  // feedback
+  sendFeedback: (f: remote.FeedbackInput) => Promise<{ ok: true } | { ok: false; error: string }>;
+  adminFeedback: (status: 'new' | 'done' | null) => Promise<remote.AdminFeedback[]>;
+  adminSetFeedbackStatus: (id: string, status: 'new' | 'done') => Promise<void>;
   // trust and safety
   report: (target: SafetyTarget, reason: remote.ReportReason, note?: string) => Promise<remote.SafetyResult>;
   block: (target: SafetyTarget, alsoHide?: string[]) => Promise<remote.SafetyResult>;
@@ -1598,6 +1605,31 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       adminPhotoQueue: async () => (isLive ? remote.adminPhotoQueue() : []),
       adminDecidePhoto: async (table, id, approve) => {
         if (isLive) await remote.adminDecidePhoto(table, id, approve);
+      },
+      sendFeedback: async (f) => {
+        const message = f.message.trim();
+        if (message.length < 3) return { ok: false, error: t('feedback.too_short') };
+        if (!s.user) return { ok: false, error: t('feedback.sign_in') };
+        if (isLive) {
+          try {
+            await remote.sendFeedback({ ...f, message });
+          } catch (e) {
+            const text = errorText(e);
+            return { ok: false, error: /FEEDBACK_LIMIT/.test(text) ? t('feedback.limit') : text };
+          }
+          return { ok: true };
+        }
+        const row: remote.AdminFeedback = { ...f, message, id: `demo-${Date.now()}`, status: 'new', createdAt: Date.now(), name: s.user.fullName, email: s.user.email };
+        update((x) => ({ ...x, demoFeedback: [row, ...(x.demoFeedback ?? [])] }));
+        return { ok: true };
+      },
+      adminFeedback: async (status) => {
+        if (isLive) return remote.adminFeedback(status);
+        return (stateRef.current.demoFeedback ?? []).filter((f) => !status || f.status === status);
+      },
+      adminSetFeedbackStatus: async (id, status) => {
+        if (isLive) return remote.adminSetFeedbackStatus(id, status);
+        update((x) => ({ ...x, demoFeedback: x.demoFeedback.map((f) => (f.id === id ? { ...f, status } : f)) }));
       },
       searchPlacesFuzzy: async (q) => {
         if (!isLive || normalize(q).length < 3) return [];

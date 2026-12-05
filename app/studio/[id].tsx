@@ -16,6 +16,7 @@ import type { Studio } from '../../src/types';
 import { t, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { ShareShoot } from '../../src/components/ShareShoot';
+import { ClaimThisPage } from '../../src/components/ClaimThisPage';
 
 export default function StudioProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -146,6 +147,7 @@ export default function StudioProfile() {
           style={{ marginTop: spacing.lg }}
           onPress={() => router.push(`/messages/${store.openConversation(studio.name, studio.images[0] ?? '', 'Studio profile', false, { kind: 'studio', id: studio.id })}`)}
         />
+        {studio.unclaimed && !isPreview ? <ClaimThisPage kind="studio" id={studio.id} /> : null}
         <ReviewsSection kind="studio" id={studio.id} name={studio.name} isOwner={id === MY_STUDIO_ID} />
         {id !== MY_STUDIO_ID ? (
           <SafetyActions target={{ kind: 'studio', id: studio.id, name: studio.name }} alsoHide={studio.photographerId ? [studio.photographerId] : []} afterBlock={() => router.back()} />
