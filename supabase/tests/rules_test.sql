@@ -304,10 +304,16 @@ select pg_temp.check((select not can_review('photographer', (select page_id from
 select pg_temp.check((select name = 'Lens of Tyre' and not claimed from open_invite((select code from new_page))), 'invite link opens the page');
 select pg_temp.check((select count(*) = 0 from page_invites), 'only admins see invites');
 reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000f');
+select pg_temp.expect_error($$select request_claim((select code from new_page))$$, 'PHONE_NOT_VERIFIED');
+reset role;
+-- both confirmed their phone with an SMS / WhatsApp code
+update auth.users set phone = '+96170000001', phone_confirmed_at = now() where id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000f');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.expect_error($$select request_claim((select code from new_page))$$, 'HAS_PAGE');
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000f');
+select pg_temp.expect_error($$select request_claim_base((select code from new_page))$$, 'permission denied');
 select request_claim((select code from new_page));
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
@@ -341,6 +347,18 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
 do $$ begin for i in 1..12 loop insert into reports (target_kind, target_id, reason) values ('photo', 'admin-' || i, 'other'); end loop; end $$;
 reset role;
 select pg_temp.check((select count(*) = 12 from reports where target_id like 'admin-%'), 'admins are not rate limited');
+
+-- claiming a place needs a verified ID too (Section 9)
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+create temp table new_place as select * from admin_create_page('place', 'Old Mill', 'Jezzine', null, null, 'Heritage');
+grant select on new_place to authenticated;
+reset role;
+insert into auth.users (id, email, phone, phone_confirmed_at) values ('00000000-0000-0000-0000-0000000000a1', 'mill@test.lb', '+96170000011', now());
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1');
+select request_claim((select code from new_place));
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.expect_error($$select admin_decide_claim((select code from new_place), true)$$, 'ID_NOT_VERIFIED');
+reset role;
 
 -- block from a page without knowing the owner's id; list and unblock
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
