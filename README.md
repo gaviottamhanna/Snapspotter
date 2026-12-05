@@ -13,13 +13,75 @@ npx expo start
 Install **Expo Go** from the App Store / Play Store and scan the QR code.
 In development, the email verification code is **123456**.
 
-## Before publishing to the stores
+## Guides for the owner
 
-1. **Google Maps keys**: create keys in Google Cloud (Maps SDK for Android and Maps SDK for iOS) and put them in `app.json`
-   (`ios.config.googleMapsApiKey`, `android.config.googleMaps.apiKey`).
-2. **Brand**: colors come from the SnapSpotter logo and live in `src/theme.ts`. Icons, splash and `assets/logo.png` are generated from the logo with `python3 scripts/make_assets.py <logo.jpg>`.
-3. **Admin**: add your email to `ADMIN_EMAILS` in `src/store/AppStore.ts`.
-4. **Builds**: `npx eas build -p ios` / `-p android` (needs an Expo account, an Apple Developer account and a Google Play account).
+| File | What it covers |
+|---|---|
+| `SETUP_KEYS.md` | Creating each account and copying each key into `.env` |
+| `PAYOUTS.md` | Bank details and tax forms for Apple and Google payouts |
+| `PHOTOS.md` | Adding your own photos (from the phone or in bulk) |
+| `LAUNCH_CHECKLIST.md` | Everything to do before publishing |
+| `PLAN.md` / `PROGRESS.md` | The full plan and what is done |
+
+## Setup
+
+### Keys
+Copy `.env.example` to `.env` and fill it in (SETUP_KEYS.md). `npm run check-env` lists what is
+missing. Without Supabase keys the app runs in **demo mode** on built-in sample data (code **123456**).
+Keys are read in `app.config.ts` / `src/lib/config.ts`; every optional key just turns its feature off.
+
+### Supabase
+Install the Supabase CLI (<https://supabase.com/docs/guides/cli>), then in the project folder:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <your project ref>    # from the project URL
+npx supabase db push                                  # applies supabase/migrations
+npx supabase functions deploy send-push --no-verify-jwt
+npx supabase functions deploy revenuecat-webhook --no-verify-jwt
+npx supabase functions deploy delete-account
+npx supabase secrets set REVENUECAT_WEBHOOK_AUTH=<a long random string>   # same value in RevenueCat → Webhooks
+# optional: EXPO_ACCESS_TOKEN, RESEND_API_KEY and ADMIN_EMAIL_FROM (admin emails for reports)
+```
+
+Push notifications are sent every minute by pg_cron. In Supabase → **SQL Editor**, store two secrets once:
+
+```sql
+select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+select vault.create_secret('<service role key>', 'service_role_key');
+```
+
+Turn on **Database → Backups** (daily backups need the Pro plan).
+
+### Admins
+Sign up in the app with your own account, then in Supabase → **SQL Editor**:
+
+```sql
+insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+```
+
+Admin tools are in **Account → Admin dashboard**: approvals, Hidden Gems, **Pages and invites**.
+
+### Builds
+`npx eas build -p ios` / `-p android` (Expo, Apple Developer and Google Play accounts). Add the same
+keys as EAS environment variables. Brand colours live in `src/theme.ts`; icons and splash are made
+from the logo with `python3 scripts/make_assets.py <logo.jpg>`.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run check-env` | Lists missing keys |
+| `npm run seed` | Loads the sample places and the Gaviotta pages into Supabase |
+| `npm run import:photos` | Real, credited place photos from Wikimedia Commons / Unsplash / Pexels |
+| `npm run import:my-photos` | Your own photos from `photos/` (PHOTOS.md) |
+| `npm run import:pages -- file.csv` | Unclaimed pages from a spreadsheet (`data/pages_template.csv`) |
+| `npm run typecheck`, `npm test` | Type check and unit tests |
+| `supabase/tests/run.sh` | Database rule tests on a local Postgres |
+
+## Languages
+All texts are in `src/i18n/en.json` and `src/i18n/ar.json` (Arabic with right-to-left layout and the
+Cairo font). Add every new text to both files.
 
 ## Screens
 
@@ -78,12 +140,6 @@ Sample places show real photos with credits, never random stock or faces. They c
 - Unsplash's guidelines ask apps to hotlink their images; storing copies conflicts with that,
   so only set `UNSPLASH_ACCESS_KEY` if your use fits their terms.
 
-## Current status and next steps
+## Status
 
-All screens work end-to-end, with data stored **on the device** (sample Lebanese places, photographers, studios and creators in `src/data/mock.ts`).
-To launch with real users, the next step is a backend:
-
-- **Accounts and email codes**, **database**, **photo storage** and **real-time messages** (e.g. Supabase or Firebase).
-- **Subscriptions**: Apple and Google generally require their in-app purchase systems for digital subscriptions; RevenueCat makes this simpler.
-- **Push notifications** for new requests, offers and messages.
-- Arabic translations for the language switch.
+See PROGRESS.md.

@@ -1,0 +1,85 @@
+# Launch checklist (for the owner)
+
+Tick each box as you go. Guides: SETUP_KEYS.md (accounts and keys), PAYOUTS.md (bank),
+PHOTOS.md (your photos), README.md (technical setup).
+
+## 1. Accounts
+- [ ] Apple Developer Program ($99/year): <https://developer.apple.com/programs/enroll/>
+      (as a company you also need a free D-U-N-S number; allow 1–2 weeks)
+- [ ] Google Play developer account ($25 once): <https://play.google.com/console/signup>
+      (new personal accounts must run a closed test with testers for 14 days before going public)
+- [ ] Expo account and `npx eas init` (SETUP_KEYS.md → 3)
+- [ ] A support email address for the stores and the app (e.g. support@your-domain)
+- [ ] The domain `snapspotter.app` (or another) for the web pages, invite links and email
+
+## 2. Keys (SETUP_KEYS.md)
+- [ ] Supabase project created; URL, anon key and service role key in `.env`
+- [ ] Database set up: migrations applied (README → Supabase)
+- [ ] Edge functions deployed: `send-push`, `delete-account`, RevenueCat webhook (README)
+- [ ] Vault secrets for push notifications (`project_url`, `service_role_key`) (README)
+- [ ] Google Maps keys for iOS and Android, each restricted to `com.gaviotta.snapspotter`
+- [ ] Budget alert on Google Cloud
+- [ ] Optional: Sentry DSN, PostHog key
+- [ ] Same keys added to EAS → Environment variables (not the service role key)
+- [ ] `npm run check-env` shows no missing app keys
+- [ ] Make your own account an admin (README → "Admins")
+
+## 3. Bank and subscriptions (PAYOUTS.md)
+- [ ] Asked your bank the questions in PAYOUTS.md → 3
+- [ ] Apple: Paid Apps Agreement, bank account, W-8BEN tax form → status **Active**
+- [ ] Google: payments profile, bank account, tax info; checked Lebanon can sell
+- [ ] Subscriptions created in both stores ($15 photographer, $25 studio, 2-month free trial)
+- [ ] RevenueCat set up, keys in `.env`, `SUBSCRIPTIONS_ENABLED=true`
+- [ ] Or decided to launch free first (`SUBSCRIPTIONS_ENABLED=false`): Basic plan and free trial only
+
+## 4. Legal
+- [ ] Privacy policy and terms read and adapted by a lawyer (in the app: Account → Privacy / Terms;
+      files in `src/legal/content.ts`)
+- [ ] Privacy policy and terms published at a web address (the stores ask for the link)
+- [ ] Your name or company and contact address filled in where the policy says so
+
+## 5. Content: your photos and the first 30 pages
+- [ ] Place photos imported (`npm run import:photos` on a computer with internet), checked, and
+      `src/data/places_photos.json` committed
+- [ ] Your Gaviotta and Gaviotta Studios pages created in the app, with your own photos (PHOTOS.md)
+- [ ] Your ID verified in the app, pages approved in Admin
+- [ ] Spreadsheet of the first 20–30 photographers, studios and places (start from
+      `data/pages_template.csv`) loaded with `npm run import:pages -- data/my_pages.csv`
+- [ ] Invites sent from Admin → Pages and invites → **Send invite on WhatsApp**
+- [ ] Claims approved as people join (they verify their ID first)
+
+## 6. Store listings
+- [ ] App name, subtitle, description and keywords in English and Arabic
+- [ ] Screenshots: iPhone 6.9" and 6.5", Android phone (from the real app with real photos)
+- [ ] App icon and feature graphic (Google)
+- [ ] Apple App Privacy answers and Google Data safety form (what the app collects: account details,
+      phone, photos, approximate location, ID for verification, usage statistics)
+- [ ] Age rating questionnaires
+- [ ] A demo account for the store reviewers (email and code), written only in the store review notes
+- [ ] Contact email and privacy policy link entered in both stores
+
+## 7. Test on real phones
+Do each in **English and Arabic**, on an **iPhone** and an **Android phone**:
+- [ ] Sign up, verify, log out, log in
+- [ ] Explore, search (English, Arabic, Arabizi like "3anjar"), map, region filter
+- [ ] Place page: photos and credits, directions, share
+- [ ] Book on WhatsApp opens WhatsApp with the message; Instagram opens the app
+- [ ] Send an inquiry; the pro receives a push notification
+- [ ] Create a photographer page, upload photos, 5-photo limit on Basic, free trial
+- [ ] Studio page, creator page, location listing
+- [ ] Report a page and block a user
+- [ ] Change the language; the layout flips to right-to-left
+- [ ] Airplane mode: saved data still shows; actions go out when back online
+- [ ] Weak connection (e.g. 3G or a slow network): photos load, nothing freezes
+- [ ] Delete account
+- [ ] Admin: approve a page, Pages and invites, claim approval
+
+## 8. Build and publish
+- [ ] `npx eas build --platform all --profile production`
+- [ ] Upload with `npx eas submit` (or Transporter / Play Console)
+- [ ] TestFlight and Google closed testing with a few friends first
+- [ ] Submit for review; answer reviewer questions quickly
+
+## Still being built (code side, not your task)
+Sections 8, 9, 11 and 12 of PLAN.md are in progress: see PROGRESS.md. Some items above (ID
+verification screen, reports, phone login, universal links, update prompt) depend on them.
