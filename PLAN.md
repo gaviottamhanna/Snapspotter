@@ -354,6 +354,7 @@ Update the filters, search synonyms (English + Arabic names) and mock/seed data 
 
 ### Phone login
 - Add login and signup by phone number (+961) with a code sent by WhatsApp or SMS (Supabase phone auth with Twilio or a WhatsApp provider). Keep email login as an option.
+- Owner's answer (how the code is sent): "Sms whatsapp and email the person he can choose"
 
 ### Smarter search for Lebanese names
 - Search must match different spellings and Arabizi: Jbeil/Byblos/جبيل, Rashaya/Rachaya/راشيا, Batroun/البترون, Saida/Sidon/صيدا, Sour/Tyre/صور, 3anjar/Anjar/عنجر, etc. Normalize Arabic letters (أ/إ/آ → ا, ة → ه, ى → ي), ignore accents and case, and support fuzzy matching (Postgres pg_trgm).
