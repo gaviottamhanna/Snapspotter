@@ -20,11 +20,12 @@ Done in this step (committed as WIP):
 - Made-up photographers, studios and creators moved to `src/data/demoPeople.ts`, loaded only when `__DEV__`. Gaviotta and Gaviotta Studios kept with empty photos and TODOs for the owner's own uploads.
 - Old saved locations on the phone are converted to the new photo format.
 
+- Empty galleries: visitors see no gallery; the owner sees "Add your first photos" (`src/components/AddPhotosPrompt.tsx` on photographer, studio and creator pages).
+
 Next steps:
-1. Part D.4: on photographer / studio / creator pages, hide the empty gallery from visitors and show "Add your first photos" to the owner (app/photographer/[id].tsx, app/studio/[id].tsx, app/creator/[id].tsx, pro dashboard).
-2. Delete the unused people drawings in `public/preview` and their seeds in `scripts/make_preview_images.py`.
-3. Part D.5: search the project for "picsum", "pravatar", "unsplash.it"; typecheck; check the Explore, Map, Search and Place screens in the web preview.
-4. Then continue Section 8 app screens (see below).
+1. Delete the unused people drawings in `public/preview` and their seeds in `scripts/make_preview_images.py`.
+2. Part D.5: search the project for "picsum", "pravatar", "unsplash.it"; typecheck; check the Explore, Map, Search and Place screens in the web preview.
+3. Then continue Section 8 app screens (see below).
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):

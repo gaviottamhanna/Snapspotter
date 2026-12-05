@@ -6,6 +6,7 @@ import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, withLbp } from '../../src/components/ui';
 import { REGION_CENTERS } from '../../src/data/mock';
+import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import type { Studio } from '../../src/types';
@@ -46,7 +47,13 @@ export default function StudioProfile() {
 
   return (
     <Screen padded={false} edges={[]}>
-      {studio.images.length ? <Carousel images={studio.images} height={380} rounded={false} /> : <View style={{ height: 100 }} />}
+      {studio.images.length ? (
+        <Carousel images={studio.images} height={380} rounded={false} />
+      ) : id === MY_STUDIO_ID ? (
+        <AddPhotosPrompt style={{ margin: spacing.lg, marginTop: 100 }} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'studio' } })} />
+      ) : (
+        <View style={{ height: 100 }} />
+      )}
       <View style={{ padding: spacing.lg, paddingBottom: spacing.xxl * 2 }}>
         {isPreview ? <Badge label={t('studio_id.preview_not_published_yet')} color={colors.goldText} /> : null}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>

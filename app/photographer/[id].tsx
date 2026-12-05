@@ -5,6 +5,7 @@ import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton, photographerPrice } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Photographer } from '../../src/types';
@@ -121,14 +122,17 @@ export default function PhotographerProfile() {
         </Section>
       ) : null}
 
-      <Section title={t('photographer_id.portfolio')}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
-          {p.portfolio.map((uri, i) => (
-            <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
-          ))}
-        </View>
-        {p.portfolio.length === 0 ? <Muted>{t('photographer_id.no_published_photos_yet')}</Muted> : null}
-      </Section>
+      {p.portfolio.length ? (
+        <Section title={t('photographer_id.portfolio')}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+            {p.portfolio.map((uri, i) => (
+              <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+            ))}
+          </View>
+        </Section>
+      ) : id === MY_PHOTOGRAPHER_ID ? (
+        <AddPhotosPrompt onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />
+      ) : null}
     </Screen>
   );
 }

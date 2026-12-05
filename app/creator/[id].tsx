@@ -6,6 +6,7 @@ import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { t, tOpt } from '../../src/i18n';
@@ -59,13 +60,17 @@ export default function CreatorProfile() {
         ) : null}
       </Section>
 
-      <Section title={t('creator_id.work_examples')}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
-          {c.samples.map((uri, i) => (
-            <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.3, borderRadius: radius.sm, backgroundColor: colors.surface }} />
-          ))}
-        </View>
-      </Section>
+      {c.samples.length ? (
+        <Section title={t('creator_id.work_examples')}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+            {c.samples.map((uri, i) => (
+              <Photo key={uri + i} uri={uri} thumb style={{ width: tile, height: tile * 1.3, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+            ))}
+          </View>
+        </Section>
+      ) : isMe ? (
+        <AddPhotosPrompt onPress={() => router.push('/pro/creator')} />
+      ) : null}
     </Screen>
   );
 }

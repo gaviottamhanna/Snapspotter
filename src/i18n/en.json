@@ -831,5 +831,10 @@
     "about": "About",
     "agree": "By creating an account you agree to the",
     "and": "and the"
+  },
+  "c_photos": {
+    "add_first_title": "Add your first photos",
+    "add_first_text": "Visitors only see your gallery once it has photos. Show your best work.",
+    "add_photos": "Add photos"
   }
 }
