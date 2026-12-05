@@ -37,11 +37,11 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - 10.D app side: Admin → Pages and invites (`app/admin-pages.tsx`: all pages with status unclaimed / invited / claim request / claimed / ID verified / live, invited date, opens, claimed date, "Send invite on WhatsApp" with the English + Arabic message, share link, approve/refuse claims); `app/admin-page-new.tsx` (create a page with name, region, Instagram, WhatsApp, photos); claim screen `app/claim/[code].tsx` (remembers the link through sign-up).
 - `npm run import:pages -- data/my_pages.csv` (`scripts/import_pages.ts`) with `data/pages_template.csv`: checks every row, creates the pages (and photos), writes `data/pages_invites.csv` with the invite links (kept out of git: it has phone numbers).
 - LAUNCH_CHECKLIST.md written; README rewritten with setup steps (Supabase, functions, Vault secrets, admins, scripts, languages). **Section 10 done.**
-- Next: Section 11 (full Arabic).
+- Section 11 started: `npm run check-i18n` (`scripts/check_i18n.ts`) fails when a text is missing in English or Arabic.
+- Next (11): find remaining hard-coded English (search filters, explore feeds, store messages), then language choice in onboarding and sign-up, then the right-to-left check of every screen.
 
 ## ⏳ Not started
 - **Section 8 – app screens** (the database part is done):
-  - Contact buttons that fetch the WhatsApp/Instagram details on tap (`reveal_contact`); the profile forms save contacts to the new `contacts` table (`src/lib/remote.ts` still writes the old columns, which were removed by the migration).
   - Inquiry-only requests (remove offers and booking statuses).
   - Reviews UI, ratings on cards, sort/filter by rating, "Verified only" filter and badge.
   - Report and block buttons; admin tabs for reports, ID checks and analytics.

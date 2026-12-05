@@ -65,7 +65,8 @@
     "test": "tsx --test src/lib/__tests__/*.test.ts src/i18n/__tests__/*.test.ts scripts/__tests__/*.test.ts",
     "check-env": "tsx scripts/check_env.ts",
     "import:my-photos": "tsx scripts/import_my_photos.ts",
-    "import:pages": "tsx scripts/import_pages.ts"
+    "import:pages": "tsx scripts/import_pages.ts",
+    "check-i18n": "tsx scripts/check_i18n.ts"
   },
   "private": true
 }
