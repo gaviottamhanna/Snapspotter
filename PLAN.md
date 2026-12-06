@@ -595,3 +595,9 @@ https://www.instagram.com/gaviotta_studios?avpt=MTdjODNsbzM2Z2txOQ==
 (Sent with 20 restaurant food photos and ads, then 20 portrait/kids/family photos.)
 
 Location bekaa rashaya al wadi don't mention prices and make them the studio photos alone kids alone family alone and also make the restaurant food alone make beautiful and professional
+
+## Owner's request (6 Dec 2026): studio website, third round
+
+(Sent with the Gaviotta Studios logo.)
+
+Phone number 79069485 and make it more proof I didn't like transition and this is my logoo

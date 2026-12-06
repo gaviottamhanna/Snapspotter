@@ -1,8 +1,9 @@
 # SnapSpotter – progress
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## ✅ Done
+- **Studio website, round 4 (6 Dec 2026, end of PLAN.md)**: owner's logo in the header (a light version for dark mode) and in the footer; phone 79 069 485 used for WhatsApp (+961 79 069 485) and a new "Phone" (call) line in the contact card and footer; all movement removed (no zoom on photos, no smooth scrolling, no fades); colours now match the logo (dark grey and the logo's red). "More proof" was read as "more professional"; asked the owner to confirm.
 - **Studio website, round 3 (6 Dec 2026)**: owner sent 20 more photos. Added 5 suit portraits to Studio (now 10), 4 racing-birthday photos to Kids, 4 parents-with-baby photos to Family (now 13), and a new "Newborns and babies" tab inside Kids (7 photos). Top strip now shows the suit portrait and the sleeping baby.
 - **Studio website, round 2 (owner's request 6 Dec 2026, end of PLAN.md)**: page rebuilt as a portfolio. Location is now Rashaya al Wadi, Bekaa. No prices anywhere (prices section, "from $" lines and studio rental removed). Separate sections: Studio portraits (5 photos), Kids and birthdays (6), Family (9), Restaurant food (8 food photos + 12 Haramoun Snack ads behind a tab), then contact. Photos in `studio-website/photos/` (1400px) and `photos/thumbs/` (640px, used in the grids so it loads fast on weak internet). English and Arabic. Old Mar Mikhael address, hours and equipment removed because they came from the app's sample data.
 - **Studio website (owner's request, 5 Dec 2026, end of PLAN.md)**: `studio-website/index.html`, a one-page site for Gaviotta Studios in English and Arabic: restaurant food photography, professional portraits, studio rental, how a restaurant shoot works, prices, studio details, contact (WhatsApp + Instagram @gaviotta_studios). Also published as a private Claude page for preview. Instructions in `studio-website/README.md`.
@@ -122,8 +123,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - Card carousels on Explore are large (420px tall): they use the full photo instead of the 400px thumbnail so they don't look blurry. Small lists and map previews use the thumbnail as asked.
 
 ## ⚠️ Studio website: owner needs to send
-- WhatsApp number for the "Book on WhatsApp" button (until then it opens Instagram messages).
 Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Make sure the families in the photos (especially children) agreed to be shown on the website.
 - Does the studio also rent the space? (Removed for now.) Exact address in Rashaya if wanted.
 - Where to host it and which domain.
+- "Make it more proof": did you mean "more professional"? (Done that way.)

@@ -11,14 +11,14 @@
 /* VOICE elegant portfolio of a working photo studio: quiet, lots of air, the photos do the talking
    IDEA a printed photo book: white pages, one chapter per kind of shoot, food printed on black pages
    PICTURE a strip of four real photos under the title, one from each chapter
-   COLOUR white paper, ink #1a1216, sumac red #8c1d3a from the studio's logo as the one accent; food chapter on #110b0d
+   COLOUR white paper, charcoal #2b2724 and brick red #813831 taken from the studio logo; food chapter on #151311
    TYPE Fraunces for titles, Instrument Sans for text, Cairo for Arabic
    LAYOUT title across the top, photo strip beneath; chapters stack with title beside a short line, then a masonry of photos */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1a1216,#f3ecee);--soft:light-dark(#6b5d63,#b9aab0);--line:light-dark(#ece4e7,#2c2327);--tint:light-dark(#f7f3f1,#1b1517);--red:#8c1d3a;--redInk:light-dark(#8c1d3a,#f08aa6);--night:#110b0d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#2b2724,#f2eeea);--soft:light-dark(#6a645d,#bdb5ad);--line:light-dark(#e9e4df,#34302c);--tint:light-dark(#f6f3f0,#1d1a18);--red:#813831;--redInk:light-dark(#813831,#e3a097);--night:#151311}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
+html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 [dir=rtl] body{font-family:"Cairo",system-ui,sans-serif}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
@@ -34,14 +34,19 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px inherit;font-family:inherit;text-decoration:none;border:1.5px solid transparent;white-space:nowrap;cursor:pointer}
 .btn svg{width:20px;height:20px;flex:none}
 .solid{background:var(--red);color:#fff}
-.solid:hover{background:#a3264a}
+.solid:hover{background:#6b2e28}
 .line{border-color:currentColor;background:transparent;color:inherit}
 .line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-a:focus-visible,button:focus-visible{outline:3px solid #e9b44c;outline-offset:3px}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+a:focus-visible,button:focus-visible{outline:3px solid #c98a7f;outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;max-width:1280px;margin:0 auto;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto;font:600 21px "Fraunces",Georgia,serif;letter-spacing:-.01em}
-.logo svg{width:26px;height:26px}
+.logo{display:flex;align-items:center;margin-inline-end:auto;padding:2px 0}
+.logo img{height:46px;width:auto}
+.lgNight{display:none}
+:root[data-theme=dark] .lgDay{display:none}
+:root[data-theme=dark] .lgNight{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lgDay{display:none}:root:not([data-theme=light]) .lgNight{display:block}}
+.flogo{height:56px;width:auto}
 .nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 .nav a{text-decoration:none;color:var(--soft);padding:8px 0;font-weight:500}
 .nav a:hover{color:var(--ink)}
@@ -53,8 +58,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .where{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--soft);font-size:15px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .strip a{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:3/4;background:var(--tint);text-decoration:none}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.strip a:hover img{transform:scale(1.04)}
+.strip img{width:100%;height:100%;object-fit:cover}
 .strip span{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(17,11,13,.72);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
 .chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
 .chapter p{color:var(--soft);font-size:17px;max-width:34em}
@@ -62,16 +66,15 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 [dir=rtl] .kicker{font-family:"Cairo",system-ui,sans-serif}
 .grid{columns:3 260px;column-gap:12px}
 .shot{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--tint);cursor:zoom-in;break-inside:avoid}
-.shot img{width:100%;height:auto;transition:transform .6s ease,opacity .3s}
-.shot:hover img{transform:scale(1.03)}
+.shot img{width:100%;height:auto}
 .tinted{background:var(--tint)}
 .food{background:var(--night);color:#f3ecee}
 .food .chapter p,.food .steps p{color:#c4b5bb}
-.food .kicker{color:#f08aa6}
+.food .kicker{color:#e3a097}
 .food .shot{background:#1d1417}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px);padding:0;list-style:none;counter-reset:s}
 .steps li{border-top:1px solid #3a2b31;padding-top:16px;display:grid;gap:6px;align-content:start}
-.steps li::before{counter-increment:s;content:counter(s);font:500 28px "Fraunces",Georgia,serif;color:#f08aa6}
+.steps li::before{counter-increment:s;content:counter(s);font:500 28px "Fraunces",Georgia,serif;color:#e3a097}
 .steps h3{font-size:19px}
 .steps p{font-size:15px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -82,16 +85,16 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .note{font-size:14px;color:#a8989e;margin-top:6px}
 .contact{background:var(--red);color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:center}
-.cgrid p{font-size:18px;color:#f6dfe6;margin-top:14px;max-width:32em}
+.cgrid p{font-size:18px;color:#f3e2df;margin-top:14px;max-width:32em}
 .contact .solid{background:#fff;color:var(--red)}
-.contact .solid:hover{background:#ffe9ef}
+.contact .solid:hover{background:#f6ecea}
 .card{background:rgba(0,0,0,.16);border-radius:14px;padding:8px 24px}
 .card div{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
 .card div:last-child{border:0}
-.card span:first-child{color:#f1c9d5}
+.card span:first-child{color:#ecc8c2}
 .ltr{direction:ltr;unicode-bidi:isolate}
-footer{background:var(--night);color:#cdbfc4;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer{background:var(--night);color:#cfc7c0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px}
 dialog#lb{padding:0;border:0;background:#0b0708;max-width:min(96vw,1100px);max-height:96vh;border-radius:10px;overflow:hidden}
 dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 #lbImg{max-width:100%;max-height:calc(96vh - 64px);margin:0 auto}
@@ -101,16 +104,12 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 @media (max-width:900px){.heroTop,.chapter,.cgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:none}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{columns:2;column-gap:8px}.shot{margin-bottom:8px}}
 @media (max-width:480px){.btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip img,.shot img{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="logo" href="#top" aria-label="Gaviotta Studios">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#8c1d3a"/><path d="M5 14c3-3 6-3 9 0" fill="none" stroke="#8c1d3a" stroke-width="2.4" stroke-linecap="round"/></svg>
-      Gaviotta Studios
-    </a>
+    <a class="logo" href="#top" aria-label="Gaviotta Studios, home"><img class="lgDay" src="logo.png" alt="Gaviotta Studios" width="568" height="236"><img class="lgNight" src="logo-light.png" alt="" width="568" height="236"></a>
     <nav class="nav" aria-label="Main">
       <a href="#studio" data-i="navStudio">Studio</a>
       <a href="#kids" data-i="navKids">Kids</a>
@@ -130,7 +129,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
       <div>
         <p data-i="heroText">Gaviotta Studios is a photo studio in Rashaya al Wadi, in the Bekaa. Come to the studio, or we come to you.</p>
         <div class="ctas">
-          <a class="btn solid js-wa" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span data-i="ctaBook">Book a shoot</span></a>
+          <a class="btn solid js-wa" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span data-i="ctaBook">Book on WhatsApp</span></a>
           <a class="btn line" href="https://www.instagram.com/gaviotta_studios/" rel="noopener"><span data-i="ctaIg">Instagram</span></a>
         </div>
         <p class="where"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span data-i="where">Rashaya al Wadi, Bekaa, Lebanon</span></p>
@@ -211,7 +210,8 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
       </div>
     </div>
     <div class="card">
-      <div><span data-i="kWa">WhatsApp</span><span class="ltr" id="waText"></span></div>
+      <div><span data-i="kWa">WhatsApp</span><a class="ltr js-wa" id="waText" href="#contact"></a></div>
+      <div><span data-i="kCall">Phone</span><a class="ltr" href="tel:+96179069485">+961 79 069 485</a></div>
       <div><span data-i="kIg">Instagram</span><a class="ltr" href="https://www.instagram.com/gaviotta_studios/" rel="noopener">@gaviotta_studios</a></div>
       <div><span data-i="kWhere">Location</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Rashaya+al+Wadi+Lebanon" rel="noopener" data-i="where">Rashaya al Wadi, Bekaa, Lebanon</a></div>
     </div>
@@ -220,7 +220,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 </main>
 
 <footer class="band" style="padding-block:28px">
-  <div class="wrap"><span>© <span id="yr"></span> Gaviotta Studios · <span data-i="where">Rashaya al Wadi, Bekaa, Lebanon</span></span><a href="https://www.instagram.com/gaviotta_studios/" rel="noopener">Instagram</a></div>
+  <div class="wrap fwrap"><img class="flogo" src="logo-light.png" alt="Gaviotta Studios" width="568" height="236"><span>© <span id="yr"></span> Gaviotta Studios · <span data-i="where">Rashaya al Wadi, Bekaa, Lebanon</span></span><span><a href="tel:+96179069485" class="ltr">+961 79 069 485</a> · <a href="https://www.instagram.com/gaviotta_studios/" rel="noopener">Instagram</a></span></div>
 </footer>
 
 <dialog id="lb"><img id="lbImg" alt=""><div class="lbBar"><button type="button" id="lbPrev" aria-label="Previous">‹</button><span id="lbCap"></span><button type="button" id="lbNext" aria-label="Next">›</button><button type="button" id="lbClose" aria-label="Close">✕</button></div></dialog>
@@ -229,7 +229,8 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 {
 /* ===== Edit these =====
    WHATSAPP: your number with country code, digits only, e.g. "9618123456". Empty = buttons open Instagram messages. */
-const WHATSAPP = "";
+const WHATSAPP = "96179069485";
+const PHONE_SHOWN = "+961 79 069 485";
 const INSTAGRAM = "gaviotta_studios";
 
 /* Photos per section: file name in photos/ (and photos/thumbs/), then English and Arabic description. */
@@ -249,7 +250,7 @@ const AR = {
   navStudio:"استوديو",navKids:"أطفال",navFamily:"عيلة",navFood:"أكل",navContact:"تواصل",
   heroTitle:"بورتريه، أطفال، عيلة وأكل مطاعم، متصوّرين بعناية.",
   heroText:"Gaviotta Studios استوديو تصوير براشيا الوادي، بالبقاع. تعا عالاستوديو، أو منجي لعندك.",
-  ctaBook:"احجز جلسة",ctaIg:"إنستغرام",ctaWa:"راسلنا عالواتساب",ctaDm:"راسلنا عالإنستغرام",where:"راشيا الوادي، البقاع، لبنان",
+  ctaBook:"احجز عالواتساب",ctaIg:"إنستغرام",ctaWa:"راسلنا عالواتساب",ctaDm:"راسلنا عالإنستغرام",where:"راشيا الوادي، البقاع، لبنان",
   kStudio:"بورتريه بالاستوديو",hStudio:"ضو، وقفة، وإنت",pStudio:"صور شخصية، أزياء وصور بروفايل بالاستوديو. منساعدك بكل وقفة ومنظبط الضو لوجّك، بالألوان أو أبيض وأسود.",
   kKids:"أطفال ومواليد",hKids:"صغار وضحكات كبار",pKids:"مواليد، أعياد ميلاد، أول سنة، إخوة وتوائم. منآخد وقتنا، منلعب معن ومنلقط الضحكة الحقيقية. جيبوا القالب والبالونات.",
   kFamily:"عيلة",hFamily:"كلّكن سوا، بصورة وحدة",pFamily:"الأهل والولاد، تلات أجيال، أو كل العيلة بالطبيعة تحت شجر الخريف براشيا. صور بتعلّقوها وبتضلّ معكن.",
@@ -257,7 +258,7 @@ const AR = {
   st1t:"ابعتلنا المنيو",st1p:"قلّنا أيّا أطباق ووين رح تستعمل الصور.",st2t:"منخطّط التصوير",st2p:"الستايل، الإكسسوارات، الخلفيات ونهار بيناسب مطبخك.",st3t:"نهار التصوير",st3p:"الشيف بيطبخ، ونحنا منرتّب ومنصوّر كل صحن وهو طازة.",st4t:"الصور والإعلانات",st4p:"صور معدّلة وإعلانات جاهزة للمنيو والتطبيقات والسوشيال ميديا.",
   tFood:"صور أكل",tKids:"أطفال وأعياد ميلاد",tBabies:"مواليد وأطفال صغار",tAds:"إعلانات مطاعم",foodNote:"الإعلانات معمولة لـ Haramoun Snack.",
   cTitle:"احجز جلستك",cText:"ابعتلنا رسالة فيها نوع التصوير والتاريخ اللي بدّك ياه. للمطاعم، قلّنا قدّيش طبق. منردّ بنفس النهار.",
-  kWa:"واتساب",kIg:"إنستغرام",kWhere:"الموقع"
+  kWa:"واتساب",kCall:"تلفون",kIg:"إنستغرام",kWhere:"الموقع"
 };
 const SECT = {babies:["Babies","أطفال صغار"],studio:["Studio","استوديو"],kids:["Kids","أطفال"],family:["Family","عيلة"],food:["Food","أكل"],ads:["Restaurant ads","إعلانات مطاعم"]};
 const EN = {};
@@ -309,7 +310,7 @@ const digits = WHATSAPP.replace(/\D/g, "");
 const msg = encodeURIComponent("Hello Gaviotta Studios, I would like to book a shoot.");
 const waUrl = digits ? `https://wa.me/${digits}?text=${msg}` : `https://ig.me/m/${INSTAGRAM}`;
 document.querySelectorAll(".js-wa").forEach(a => { a.href = waUrl; a.rel = "noopener"; });
-document.getElementById("waText").textContent = digits ? "+" + digits : "Instagram DM";
+document.getElementById("waText").textContent = digits ? PHONE_SHOWN : "Instagram DM";
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 document.getElementById("lang").addEventListener("click", () => {
