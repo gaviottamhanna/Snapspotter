@@ -613,3 +613,7 @@ Put for me first captions and make the camera AS a video and make it professiona
 ## Owner's photos (6 Dec 2026), sixth round
 
 (Sent 19 photos with no text: racing kids, parents with baby, 6-month baby, outdoor fashion portraits in red, white and black dresses, two engagement couples, a graduation shoot.)
+
+## Owner's photos (6 Dec 2026), seventh round
+
+(Sent 15 more photos with no text: a cherry-themed kids shoot, a couple in pink and white, mothers with their children and a family of five, a studio portrait in red, three graduation photos.)
