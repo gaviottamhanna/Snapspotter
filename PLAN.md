@@ -589,3 +589,9 @@ Explain everything simply. I am the owner, not a developer.
 I want website for my studio I take professional photo and I take pictures for restaurant food
 
 https://www.instagram.com/gaviotta_studios?avpt=MTdjODNsbzM2Z2txOQ==
+
+## Owner's request (6 Dec 2026): studio website, second round
+
+(Sent with 20 restaurant food photos and ads, then 20 portrait/kids/family photos.)
+
+Location bekaa rashaya al wadi don't mention prices and make them the studio photos alone kids alone family alone and also make the restaurant food alone make beautiful and professional
