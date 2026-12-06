@@ -75,8 +75,10 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .steps h3{font-size:19px}
 .steps p{font-size:15px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #3a2b31;background:transparent;color:#f3ecee;font:600 15px inherit;font-family:inherit;cursor:pointer}
-.tab[aria-pressed=true]{background:#f3ecee;color:var(--night);border-color:#f3ecee}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.food .tab{border-color:#3a2b31;color:#f3ecee}
+.food .tab[aria-pressed=true]{background:#f3ecee;color:var(--night);border-color:#f3ecee}
 .note{font-size:14px;color:#a8989e;margin-top:6px}
 .contact{background:var(--red);color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:center}
@@ -135,8 +137,8 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
       </div>
     </div>
     <div class="strip">
-      <a href="#studio"><img src="photos/thumbs/studio-5.webp" alt="Studio portrait of a woman on a white cube" width="427" height="640"><span data-i="navStudio">Studio</span></a>
-      <a href="#kids"><img src="photos/thumbs/kids-4.webp" alt="Twin girls in white coats and black berets" width="427" height="640"><span data-i="navKids">Kids</span></a>
+      <a href="#studio"><img src="photos/thumbs/studio-6.webp" alt="Studio portrait of a woman in a suit" width="427" height="640"><span data-i="navStudio">Studio</span></a>
+      <a href="#kids"><img src="photos/thumbs/baby-5.webp" alt="Sleeping baby girl in a pink hat" width="427" height="640"><span data-i="navKids">Kids</span></a>
       <a href="#family"><img src="photos/thumbs/family-5.webp" alt="Family under an autumn tree" width="427" height="640"><span data-i="navFamily">Family</span></a>
       <a href="#food"><img src="photos/thumbs/hummus-table.webp" alt="Hummus on a mezze table" width="512" height="640"><span data-i="navFood">Food</span></a>
     </div>
@@ -156,8 +158,12 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 <section class="band tinted" id="kids">
   <div class="wrap">
     <div class="chapter">
-      <div><span class="kicker" data-i="kKids">Kids and birthdays</span><h2 data-i="hKids">Little ones, big smiles</h2></div>
-      <p data-i="pKids">Birthdays, first years, siblings and twins. We take our time, play with them and catch the real smiles. Bring the cake and the balloons.</p>
+      <div><span class="kicker" data-i="kKids">Kids and babies</span><h2 data-i="hKids">Little ones, big smiles</h2></div>
+      <p data-i="pKids">Newborns, birthdays, first years, siblings and twins. We take our time, play with them and catch the real smiles. Bring the cake and the balloons.</p>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab" data-g="kids" data-f="kids" aria-pressed="true" data-i="tKids">Kids and birthdays</button>
+      <button type="button" class="tab" data-g="kids" data-f="babies" aria-pressed="false" data-i="tBabies">Newborns and babies</button>
     </div>
     <div class="grid" data-g="kids"></div>
   </div>
@@ -186,8 +192,8 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
       <li><h3 data-i="st4t">Photos and ads</h3><p data-i="st4p">Edited photos and ads, ready for menus, apps and social media.</p></li>
     </ol>
     <div class="tabs">
-      <button type="button" class="tab" data-f="food" aria-pressed="true" data-i="tFood">Food photos</button>
-      <button type="button" class="tab" data-f="ads" aria-pressed="false" data-i="tAds">Restaurant ads</button>
+      <button type="button" class="tab" data-g="food" data-f="food" aria-pressed="true" data-i="tFood">Food photos</button>
+      <button type="button" class="tab" data-g="food" data-f="ads" aria-pressed="false" data-i="tAds">Restaurant ads</button>
     </div>
     <div class="grid" data-g="food"></div>
     <p class="note" data-i="foodNote">Ads made for Haramoun Snack.</p>
@@ -228,15 +234,16 @@ const INSTAGRAM = "gaviotta_studios";
 
 /* Photos per section: file name in photos/ (and photos/thumbs/), then English and Arabic description. */
 const GALLERY = {
-  studio: [["studio-5","Portrait on a white cube","بورتريه عالمكعّب الأبيض"],["studio-1","Black and white portrait","بورتريه أبيض وأسود"],["studio-4","Fashion portrait","بورتريه أزياء"],["studio-2","Black and white portrait","بورتريه أبيض وأسود"],["studio-3","Fashion portrait","بورتريه أزياء"]],
-  kids: [["kids-4","Twins in berets","توأم بالبيريه"],["kids-6","First birthday","أول عيد ميلاد"],["kids-2","Brother and sisters","خيّ وخواتو"],["kids-1","Third birthday","عيد ميلاد ٣ سنين"],["kids-5","Little gentleman","شب صغير"],["kids-3","Twins","توأم"]],
-  family: [["family-5","Family under the autumn tree","عيلة تحت شجرة الخريف"],["family-2","Mother, father and daughter","إمّ وبيّ وبنتن"],["family-7","First birthday with the family","أول عيد ميلاد مع العيلة"],["family-1","Father and daughter","بيّ وبنتو"],["family-8","Three generations","تلات أجيال"],["family-3","Family on the sofa","العيلة عالكنباية"],["family-9","Grandmother, mother and daughter","الستّ والإمّ والبنت"],["family-6","Mother and daughter, birthday","إمّ وبنتا بعيد الميلاد"],["family-4","Family outdoors in autumn","عيلة بالطبيعة بالخريف"]],
+  studio: [["studio-6","Portrait in a suit","بورتريه ببدلة"],["studio-5","Portrait on a white cube","بورتريه عالمكعّب الأبيض"],["studio-1","Black and white portrait","بورتريه أبيض وأسود"],["studio-4","Fashion portrait","بورتريه أزياء"],["studio-2","Black and white portrait","بورتريه أبيض وأسود"],["studio-3","Fashion portrait","بورتريه أزياء"],["studio-9","Portrait in a suit","بورتريه ببدلة"],["studio-7","Portrait in a suit","بورتريه ببدلة"],["studio-10","Seated portrait","بورتريه قاعدة"],["studio-8","Portrait in a suit","بورتريه ببدلة"]],
+  kids: [["kids-9","Racing birthday","عيد ميلاد سباق"],["kids-4","Twins in berets","توأم بالبيريه"],["kids-6","First birthday","أول عيد ميلاد"],["kids-2","Brother and sisters","خيّ وخواتو"],["kids-1","Third birthday","عيد ميلاد ٣ سنين"],["kids-5","Little gentleman","شب صغير"],["kids-3","Twins","توأم"],["kids-7","Racing birthday","عيد ميلاد سباق"],["kids-8","Racing birthday","عيد ميلاد سباق"],["kids-10","Racing birthday","عيد ميلاد سباق"]],
+  babies: [["baby-5","Sleeping baby girl","بنوتة نايمة"],["baby-2","Twin babies with a teddy","توأم مع دبدوب"],["baby-7","Baby siblings asleep","إخوة صغار نايمين"],["baby-4","Baby with a teddy","طفل مع دبدوب"],["baby-1","Baby on a wooden chair","طفل عالكرسي الخشب"],["baby-6","Sleeping baby girl","بنوتة نايمة"],["baby-3","Teddy and baby","الدبدوب والطفل"]],
+  family: [["family-5","Family under the autumn tree","عيلة تحت شجرة الخريف"],["family-12","Parents and baby","الأهل والطفل"],["family-2","Mother, father and daughter","إمّ وبيّ وبنتن"],["family-7","First birthday with the family","أول عيد ميلاد مع العيلة"],["family-1","Father and daughter","بيّ وبنتو"],["family-8","Three generations","تلات أجيال"],["family-3","Family on the sofa","العيلة عالكنباية"],["family-9","Grandmother, mother and daughter","الستّ والإمّ والبنت"],["family-6","Mother and daughter, birthday","إمّ وبنتا بعيد الميلاد"],["family-4","Family outdoors in autumn","عيلة بالطبيعة بالخريف"],["family-10","Mother and baby","إمّ وطفلا"],["family-11","Parents and baby, black and white","الأهل والطفل، أبيض وأسود"],["family-13","Parents lifting their baby","الأهل رافعين طفلن"]],
   food: [["hummus-table","Hummus and mezze","حمص ومازة"],["burger-fries","Cheeseburger and fries","برغر بالجبنة مع بطاطا"],["kibbeh-overhead","Kibbeh from above","كبة من فوق"],["mezze-served","Mezze being served","تقديم المازة"],["fattoush-pickles","Fattoush and pickles","فتوش وكبيس"],["rolls-overhead","Cheese rolls","رقاقات"],["crispy-chicken","Crispy chicken","دجاج كريسبي"],["fattoush-table","Fattoush on the table","فتوش عالطاولة"]],
   ads: [["stacked","Ad: burger","إعلان: برغر"],["rotisserie","Ad: rotisserie chicken","إعلان: فرّوج مشوي"],["served-with-care","Ad: pasta","إعلان: باستا"],["taouk-platter","Ad: taouk platter","إعلان: صحن طاووق"],["simply-exquisite","Ad: creamy chicken","إعلان: دجاج بالكريما"],["love-at-first-bite","Ad: sandwich","إعلان: سندويش"],["rich-flavor","Ad: chicken and corn","إعلان: دجاج مع ذرة"],["crafted-to-crave","Ad: pasta","إعلان: باستا"],["cravings-delivered","Ad: sandwich and fries","إعلان: سندويش وبطاطا"],["made-to-savor","Ad: dinner table","إعلان: أطباق"],["rich-in-flavor","Ad: steak with cream","إعلان: ستيك بالكريما"],["simply-irresistible","Ad: chicken pasta","إعلان: باستا بالدجاج"]]
 };
 /* ====================== */
 /* Thumbnail sizes (width, height), so the page keeps its layout while photos load. */
-const SIZES = {"burger-fries":[512,640],"crafted-to-crave":[427,640],"cravings-delivered":[427,640],"crispy-chicken":[512,640],"family-1":[427,640],"family-2":[427,640],"family-3":[427,640],"family-4":[427,640],"family-5":[427,640],"family-6":[427,640],"family-7":[640,427],"family-8":[427,640],"family-9":[640,427],"fattoush-pickles":[512,640],"fattoush-table":[512,640],"hummus-table":[512,640],"kibbeh-overhead":[512,640],"kids-1":[427,640],"kids-2":[427,640],"kids-3":[427,640],"kids-4":[427,640],"kids-5":[427,640],"kids-6":[427,640],"love-at-first-bite":[427,640],"made-to-savor":[427,640],"mezze-served":[512,640],"rich-flavor":[427,640],"rich-in-flavor":[427,640],"rolls-overhead":[512,640],"rotisserie":[427,640],"served-with-care":[427,640],"simply-exquisite":[427,640],"simply-irresistible":[427,640],"stacked":[427,640],"studio-1":[427,640],"studio-2":[427,640],"studio-3":[427,640],"studio-4":[427,640],"studio-5":[427,640],"taouk-platter":[427,640]};
+const SIZES = {"baby-1":[427,640],"baby-2":[427,640],"baby-3":[427,640],"baby-4":[427,640],"baby-5":[427,640],"baby-6":[427,640],"baby-7":[427,640],"burger-fries":[512,640],"crafted-to-crave":[427,640],"cravings-delivered":[427,640],"crispy-chicken":[512,640],"family-1":[427,640],"family-10":[427,640],"family-11":[427,640],"family-12":[427,640],"family-13":[435,640],"family-2":[427,640],"family-3":[427,640],"family-4":[427,640],"family-5":[427,640],"family-6":[427,640],"family-7":[640,427],"family-8":[427,640],"family-9":[640,427],"fattoush-pickles":[512,640],"fattoush-table":[512,640],"hummus-table":[512,640],"kibbeh-overhead":[512,640],"kids-1":[427,640],"kids-10":[427,640],"kids-2":[427,640],"kids-3":[427,640],"kids-4":[427,640],"kids-5":[427,640],"kids-6":[427,640],"kids-7":[640,427],"kids-8":[427,640],"kids-9":[640,447],"love-at-first-bite":[427,640],"made-to-savor":[427,640],"mezze-served":[512,640],"rich-flavor":[427,640],"rich-in-flavor":[427,640],"rolls-overhead":[512,640],"rotisserie":[427,640],"served-with-care":[427,640],"simply-exquisite":[427,640],"simply-irresistible":[427,640],"stacked":[427,640],"studio-1":[427,640],"studio-10":[427,640],"studio-2":[427,640],"studio-3":[427,640],"studio-4":[427,640],"studio-5":[427,640],"studio-6":[427,640],"studio-7":[427,640],"studio-8":[427,640],"studio-9":[427,640],"taouk-platter":[427,640]};
 
 const AR = {
   navStudio:"استوديو",navKids:"أطفال",navFamily:"عيلة",navFood:"أكل",navContact:"تواصل",
@@ -244,19 +251,19 @@ const AR = {
   heroText:"Gaviotta Studios استوديو تصوير براشيا الوادي، بالبقاع. تعا عالاستوديو، أو منجي لعندك.",
   ctaBook:"احجز جلسة",ctaIg:"إنستغرام",ctaWa:"راسلنا عالواتساب",ctaDm:"راسلنا عالإنستغرام",where:"راشيا الوادي، البقاع، لبنان",
   kStudio:"بورتريه بالاستوديو",hStudio:"ضو، وقفة، وإنت",pStudio:"صور شخصية، أزياء وصور بروفايل بالاستوديو. منساعدك بكل وقفة ومنظبط الضو لوجّك، بالألوان أو أبيض وأسود.",
-  kKids:"أطفال وأعياد ميلاد",hKids:"صغار وضحكات كبار",pKids:"أعياد ميلاد، أول سنة، إخوة وتوائم. منآخد وقتنا، منلعب معن ومنلقط الضحكة الحقيقية. جيبوا القالب والبالونات.",
+  kKids:"أطفال ومواليد",hKids:"صغار وضحكات كبار",pKids:"مواليد، أعياد ميلاد، أول سنة، إخوة وتوائم. منآخد وقتنا، منلعب معن ومنلقط الضحكة الحقيقية. جيبوا القالب والبالونات.",
   kFamily:"عيلة",hFamily:"كلّكن سوا، بصورة وحدة",pFamily:"الأهل والولاد، تلات أجيال، أو كل العيلة بالطبيعة تحت شجر الخريف براشيا. صور بتعلّقوها وبتضلّ معكن.",
   kFood:"أكل المطاعم",hFood:"أكل بيخلّي الناس تطلب",pFood:"أطباق، مشروبات وحلويات للمنيو، تطبيقات التوصيل والإنستغرام، مع إعلانات جاهزة للنشر عليها اللوغو تبعك. منصوّر بمطعمك.",
   st1t:"ابعتلنا المنيو",st1p:"قلّنا أيّا أطباق ووين رح تستعمل الصور.",st2t:"منخطّط التصوير",st2p:"الستايل، الإكسسوارات، الخلفيات ونهار بيناسب مطبخك.",st3t:"نهار التصوير",st3p:"الشيف بيطبخ، ونحنا منرتّب ومنصوّر كل صحن وهو طازة.",st4t:"الصور والإعلانات",st4p:"صور معدّلة وإعلانات جاهزة للمنيو والتطبيقات والسوشيال ميديا.",
-  tFood:"صور أكل",tAds:"إعلانات مطاعم",foodNote:"الإعلانات معمولة لـ Haramoun Snack.",
+  tFood:"صور أكل",tKids:"أطفال وأعياد ميلاد",tBabies:"مواليد وأطفال صغار",tAds:"إعلانات مطاعم",foodNote:"الإعلانات معمولة لـ Haramoun Snack.",
   cTitle:"احجز جلستك",cText:"ابعتلنا رسالة فيها نوع التصوير والتاريخ اللي بدّك ياه. للمطاعم، قلّنا قدّيش طبق. منردّ بنفس النهار.",
   kWa:"واتساب",kIg:"إنستغرام",kWhere:"الموقع"
 };
-const SECT = {studio:["Studio","استوديو"],kids:["Kids","أطفال"],family:["Family","عيلة"],food:["Food","أكل"],ads:["Restaurant ads","إعلانات مطاعم"]};
+const SECT = {babies:["Babies","أطفال صغار"],studio:["Studio","استوديو"],kids:["Kids","أطفال"],family:["Family","عيلة"],food:["Food","أكل"],ads:["Restaurant ads","إعلانات مطاعم"]};
 const EN = {};
 document.querySelectorAll("[data-i]").forEach(el => { if (!(el.dataset.i in EN)) EN[el.dataset.i] = el.textContent; });
 
-let lang = "en", foodTab = "food", lbList = [], lbKey = "", cur = 0;
+let lang = "en", TAB = {food:"food", kids:"kids"}, lbList = [], lbKey = "", cur = 0;
 try { lang = localStorage.getItem("gs-lang") || "en"; } catch (e) {}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -267,13 +274,13 @@ function render() {
   document.querySelectorAll("[data-i]").forEach(el => { const k = el.dataset.i; el.textContent = ar && AR[k] ? AR[k] : EN[k]; });
   document.getElementById("lang").textContent = ar ? "English" : "العربية";
   document.querySelectorAll(".grid").forEach(g => {
-    const key = g.dataset.g === "food" ? foodTab : g.dataset.g;
+    const key = TAB[g.dataset.g] || g.dataset.g;
     g.innerHTML = GALLERY[key].map((p, i) => {
       const alt = esc(ar ? p[2] : p[1]);
       return `<button type="button" class="shot" data-k="${key}" data-n="${i}" aria-label="${alt}"><img src="photos/thumbs/${esc(p[0])}.webp" alt="${alt}" width="${(SIZES[p[0]]||[3,4])[0]}" height="${(SIZES[p[0]]||[3,4])[1]}" loading="lazy" decoding="async"></button>`;
     }).join("");
   });
-  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.f === foodTab)));
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(TAB[t.dataset.g] === t.dataset.f)));
 }
 
 const lb = document.getElementById("lb");
@@ -296,7 +303,7 @@ lb.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") openLb(lbKey, cur + step);
   if (e.key === "ArrowLeft") openLb(lbKey, cur - step);
 });
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { foodTab = t.dataset.f; render(); }));
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { TAB[t.dataset.g] = t.dataset.f; render(); }));
 
 const digits = WHATSAPP.replace(/\D/g, "");
 const msg = encodeURIComponent("Hello Gaviotta Studios, I would like to book a shoot.");
