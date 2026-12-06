@@ -3,6 +3,7 @@
 Last updated: 2026-12-05
 
 ## ✅ Done
+- **Studio website, round 2 (owner's request 6 Dec 2026, end of PLAN.md)**: page rebuilt as a portfolio. Location is now Rashaya al Wadi, Bekaa. No prices anywhere (prices section, "from $" lines and studio rental removed). Separate sections: Studio portraits (5 photos), Kids and birthdays (6), Family (9), Restaurant food (8 food photos + 12 Haramoun Snack ads behind a tab), then contact. Photos in `studio-website/photos/` (1400px) and `photos/thumbs/` (640px, used in the grids so it loads fast on weak internet). English and Arabic. Old Mar Mikhael address, hours and equipment removed because they came from the app's sample data.
 - **Studio website (owner's request, 5 Dec 2026, end of PLAN.md)**: `studio-website/index.html`, a one-page site for Gaviotta Studios in English and Arabic: restaurant food photography, professional portraits, studio rental, how a restaurant shoot works, prices, studio details, contact (WhatsApp + Instagram @gaviotta_studios). Also published as a private Claude page for preview. Instructions in `studio-website/README.md`.
 - **Studio website, real photos (6 Dec 2026)**: the owner's 20 photos (8 food photos + 12 restaurant ads for Haramoun Snack) are in `studio-website/photos/` (WebP, max 1100px). Opening section shows 3 of them; "Our work" is a gallery with All / Food photos / Restaurant ads filters and a full-screen viewer. Added "Ready-to-post ads with your logo" to the food service.
 - **Launch check (owner's request, 5 Dec 2026, PLAN.md last part)**:
@@ -121,7 +122,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 ## ⚠️ Studio website: owner needs to send
 - WhatsApp number for the "Book on WhatsApp" button (until then it opens Instagram messages).
-- Portrait photos (food photos received 6 Dec). Confirm Haramoun Snack is OK with its ads being shown on the site.
-- Confirm prices: portrait prices come from the app's Gaviotta page ($150 mini, $200 session, $450 fashion, $40/h rental); restaurant prices say "Ask".
-- Confirm address (Armenia St, Mar Mikhael) and hours (Mon–Sat 9:00–21:00).
+Confirm Haramoun Snack is OK with its ads being shown on the site.
+- Make sure the families in the photos (especially children) agreed to be shown on the website.
+- Does the studio also rent the space? (Removed for now.) Exact address in Rashaya if wanted.
 - Where to host it and which domain.
