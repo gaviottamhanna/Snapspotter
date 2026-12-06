@@ -605,3 +605,7 @@ Phone number 79069485 and make it more proof I didn't like transition and this i
 ## Owner's request (6 Dec 2026): studio website, fourth round
 
 Okay make professional put cameras and make it creativeee onee
+
+## Owner's request (6 Dec 2026): studio website, fifth round
+
+Put for me first captions and make the camera AS a video and make it professional website

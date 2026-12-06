@@ -71,7 +71,6 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .food{background:var(--night);color:#f3ecee}
 .food .chapter p,.food .steps p{color:#c4b5bb}
 .food .kicker{color:#e3a097}
-.food .shot{background:#1d1417}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px);padding:0;list-style:none;counter-reset:s}
 .steps li{border-top:1px solid #3a2b31;padding-top:16px;display:grid;gap:6px;align-content:start}
 .steps li::before{counter-increment:s;content:counter(s);font:500 28px "Fraunces",Georgia,serif;color:#e3a097}
@@ -106,7 +105,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 .heroTop h1{grid-area:t;align-self:end}
 .heroX{grid-area:x}
 .cam{grid-area:c;position:relative;min-height:380px;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#a24a3f 0,#813831 48%,#55221d 100%)}
-.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.cam>svg{position:absolute;inset:0;width:100%;height:100%}
 .vf{position:absolute;width:28px;height:28px;border:0 solid rgba(255,255,255,.9)}
 .vf.a{top:16px;left:16px;border-top-width:2px;border-left-width:2px}
 .vf.b{top:16px;right:16px;border-top-width:2px;border-right-width:2px}
@@ -121,7 +120,27 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 .ico{display:block;width:56px;height:56px;color:var(--redInk);margin-bottom:14px}
 .food .ico{color:#e3a097}
 .contact .ico{color:#fff}
-@media (max-width:900px){.heroTop{grid-template-areas:"t" "c" "x"}.cam{min-height:0;aspect-ratio:4/3}}
+.rig{transform-box:view-box;transform-origin:300px -400px}
+.camShot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.scrim{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(10,6,5,.78))}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.bars{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));position:absolute;top:26px;left:58px;right:58px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bars i{height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff}
+.heroTop .camCap{position:absolute;left:30px;right:80px;bottom:30px;margin:0;color:#fff;font-size:16px;max-width:none;display:grid;gap:2px}
+.camCap[hidden],.scrim[hidden],.camShot[hidden]{display:none}
+.camCap span{font-size:14px;font-weight:600;color:#f3d3cd}
+.camCap strong{font:500 clamp(24px,2.6vw,32px)/1.1 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+[dir=rtl] .camCap strong{font-family:"Cairo",system-ui,sans-serif;font-weight:700}
+.camPlay{position:absolute;right:28px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.camPlay svg{width:18px;height:18px}
+.cam.photo .readout{display:none}
+.shot{background:transparent;color:inherit;font:inherit;text-align:start;overflow:visible;border-radius:0}
+.shot img{border-radius:6px;background:var(--tint)}
+.cap{display:block;padding:8px 2px 6px;font-size:14px;line-height:1.4;color:var(--soft)}
+.food .cap{color:#c4b5bb}
+.food .shot img{background:#1d1417}
+@media (max-width:900px){.heroTop{grid-template-areas:"t" "c" "x"}.cam{min-height:0;aspect-ratio:1/1}}
 @media (max-width:480px){.readout{gap:14px;font-size:13px}.film{padding:28px 8px}}
 @media (max-width:900px){.heroTop,.chapter,.cgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.edge{display:none}.film{padding-top:26px}.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:none}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{columns:2;column-gap:8px}.shot{margin-bottom:8px}}
@@ -148,7 +167,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
   <div class="wrap">
     <div class="heroTop">
       <h1 data-i="heroTitle">Portraits, kids, families and restaurant food, photographed with care.</h1>
-      <div class="cam" role="img" aria-label="A camera on the studio's red backdrop">
+      <div class="cam" id="cam" role="group" aria-label="Short film: our camera takes a photo for each kind of shoot">
         <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47413c"/><stop offset="1" stop-color="#1b1816"/></linearGradient>
@@ -157,6 +176,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
             <radialGradient id="gIris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a4f8c"/><stop offset=".6" stop-color="#2a1d3a"/><stop offset="1" stop-color="#0b0a12"/></radialGradient>
             <pattern id="pGrip" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#211e1c"/><circle cx="3" cy="3" r="1.3" fill="#34302c"/></pattern>
           </defs>
+          <g class="rig">
           <path d="M104 178 C70 150 150 50 250 -400" fill="none" stroke="#3b1612" stroke-width="18" stroke-linecap="round"/>
           <path d="M104 178 C70 150 150 50 250 -400" fill="none" stroke="#c9584b" stroke-width="12" stroke-linecap="round"/>
           <path d="M496 178 C530 150 450 50 350 -400" fill="none" stroke="#3b1612" stroke-width="18" stroke-linecap="round"/>
@@ -167,7 +187,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
           <rect x="276" y="82" width="48" height="11" rx="2" fill="#5a544e"/>
           <text x="300" y="128" text-anchor="middle" fill="#e6dfd9" font-family="Instrument Sans,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="3">GAVIOTTA</text>
           <rect x="116" y="140" width="52" height="18" rx="5" fill="#2a2623"/>
-          <ellipse cx="142" cy="139" rx="18" ry="6" fill="url(#gMetal)"/>
+          <ellipse class="shutter" cx="142" cy="139" rx="18" ry="6" fill="url(#gMetal)"/>
           <rect x="414" y="132" width="66" height="26" rx="6" fill="#2a2623"/>
           <g stroke="#6b645e" stroke-width="2">
             <path d="M422 136v18M430 136v18M438 136v18M446 136v18M454 136v18M462 136v18M470 136v18"/>
@@ -192,7 +212,14 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
           <circle cx="342" cy="288" r="7" fill="#fff" opacity=".22"/>
           <path d="M264 290 A60 60 0 0 0 318 322" fill="none" stroke="#9fc1e0" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
           <path d="M100 360 H500" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
+          </g>
         </svg>
+        <img class="camShot" id="camShot" alt="" hidden>
+        <div class="scrim" id="camScrim" hidden></div>
+        <div class="flash" id="camFlash"></div>
+        <div class="bars" id="camBars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <p class="camCap" id="camCap" hidden><span id="camNo"></span><strong id="camName"></strong></p>
+        <button class="camPlay" id="camPlay" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="camIcon" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         <span class="vf a"></span><span class="vf b"></span><span class="vf c"></span><span class="vf d"></span>
         <div class="readout" aria-hidden="true"><span><b></b>f/1.8</span><span>1/125</span><span>ISO 100</span></div>
       </div>
@@ -352,7 +379,7 @@ function render() {
     const key = TAB[g.dataset.g] || g.dataset.g;
     g.innerHTML = GALLERY[key].map((p, i) => {
       const alt = esc(ar ? p[2] : p[1]);
-      return `<button type="button" class="shot" data-k="${key}" data-n="${i}" aria-label="${alt}"><img src="photos/thumbs/${esc(p[0])}.webp" alt="${alt}" width="${(SIZES[p[0]]||[3,4])[0]}" height="${(SIZES[p[0]]||[3,4])[1]}" loading="lazy" decoding="async"></button>`;
+      return `<button type="button" class="shot" data-k="${key}" data-n="${i}"><img src="photos/thumbs/${esc(p[0])}.webp" alt="" width="${(SIZES[p[0]]||[3,4])[0]}" height="${(SIZES[p[0]]||[3,4])[1]}" loading="lazy" decoding="async"><span class="cap">${alt}</span></button>`;
     }).join("");
   });
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(TAB[t.dataset.g] === t.dataset.f)));
@@ -365,7 +392,7 @@ function openLb(key, i) {
   const p = lbList[cur], ar = lang === "ar";
   const img = document.getElementById("lbImg");
   img.src = "photos/" + p[0] + ".webp"; img.alt = ar ? p[2] : p[1];
-  document.getElementById("lbCap").textContent = SECT[key][ar ? 1 : 0] + "  ·  " + (cur + 1) + " / " + lbList.length;
+  document.getElementById("lbCap").textContent = (ar ? p[2] : p[1]) + "  ·  " + (cur + 1) + " / " + lbList.length;
   if (!lb.open) { try { lb.showModal(); } catch (e) { lb.setAttribute("open", ""); } }
 }
 document.addEventListener("click", e => { const b = e.target.closest(".shot"); if (b) openLb(b.dataset.k, +b.dataset.n); });
@@ -390,8 +417,44 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 document.getElementById("lang").addEventListener("click", () => {
   lang = lang === "ar" ? "en" : "ar";
   try { localStorage.setItem("gs-lang", lang); } catch (e) {}
-  render();
+  render(); filmText();
 });
+/* ===== The camera film at the top: the camera takes a photo, then shows it with its section name ===== */
+const FILM = [["studio-6","kStudio"],["baby-5","kKids"],["family-5","kFamily"],["hummus-table","kFood"]];
+FILM.forEach(f => { const im = new Image(); im.src = "photos/" + f[0] + ".webp"; });
+const SCENE = 4400, SNAP = 1500;
+const cam = document.getElementById("cam"), shot = document.getElementById("camShot"), flash = document.getElementById("camFlash");
+const scrim = document.getElementById("camScrim"), capBox = document.getElementById("camCap"), rig = cam.querySelector(".rig"), btn = cam.querySelector(".shutter");
+const bars = [...cam.querySelectorAll(".bars b")], playBtn = document.getElementById("camPlay");
+let filmT = 0, last = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, inView = true, shown = -1;
+function filmText() {
+  const i = Math.floor(filmT / SCENE) % FILM.length, k = FILM[i][1];
+  document.getElementById("camNo").textContent = (i + 1) + " / " + FILM.length;
+  document.getElementById("camName").textContent = lang === "ar" && AR[k] ? AR[k] : EN[k];
+  playBtn.setAttribute("aria-label", playing ? (lang === "ar" ? "إيقاف" : "Pause") : (lang === "ar" ? "تشغيل" : "Play"));
+  document.getElementById("camIcon").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+}
+function drawFilm() {
+  const i = Math.floor(filmT / SCENE) % FILM.length, t = filmT % SCENE, isPhoto = t >= SNAP;
+  rig.style.transform = `rotate(${(Math.sin(filmT / 700) * 1.4).toFixed(3)}deg)`;
+  btn.style.transform = t > SNAP - 260 && t < SNAP + 120 ? "translateY(3px)" : "";
+  flash.style.opacity = t >= SNAP && t < SNAP + 420 ? (1 - (t - SNAP) / 420).toFixed(3) : 0;
+  if (i !== shown) { shown = i; shot.src = "photos/" + FILM[i][0] + ".webp"; filmText(); }
+  shot.hidden = scrim.hidden = capBox.hidden = !isPhoto;
+  cam.classList.toggle("photo", isPhoto);
+  if (isPhoto) shot.style.transform = `scale(${(1 + 0.06 * (t - SNAP) / (SCENE - SNAP)).toFixed(4)})`;
+  bars.forEach((b, j) => { b.style.width = j < i ? "100%" : j > i ? "0" : (t / SCENE * 100).toFixed(1) + "%"; });
+}
+function tick(now) {
+  if (!playing || !inView) { last = 0; return; }
+  if (last) filmT = (filmT + Math.min(now - last, 100)) % (SCENE * FILM.length);
+  last = now; drawFilm(); requestAnimationFrame(tick);
+}
+function go() { last = 0; if (playing && inView) requestAnimationFrame(tick); }
+playBtn.addEventListener("click", () => { playing = !playing; filmText(); go(); });
+new IntersectionObserver(es => { inView = es[0].isIntersecting; go(); }).observe(cam);
+drawFilm(); go();
+
 render();
 }
 </script>
