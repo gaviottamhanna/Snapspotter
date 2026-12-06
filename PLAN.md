@@ -601,3 +601,7 @@ Location bekaa rashaya al wadi don't mention prices and make them the studio pho
 (Sent with the Gaviotta Studios logo.)
 
 Phone number 79069485 and make it more proof I didn't like transition and this is my logoo
+
+## Owner's request (6 Dec 2026): studio website, fourth round
+
+Okay make professional put cameras and make it creativeee onee
