@@ -3,6 +3,7 @@
 Last updated: 2026-12-06
 
 ## ✅ Done
+- **Studio website, round 7 (6 Dec 2026)**: owner sent 19 more photos. New sections **Couples and engagements** (5 photos) and **Graduation** (4), both in the menu. Studio now has two tabs: "In the studio" and "Outdoor and fashion" (6 photos in red, white and black gowns). Added a racing photo to Kids, two 6-month photos to Babies, a parents-with-baby photo to Family. The camera film at the top now has 6 scenes (adds couples and graduation). Total photos: 79.
 - **Studio website, round 6 (6 Dec 2026, end of PLAN.md)**: every photo now has a caption under it (English/Arabic), and the viewer shows the caption too. The camera at the top plays like a short video (about 18 seconds, repeating): the camera swings on its strap, the shutter button presses, the flash goes off, then a photo appears and slowly zooms in with its section name (Studio portraits, Kids and babies, Family, Restaurant food) and progress lines like Instagram stories. Pause/play button; it stops when scrolled out of view and does not play for people whose phone is set to reduce motion. Read "first captions" as "captions on the photos"; asked the owner to confirm.
 - **Studio website, round 5 (6 Dec 2026, end of PLAN.md)**: more creative, with cameras. Top of the page: a drawn camera (with "GAVIOTTA" on it) hanging on a red strap, on the studio's red backdrop, inside viewfinder corners with camera settings at the bottom. The 4 best photos are now printed on a strip of film (holes and frame numbers). Each section has its own camera icon (studio camera on a tripod, instant camera for kids, classic camera for family, camera above a plate for food, camera next to "Book your shoot"). Still no movement anywhere.
 - **Studio website, round 4 (6 Dec 2026, end of PLAN.md)**: owner's logo in the header (a light version for dark mode) and in the footer; phone 79 069 485 used for WhatsApp (+961 79 069 485) and a new "Phone" (call) line in the contact card and footer; all movement removed (no zoom on photos, no smooth scrolling, no fades); colours now match the logo (dark grey and the logo's red). "More proof" was read as "more professional"; asked the owner to confirm.
@@ -126,6 +127,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 ## ⚠️ Studio website: owner needs to send
 Confirm Haramoun Snack is OK with its ads being shown on the site.
+- Make sure the couples and the graduate (her name shows on the sash) are OK being on the site.
 - Make sure the families in the photos (especially children) agreed to be shown on the website.
 - Does the studio also rent the space? (Removed for now.) Exact address in Rashaya if wanted.
 - Where to host it and which domain.

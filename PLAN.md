@@ -609,3 +609,7 @@ Okay make professional put cameras and make it creativeee onee
 ## Owner's request (6 Dec 2026): studio website, fifth round
 
 Put for me first captions and make the camera AS a video and make it professional website
+
+## Owner's photos (6 Dec 2026), sixth round
+
+(Sent 19 photos with no text: racing kids, parents with baby, 6-month baby, outdoor fashion portraits in red, white and black dresses, two engagement couples, a graduation shoot.)

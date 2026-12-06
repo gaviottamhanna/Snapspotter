@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaviotta Studios</title>
-<meta name="description" content="Gaviotta Studios, Rashaya al Wadi, Bekaa, Lebanon. Studio portraits, kids, family and restaurant food photography.">
+<meta name="description" content="Gaviotta Studios, Rashaya al Wadi, Bekaa, Lebanon. Studio and outdoor portraits, kids, family, couples, graduation and restaurant food photography.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -124,7 +124,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 .camShot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .scrim{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(10,6,5,.78))}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.bars{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));position:absolute;top:26px;left:58px;right:58px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bars{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));position:absolute;top:26px;left:58px;right:58px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .bars i{height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 .bars b{display:block;height:100%;width:0;background:#fff}
 .heroTop .camCap{position:absolute;left:30px;right:80px;bottom:30px;margin:0;color:#fff;font-size:16px;max-width:none;display:grid;gap:2px}
@@ -155,6 +155,8 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
       <a href="#studio" data-i="navStudio">Studio</a>
       <a href="#kids" data-i="navKids">Kids</a>
       <a href="#family" data-i="navFamily">Family</a>
+      <a href="#couples" data-i="navCouples">Couples</a>
+      <a href="#grad" data-i="navGrad">Graduation</a>
       <a href="#food" data-i="navFood">Food</a>
       <a href="#contact" data-i="navContact">Contact</a>
     </nav>
@@ -217,7 +219,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
         <img class="camShot" id="camShot" alt="" hidden>
         <div class="scrim" id="camScrim" hidden></div>
         <div class="flash" id="camFlash"></div>
-        <div class="bars" id="camBars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="bars" id="camBars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <p class="camCap" id="camCap" hidden><span id="camNo"></span><strong id="camName"></strong></p>
         <button class="camPlay" id="camPlay" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="camIcon" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         <span class="vf a"></span><span class="vf b"></span><span class="vf c"></span><span class="vf d"></span>
@@ -248,7 +250,11 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
   <div class="wrap">
     <div class="chapter">
       <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="9" width="28" height="18" rx="3"/><path d="M19 9l2-3h6l2 3"/><circle cx="24" cy="18" r="5.5"/><path d="M24 27v7M24 34l-10 10M24 34l10 10M24 34v10"/></svg><span class="kicker" data-i="kStudio">Studio portraits</span><h2 data-i="hStudio">Light, pose and you</h2></div>
-      <p data-i="pStudio">Personal portraits, fashion and profile photos in the studio. We guide every pose and shape the light for your face, in colour or black and white.</p>
+      <p data-i="pStudio">Personal portraits, fashion and profile photos, in the studio or outdoors. We guide every pose and shape the light for your face, in colour or black and white.</p>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab" data-g="studio" data-f="studio" aria-pressed="true" data-i="tStudio">In the studio</button>
+      <button type="button" class="tab" data-g="studio" data-f="outdoor" aria-pressed="false" data-i="tOutdoor">Outdoor and fashion</button>
     </div>
     <div class="grid" data-g="studio"></div>
   </div>
@@ -275,6 +281,26 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
       <p data-i="pFamily">Parents and children, three generations, or the whole family outdoors under the autumn trees of Rashaya. Photos you will frame and keep.</p>
     </div>
     <div class="grid" data-g="family"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="couples">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="15" width="38" height="25" rx="4"/><path d="M16 15l3-6h10l3 6"/><circle cx="24" cy="27.5" r="8.5"/><path d="M24 32.5c-3.5-2.3-5-4-5-5.8a2.4 2.4 0 0 1 5-1 2.4 2.4 0 0 1 5 1c0 1.8-1.5 3.5-5 5.8z"/></svg><span class="kicker" data-i="kCouples">Couples and engagements</span><h2 data-i="hCouples">The two of you, at your best</h2></div>
+      <p data-i="pCouples">Engagement and couple photos in the studio, or in a garden at golden hour. Soft and natural, or dramatic in silhouette.</p>
+    </div>
+    <div class="grid" data-g="couples"></div>
+  </div>
+</section>
+
+<section class="band" id="grad">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 3l15 6-15 6-15-6z"/><path d="M39 9v6"/><rect x="7" y="21" width="34" height="21" rx="4"/><circle cx="24" cy="31.5" r="6.5"/><circle cx="24" cy="31.5" r="2.5"/></svg><span class="kicker" data-i="kGrad">Graduation</span><h2 data-i="hGrad">You made it. Let's celebrate.</h2></div>
+      <p data-i="pGrad">Graduation photos with your gown, cap and sash, flowers and a shower of confetti. Bring your name on the sash and we'll make it shine.</p>
+    </div>
+    <div class="grid" data-g="grad"></div>
   </div>
 </section>
 
@@ -337,35 +363,41 @@ const INSTAGRAM = "gaviotta_studios";
 /* Photos per section: file name in photos/ (and photos/thumbs/), then English and Arabic description. */
 const GALLERY = {
   studio: [["studio-6","Portrait in a suit","بورتريه ببدلة"],["studio-5","Portrait on a white cube","بورتريه عالمكعّب الأبيض"],["studio-1","Black and white portrait","بورتريه أبيض وأسود"],["studio-4","Fashion portrait","بورتريه أزياء"],["studio-2","Black and white portrait","بورتريه أبيض وأسود"],["studio-3","Fashion portrait","بورتريه أزياء"],["studio-9","Portrait in a suit","بورتريه ببدلة"],["studio-7","Portrait in a suit","بورتريه ببدلة"],["studio-10","Seated portrait","بورتريه قاعدة"],["studio-8","Portrait in a suit","بورتريه ببدلة"]],
-  kids: [["kids-9","Racing birthday","عيد ميلاد سباق"],["kids-4","Twins in berets","توأم بالبيريه"],["kids-6","First birthday","أول عيد ميلاد"],["kids-2","Brother and sisters","خيّ وخواتو"],["kids-1","Third birthday","عيد ميلاد ٣ سنين"],["kids-5","Little gentleman","شب صغير"],["kids-3","Twins","توأم"],["kids-7","Racing birthday","عيد ميلاد سباق"],["kids-8","Racing birthday","عيد ميلاد سباق"],["kids-10","Racing birthday","عيد ميلاد سباق"]],
-  babies: [["baby-5","Sleeping baby girl","بنوتة نايمة"],["baby-2","Twin babies with a teddy","توأم مع دبدوب"],["baby-7","Baby siblings asleep","إخوة صغار نايمين"],["baby-4","Baby with a teddy","طفل مع دبدوب"],["baby-1","Baby on a wooden chair","طفل عالكرسي الخشب"],["baby-6","Sleeping baby girl","بنوتة نايمة"],["baby-3","Teddy and baby","الدبدوب والطفل"]],
-  family: [["family-5","Family under the autumn tree","عيلة تحت شجرة الخريف"],["family-12","Parents and baby","الأهل والطفل"],["family-2","Mother, father and daughter","إمّ وبيّ وبنتن"],["family-7","First birthday with the family","أول عيد ميلاد مع العيلة"],["family-1","Father and daughter","بيّ وبنتو"],["family-8","Three generations","تلات أجيال"],["family-3","Family on the sofa","العيلة عالكنباية"],["family-9","Grandmother, mother and daughter","الستّ والإمّ والبنت"],["family-6","Mother and daughter, birthday","إمّ وبنتا بعيد الميلاد"],["family-4","Family outdoors in autumn","عيلة بالطبيعة بالخريف"],["family-10","Mother and baby","إمّ وطفلا"],["family-11","Parents and baby, black and white","الأهل والطفل، أبيض وأسود"],["family-13","Parents lifting their baby","الأهل رافعين طفلن"]],
+  kids: [["kids-11","Racing birthday, brother and sister","عيد ميلاد سباق، خيّ وخيتو"],["kids-9","Racing birthday","عيد ميلاد سباق"],["kids-4","Twins in berets","توأم بالبيريه"],["kids-6","First birthday","أول عيد ميلاد"],["kids-2","Brother and sisters","خيّ وخواتو"],["kids-1","Third birthday","عيد ميلاد ٣ سنين"],["kids-5","Little gentleman","شب صغير"],["kids-3","Twins","توأم"],["kids-7","Racing birthday","عيد ميلاد سباق"],["kids-8","Racing birthday","عيد ميلاد سباق"],["kids-10","Racing birthday","عيد ميلاد سباق"]],
+  babies: [["baby-5","Sleeping baby girl","بنوتة نايمة"],["baby-9","Six months, with the cake","ستّ شهور، مع القالب"],["baby-8","Six months old","عمرو ستّ شهور"],["baby-2","Twin babies with a teddy","توأم مع دبدوب"],["baby-7","Baby siblings asleep","إخوة صغار نايمين"],["baby-4","Baby with a teddy","طفل مع دبدوب"],["baby-1","Baby on a wooden chair","طفل عالكرسي الخشب"],["baby-6","Sleeping baby girl","بنوتة نايمة"],["baby-3","Teddy and baby","الدبدوب والطفل"]],
+  family: [["family-5","Family under the autumn tree","عيلة تحت شجرة الخريف"],["family-14","Parents and baby, from above","الأهل والطفل، من فوق"],["family-12","Parents and baby","الأهل والطفل"],["family-2","Mother, father and daughter","إمّ وبيّ وبنتن"],["family-7","First birthday with the family","أول عيد ميلاد مع العيلة"],["family-1","Father and daughter","بيّ وبنتو"],["family-8","Three generations","تلات أجيال"],["family-3","Family on the sofa","العيلة عالكنباية"],["family-9","Grandmother, mother and daughter","الستّ والإمّ والبنت"],["family-6","Mother and daughter, birthday","إمّ وبنتا بعيد الميلاد"],["family-4","Family outdoors in autumn","عيلة بالطبيعة بالخريف"],["family-10","Mother and baby","إمّ وطفلا"],["family-11","Parents and baby, black and white","الأهل والطفل، أبيض وأسود"],["family-13","Parents lifting their baby","الأهل رافعين طفلن"]],
+  outdoor: [["outdoor-2","Red gown by the glass wall","فستان أحمر حدّ الواجهة"],["outdoor-4","The train of the red gown","ذيل الفستان الأحمر"],["outdoor-3","Red gown, close","فستان أحمر عن قرب"],["outdoor-6","Black gown under golden light","فستان أسود تحت الضو الدهبي"],["outdoor-1","Red gown, looking back","فستان أحمر، نظرة لورا"],["outdoor-5","White lace dress at the door","فستان دانتيل أبيض عالباب"]],
+  couples: [["couple-2","Engagement in the garden","خطوبة بالجنينة"],["couple-3","Silhouette in the studio","ظلّ بالاستوديو"],["couple-4","Couple portrait","بورتريه ثنائي"],["couple-1","Garden, black and white","بالجنينة، أبيض وأسود"],["couple-5","Couple portrait, seated","بورتريه ثنائي، قاعدين"]],
+  grad: [["grad-2","Graduation under confetti","تخرّج تحت القصاقيص"],["grad-1","Cap in the air","الطربوش لفوق"],["grad-3","Sash and flowers","الوشاح والورد"],["grad-4","Name on the sash","الاسم عالوشاح"]],
   food: [["hummus-table","Hummus and mezze","حمص ومازة"],["burger-fries","Cheeseburger and fries","برغر بالجبنة مع بطاطا"],["kibbeh-overhead","Kibbeh from above","كبة من فوق"],["mezze-served","Mezze being served","تقديم المازة"],["fattoush-pickles","Fattoush and pickles","فتوش وكبيس"],["rolls-overhead","Cheese rolls","رقاقات"],["crispy-chicken","Crispy chicken","دجاج كريسبي"],["fattoush-table","Fattoush on the table","فتوش عالطاولة"]],
   ads: [["stacked","Ad: burger","إعلان: برغر"],["rotisserie","Ad: rotisserie chicken","إعلان: فرّوج مشوي"],["served-with-care","Ad: pasta","إعلان: باستا"],["taouk-platter","Ad: taouk platter","إعلان: صحن طاووق"],["simply-exquisite","Ad: creamy chicken","إعلان: دجاج بالكريما"],["love-at-first-bite","Ad: sandwich","إعلان: سندويش"],["rich-flavor","Ad: chicken and corn","إعلان: دجاج مع ذرة"],["crafted-to-crave","Ad: pasta","إعلان: باستا"],["cravings-delivered","Ad: sandwich and fries","إعلان: سندويش وبطاطا"],["made-to-savor","Ad: dinner table","إعلان: أطباق"],["rich-in-flavor","Ad: steak with cream","إعلان: ستيك بالكريما"],["simply-irresistible","Ad: chicken pasta","إعلان: باستا بالدجاج"]]
 };
 /* ====================== */
 /* Thumbnail sizes (width, height), so the page keeps its layout while photos load. */
-const SIZES = {"baby-1":[427,640],"baby-2":[427,640],"baby-3":[427,640],"baby-4":[427,640],"baby-5":[427,640],"baby-6":[427,640],"baby-7":[427,640],"burger-fries":[512,640],"crafted-to-crave":[427,640],"cravings-delivered":[427,640],"crispy-chicken":[512,640],"family-1":[427,640],"family-10":[427,640],"family-11":[427,640],"family-12":[427,640],"family-13":[435,640],"family-2":[427,640],"family-3":[427,640],"family-4":[427,640],"family-5":[427,640],"family-6":[427,640],"family-7":[640,427],"family-8":[427,640],"family-9":[640,427],"fattoush-pickles":[512,640],"fattoush-table":[512,640],"hummus-table":[512,640],"kibbeh-overhead":[512,640],"kids-1":[427,640],"kids-10":[427,640],"kids-2":[427,640],"kids-3":[427,640],"kids-4":[427,640],"kids-5":[427,640],"kids-6":[427,640],"kids-7":[640,427],"kids-8":[427,640],"kids-9":[640,447],"love-at-first-bite":[427,640],"made-to-savor":[427,640],"mezze-served":[512,640],"rich-flavor":[427,640],"rich-in-flavor":[427,640],"rolls-overhead":[512,640],"rotisserie":[427,640],"served-with-care":[427,640],"simply-exquisite":[427,640],"simply-irresistible":[427,640],"stacked":[427,640],"studio-1":[427,640],"studio-10":[427,640],"studio-2":[427,640],"studio-3":[427,640],"studio-4":[427,640],"studio-5":[427,640],"studio-6":[427,640],"studio-7":[427,640],"studio-8":[427,640],"studio-9":[427,640],"taouk-platter":[427,640]};
+const SIZES = {"kids-11":[427,640],"family-14":[462,640],"baby-8":[427,640],"baby-9":[426,640],"outdoor-1":[426,640],"outdoor-2":[426,640],"outdoor-3":[426,640],"outdoor-4":[427,640],"outdoor-5":[427,640],"outdoor-6":[427,640],"couple-1":[427,640],"couple-2":[427,640],"couple-3":[427,640],"couple-4":[427,640],"couple-5":[427,640],"grad-1":[427,640],"grad-2":[427,640],"grad-3":[427,640],"grad-4":[427,640],"baby-1":[427,640],"baby-2":[427,640],"baby-3":[427,640],"baby-4":[427,640],"baby-5":[427,640],"baby-6":[427,640],"baby-7":[427,640],"burger-fries":[512,640],"crafted-to-crave":[427,640],"cravings-delivered":[427,640],"crispy-chicken":[512,640],"family-1":[427,640],"family-10":[427,640],"family-11":[427,640],"family-12":[427,640],"family-13":[435,640],"family-2":[427,640],"family-3":[427,640],"family-4":[427,640],"family-5":[427,640],"family-6":[427,640],"family-7":[640,427],"family-8":[427,640],"family-9":[640,427],"fattoush-pickles":[512,640],"fattoush-table":[512,640],"hummus-table":[512,640],"kibbeh-overhead":[512,640],"kids-1":[427,640],"kids-10":[427,640],"kids-2":[427,640],"kids-3":[427,640],"kids-4":[427,640],"kids-5":[427,640],"kids-6":[427,640],"kids-7":[640,427],"kids-8":[427,640],"kids-9":[640,447],"love-at-first-bite":[427,640],"made-to-savor":[427,640],"mezze-served":[512,640],"rich-flavor":[427,640],"rich-in-flavor":[427,640],"rolls-overhead":[512,640],"rotisserie":[427,640],"served-with-care":[427,640],"simply-exquisite":[427,640],"simply-irresistible":[427,640],"stacked":[427,640],"studio-1":[427,640],"studio-10":[427,640],"studio-2":[427,640],"studio-3":[427,640],"studio-4":[427,640],"studio-5":[427,640],"studio-6":[427,640],"studio-7":[427,640],"studio-8":[427,640],"studio-9":[427,640],"taouk-platter":[427,640]};
 
 const AR = {
   navStudio:"استوديو",navKids:"أطفال",navFamily:"عيلة",navFood:"أكل",navContact:"تواصل",
   heroTitle:"بورتريه، أطفال، عيلة وأكل مطاعم، متصوّرين بعناية.",
   heroText:"Gaviotta Studios استوديو تصوير براشيا الوادي، بالبقاع. تعا عالاستوديو، أو منجي لعندك.",
   ctaBook:"احجز عالواتساب",ctaIg:"إنستغرام",ctaWa:"راسلنا عالواتساب",ctaDm:"راسلنا عالإنستغرام",where:"راشيا الوادي، البقاع، لبنان",
-  kStudio:"بورتريه بالاستوديو",hStudio:"ضو، وقفة، وإنت",pStudio:"صور شخصية، أزياء وصور بروفايل بالاستوديو. منساعدك بكل وقفة ومنظبط الضو لوجّك، بالألوان أو أبيض وأسود.",
+  kStudio:"بورتريه بالاستوديو",hStudio:"ضو، وقفة، وإنت",pStudio:"صور شخصية، أزياء وصور بروفايل، بالاستوديو أو برّا. منساعدك بكل وقفة ومنظبط الضو لوجّك، بالألوان أو أبيض وأسود.",
   kKids:"أطفال ومواليد",hKids:"صغار وضحكات كبار",pKids:"مواليد، أعياد ميلاد، أول سنة، إخوة وتوائم. منآخد وقتنا، منلعب معن ومنلقط الضحكة الحقيقية. جيبوا القالب والبالونات.",
   kFamily:"عيلة",hFamily:"كلّكن سوا، بصورة وحدة",pFamily:"الأهل والولاد، تلات أجيال، أو كل العيلة بالطبيعة تحت شجر الخريف براشيا. صور بتعلّقوها وبتضلّ معكن.",
   kFood:"أكل المطاعم",hFood:"أكل بيخلّي الناس تطلب",pFood:"أطباق، مشروبات وحلويات للمنيو، تطبيقات التوصيل والإنستغرام، مع إعلانات جاهزة للنشر عليها اللوغو تبعك. منصوّر بمطعمك.",
   st1t:"ابعتلنا المنيو",st1p:"قلّنا أيّا أطباق ووين رح تستعمل الصور.",st2t:"منخطّط التصوير",st2p:"الستايل، الإكسسوارات، الخلفيات ونهار بيناسب مطبخك.",st3t:"نهار التصوير",st3p:"الشيف بيطبخ، ونحنا منرتّب ومنصوّر كل صحن وهو طازة.",st4t:"الصور والإعلانات",st4p:"صور معدّلة وإعلانات جاهزة للمنيو والتطبيقات والسوشيال ميديا.",
   tFood:"صور أكل",tKids:"أطفال وأعياد ميلاد",tBabies:"مواليد وأطفال صغار",tAds:"إعلانات مطاعم",foodNote:"الإعلانات معمولة لـ Haramoun Snack.",
   cTitle:"احجز جلستك",cText:"ابعتلنا رسالة فيها نوع التصوير والتاريخ اللي بدّك ياه. للمطاعم، قلّنا قدّيش طبق. منردّ بنفس النهار.",
+  navCouples:"ثنائي",navGrad:"تخرّج",tStudio:"بالاستوديو",tOutdoor:"برّا وأزياء",
+  kCouples:"ثنائي وخطوبة",hCouples:"إنتو التنين، بأحلى صورة",pCouples:"صور خطوبة وثنائي بالاستوديو، أو بجنينة وقت المغيب. ناعمة وطبيعية، أو دراماتيكية بالظلّ.",
+  kGrad:"تخرّج",hGrad:"وصلت. يلّا نحتفل.",pGrad:"صور تخرّج مع الروب والطربوش والوشاح، ورد وقصاقيص ملوّنة. جيب اسمك عالوشاح ونحنا منخلّيه يلمع.",
   kWa:"واتساب",kCall:"تلفون",kIg:"إنستغرام",kWhere:"الموقع"
 };
-const SECT = {babies:["Babies","أطفال صغار"],studio:["Studio","استوديو"],kids:["Kids","أطفال"],family:["Family","عيلة"],food:["Food","أكل"],ads:["Restaurant ads","إعلانات مطاعم"]};
+const SECT = {outdoor:["Outdoor and fashion","برّا وأزياء"],couples:["Couples","ثنائي"],grad:["Graduation","تخرّج"],babies:["Babies","أطفال صغار"],studio:["Studio","استوديو"],kids:["Kids","أطفال"],family:["Family","عيلة"],food:["Food","أكل"],ads:["Restaurant ads","إعلانات مطاعم"]};
 const EN = {};
 document.querySelectorAll("[data-i]").forEach(el => { if (!(el.dataset.i in EN)) EN[el.dataset.i] = el.textContent; });
 
-let lang = "en", TAB = {food:"food", kids:"kids"}, lbList = [], lbKey = "", cur = 0;
+let lang = "en", TAB = {food:"food", kids:"kids", studio:"studio"}, lbList = [], lbKey = "", cur = 0;
 try { lang = localStorage.getItem("gs-lang") || "en"; } catch (e) {}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -420,7 +452,7 @@ document.getElementById("lang").addEventListener("click", () => {
   render(); filmText();
 });
 /* ===== The camera film at the top: the camera takes a photo, then shows it with its section name ===== */
-const FILM = [["studio-6","kStudio"],["baby-5","kKids"],["family-5","kFamily"],["hummus-table","kFood"]];
+const FILM = [["studio-6","kStudio"],["baby-5","kKids"],["family-5","kFamily"],["couple-4","kCouples"],["grad-2","kGrad"],["hummus-table","kFood"]];
 FILM.forEach(f => { const im = new Image(); im.src = "photos/" + f[0] + ".webp"; });
 const SCENE = 4400, SNAP = 1500;
 const cam = document.getElementById("cam"), shot = document.getElementById("camShot"), flash = document.getElementById("camFlash");
