@@ -7,8 +7,7 @@ One file: `index.html`. Open it in any browser. It works in English and Arabic (
 - `PRICES1` / `PRICES2`: names, prices and details in English and Arabic. Restaurant prices say "Ask" until you set them.
 
 ## Your photos
-The "Our work" section shows drawn frames for now. We never use stock photos or photos from other people.
-Send your own photos (food and portraits) and they replace the drawings.
+"Our work" shows your photos from the `photos` folder. To add one: put a .webp or .jpg in `photos/` and add a line to `PHOTOS` in the script (file name, "food" or "ads", English caption, Arabic caption).
 
 ## Putting it online
 Any static host works (Netlify, Vercel, GitHub Pages, Cloudflare Pages): upload this folder. A domain such as gaviottastudios.com can be connected there.

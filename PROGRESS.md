@@ -4,6 +4,7 @@ Last updated: 2026-12-05
 
 ## ✅ Done
 - **Studio website (owner's request, 5 Dec 2026, end of PLAN.md)**: `studio-website/index.html`, a one-page site for Gaviotta Studios in English and Arabic: restaurant food photography, professional portraits, studio rental, how a restaurant shoot works, prices, studio details, contact (WhatsApp + Instagram @gaviotta_studios). Also published as a private Claude page for preview. Instructions in `studio-website/README.md`.
+- **Studio website, real photos (6 Dec 2026)**: the owner's 20 photos (8 food photos + 12 restaurant ads for Haramoun Snack) are in `studio-website/photos/` (WebP, max 1100px). Opening section shows 3 of them; "Our work" is a gallery with All / Food photos / Restaurant ads filters and a full-screen viewer. Added "Ready-to-post ads with your logo" to the food service.
 - **Launch check (owner's request, 5 Dec 2026, PLAN.md last part)**:
   - Photo map: the 8 main heritage sites (Baalbek, Byblos, Tyre, Anjar, Beiteddine, Qadisha Valley, Saida Sea Castle, Jeita Grotto) are always on the map, in English and Arabic, even without the Google Places key (`supabase/functions/places-search/places.ts` → `HERITAGE_SITES`). A Google result for the same site is not pinned twice.
   - Google results that are shops, restaurants, hotels and similar are now dropped on the server (Google's "types" are checked), so the map shows only studios, photographers and heritage places. Google's own map pins were already hidden.
@@ -120,7 +121,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 ## ⚠️ Studio website: owner needs to send
 - WhatsApp number for the "Book on WhatsApp" button (until then it opens Instagram messages).
-- Own photos (food + portraits) for "Our work" (Instagram can't be read automatically from here).
+- Portrait photos (food photos received 6 Dec). Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Confirm prices: portrait prices come from the app's Gaviotta page ($150 mini, $200 session, $450 fashion, $40/h rental); restaurant prices say "Ask".
 - Confirm address (Armenia St, Mar Mikhael) and hours (Mon–Sat 9:00–21:00).
 - Where to host it and which domain.
