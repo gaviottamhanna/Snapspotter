@@ -3,6 +3,7 @@
 Last updated: 2026-12-06
 
 ## ✅ Done
+- **Studio website design direction (owner's request 6 Dec 2026, end of PLAN.md)**: `studio-website/DESIGN_DIRECTION.md` — colours, type, spacing and motion rules; site map (Home, Portraits + 5 session pages, Commercial + Restaurants/Brands, Gallery, About, Contact); page-by-page layouts; copy tone for parents/couples vs businesses with sample lines; what to build in a website builder vs custom code; list of what the owner must supply. Not built yet: waiting for the owner's answers (motion OK?, keep custom site or move to a builder, About details).
 - **Studio website, round 8 (6 Dec 2026)**: 15 more photos added: Kids +4 (cherry shoot), Family +5, Couples +2, Studio +1, Graduation +3. Total photos: 94.
 - **Studio website, round 7 (6 Dec 2026)**: owner sent 19 more photos. New sections **Couples and engagements** (5 photos) and **Graduation** (4), both in the menu. Studio now has two tabs: "In the studio" and "Outdoor and fashion" (6 photos in red, white and black gowns). Added a racing photo to Kids, two 6-month photos to Babies, a parents-with-baby photo to Family. The camera film at the top now has 6 scenes (adds couples and graduation). Total photos: 79.
 - **Studio website, round 6 (6 Dec 2026, end of PLAN.md)**: every photo now has a caption under it (English/Arabic), and the viewer shows the caption too. The camera at the top plays like a short video (about 18 seconds, repeating): the camera swings on its strap, the shutter button presses, the flash goes off, then a photo appears and slowly zooms in with its section name (Studio portraits, Kids and babies, Family, Restaurant food) and progress lines like Instagram stories. Pause/play button; it stops when scrolled out of view and does not play for people whose phone is set to reduce motion. Read "first captions" as "captions on the photos"; asked the owner to confirm.
@@ -132,4 +133,5 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Make sure the families in the photos (especially children) agreed to be shown on the website.
 - Does the studio also rent the space? (Removed for now.) Exact address in Rashaya if wanted.
 - Where to host it and which domain.
+- Design direction: OK to try calm fades (owner earlier disliked transitions)? Keep the custom site or move to a website builder? About page text and photo of the owner. Session details (length, what to bring). Brand/product work, or merge Brands into Commercial for now.
 - "Make it more proof": did you mean "more professional"? (Done that way.)

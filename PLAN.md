@@ -617,3 +617,15 @@ Put for me first captions and make the camera AS a video and make it professiona
 ## Owner's photos (6 Dec 2026), seventh round
 
 (Sent 15 more photos with no text: a cherry-themed kids shoot, a couple in pink and white, mothers with their children and a family of five, a studio portrait in red, three graduation photos.)
+
+## Owner's request (6 Dec 2026): design direction for the full studio website
+
+I am building a website for my photography studio. The studio offers newborn, kids, family, couples, and graduation portrait sessions, and also takes commercial work: marketing photography for restaurants and brands. I want the site to present both halves of the business clearly, with the portrait work and the commercial work each getting their own section and navigation path.
+
+Design the site around a lively, professional feel: smooth transitions between sections and images, a vibrant but controlled color palette, and motion that enhances the photography rather than competing with it. The imagery is the star, so layouts should give photos room to breathe, with clean typography and generous white space.
+
+Structure the site as a single cohesive experience. A homepage should immediately communicate the studio's range and lead visitors into either the portrait or commercial side. Portrait pages should cover newborn, kids, family, couples, and graduation sessions, each with a clear description and a call to action to book or inquire. Commercial pages should speak to restaurant and brand clients, showing how the photography supports their marketing. Include an about section, a contact or booking inquiry form, and a gallery organized by category.
+
+Write the site copy in a warm, confident voice that reassures parents and couples and signals professionalism to business clients. Keep the two audiences distinct in tone where they differ.
+
+Give me the concrete design direction, page-by-page layout, and copy approach needed to build this, and tell me which elements to implement in a modern website builder versus custom code.
