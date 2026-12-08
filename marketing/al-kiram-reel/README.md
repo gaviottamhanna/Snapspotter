@@ -25,7 +25,7 @@
 
 Fresh from our kitchen to your table.
 
-📸 @gaviotta.agency
+📸 Gaviotta Agency
 #AlKiram #lebanesefood #mezze #hummus #kibbeh #Lebanon #مطاعم_لبنان #مازة
 ```
 
