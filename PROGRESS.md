@@ -3,7 +3,7 @@
 Last updated: 2026-12-08
 
 ## ✅ Done
-- **Studio offer video (owner's request 8 Dec 2026, end of PLAN.md)**: `marketing/offer-december-2026/offer-story.mp4`, a 12-second 1080x1920 Story/Reel made from the owner's $40 offer poster: parts appear one by one, the studio photo zooms into place, a light sweep crosses "$40", then it holds on the full poster. No music (add it in Instagram/WhatsApp so it is licensed). `render.js` makes it again.
+- **Studio offer video (owner's request 8 Dec 2026, end of PLAN.md)**: `marketing/offer-december-2026/offer-story.mp4`, a 12-second 1080x1920 Story/Reel made from the owner's $40 offer poster: parts appear one by one, the studio photo zooms into place, a light sweep crosses "$40", then it holds on the full poster. With original music made in code (`music.py`, 80 BPM, soft electric piano, pad, light drums, a bell on "$40"), so there are no copyright problems. `render.js` makes the picture again.
 - **Studio website design direction (owner's request 6 Dec 2026, end of PLAN.md)**: `studio-website/DESIGN_DIRECTION.md` — colours, type, spacing and motion rules; site map (Home, Portraits + 5 session pages, Commercial + Restaurants/Brands, Gallery, About, Contact); page-by-page layouts; copy tone for parents/couples vs businesses with sample lines; what to build in a website builder vs custom code; list of what the owner must supply. Not built yet: waiting for the owner's answers (motion OK?, keep custom site or move to a builder, About details).
 - **Studio website, round 8 (6 Dec 2026)**: 15 more photos added: Kids +4 (cherry shoot), Family +5, Couples +2, Studio +1, Graduation +3. Total photos: 94.
 - **Studio website, round 7 (6 Dec 2026)**: owner sent 19 more photos. New sections **Couples and engagements** (5 photos) and **Graduation** (4), both in the menu. Studio now has two tabs: "In the studio" and "Outdoor and fashion" (6 photos in red, white and black gowns). Added a racing photo to Kids, two 6-month photos to Babies, a parents-with-baby photo to Family. The camera film at the top now has 6 scenes (adds couples and graduation). Total photos: 79.
@@ -139,4 +139,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - "Make it more proof": did you mean "more professional"? (Done that way.)
 
 ## ⚠️ Owner decisions (8 Dec 2026)
-- Offer poster: say until when the $40 offer runs (for example "December only")? Arabic version of the video? Show the offer on the studio website too?
+- Offer poster: say until when the $40 offer runs (for example "December only")? Show the offer on the studio website too?

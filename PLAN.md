@@ -640,3 +640,7 @@ So now when i send u you can do a video?
 
 I want to do a offer for my studio this month
 (sent with a poster: Gaviotta Studios, Photoshoot offer $40, 1-hour session, all photos from your session edited, 4 complimentary prints, 1 edited reel included, Rashaya Al Wadi, Book via WhatsApp +961 79 069 485)
+
+## Owner's request (8 Dec 2026)
+
+Put for me song and not Arabic
