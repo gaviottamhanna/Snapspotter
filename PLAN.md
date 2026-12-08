@@ -652,3 +652,7 @@ Put for me song and not Arabic
 ## Owner's request (8 Dec 2026)
 
 فيك تعمل لي فكرة من الصور اللي بعتلك يوم بس أشوف كيف شو قصدك؟
+
+## Owner's request (8 Dec 2026)
+
+Make this video as for al kiram and make it higher quality with song
