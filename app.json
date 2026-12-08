@@ -2,6 +2,7 @@
   "expo": {
     "name": "SnapSpotter",
     "slug": "snapspotter",
+    "owner": "gaviottas-studios",
     "scheme": "snapspotter",
     "version": "1.0.0",
     "orientation": "portrait",
