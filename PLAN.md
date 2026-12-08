@@ -633,3 +633,7 @@ Give me the concrete design direction, page-by-page layout, and copy approach ne
 ## Owner's request (8 Dec 2026)
 
 Can u create portfolio professional one
+
+## Owner's request (8 Dec 2026, Instagram for Gaviotta Agency)
+
+طيب باتشي، أنا فاتحة جافيوتا ستوديوز على انستغرام، نزل عليها صور الاستوديو بس. فاتحة جافيوتا ايجنسي على انستغرام أوسو، خاصة بالمطاعم والبراندات وهالقصص. أنا اوريدي بعتتلك إني بدي نزل بوست لانستغرام ايجنسي، يعني جافيوتا ايجنسي. كيف بنزل؟ شو الأسلوب اللي بعمله؟ شو بسوي صور؟ كيف في أعطي برومبت لتشات جي بي تي يعمل لي هن، أو أنت فيك تعمل لي هن.
