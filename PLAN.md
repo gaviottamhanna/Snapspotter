@@ -633,3 +633,10 @@ Give me the concrete design direction, page-by-page layout, and copy approach ne
 ## Owner's request (8 Dec 2026)
 
 Can u create portfolio professional one
+
+## Owner's request (8 Dec 2026)
+
+So now when i send u you can do a video?
+
+I want to do a offer for my studio this month
+(sent with a poster: Gaviotta Studios, Photoshoot offer $40, 1-hour session, all photos from your session edited, 4 complimentary prints, 1 edited reel included, Rashaya Al Wadi, Book via WhatsApp +961 79 069 485)
