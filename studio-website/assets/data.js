@@ -1,0 +1,198 @@
+/* Gaviotta Studios: photos and texts. Edit here. */
+/* Photos per category: file name in photos/ (and photos/thumbs/), then English and Arabic caption. */
+const GALLERY = {
+  studio: [["studio-6","Portrait in a suit","بورتريه ببدلة"],["studio-11","Red dress on a stool","فستان أحمر عالكرسي"],["studio-5","Portrait on a white cube","بورتريه عالمكعّب الأبيض"],["studio-1","Black and white portrait","بورتريه أبيض وأسود"],["studio-4","Fashion portrait","بورتريه أزياء"],["studio-2","Black and white portrait","بورتريه أبيض وأسود"],["studio-3","Fashion portrait","بورتريه أزياء"],["studio-9","Portrait in a suit","بورتريه ببدلة"],["studio-7","Portrait in a suit","بورتريه ببدلة"],["studio-10","Seated portrait","بورتريه قاعدة"],["studio-8","Portrait in a suit","بورتريه ببدلة"]],
+  kids: [["kids-13","Cherry shoot","جلسة الكرز"],["kids-14","Ice cream kiss","بوسة بوظة"],["kids-11","Racing birthday, brother and sister","عيد ميلاد سباق، خيّ وخيتو"],["kids-12","Peeking through the cherries","نظرة من ورا الكرز"],["kids-15","Cherry basket and teddy","سلّة كرز ودبدوب"],["kids-9","Racing birthday","عيد ميلاد سباق"],["kids-4","Twins in berets","توأم بالبيريه"],["kids-6","First birthday","أول عيد ميلاد"],["kids-2","Brother and sisters","خيّ وخواتو"],["kids-1","Third birthday","عيد ميلاد ٣ سنين"],["kids-5","Little gentleman","شب صغير"],["kids-3","Twins","توأم"],["kids-7","Racing birthday","عيد ميلاد سباق"],["kids-8","Racing birthday","عيد ميلاد سباق"],["kids-10","Racing birthday","عيد ميلاد سباق"]],
+  babies: [["baby-5","Sleeping baby girl","بنوتة نايمة"],["baby-9","Six months, with the cake","ستّ شهور، مع القالب"],["baby-8","Six months old","عمرو ستّ شهور"],["baby-2","Twin babies with a teddy","توأم مع دبدوب"],["baby-7","Baby siblings asleep","إخوة صغار نايمين"],["baby-4","Baby with a teddy","طفل مع دبدوب"],["baby-1","Baby on a wooden chair","طفل عالكرسي الخشب"],["baby-6","Sleeping baby girl","بنوتة نايمة"],["baby-3","Teddy and baby","الدبدوب والطفل"]],
+  family: [["family-17","The whole family, piled up","كل العيلة فوق بعض"],["family-5","Family under the autumn tree","عيلة تحت شجرة الخريف"],["family-19","Mother and daughter, eyes closed","إمّ وبنتا، عيونن مسكّرة"],["family-15","Mother and son, black and white","إمّ وإبنا، أبيض وأسود"],["family-18","Parents and son","الأهل وإبنن"],["family-16","Mother and daughter in pink","إمّ وبنتا بالزهري"],["family-14","Parents and baby, from above","الأهل والطفل، من فوق"],["family-12","Parents and baby","الأهل والطفل"],["family-2","Mother, father and daughter","إمّ وبيّ وبنتن"],["family-7","First birthday with the family","أول عيد ميلاد مع العيلة"],["family-1","Father and daughter","بيّ وبنتو"],["family-8","Three generations","تلات أجيال"],["family-3","Family on the sofa","العيلة عالكنباية"],["family-9","Grandmother, mother and daughter","الستّ والإمّ والبنت"],["family-6","Mother and daughter, birthday","إمّ وبنتا بعيد الميلاد"],["family-4","Family outdoors in autumn","عيلة بالطبيعة بالخريف"],["family-10","Mother and baby","إمّ وطفلا"],["family-11","Parents and baby, black and white","الأهل والطفل، أبيض وأسود"],["family-13","Parents lifting their baby","الأهل رافعين طفلن"]],
+  outdoor: [["outdoor-2","Red gown by the glass wall","فستان أحمر حدّ الواجهة"],["outdoor-4","The train of the red gown","ذيل الفستان الأحمر"],["outdoor-3","Red gown, close","فستان أحمر عن قرب"],["outdoor-6","Black gown under golden light","فستان أسود تحت الضو الدهبي"],["outdoor-1","Red gown, looking back","فستان أحمر، نظرة لورا"],["outdoor-5","White lace dress at the door","فستان دانتيل أبيض عالباب"]],
+  couples: [["couple-2","Engagement in the garden","خطوبة بالجنينة"],["couple-6","Close together","قراب من بعض"],["couple-3","Silhouette in the studio","ظلّ بالاستوديو"],["couple-4","Couple portrait","بورتريه ثنائي"],["couple-1","Garden, black and white","بالجنينة، أبيض وأسود"],["couple-5","Couple portrait, seated","بورتريه ثنائي، قاعدين"],["couple-7","From above, in pink","من فوق، بالزهري"]],
+  grad: [["grad-2","Graduation under confetti","تخرّج تحت القصاقيص"],["grad-7","Two graduates","خرّيجين سوا"],["grad-6","Cap and navy gown","الطربوش والروب الكحلي"],["grad-1","Cap in the air","الطربوش لفوق"],["grad-3","Sash and flowers","الوشاح والورد"],["grad-4","Name on the sash","الاسم عالوشاح"],["grad-5","Roses and the graduation announcement","ورد وإعلان التخرّج"]],
+  food: [["hummus-table","Hummus and mezze","حمص ومازة"],["burger-fries","Cheeseburger and fries","برغر بالجبنة مع بطاطا"],["kibbeh-overhead","Kibbeh from above","كبة من فوق"],["mezze-served","Mezze being served","تقديم المازة"],["fattoush-pickles","Fattoush and pickles","فتوش وكبيس"],["rolls-overhead","Cheese rolls","رقاقات"],["crispy-chicken","Crispy chicken","دجاج كريسبي"],["fattoush-table","Fattoush on the table","فتوش عالطاولة"]],
+  ads: [["stacked","Ad: burger","إعلان: برغر"],["rotisserie","Ad: rotisserie chicken","إعلان: فرّوج مشوي"],["served-with-care","Ad: pasta","إعلان: باستا"],["taouk-platter","Ad: taouk platter","إعلان: صحن طاووق"],["simply-exquisite","Ad: creamy chicken","إعلان: دجاج بالكريما"],["love-at-first-bite","Ad: sandwich","إعلان: سندويش"],["rich-flavor","Ad: chicken and corn","إعلان: دجاج مع ذرة"],["crafted-to-crave","Ad: pasta","إعلان: باستا"],["cravings-delivered","Ad: sandwich and fries","إعلان: سندويش وبطاطا"],["made-to-savor","Ad: dinner table","إعلان: أطباق"],["rich-in-flavor","Ad: steak with cream","إعلان: ستيك بالكريما"],["simply-irresistible","Ad: chicken pasta","إعلان: باستا بالدجاج"]]
+};
+
+/* Thumbnail sizes (width, height), so the page keeps its layout while photos load. */
+const SIZES = {"kids-12":[427,640],"kids-13":[427,640],"kids-14":[427,640],"kids-15":[427,640],"couple-6":[427,640],"couple-7":[427,640],"family-15":[427,640],"family-16":[418,640],"family-17":[427,640],"family-18":[427,640],"family-19":[427,640],"studio-11":[427,640],"grad-5":[427,640],"grad-6":[427,640],"grad-7":[427,640],"kids-11":[427,640],"family-14":[462,640],"baby-8":[427,640],"baby-9":[426,640],"outdoor-1":[426,640],"outdoor-2":[426,640],"outdoor-3":[426,640],"outdoor-4":[427,640],"outdoor-5":[427,640],"outdoor-6":[427,640],"couple-1":[427,640],"couple-2":[427,640],"couple-3":[427,640],"couple-4":[427,640],"couple-5":[427,640],"grad-1":[427,640],"grad-2":[427,640],"grad-3":[427,640],"grad-4":[427,640],"baby-1":[427,640],"baby-2":[427,640],"baby-3":[427,640],"baby-4":[427,640],"baby-5":[427,640],"baby-6":[427,640],"baby-7":[427,640],"burger-fries":[512,640],"crafted-to-crave":[427,640],"cravings-delivered":[427,640],"crispy-chicken":[512,640],"family-1":[427,640],"family-10":[427,640],"family-11":[427,640],"family-12":[427,640],"family-13":[435,640],"family-2":[427,640],"family-3":[427,640],"family-4":[427,640],"family-5":[427,640],"family-6":[427,640],"family-7":[640,427],"family-8":[427,640],"family-9":[640,427],"fattoush-pickles":[512,640],"fattoush-table":[512,640],"hummus-table":[512,640],"kibbeh-overhead":[512,640],"kids-1":[427,640],"kids-10":[427,640],"kids-2":[427,640],"kids-3":[427,640],"kids-4":[427,640],"kids-5":[427,640],"kids-6":[427,640],"kids-7":[640,427],"kids-8":[427,640],"kids-9":[640,447],"love-at-first-bite":[427,640],"made-to-savor":[427,640],"mezze-served":[512,640],"rich-flavor":[427,640],"rich-in-flavor":[427,640],"rolls-overhead":[512,640],"rotisserie":[427,640],"served-with-care":[427,640],"simply-exquisite":[427,640],"simply-irresistible":[427,640],"stacked":[427,640],"studio-1":[427,640],"studio-10":[427,640],"studio-2":[427,640],"studio-3":[427,640],"studio-4":[427,640],"studio-5":[427,640],"studio-6":[427,640],"studio-7":[427,640],"studio-8":[427,640],"studio-9":[427,640],"taouk-platter":[427,640]};
+
+/* Contact details */
+const WHATSAPP = "96179069485";
+const PHONE_SHOWN = "+961 79 069 485";
+const INSTAGRAM = "gaviotta_studios";
+
+/* Gallery categories: which photo lists go in each, and the name in English / Arabic. */
+const CATS = [
+  {id:"newborn",    keys:["babies"],            en:"Newborn & babies",    ar:"مواليد وأطفال صغار"},
+  {id:"kids",       keys:["kids"],              en:"Kids",                ar:"أطفال"},
+  {id:"family",     keys:["family"],            en:"Family",              ar:"عيلة"},
+  {id:"couples",    keys:["couples"],           en:"Couples",             ar:"ثنائي"},
+  {id:"graduation", keys:["grad"],              en:"Graduation",          ar:"تخرّج"},
+  {id:"portrait",   keys:["studio","outdoor"],  en:"Portraits & fashion", ar:"بورتريه وأزياء"},
+  {id:"food",       keys:["food"],              en:"Food",                ar:"أكل"},
+  {id:"ads",        keys:["ads"],               en:"Restaurant ads",      ar:"إعلانات مطاعم"}
+];
+
+/* Camera icons (drawn as lines) */
+const ICONS = {
+  newborn:'<rect x="6" y="15" width="36" height="25" rx="5"/><path d="M17 15l3-6h8l3 6"/><circle cx="24" cy="27.5" r="8"/><path d="M27 23.5a5 5 0 1 0 0 8 4 4 0 0 1 0-8z"/>',
+  kids:'<rect x="7" y="8" width="34" height="32" rx="6"/><rect x="11" y="12" width="8" height="5" rx="1"/><circle cx="24" cy="23" r="8"/><circle cx="24" cy="23" r="3"/><path d="M12 35h24"/>',
+  family:'<rect x="5" y="17" width="38" height="23" rx="4"/><path d="M16 17l3-6h10l3 6"/><circle cx="24" cy="28.5" r="7.5"/><circle cx="24" cy="28.5" r="3"/><path d="M9 21h4"/>',
+  couples:'<rect x="5" y="15" width="38" height="25" rx="4"/><path d="M16 15l3-6h10l3 6"/><circle cx="24" cy="27.5" r="8.5"/><path d="M24 32.5c-3.5-2.3-5-4-5-5.8a2.4 2.4 0 0 1 5-1 2.4 2.4 0 0 1 5 1c0 1.8-1.5 3.5-5 5.8z"/>',
+  graduation:'<path d="M24 3l15 6-15 6-15-6z"/><path d="M39 9v6"/><rect x="7" y="21" width="34" height="21" rx="4"/><circle cx="24" cy="31.5" r="6.5"/><circle cx="24" cy="31.5" r="2.5"/>',
+  portrait:'<rect x="10" y="9" width="28" height="18" rx="3"/><path d="M19 9l2-3h6l2 3"/><circle cx="24" cy="18" r="5.5"/><path d="M24 27v7M24 34l-10 10M24 34l10 10M24 34v10"/>',
+  food:'<rect x="13" y="4" width="22" height="13" rx="3"/><rect x="19" y="17" width="10" height="6" rx="1.5"/><ellipse cx="24" cy="38" rx="17" ry="6"/><ellipse cx="24" cy="37.5" rx="9" ry="3"/>'
+};
+
+/* Portrait sessions: one page each. cover = large photo on the page, card = photo on the cards. */
+const SESSIONS = [
+ {id:"newborn", cat:"newborn", cover:"baby-5", card:"baby-2",
+  en:{name:"Newborn & babies", line:"The first days and months, kept forever.", title:"The first days, kept forever.",
+      p:["Sleepy newborns, first smiles, the six-month cake. We keep the studio calm and take it slowly, at your baby's pace, so you can relax and enjoy it too.",
+         "Soft wraps, teddies, balloons and little props, or simply your baby in your arms. You choose the mood, we take care of the light."],
+      ideas:["Newborn sleeping portraits","Twins and siblings together","Six-month and half-birthday cakes"],
+      bring:["A few outfits you love, and a spare","A favourite blanket or toy","Milk and a dummy for breaks"],
+      wa:"I'd like to book a newborn or baby session."},
+  ar:{name:"مواليد وأطفال صغار", line:"أول أيام وأول شهور، محفوظة لدايماً.", title:"أول الأيام، محفوظة لدايماً.",
+      p:["مواليد نايمين، أول ضحكة، وقالب الستّ شهور. منخلّي الاستوديو هادي ومنمشي على مهل، على قدّ طفلك، لتقدر ترتاح وتنبسط إنت كمان.",
+         "لفّات ناعمة، دباديب، بالونات وإكسسوارات صغيرة، أو بس طفلك بإيديك. إنت بتختار الجوّ، ونحنا منهتمّ بالضو."],
+      ideas:["صور مواليد نايمين","توائم وإخوة سوا","قالب الستّ شهور ونصّ السنة"],
+      bring:["كم تياب بتحبّن، وغيار زيادة","حرام أو لعبة بيحبّن","حليب ولهّاية للاستراحة"],
+      wa:"بدّي احجز جلسة مواليد أو طفل صغير."}},
+ {id:"kids", cat:"kids", cover:"kids-13", card:"kids-11",
+  en:{name:"Kids", line:"Birthdays, themes and real smiles.", title:"Little ones, big smiles.",
+      p:["Birthdays, themes, or just being little. We play first and shoot second, so the smiles you see are real.",
+         "Racing bikes, cherries and ice cream, berets and balloons. Bring an idea, or let's plan a theme together."],
+      ideas:["Themed birthday shoots","Siblings and twins","Cake, balloons and favourite toys"],
+      bring:["The birthday outfit, and a spare","Their favourite toy or snack","The cake, if it's a birthday"],
+      wa:"I'd like to book a kids session."},
+  ar:{name:"أطفال", line:"أعياد ميلاد، أفكار حلوة وضحكات حقيقية.", title:"صغار وضحكات كبار.",
+      p:["أعياد ميلاد، أفكار، أو بس لأنّن صغار وحلوين. منلعب أوّل ومنصوّر بعدين، لهيك الضحكة اللي بتشوفها حقيقية.",
+         "موتوسيكلات سباق، كرز وبوظة، بيريهات وبالونات. جيب فكرة، أو منخطّط الموضوع سوا."],
+      ideas:["جلسات أعياد ميلاد بموضوع","إخوة وتوائم","قالب، بالونات وألعابن المفضّلة"],
+      bring:["تياب العيد، وغيار زيادة","لعبتن أو أكلتن المفضّلة","القالب، إذا عيد ميلاد"],
+      wa:"بدّي احجز جلسة أطفال."}},
+ {id:"family", cat:"family", cover:"family-17", card:"family-5",
+  en:{name:"Family", line:"Everyone together, in one frame.", title:"Everyone together, in one frame.",
+      p:["Parents and children, grandparents, the new baby. In the studio, or outdoors under the autumn trees of Rashaya.",
+         "We help you pose so it feels natural, and we catch the moments in between: the hugs, the laughs, the whole family piled on the floor."],
+      ideas:["Studio family portraits","Outdoor sessions in autumn","Mothers and daughters, fathers and sons"],
+      bring:["Outfits in colours that go together","Something to keep little ones happy","The grandparents, if you can"],
+      wa:"I'd like to book a family session."},
+  ar:{name:"عيلة", line:"كلّكن سوا، بصورة وحدة.", title:"كلّكن سوا، بصورة وحدة.",
+      p:["الأهل والولاد، الجدّ والتيتا، والطفل الجديد. بالاستوديو، أو برّا تحت شجر الخريف براشيا.",
+         "منساعدكن بالوقفة لتطلع طبيعية، ومنلقط اللحظات اللي بيناتها: الحضنات، الضحكات، وكل العيلة فوق بعض عالأرض."],
+      ideas:["صور عيلة بالاستوديو","جلسات برّا بالخريف","إمّ وبنتا، بيّ وإبنو"],
+      bring:["تياب بألوان متناسقة","شي يبسط الصغار","الجدّ والتيتا، إذا فيكن"],
+      wa:"بدّي احجز جلسة عيلة."}},
+ {id:"couples", cat:"couples", cover:"couple-2", card:"couple-3",
+  en:{name:"Couples", line:"Engagements, and the two of you.", title:"The two of you, at your best.",
+      p:["Engagements, anniversaries, or simply because. Soft and natural in a garden at golden hour, or dramatic in silhouette in the studio.",
+         "We guide every pose, so you never have to wonder what to do with your hands."],
+      ideas:["Engagement sessions","Garden and outdoor shoots","Studio silhouettes in black and white"],
+      bring:["Two outfits: one dressy, one relaxed","Rings, flowers, anything meaningful","Comfortable shoes for outdoors"],
+      wa:"We'd like to book a couple session."},
+  ar:{name:"ثنائي", line:"خطوبة، وإنتو التنين.", title:"إنتو التنين، بأحلى صورة.",
+      p:["خطوبة، ذكرى، أو بلا مناسبة. ناعمة وطبيعية بجنينة وقت المغيب، أو دراماتيكية بالظلّ بالاستوديو.",
+         "منوجّهكن بكل وقفة، لهيك ما رح تحتاروا شو تعملوا بإيديكن."],
+      ideas:["جلسات خطوبة","تصوير بالجنينة وبرّا","ظلال بالاستوديو، أبيض وأسود"],
+      bring:["طقمين: واحد رسمي وواحد مرتاح","المحابس، ورد، أو أي شي إلو معنى","سكربينة مريحة للتصوير برّا"],
+      wa:"بدنا نحجز جلسة ثنائي."}},
+ {id:"graduation", cat:"graduation", cover:"grad-2", card:"grad-1",
+  en:{name:"Graduation", line:"Gown, cap, confetti and you.", title:"You made it. Let's celebrate.",
+      p:["Gown, cap and the sash with your name. Flowers, confetti and the smile you earned.",
+         "Come alone, with your best friend, or with your classmates. We'll make the photos you'll share on the big day."],
+      ideas:["Confetti and cap-in-the-air shots","Sash, flowers and details","Graduating friends together"],
+      bring:["Your gown, cap and sash","Flowers or a bouquet","An outfit for under the gown"],
+      wa:"I'd like to book a graduation session."},
+  ar:{name:"تخرّج", line:"روب، طربوش، قصاقيص، وإنت.", title:"وصلت. يلّا نحتفل.",
+      p:["الروب، الطربوش والوشاح عليه اسمك. ورد، قصاقيص، والضحكة اللي تعبت عليها.",
+         "تعا لحالك، مع رفيقك، أو مع رفقاتك بالصف. منعملّك الصور اللي رح تنشرها بالنهار الكبير."],
+      ideas:["قصاقيص والطربوش بالهوا","الوشاح، الورد والتفاصيل","رفقات متخرّجين سوا"],
+      bring:["الروب، الطربوش والوشاح","ورد أو بوكيه","تياب لتحت الروب"],
+      wa:"بدّي احجز جلسة تخرّج."}},
+ {id:"portrait", cat:"portrait", cover:"outdoor-2", card:"studio-6",
+  en:{name:"Portraits & fashion", line:"Light, pose and you.", title:"Light, pose and you.",
+      p:["Personal portraits, fashion and profile photos, in the studio or at a location you love.",
+         "We shape the light for your face and guide every pose, in colour or in black and white."],
+      ideas:["Studio portraits","Outdoor fashion and evening gowns","Profile photos for work"],
+      bring:["Two or three outfits","Shoes and accessories","Photos of looks you like"],
+      wa:"I'd like to book a portrait session."},
+  ar:{name:"بورتريه وأزياء", line:"ضو، وقفة، وإنت.", title:"ضو، وقفة، وإنت.",
+      p:["صور شخصية، أزياء وصور بروفايل، بالاستوديو أو بمكان بتحبّو.",
+         "منظبط الضو لوجّك ومنوجّهك بكل وقفة، بالألوان أو أبيض وأسود."],
+      ideas:["بورتريه بالاستوديو","أزياء وفساتين سهرة برّا","صور بروفايل للشغل"],
+      bring:["تنين أو تلات طقمات","سكربينة وإكسسوارات","صور لستايلات بتعجبك"],
+      wa:"بدّي احجز جلسة بورتريه."}}
+];
+
+/* Photos chosen for the home page */
+const PICKS = ["couple-3","kids-13","outdoor-4","family-17","grad-1","hummus-table","baby-2","stacked","studio-1"];
+/* The camera film at the top of the home page: photo, then category id */
+const FILM = [["studio-6","portrait"],["baby-5","newborn"],["family-5","family"],["couple-4","couples"],["grad-2","graduation"],["hummus-table","food"]];
+
+/* All other texts: [English, Arabic] */
+const UI = {
+  portraits:["Portraits","بورتريه"], commercial:["Commercial","تجاري"], gallery:["Gallery","المعرض"], about:["About","عنّا"], contact:["Contact","تواصل"],
+  allSessions:["All portrait sessions","كل جلسات البورتريه"], book:["Book on WhatsApp","احجز عالواتساب"], bookShort:["Book","احجز"], quote:["Request a quote","اطلب عرض سعر"],
+  menu:["Menu","القائمة"], close:["Close","سكّر"], lang:["العربية","English"], home:["Gaviotta Studios, home","Gaviotta Studios، الصفحة الرئيسية"],
+  where:["Rashaya al Wadi, Bekaa, Lebanon","راشيا الوادي، البقاع، لبنان"],
+  heroTitle:["Portraits, families and food, photographed with care.","بورتريه، عيلة وأكل، متصوّرين بعناية."],
+  heroText:["A photo studio in Rashaya al Wadi, in the Bekaa. Come to the studio, or we come to you.","Gaviotta Studios استوديو تصوير براشيا الوادي، بالبقاع. تعا عالاستوديو، أو منجي لعندك."],
+  btnPortraits:["Portrait sessions","جلسات البورتريه"], btnCommercial:["Restaurants & brands","مطاعم وشركات"],
+  d1k:["Portraits","بورتريه"], d1t:["For the moments you want to keep.","للحظات اللي بدّك تحتفظ فيها."], d1p:["Newborns, kids, families, couples, graduates and portraits.","مواليد، أطفال، عيلة، ثنائي، تخرّج وبورتريه."], d1a:["Explore portrait sessions","شوف جلسات البورتريه"],
+  d2k:["Commercial","تجاري"], d2t:["For restaurants and brands that want to be chosen.","للمطاعم والشركات اللي بدها تنختار."], d2p:["Menu and dish photos, social content and ready-to-post ads.","صور منيو وأطباق، محتوى سوشيال وإعلانات جاهزة للنشر."], d2a:["See commercial work","شوف الشغل التجاري"],
+  rangeK:["What we shoot","شو منصوّر"], rangeT:["Seven kinds of shoot, one studio.","سبع أنواع تصوير، استوديو واحد."],
+  selK:["Selected work","من شغلنا"], selT:["A few favourites","شوية من المفضّلين"], seeAll:["See the full gallery","شوف المعرض كلّو"],
+  aboutK:["About the studio","عن الاستوديو"], aboutT:["A photo studio in Rashaya al Wadi.","استوديو تصوير براشيا الوادي."],
+  aboutP1:["We photograph the people and food of the Bekaa: newborns and birthdays, families and couples, graduates, and the restaurants that feed us all.","منصوّر ناس وأكل البقاع: مواليد وأعياد ميلاد، عيل وثنائي، متخرّجين، والمطاعم اللي بتطعمينا كلّنا."],
+  aboutP2:["In the studio we work with clean backdrops, soft light and props for every theme: balloons, cakes, flowers, confetti. Outside, we use the gardens, trees and golden light of Rashaya and the Bekaa.","بالاستوديو منشتغل مع خلفيات نضيفة، ضو ناعم وإكسسوارات لكل موضوع: بالونات، قوالب، ورد وقصاقيص. وبرّا، منستعمل جناين وشجر وضو راشيا والبقاع الدهبي."],
+  aboutP3:["We also come to you: your home, your garden, or your restaurant's kitchen.","ومنجي لعندك كمان: عالبيت، عالجنينة، أو لمطبخ مطعمك."],
+  meet:["Meet the studio","تعرّف عالاستوديو"], whereT:["Where to find us","وين تلاقينا"], map:["Open in Google Maps","افتح بخرائط Google"],
+  bandT:["Book your session","احجز جلستك"], bandP:["Tell us the kind of shoot and the date you want. We reply on WhatsApp.","قلّنا نوع التصوير والتاريخ اللي بدّك ياه. منردّ عالواتساب."],
+  bandBiz:["Working on a menu or a campaign?","عندك منيو أو حملة إعلانية؟"],
+  phK:["Portrait sessions","جلسات البورتريه"], phT:["For the moments you want to keep.","للحظات اللي بدّك تحتفظ فيها."],
+  phP:["Six kinds of portrait session, in the studio in Rashaya or at a place you love. We plan every session with you: the mood, the outfits, the props.","ستّ أنواع جلسات بورتريه، بالاستوديو براشيا أو بمكان بتحبّو. منخطّط كل جلسة معك: الجوّ، التياب والإكسسوارات."],
+  howK:["How it works","كيف منشتغل"],
+  h1t:["Message us","راسلنا"], h1p:["Tell us what you'd like and when, on WhatsApp or through the form.","قلّنا شو بدّك وإيمتى، عالواتساب أو بالفورم."],
+  h2t:["We plan it together","منخطّط سوا"], h2p:["Theme, outfits, props and place: we help you choose.","الموضوع، التياب، الإكسسوارات والمكان: منساعدك تختار."],
+  h3t:["Shoot day","نهار التصوير"], h3p:["Relax. We guide every pose and take care of the light.","ارتاح. منوجّهك بكل وقفة ومنهتمّ بالضو."],
+  see:["See the session","شوف الجلسة"], back:["Portrait sessions","جلسات البورتريه"],
+  ideasT:["Ideas we love","أفكار منحبّها"], bringT:["What to bring","شو تجيب معك"], galT:["From our sessions","من جلساتنا"],
+  ask:["Ask with the form","اسأل بالفورم"], otherT:["More sessions","جلسات تانية"], inGallery:["See all in the gallery","شوف الكل بالمعرض"],
+  cK:["Commercial photography","تصوير تجاري"], cT:["Photography that sells your food.","تصوير بيبيع أكلك."],
+  cP:["Your dishes deserve to look as good as they taste. We photograph your menu at your restaurant, and deliver photos and ready-to-post ads for menus, delivery apps and Instagram.","أطباقك لازم تبيّن طيّبة متل طعمتها. منصوّر المنيو تبعك بمطعمك، ومنسلّمك صور وإعلانات جاهزة للنشر للمنيو، تطبيقات التوصيل والإنستغرام."],
+  seeWork:["See restaurant work","شوف شغلنا للمطاعم"],
+  makeT:["What we make","شو منعمل"],
+  m1t:["Menu and delivery-app photos","صور منيو وتطبيقات توصيل"], m1p:["Clear, appetising photos of every dish, in one style across your whole menu.","صور واضحة وبتشهّي لكل طبق، بستايل واحد عالمنيو كلّو."],
+  m2t:["Social media content","محتوى سوشيال ميديا"], m2p:["Food being served, the table and the team: photos for weeks of posts.","الأكل وهو عم ينقدّم، الطاولة والفريق: صور لأسابيع من البوستات."],
+  m3t:["Ready-to-post ads","إعلانات جاهزة للنشر"], m3p:["Your photos turned into ads with your logo and your words.","صورك بتصير إعلانات عليها اللوغو تبعك وكلامك."],
+  m4t:["Brands and products","شركات ومنتجات"], m4p:["Products, shops and teams, photographed to match your brand. Ask us about your project.","منتجات، محلّات وفرق شغل، متصوّرين على ستايل علامتك. اسألنا عن مشروعك."],
+  whyT:["Why it matters","ليش مهمّ"],
+  w1:["Customers choose with their eyes. A clear photo helps them pick a dish.","الزبون بيختار بعيونو. الصورة الواضحة بتساعدو يختار الطبق."],
+  w2:["One shoot gives you photos for your menu, your apps and weeks of posts.","جلسة وحدة بتعطيك صور للمنيو، للتطبيقات ولأسابيع من البوستات."],
+  w3:["Ads in one consistent style make your brand easy to recognise.","الإعلانات بستايل واحد بتخلّي علامتك تنعرف بسهولة."],
+  stepsT:["How a restaurant shoot works","كيف منصوّر للمطاعم"],
+  st1t:["Send your menu","ابعتلنا المنيو"], st1p:["Tell us which dishes and where the photos will be used.","قلّنا أيّا أطباق ووين رح تستعمل الصور."],
+  st2t:["We plan the shoot","منخطّط التصوير"], st2p:["Style, props, backgrounds and a day that suits your kitchen.","الستايل، الإكسسوارات، الخلفيات ونهار بيناسب مطبخك."],
+  st3t:["Shoot day","نهار التصوير"], st3p:["Your chef cooks, we style and shoot each plate while it is fresh.","الشيف بيطبخ، ونحنا منرتّب ومنصوّر كل صحن وهو طازة."],
+  st4t:["Photos and ads","الصور والإعلانات"], st4p:["Edited photos and ads, ready for menus, apps and social media.","صور معدّلة وإعلانات، جاهزة للمنيو والتطبيقات والسوشيال ميديا."],
+  workT:["Recent restaurant work","من شغلنا للمطاعم"], tFood:["Food photos","صور أكل"], tAds:["Restaurant ads","إعلانات مطاعم"], foodNote:["Ads made for Haramoun Snack.","الإعلانات معمولة لـ Haramoun Snack."],
+  getT:["What you get","شو بتستلم"],
+  g1:["Edited photos, sized for print and web","صور معدّلة، بقياسات للطباعة والويب"], g2:["Versions for Instagram posts, stories and delivery apps","نسخ لبوستات وستوريز إنستغرام وتطبيقات التوصيل"], g3:["Ads with your logo, ready to post","إعلانات عليها اللوغو تبعك، جاهزة للنشر"],
+  bizT:["Tell us about your menu or product.","خبّرنا عن المنيو أو المنتج تبعك."], bizP:["Send us a few details and we'll come back to you on WhatsApp.","ابعتلنا شوية تفاصيل ومنرجعلك عالواتساب."],
+  gT:["Gallery","المعرض"], gP:["Our work by category. Tap a photo to see it large.","شغلنا حسب النوع. كبّس عصورة لتشوفها كبيرة."], all:["All","الكل"], photos:["photos","صورة"],
+  ctK:["Contact and booking","تواصل وحجز"], ctT:["Let's plan your shoot.","يلّا نخطّط تصويرك."],
+  ctP:["The fastest way is WhatsApp. Or fill in the form: it opens WhatsApp with your message ready to send.","أسرع طريقة هي الواتساب. أو عبّي الفورم: بيفتحلك الواتساب والرسالة جاهزة."],
+  kWa:["WhatsApp","واتساب"], kCall:["Phone","تلفون"], kIg:["Instagram","إنستغرام"], kWhere:["Location","الموقع"],
+  fType:["What are you looking for?","شو عم تدوّر؟"], optP:["A portrait session","جلسة بورتريه"], optB:["Business or restaurant","مطعم أو شركة"],
+  fName:["Your name","اسمك"], fSession:["Session","الجلسة"], fDate:["Preferred date","التاريخ اللي بيناسبك"], fPeople:["How many people, or the baby's age","قدّيش شخص، أو عمر الطفل"],
+  fBiz:["Business name","اسم المطعم أو الشركة"], fNeed:["What do you need?","شو بدّك؟"],
+  nMenu:["Menu photos","صور منيو"], nSocial:["Social content","محتوى سوشيال"], nAds:["Ads","إعلانات"], nProducts:["Products","منتجات"],
+  fCount:["About how many dishes or products","تقريباً قدّيش طبق أو منتج"], fWhen:["When do you need them?","إيمتى بدّك ياهن؟"], fMsg:["Message","رسالة"], optional:["optional","اختياري"],
+  send:["Send on WhatsApp","ابعت عالواتساب"], formNote:["Nothing is stored on this website. Your message goes straight to our WhatsApp.","ما منحفظ شي عالموقع. رسالتك بتوصل عالواتساب تبعنا مباشرة."],
+  needName:["Please write your name.","اكتب اسمك لو سمحت."],
+  hello:["Hello Gaviotta Studios!","مرحبا Gaviotta Studios!"], waDefault:["I would like to book a shoot.","بدّي احجز جلسة تصوير."],
+  fLine:["Portraits, families and food, photographed with care in Rashaya al Wadi, Bekaa.","بورتريه، عيلة وأكل، متصوّرين بعناية براشيا الوادي، البقاع."],
+  film:["Short film: our camera takes a photo for each kind of shoot","فيلم قصير: الكاميرا تبعنا بتصوّر صورة لكل نوع تصوير"], pause:["Pause","إيقاف"], play:["Play","تشغيل"],
+  prev:["Previous","السابقة"], next:["Next","التالية"]
+};

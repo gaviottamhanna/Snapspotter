@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaviotta Studios</title>
+<meta name="description" content="Gaviotta Studios, Rashaya al Wadi, Bekaa, Lebanon. Studio and outdoor portraits, kids, family, couples, graduation and restaurant food photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant portfolio of a working photo studio: confident, lots of air, the photos do the talking
+   IDEA the photographer's own kit: a camera on the studio's red backdrop, a roll of film, a different camera for each kind of shoot
+   PICTURE a drawn camera hanging on its red strap in a viewfinder frame, then the four best photos printed on a film strip
+   COLOUR white paper, charcoal #2b2724 and brick red #813831 taken from the studio logo; food chapter on #151311
+   TYPE Fraunces for titles, Instrument Sans for text, Cairo for Arabic
+   LAYOUT title across the top, photo strip beneath; chapters stack with title beside a short line, then a masonry of photos */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#2b2724,#f2eeea);--soft:light-dark(#6a645d,#bdb5ad);--line:light-dark(#e9e4df,#34302c);--tint:light-dark(#f6f3f0,#1d1a18);--red:#813831;--redInk:light-dark(#813831,#e3a097);--night:#151311}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"Cairo",system-ui,sans-serif}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"Cairo",system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.3}
+h1{font-size:clamp(38px,5.4vw,66px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px inherit;font-family:inherit;text-decoration:none;border:1.5px solid transparent;white-space:nowrap;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.solid{background:var(--red);color:#fff}
+.solid:hover{background:#6b2e28}
+.line{border-color:currentColor;background:transparent;color:inherit}
+.line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+a:focus-visible,button:focus-visible{outline:3px solid #c98a7f;outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;max-width:1280px;margin:0 auto;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;margin-inline-end:auto;padding:2px 0}
+.logo img{height:46px;width:auto}
+.lgNight{display:none}
+:root[data-theme=dark] .lgDay{display:none}
+:root[data-theme=dark] .lgNight{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lgDay{display:none}:root:not([data-theme=light]) .lgNight{display:block}}
+.flogo{height:56px;width:auto}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.nav a{text-decoration:none;color:var(--soft);padding:8px 0;font-weight:500}
+.nav a:hover{color:var(--ink)}
+.lang{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Cairo",system-ui,sans-serif;cursor:pointer}
+.hero{padding-bottom:0}
+.heroTop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.heroTop p{color:var(--soft);font-size:18px;max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.where{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--soft);font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.strip a{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:3/4;background:var(--tint);text-decoration:none}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip span{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(17,11,13,.72);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.chapter p{color:var(--soft);font-size:17px;max-width:34em}
+.kicker{display:block;font:500 15px "Instrument Sans",system-ui,sans-serif;color:var(--redInk);margin-bottom:10px;letter-spacing:0}
+[dir=rtl] .kicker{font-family:"Cairo",system-ui,sans-serif}
+.grid{columns:3 260px;column-gap:12px}
+.shot{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--tint);cursor:zoom-in;break-inside:avoid}
+.shot img{width:100%;height:auto}
+.tinted{background:var(--tint)}
+.food{background:var(--night);color:#f3ecee}
+.food .chapter p,.food .steps p{color:#c4b5bb}
+.food .kicker{color:#e3a097}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px);padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:1px solid #3a2b31;padding-top:16px;display:grid;gap:6px;align-content:start}
+.steps li::before{counter-increment:s;content:counter(s);font:500 28px "Fraunces",Georgia,serif;color:#e3a097}
+.steps h3{font-size:19px}
+.steps p{font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.food .tab{border-color:#3a2b31;color:#f3ecee}
+.food .tab[aria-pressed=true]{background:#f3ecee;color:var(--night);border-color:#f3ecee}
+.note{font-size:14px;color:#a8989e;margin-top:6px}
+.contact{background:var(--red);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.cgrid p{font-size:18px;color:#f3e2df;margin-top:14px;max-width:32em}
+.contact .solid{background:#fff;color:var(--red)}
+.contact .solid:hover{background:#f6ecea}
+.card{background:rgba(0,0,0,.16);border-radius:14px;padding:8px 24px}
+.card div{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.card div:last-child{border:0}
+.card span:first-child{color:#ecc8c2}
+.ltr{direction:ltr;unicode-bidi:isolate}
+footer{background:var(--night);color:#cfc7c0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px}
+dialog#lb{padding:0;border:0;background:#0b0708;max-width:min(96vw,1100px);max-height:96vh;border-radius:10px;overflow:hidden}
+dialog#lb::backdrop{background:rgba(8,5,6,.92)}
+#lbImg{max-width:100%;max-height:calc(96vh - 64px);margin:0 auto}
+.lbBar{display:flex;align-items:center;gap:8px;padding:10px;color:#eee}
+.lbBar span{flex:1;text-align:center;font-size:14px}
+.lbBar button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.hero{padding-top:clamp(32px,4.5vw,64px)}
+.heroTop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"t c" "x c";align-items:stretch;gap:22px 48px}
+.heroTop h1{grid-area:t;align-self:end}
+.heroX{grid-area:x}
+.cam{grid-area:c;position:relative;min-height:380px;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#a24a3f 0,#813831 48%,#55221d 100%)}
+.cam>svg{position:absolute;inset:0;width:100%;height:100%}
+.vf{position:absolute;width:28px;height:28px;border:0 solid rgba(255,255,255,.9)}
+.vf.a{top:16px;left:16px;border-top-width:2px;border-left-width:2px}
+.vf.b{top:16px;right:16px;border-top-width:2px;border-right-width:2px}
+.vf.c{bottom:16px;left:16px;border-bottom-width:2px;border-left-width:2px}
+.vf.d{bottom:16px;right:16px;border-bottom-width:2px;border-right-width:2px}
+.readout{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:22px;color:#fff;font:600 14px "Instrument Sans",system-ui,sans-serif;direction:ltr}
+.readout span:first-child{display:flex;align-items:center;gap:7px}
+.readout b{width:9px;height:9px;border-radius:50%;background:#ff5a4a}
+.film{--hole:light-dark(#ffffff,#57504a);background-color:light-dark(#151311,#000);background-image:repeating-linear-gradient(90deg,transparent 0 10px,var(--hole) 10px 22px,transparent 22px 32px),repeating-linear-gradient(90deg,transparent 0 10px,var(--hole) 10px 22px,transparent 22px 32px);background-size:100% 10px,100% 10px;background-position:0 9px,0 calc(100% - 9px);background-repeat:repeat-x;padding:30px 12px;border-radius:4px}
+.film .strip a{border-radius:2px}
+.edge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;color:#e8a25a;font:600 13px "Instrument Sans",system-ui,sans-serif;margin:-6px 2px 8px;direction:ltr}
+.ico{display:block;width:56px;height:56px;color:var(--redInk);margin-bottom:14px}
+.food .ico{color:#e3a097}
+.contact .ico{color:#fff}
+.rig{transform-box:view-box;transform-origin:300px -400px}
+.camShot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.scrim{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(10,6,5,.78))}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.bars{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));position:absolute;top:26px;left:58px;right:58px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.bars i{height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff}
+.heroTop .camCap{position:absolute;left:30px;right:80px;bottom:30px;margin:0;color:#fff;font-size:16px;max-width:none;display:grid;gap:2px}
+.camCap[hidden],.scrim[hidden],.camShot[hidden]{display:none}
+.camCap span{font-size:14px;font-weight:600;color:#f3d3cd}
+.camCap strong{font:500 clamp(24px,2.6vw,32px)/1.1 "Fraunces",Georgia,serif;letter-spacing:-.01em}
+[dir=rtl] .camCap strong{font-family:"Cairo",system-ui,sans-serif;font-weight:700}
+.camPlay{position:absolute;right:28px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.camPlay svg{width:18px;height:18px}
+.cam.photo .readout{display:none}
+.shot{background:transparent;color:inherit;font:inherit;text-align:start;overflow:visible;border-radius:0}
+.shot img{border-radius:6px;background:var(--tint)}
+.cap{display:block;padding:8px 2px 6px;font-size:14px;line-height:1.4;color:var(--soft)}
+.food .cap{color:#c4b5bb}
+.food .shot img{background:#1d1417}
+@media (max-width:900px){.heroTop{grid-template-areas:"t" "c" "x"}.cam{min-height:0;aspect-ratio:1/1}}
+@media (max-width:480px){.readout{gap:14px;font-size:13px}.film{padding:28px 8px}}
+@media (max-width:900px){.heroTop,.chapter,.cgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.edge{display:none}.film{padding-top:26px}.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:none}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{columns:2;column-gap:8px}.shot{margin-bottom:8px}}
+@media (max-width:480px){.btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Gaviotta Studios, home"><img class="lgDay" src="logo.png" alt="Gaviotta Studios" width="568" height="236"><img class="lgNight" src="logo-light.png" alt="" width="568" height="236"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#studio" data-i="navStudio">Studio</a>
+      <a href="#kids" data-i="navKids">Kids</a>
+      <a href="#family" data-i="navFamily">Family</a>
+      <a href="#couples" data-i="navCouples">Couples</a>
+      <a href="#grad" data-i="navGrad">Graduation</a>
+      <a href="#food" data-i="navFood">Food</a>
+      <a href="#contact" data-i="navContact">Contact</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="heroTop">
+      <h1 data-i="heroTitle">Portraits, kids, families and restaurant food, photographed with care.</h1>
+      <div class="cam" id="cam" role="group" aria-label="Short film: our camera takes a photo for each kind of shoot">
+        <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47413c"/><stop offset="1" stop-color="#1b1816"/></linearGradient>
+            <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e4df"/><stop offset="1" stop-color="#8c847d"/></linearGradient>
+            <radialGradient id="gGlass" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#5d7fa3"/><stop offset=".45" stop-color="#1d2a3d"/><stop offset="1" stop-color="#05070a"/></radialGradient>
+            <radialGradient id="gIris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a4f8c"/><stop offset=".6" stop-color="#2a1d3a"/><stop offset="1" stop-color="#0b0a12"/></radialGradient>
+            <pattern id="pGrip" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#211e1c"/><circle cx="3" cy="3" r="1.3" fill="#34302c"/></pattern>
+          </defs>
+          <g class="rig">
+          <path d="M104 178 C70 150 150 50 250 -400" fill="none" stroke="#3b1612" stroke-width="18" stroke-linecap="round"/>
+          <path d="M104 178 C70 150 150 50 250 -400" fill="none" stroke="#c9584b" stroke-width="12" stroke-linecap="round"/>
+          <path d="M496 178 C530 150 450 50 350 -400" fill="none" stroke="#3b1612" stroke-width="18" stroke-linecap="round"/>
+          <path d="M496 178 C530 150 450 50 350 -400" fill="none" stroke="#c9584b" stroke-width="12" stroke-linecap="round"/>
+          <ellipse cx="300" cy="382" rx="220" ry="16" fill="#000" opacity=".28"/>
+          <path d="M226 156 L249 100 Q253 92 262 92 H338 Q347 92 351 100 L374 156 Z" fill="url(#gBody)"/>
+          <path d="M252 96 H348" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+          <rect x="276" y="82" width="48" height="11" rx="2" fill="#5a544e"/>
+          <text x="300" y="128" text-anchor="middle" fill="#e6dfd9" font-family="Instrument Sans,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="3">GAVIOTTA</text>
+          <rect x="116" y="140" width="52" height="18" rx="5" fill="#2a2623"/>
+          <ellipse class="shutter" cx="142" cy="139" rx="18" ry="6" fill="url(#gMetal)"/>
+          <rect x="414" y="132" width="66" height="26" rx="6" fill="#2a2623"/>
+          <g stroke="#6b645e" stroke-width="2">
+            <path d="M422 136v18M430 136v18M438 136v18M446 136v18M454 136v18M462 136v18M470 136v18"/>
+          </g>
+          <rect x="84" y="154" width="432" height="214" rx="28" fill="url(#gBody)"/>
+          <path d="M112 156 H488" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+          <rect x="84" y="170" width="78" height="186" rx="24" fill="url(#pGrip)"/>
+          <rect x="94" y="166" width="10" height="20" rx="3" fill="#5a544e"/>
+          <rect x="496" y="166" width="10" height="20" rx="3" fill="#5a544e"/>
+          <circle cx="186" cy="188" r="6" fill="#d14b3e"/>
+          <circle cx="456" cy="194" r="11" fill="#15120f" stroke="#57514b" stroke-width="2"/>
+          <circle cx="453" cy="191" r="3" fill="#fff" opacity=".35"/>
+          <circle cx="318" cy="262" r="104" fill="#121010"/>
+          <circle cx="318" cy="262" r="98" fill="#2a2623" stroke="#5b544e" stroke-width="2"/>
+          <circle cx="318" cy="262" r="88" fill="none" stroke="#3b3632" stroke-width="14" stroke-dasharray="2.2 3.2"/>
+          <circle cx="318" cy="262" r="77" fill="#141211"/>
+          <circle cx="318" cy="262" r="74" fill="none" stroke="#d14b3e" stroke-width="3"/>
+          <circle cx="318" cy="262" r="64" fill="url(#gGlass)"/>
+          <circle cx="318" cy="262" r="32" fill="url(#gIris)"/>
+          <circle cx="318" cy="262" r="12" fill="#050407"/>
+          <ellipse cx="292" cy="236" rx="22" ry="11" fill="#fff" opacity=".55" transform="rotate(-35 292 236)"/>
+          <circle cx="342" cy="288" r="7" fill="#fff" opacity=".22"/>
+          <path d="M264 290 A60 60 0 0 0 318 322" fill="none" stroke="#9fc1e0" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+          <path d="M100 360 H500" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
+          </g>
+        </svg>
+        <img class="camShot" id="camShot" alt="" hidden>
+        <div class="scrim" id="camScrim" hidden></div>
+        <div class="flash" id="camFlash"></div>
+        <div class="bars" id="camBars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <p class="camCap" id="camCap" hidden><span id="camNo"></span><strong id="camName"></strong></p>
+        <button class="camPlay" id="camPlay" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="camIcon" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <span class="vf a"></span><span class="vf b"></span><span class="vf c"></span><span class="vf d"></span>
+        <div class="readout" aria-hidden="true"><span><b></b>f/1.8</span><span>1/125</span><span>ISO 100</span></div>
+      </div>
+      <div class="heroX">
+        <p data-i="heroText">Gaviotta Studios is a photo studio in Rashaya al Wadi, in the Bekaa. Come to the studio, or we come to you.</p>
+        <div class="ctas">
+          <a class="btn solid js-wa" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span data-i="ctaBook">Book on WhatsApp</span></a>
+          <a class="btn line" href="https://www.instagram.com/gaviotta_studios/" rel="noopener"><span data-i="ctaIg">Instagram</span></a>
+        </div>
+        <p class="where"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span data-i="where">Rashaya al Wadi, Bekaa, Lebanon</span></p>
+      </div>
+    </div>
+    <div class="film">
+    <div class="edge" aria-hidden="true"><span>▸ 1 &nbsp; GAVIOTTA 400</span><span>▸ 2</span><span>▸ 3 &nbsp; GAVIOTTA 400</span><span>▸ 4</span></div>
+    <div class="strip">
+      <a href="#studio"><img src="photos/thumbs/studio-6.webp" alt="Studio portrait of a woman in a suit" width="427" height="640"><span data-i="navStudio">Studio</span></a>
+      <a href="#kids"><img src="photos/thumbs/baby-5.webp" alt="Sleeping baby girl in a pink hat" width="427" height="640"><span data-i="navKids">Kids</span></a>
+      <a href="#family"><img src="photos/thumbs/family-5.webp" alt="Family under an autumn tree" width="427" height="640"><span data-i="navFamily">Family</span></a>
+      <a href="#food"><img src="photos/thumbs/hummus-table.webp" alt="Hummus on a mezze table" width="512" height="640"><span data-i="navFood">Food</span></a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="studio">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="9" width="28" height="18" rx="3"/><path d="M19 9l2-3h6l2 3"/><circle cx="24" cy="18" r="5.5"/><path d="M24 27v7M24 34l-10 10M24 34l10 10M24 34v10"/></svg><span class="kicker" data-i="kStudio">Studio portraits</span><h2 data-i="hStudio">Light, pose and you</h2></div>
+      <p data-i="pStudio">Personal portraits, fashion and profile photos, in the studio or outdoors. We guide every pose and shape the light for your face, in colour or black and white.</p>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab" data-g="studio" data-f="studio" aria-pressed="true" data-i="tStudio">In the studio</button>
+      <button type="button" class="tab" data-g="studio" data-f="outdoor" aria-pressed="false" data-i="tOutdoor">Outdoor and fashion</button>
+    </div>
+    <div class="grid" data-g="studio"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="kids">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="6"/><rect x="11" y="12" width="8" height="5" rx="1"/><circle cx="24" cy="23" r="8"/><circle cx="24" cy="23" r="3"/><path d="M12 35h24"/><circle cx="35" cy="14" r="1.6" fill="currentColor"/></svg><span class="kicker" data-i="kKids">Kids and babies</span><h2 data-i="hKids">Little ones, big smiles</h2></div>
+      <p data-i="pKids">Newborns, birthdays, first years, siblings and twins. We take our time, play with them and catch the real smiles. Bring the cake and the balloons.</p>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab" data-g="kids" data-f="kids" aria-pressed="true" data-i="tKids">Kids and birthdays</button>
+      <button type="button" class="tab" data-g="kids" data-f="babies" aria-pressed="false" data-i="tBabies">Newborns and babies</button>
+    </div>
+    <div class="grid" data-g="kids"></div>
+  </div>
+</section>
+
+<section class="band" id="family">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="17" width="38" height="23" rx="4"/><path d="M16 17l3-6h10l3 6"/><circle cx="24" cy="28.5" r="7.5"/><circle cx="24" cy="28.5" r="3"/><path d="M9 21h4"/><circle cx="37" cy="22" r="1.6" fill="currentColor"/></svg><span class="kicker" data-i="kFamily">Family</span><h2 data-i="hFamily">Everyone together, in one frame</h2></div>
+      <p data-i="pFamily">Parents and children, three generations, or the whole family outdoors under the autumn trees of Rashaya. Photos you will frame and keep.</p>
+    </div>
+    <div class="grid" data-g="family"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="couples">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="15" width="38" height="25" rx="4"/><path d="M16 15l3-6h10l3 6"/><circle cx="24" cy="27.5" r="8.5"/><path d="M24 32.5c-3.5-2.3-5-4-5-5.8a2.4 2.4 0 0 1 5-1 2.4 2.4 0 0 1 5 1c0 1.8-1.5 3.5-5 5.8z"/></svg><span class="kicker" data-i="kCouples">Couples and engagements</span><h2 data-i="hCouples">The two of you, at your best</h2></div>
+      <p data-i="pCouples">Engagement and couple photos in the studio, or in a garden at golden hour. Soft and natural, or dramatic in silhouette.</p>
+    </div>
+    <div class="grid" data-g="couples"></div>
+  </div>
+</section>
+
+<section class="band" id="grad">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 3l15 6-15 6-15-6z"/><path d="M39 9v6"/><rect x="7" y="21" width="34" height="21" rx="4"/><circle cx="24" cy="31.5" r="6.5"/><circle cx="24" cy="31.5" r="2.5"/></svg><span class="kicker" data-i="kGrad">Graduation</span><h2 data-i="hGrad">You made it. Let's celebrate.</h2></div>
+      <p data-i="pGrad">Graduation photos with your gown, cap and sash, flowers and a shower of confetti. Bring your name on the sash and we'll make it shine.</p>
+    </div>
+    <div class="grid" data-g="grad"></div>
+  </div>
+</section>
+
+<section class="band food" id="food">
+  <div class="wrap">
+    <div class="chapter">
+      <div><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="13" rx="3"/><rect x="19" y="17" width="10" height="6" rx="1.5"/><path d="M24 26v3" stroke-dasharray="1 3"/><ellipse cx="24" cy="38" rx="17" ry="6"/><ellipse cx="24" cy="37.5" rx="9" ry="3"/></svg><span class="kicker" data-i="kFood">Restaurant food</span><h2 data-i="hFood">Food that makes people order</h2></div>
+      <p data-i="pFood">Dishes, drinks and desserts for menus, delivery apps and Instagram, plus ready-to-post ads with your logo. We shoot at your restaurant.</p>
+    </div>
+    <ol class="steps">
+      <li><h3 data-i="st1t">Send your menu</h3><p data-i="st1p">Tell us which dishes and where the photos will be used.</p></li>
+      <li><h3 data-i="st2t">We plan the shoot</h3><p data-i="st2p">Style, props, backgrounds and a day that suits your kitchen.</p></li>
+      <li><h3 data-i="st3t">Shoot day</h3><p data-i="st3p">Your chef cooks, we style and shoot each plate while it is fresh.</p></li>
+      <li><h3 data-i="st4t">Photos and ads</h3><p data-i="st4p">Edited photos and ads, ready for menus, apps and social media.</p></li>
+    </ol>
+    <div class="tabs">
+      <button type="button" class="tab" data-g="food" data-f="food" aria-pressed="true" data-i="tFood">Food photos</button>
+      <button type="button" class="tab" data-g="food" data-f="ads" aria-pressed="false" data-i="tAds">Restaurant ads</button>
+    </div>
+    <div class="grid" data-g="food"></div>
+    <p class="note" data-i="foodNote">Ads made for Haramoun Snack.</p>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="15" width="38" height="25" rx="4"/><path d="M16 15l3-6h10l3 6"/><circle cx="24" cy="27.5" r="8"/><path d="M36 21h2"/></svg>
+      <h2 data-i="cTitle">Book your shoot</h2>
+      <p data-i="cText">Send us a message with the kind of shoot and the date you want. For restaurants, tell us how many dishes. We reply the same day.</p>
+      <div class="ctas">
+        <a class="btn solid js-wa" href="#contact"><span data-i="ctaWa">Message on WhatsApp</span></a>
+        <a class="btn line" href="https://ig.me/m/gaviotta_studios" rel="noopener"><span data-i="ctaDm">Message on Instagram</span></a>
+      </div>
+    </div>
+    <div class="card">
+      <div><span data-i="kWa">WhatsApp</span><a class="ltr js-wa" id="waText" href="#contact"></a></div>
+      <div><span data-i="kCall">Phone</span><a class="ltr" href="tel:+96179069485">+961 79 069 485</a></div>
+      <div><span data-i="kIg">Instagram</span><a class="ltr" href="https://www.instagram.com/gaviotta_studios/" rel="noopener">@gaviotta_studios</a></div>
+      <div><span data-i="kWhere">Location</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Rashaya+al+Wadi+Lebanon" rel="noopener" data-i="where">Rashaya al Wadi, Bekaa, Lebanon</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap fwrap"><img class="flogo" src="logo-light.png" alt="Gaviotta Studios" width="568" height="236"><span>© <span id="yr"></span> Gaviotta Studios · <span data-i="where">Rashaya al Wadi, Bekaa, Lebanon</span></span><span><a href="tel:+96179069485" class="ltr">+961 79 069 485</a> · <a href="https://www.instagram.com/gaviotta_studios/" rel="noopener">Instagram</a></span></div>
+</footer>
+
+<dialog id="lb"><img id="lbImg" alt=""><div class="lbBar"><button type="button" id="lbPrev" aria-label="Previous">‹</button><span id="lbCap"></span><button type="button" id="lbNext" aria-label="Next">›</button><button type="button" id="lbClose" aria-label="Close">✕</button></div></dialog>
+
+<script>
+{
+/* ===== Edit these =====
+   WHATSAPP: your number with country code, digits only, e.g. "9618123456". Empty = buttons open Instagram messages. */
+const WHATSAPP = "96179069485";
+const PHONE_SHOWN = "+961 79 069 485";
+const INSTAGRAM = "gaviotta_studios";
+
+/* Photos per section: file name in photos/ (and photos/thumbs/), then English and Arabic description. */
+const GALLERY = {
+  studio: [["studio-6","Portrait in a suit","بورتريه ببدلة"],["studio-11","Red dress on a stool","فستان أحمر عالكرسي"],["studio-5","Portrait on a white cube","بورتريه عالمكعّب الأبيض"],["studio-1","Black and white portrait","بورتريه أبيض وأسود"],["studio-4","Fashion portrait","بورتريه أزياء"],["studio-2","Black and white portrait","بورتريه أبيض وأسود"],["studio-3","Fashion portrait","بورتريه أزياء"],["studio-9","Portrait in a suit","بورتريه ببدلة"],["studio-7","Portrait in a suit","بورتريه ببدلة"],["studio-10","Seated portrait","بورتريه قاعدة"],["studio-8","Portrait in a suit","بورتريه ببدلة"]],
+  kids: [["kids-13","Cherry shoot","جلسة الكرز"],["kids-14","Ice cream kiss","بوسة بوظة"],["kids-11","Racing birthday, brother and sister","عيد ميلاد سباق، خيّ وخيتو"],["kids-12","Peeking through the cherries","نظرة من ورا الكرز"],["kids-15","Cherry basket and teddy","سلّة كرز ودبدوب"],["kids-9","Racing birthday","عيد ميلاد سباق"],["kids-4","Twins in berets","توأم بالبيريه"],["kids-6","First birthday","أول عيد ميلاد"],["kids-2","Brother and sisters","خيّ وخواتو"],["kids-1","Third birthday","عيد ميلاد ٣ سنين"],["kids-5","Little gentleman","شب صغير"],["kids-3","Twins","توأم"],["kids-7","Racing birthday","عيد ميلاد سباق"],["kids-8","Racing birthday","عيد ميلاد سباق"],["kids-10","Racing birthday","عيد ميلاد سباق"]],
+  babies: [["baby-5","Sleeping baby girl","بنوتة نايمة"],["baby-9","Six months, with the cake","ستّ شهور، مع القالب"],["baby-8","Six months old","عمرو ستّ شهور"],["baby-2","Twin babies with a teddy","توأم مع دبدوب"],["baby-7","Baby siblings asleep","إخوة صغار نايمين"],["baby-4","Baby with a teddy","طفل مع دبدوب"],["baby-1","Baby on a wooden chair","طفل عالكرسي الخشب"],["baby-6","Sleeping baby girl","بنوتة نايمة"],["baby-3","Teddy and baby","الدبدوب والطفل"]],
+  family: [["family-17","The whole family, piled up","كل العيلة فوق بعض"],["family-5","Family under the autumn tree","عيلة تحت شجرة الخريف"],["family-19","Mother and daughter, eyes closed","إمّ وبنتا، عيونن مسكّرة"],["family-15","Mother and son, black and white","إمّ وإبنا، أبيض وأسود"],["family-18","Parents and son","الأهل وإبنن"],["family-16","Mother and daughter in pink","إمّ وبنتا بالزهري"],["family-14","Parents and baby, from above","الأهل والطفل، من فوق"],["family-12","Parents and baby","الأهل والطفل"],["family-2","Mother, father and daughter","إمّ وبيّ وبنتن"],["family-7","First birthday with the family","أول عيد ميلاد مع العيلة"],["family-1","Father and daughter","بيّ وبنتو"],["family-8","Three generations","تلات أجيال"],["family-3","Family on the sofa","العيلة عالكنباية"],["family-9","Grandmother, mother and daughter","الستّ والإمّ والبنت"],["family-6","Mother and daughter, birthday","إمّ وبنتا بعيد الميلاد"],["family-4","Family outdoors in autumn","عيلة بالطبيعة بالخريف"],["family-10","Mother and baby","إمّ وطفلا"],["family-11","Parents and baby, black and white","الأهل والطفل، أبيض وأسود"],["family-13","Parents lifting their baby","الأهل رافعين طفلن"]],
+  outdoor: [["outdoor-2","Red gown by the glass wall","فستان أحمر حدّ الواجهة"],["outdoor-4","The train of the red gown","ذيل الفستان الأحمر"],["outdoor-3","Red gown, close","فستان أحمر عن قرب"],["outdoor-6","Black gown under golden light","فستان أسود تحت الضو الدهبي"],["outdoor-1","Red gown, looking back","فستان أحمر، نظرة لورا"],["outdoor-5","White lace dress at the door","فستان دانتيل أبيض عالباب"]],
+  couples: [["couple-2","Engagement in the garden","خطوبة بالجنينة"],["couple-6","Close together","قراب من بعض"],["couple-3","Silhouette in the studio","ظلّ بالاستوديو"],["couple-4","Couple portrait","بورتريه ثنائي"],["couple-1","Garden, black and white","بالجنينة، أبيض وأسود"],["couple-5","Couple portrait, seated","بورتريه ثنائي، قاعدين"],["couple-7","From above, in pink","من فوق، بالزهري"]],
+  grad: [["grad-2","Graduation under confetti","تخرّج تحت القصاقيص"],["grad-7","Two graduates","خرّيجين سوا"],["grad-6","Cap and navy gown","الطربوش والروب الكحلي"],["grad-1","Cap in the air","الطربوش لفوق"],["grad-3","Sash and flowers","الوشاح والورد"],["grad-4","Name on the sash","الاسم عالوشاح"],["grad-5","Roses and the graduation announcement","ورد وإعلان التخرّج"]],
+  food: [["hummus-table","Hummus and mezze","حمص ومازة"],["burger-fries","Cheeseburger and fries","برغر بالجبنة مع بطاطا"],["kibbeh-overhead","Kibbeh from above","كبة من فوق"],["mezze-served","Mezze being served","تقديم المازة"],["fattoush-pickles","Fattoush and pickles","فتوش وكبيس"],["rolls-overhead","Cheese rolls","رقاقات"],["crispy-chicken","Crispy chicken","دجاج كريسبي"],["fattoush-table","Fattoush on the table","فتوش عالطاولة"]],
+  ads: [["stacked","Ad: burger","إعلان: برغر"],["rotisserie","Ad: rotisserie chicken","إعلان: فرّوج مشوي"],["served-with-care","Ad: pasta","إعلان: باستا"],["taouk-platter","Ad: taouk platter","إعلان: صحن طاووق"],["simply-exquisite","Ad: creamy chicken","إعلان: دجاج بالكريما"],["love-at-first-bite","Ad: sandwich","إعلان: سندويش"],["rich-flavor","Ad: chicken and corn","إعلان: دجاج مع ذرة"],["crafted-to-crave","Ad: pasta","إعلان: باستا"],["cravings-delivered","Ad: sandwich and fries","إعلان: سندويش وبطاطا"],["made-to-savor","Ad: dinner table","إعلان: أطباق"],["rich-in-flavor","Ad: steak with cream","إعلان: ستيك بالكريما"],["simply-irresistible","Ad: chicken pasta","إعلان: باستا بالدجاج"]]
+};
+/* ====================== */
+/* Thumbnail sizes (width, height), so the page keeps its layout while photos load. */
+const SIZES = {"kids-12":[427,640],"kids-13":[427,640],"kids-14":[427,640],"kids-15":[427,640],"couple-6":[427,640],"couple-7":[427,640],"family-15":[427,640],"family-16":[418,640],"family-17":[427,640],"family-18":[427,640],"family-19":[427,640],"studio-11":[427,640],"grad-5":[427,640],"grad-6":[427,640],"grad-7":[427,640],"kids-11":[427,640],"family-14":[462,640],"baby-8":[427,640],"baby-9":[426,640],"outdoor-1":[426,640],"outdoor-2":[426,640],"outdoor-3":[426,640],"outdoor-4":[427,640],"outdoor-5":[427,640],"outdoor-6":[427,640],"couple-1":[427,640],"couple-2":[427,640],"couple-3":[427,640],"couple-4":[427,640],"couple-5":[427,640],"grad-1":[427,640],"grad-2":[427,640],"grad-3":[427,640],"grad-4":[427,640],"baby-1":[427,640],"baby-2":[427,640],"baby-3":[427,640],"baby-4":[427,640],"baby-5":[427,640],"baby-6":[427,640],"baby-7":[427,640],"burger-fries":[512,640],"crafted-to-crave":[427,640],"cravings-delivered":[427,640],"crispy-chicken":[512,640],"family-1":[427,640],"family-10":[427,640],"family-11":[427,640],"family-12":[427,640],"family-13":[435,640],"family-2":[427,640],"family-3":[427,640],"family-4":[427,640],"family-5":[427,640],"family-6":[427,640],"family-7":[640,427],"family-8":[427,640],"family-9":[640,427],"fattoush-pickles":[512,640],"fattoush-table":[512,640],"hummus-table":[512,640],"kibbeh-overhead":[512,640],"kids-1":[427,640],"kids-10":[427,640],"kids-2":[427,640],"kids-3":[427,640],"kids-4":[427,640],"kids-5":[427,640],"kids-6":[427,640],"kids-7":[640,427],"kids-8":[427,640],"kids-9":[640,447],"love-at-first-bite":[427,640],"made-to-savor":[427,640],"mezze-served":[512,640],"rich-flavor":[427,640],"rich-in-flavor":[427,640],"rolls-overhead":[512,640],"rotisserie":[427,640],"served-with-care":[427,640],"simply-exquisite":[427,640],"simply-irresistible":[427,640],"stacked":[427,640],"studio-1":[427,640],"studio-10":[427,640],"studio-2":[427,640],"studio-3":[427,640],"studio-4":[427,640],"studio-5":[427,640],"studio-6":[427,640],"studio-7":[427,640],"studio-8":[427,640],"studio-9":[427,640],"taouk-platter":[427,640]};
+
+const AR = {
+  navStudio:"استوديو",navKids:"أطفال",navFamily:"عيلة",navFood:"أكل",navContact:"تواصل",
+  heroTitle:"بورتريه، أطفال، عيلة وأكل مطاعم، متصوّرين بعناية.",
+  heroText:"Gaviotta Studios استوديو تصوير براشيا الوادي، بالبقاع. تعا عالاستوديو، أو منجي لعندك.",
+  ctaBook:"احجز عالواتساب",ctaIg:"إنستغرام",ctaWa:"راسلنا عالواتساب",ctaDm:"راسلنا عالإنستغرام",where:"راشيا الوادي، البقاع، لبنان",
+  kStudio:"بورتريه بالاستوديو",hStudio:"ضو، وقفة، وإنت",pStudio:"صور شخصية، أزياء وصور بروفايل، بالاستوديو أو برّا. منساعدك بكل وقفة ومنظبط الضو لوجّك، بالألوان أو أبيض وأسود.",
+  kKids:"أطفال ومواليد",hKids:"صغار وضحكات كبار",pKids:"مواليد، أعياد ميلاد، أول سنة، إخوة وتوائم. منآخد وقتنا، منلعب معن ومنلقط الضحكة الحقيقية. جيبوا القالب والبالونات.",
+  kFamily:"عيلة",hFamily:"كلّكن سوا، بصورة وحدة",pFamily:"الأهل والولاد، تلات أجيال، أو كل العيلة بالطبيعة تحت شجر الخريف براشيا. صور بتعلّقوها وبتضلّ معكن.",
+  kFood:"أكل المطاعم",hFood:"أكل بيخلّي الناس تطلب",pFood:"أطباق، مشروبات وحلويات للمنيو، تطبيقات التوصيل والإنستغرام، مع إعلانات جاهزة للنشر عليها اللوغو تبعك. منصوّر بمطعمك.",
+  st1t:"ابعتلنا المنيو",st1p:"قلّنا أيّا أطباق ووين رح تستعمل الصور.",st2t:"منخطّط التصوير",st2p:"الستايل، الإكسسوارات، الخلفيات ونهار بيناسب مطبخك.",st3t:"نهار التصوير",st3p:"الشيف بيطبخ، ونحنا منرتّب ومنصوّر كل صحن وهو طازة.",st4t:"الصور والإعلانات",st4p:"صور معدّلة وإعلانات جاهزة للمنيو والتطبيقات والسوشيال ميديا.",
+  tFood:"صور أكل",tKids:"أطفال وأعياد ميلاد",tBabies:"مواليد وأطفال صغار",tAds:"إعلانات مطاعم",foodNote:"الإعلانات معمولة لـ Haramoun Snack.",
+  cTitle:"احجز جلستك",cText:"ابعتلنا رسالة فيها نوع التصوير والتاريخ اللي بدّك ياه. للمطاعم، قلّنا قدّيش طبق. منردّ بنفس النهار.",
+  navCouples:"ثنائي",navGrad:"تخرّج",tStudio:"بالاستوديو",tOutdoor:"برّا وأزياء",
+  kCouples:"ثنائي وخطوبة",hCouples:"إنتو التنين، بأحلى صورة",pCouples:"صور خطوبة وثنائي بالاستوديو، أو بجنينة وقت المغيب. ناعمة وطبيعية، أو دراماتيكية بالظلّ.",
+  kGrad:"تخرّج",hGrad:"وصلت. يلّا نحتفل.",pGrad:"صور تخرّج مع الروب والطربوش والوشاح، ورد وقصاقيص ملوّنة. جيب اسمك عالوشاح ونحنا منخلّيه يلمع.",
+  kWa:"واتساب",kCall:"تلفون",kIg:"إنستغرام",kWhere:"الموقع"
+};
+const SECT = {outdoor:["Outdoor and fashion","برّا وأزياء"],couples:["Couples","ثنائي"],grad:["Graduation","تخرّج"],babies:["Babies","أطفال صغار"],studio:["Studio","استوديو"],kids:["Kids","أطفال"],family:["Family","عيلة"],food:["Food","أكل"],ads:["Restaurant ads","إعلانات مطاعم"]};
+const EN = {};
+document.querySelectorAll("[data-i]").forEach(el => { if (!(el.dataset.i in EN)) EN[el.dataset.i] = el.textContent; });
+
+let lang = "en", TAB = {food:"food", kids:"kids", studio:"studio"}, lbList = [], lbKey = "", cur = 0;
+try { lang = localStorage.getItem("gs-lang") || "en"; } catch (e) {}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render() {
+  const ar = lang === "ar";
+  document.documentElement.lang = ar ? "ar" : "en";
+  document.documentElement.dir = ar ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => { const k = el.dataset.i; el.textContent = ar && AR[k] ? AR[k] : EN[k]; });
+  document.getElementById("lang").textContent = ar ? "English" : "العربية";
+  document.querySelectorAll(".grid").forEach(g => {
+    const key = TAB[g.dataset.g] || g.dataset.g;
+    g.innerHTML = GALLERY[key].map((p, i) => {
+      const alt = esc(ar ? p[2] : p[1]);
+      return `<button type="button" class="shot" data-k="${key}" data-n="${i}"><img src="photos/thumbs/${esc(p[0])}.webp" alt="" width="${(SIZES[p[0]]||[3,4])[0]}" height="${(SIZES[p[0]]||[3,4])[1]}" loading="lazy" decoding="async"><span class="cap">${alt}</span></button>`;
+    }).join("");
+  });
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(TAB[t.dataset.g] === t.dataset.f)));
+}
+
+const lb = document.getElementById("lb");
+function openLb(key, i) {
+  lbKey = key; lbList = GALLERY[key];
+  cur = (i + lbList.length) % lbList.length;
+  const p = lbList[cur], ar = lang === "ar";
+  const img = document.getElementById("lbImg");
+  img.src = "photos/" + p[0] + ".webp"; img.alt = ar ? p[2] : p[1];
+  document.getElementById("lbCap").textContent = (ar ? p[2] : p[1]) + "  ·  " + (cur + 1) + " / " + lbList.length;
+  if (!lb.open) { try { lb.showModal(); } catch (e) { lb.setAttribute("open", ""); } }
+}
+document.addEventListener("click", e => { const b = e.target.closest(".shot"); if (b) openLb(b.dataset.k, +b.dataset.n); });
+document.getElementById("lbPrev").addEventListener("click", () => openLb(lbKey, cur - 1));
+document.getElementById("lbNext").addEventListener("click", () => openLb(lbKey, cur + 1));
+document.getElementById("lbClose").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => {
+  const step = lang === "ar" ? -1 : 1;
+  if (e.key === "ArrowRight") openLb(lbKey, cur + step);
+  if (e.key === "ArrowLeft") openLb(lbKey, cur - step);
+});
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { TAB[t.dataset.g] = t.dataset.f; render(); }));
+
+const digits = WHATSAPP.replace(/\D/g, "");
+const msg = encodeURIComponent("Hello Gaviotta Studios, I would like to book a shoot.");
+const waUrl = digits ? `https://wa.me/${digits}?text=${msg}` : `https://ig.me/m/${INSTAGRAM}`;
+document.querySelectorAll(".js-wa").forEach(a => { a.href = waUrl; a.rel = "noopener"; });
+document.getElementById("waText").textContent = digits ? PHONE_SHOWN : "Instagram DM";
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("gs-lang", lang); } catch (e) {}
+  render(); filmText();
+});
+/* ===== The camera film at the top: the camera takes a photo, then shows it with its section name ===== */
+const FILM = [["studio-6","kStudio"],["baby-5","kKids"],["family-5","kFamily"],["couple-4","kCouples"],["grad-2","kGrad"],["hummus-table","kFood"]];
+FILM.forEach(f => { const im = new Image(); im.src = "photos/" + f[0] + ".webp"; });
+const SCENE = 4400, SNAP = 1500;
+const cam = document.getElementById("cam"), shot = document.getElementById("camShot"), flash = document.getElementById("camFlash");
+const scrim = document.getElementById("camScrim"), capBox = document.getElementById("camCap"), rig = cam.querySelector(".rig"), btn = cam.querySelector(".shutter");
+const bars = [...cam.querySelectorAll(".bars b")], playBtn = document.getElementById("camPlay");
+let filmT = 0, last = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, inView = true, shown = -1;
+function filmText() {
+  const i = Math.floor(filmT / SCENE) % FILM.length, k = FILM[i][1];
+  document.getElementById("camNo").textContent = (i + 1) + " / " + FILM.length;
+  document.getElementById("camName").textContent = lang === "ar" && AR[k] ? AR[k] : EN[k];
+  playBtn.setAttribute("aria-label", playing ? (lang === "ar" ? "إيقاف" : "Pause") : (lang === "ar" ? "تشغيل" : "Play"));
+  document.getElementById("camIcon").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+}
+function drawFilm() {
+  const i = Math.floor(filmT / SCENE) % FILM.length, t = filmT % SCENE, isPhoto = t >= SNAP;
+  rig.style.transform = `rotate(${(Math.sin(filmT / 700) * 1.4).toFixed(3)}deg)`;
+  btn.style.transform = t > SNAP - 260 && t < SNAP + 120 ? "translateY(3px)" : "";
+  flash.style.opacity = t >= SNAP && t < SNAP + 420 ? (1 - (t - SNAP) / 420).toFixed(3) : 0;
+  if (i !== shown) { shown = i; shot.src = "photos/" + FILM[i][0] + ".webp"; filmText(); }
+  shot.hidden = scrim.hidden = capBox.hidden = !isPhoto;
+  cam.classList.toggle("photo", isPhoto);
+  if (isPhoto) shot.style.transform = `scale(${(1 + 0.06 * (t - SNAP) / (SCENE - SNAP)).toFixed(4)})`;
+  bars.forEach((b, j) => { b.style.width = j < i ? "100%" : j > i ? "0" : (t / SCENE * 100).toFixed(1) + "%"; });
+}
+function tick(now) {
+  if (!playing || !inView) { last = 0; return; }
+  if (last) filmT = (filmT + Math.min(now - last, 100)) % (SCENE * FILM.length);
+  last = now; drawFilm(); requestAnimationFrame(tick);
+}
+function go() { last = 0; if (playing && inView) requestAnimationFrame(tick); }
+playBtn.addEventListener("click", () => { playing = !playing; filmText(); go(); });
+new IntersectionObserver(es => { inView = es[0].isIntersecting; go(); }).observe(cam);
+drawFilm(); go();
+
+render();
+}
+</script>
+</body>
+</html>

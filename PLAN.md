@@ -629,3 +629,7 @@ Structure the site as a single cohesive experience. A homepage should immediatel
 Write the site copy in a warm, confident voice that reassures parents and couples and signals professionalism to business clients. Keep the two audiences distinct in tone where they differ.
 
 Give me the concrete design direction, page-by-page layout, and copy approach needed to build this, and tell me which elements to implement in a modern website builder versus custom code.
+
+## Owner's request (8 Dec 2026)
+
+Can u create portfolio professional one
