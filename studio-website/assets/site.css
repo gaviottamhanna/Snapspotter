@@ -20,8 +20,8 @@ p{margin:0}
 a{color:inherit}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:20}
-.skip:focus{left:8px}
+.skip{position:absolute;inset-inline-start:8px;top:8px;transform:translateY(-200%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:20}
+.skip:focus{transform:none}
 :focus-visible{outline:3px solid #c98a7f;outline-offset:3px}
 .band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
