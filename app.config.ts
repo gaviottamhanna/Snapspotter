@@ -14,10 +14,13 @@ const APP_LINK_PREFIXES = ['/p/', '/place/', '/photographer/', '/studio/', '/cla
 
 const env = (...names: string[]) => names.map((n) => process.env[n]).find((v) => v && v.trim()) ?? '';
 
+/** The Expo project (expo.dev → SnapSpotter). Not a secret; EAS_PROJECT_ID overrides it. */
+const EAS_PROJECT_ID = '82368bb8-7c98-47c3-a090-1e092e846a5c';
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const iosMapsKey = env('GOOGLE_MAPS_IOS_KEY', 'GOOGLE_MAPS_IOS_API_KEY');
   const androidMapsKey = env('GOOGLE_MAPS_ANDROID_KEY', 'GOOGLE_MAPS_ANDROID_API_KEY');
-  const projectId = env('EAS_PROJECT_ID');
+  const projectId = env('EAS_PROJECT_ID') || EAS_PROJECT_ID;
   const sentryDsn = env('SENTRY_DSN');
   const plugins = [...(config.plugins ?? [])];
   // Sentry's build plugin only when a DSN is set (it uploads source maps with SENTRY_AUTH_TOKEN).

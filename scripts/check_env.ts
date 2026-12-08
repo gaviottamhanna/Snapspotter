@@ -20,7 +20,6 @@ const KEYS: Key[] = [
   { name: 'PEXELS_API_KEY', group: 'Photo import fallbacks', required: 'script' },
   { name: 'SENTRY_DSN', group: 'Crash reports (Sentry)', required: 'feature' },
   { name: 'POSTHOG_KEY', group: 'Analytics (PostHog)', required: 'feature' },
-  { name: 'EAS_PROJECT_ID', group: 'Push notifications and updates (EAS)', required: 'feature' },
   { name: 'SUPPORT_EMAIL', group: 'Help screen', required: 'feature' },
   { name: 'SUPPORT_WHATSAPP', group: 'Help screen', required: 'feature' },
 ];

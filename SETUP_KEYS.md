@@ -183,7 +183,8 @@ You need the domain `snapspotter.app` (any registrar, ~$15/year) and a free Netl
 
 1. Sign up at <https://expo.dev/signup>.
 2. On your computer, in the project folder, run `npx eas login`, then `npx eas init`.
-3. It prints a **Project ID** (also on expo.dev → your project → **Project ID**) → paste after `EAS_PROJECT_ID=`.
+3. Done (8 Dec 2026): the project **SnapSpotter** exists on expo.dev and its Project ID
+   (`82368bb8-7c98-47c3-a090-1e092e846a5c`) is already in `app.config.ts`. `npx eas init` just confirms it.
 4. For cloud builds, add the same keys on expo.dev → your project → **Environment variables**
    (EAS builds don't read your `.env` file). Mark the Supabase service role key as **Secret**, or better, don't add it at all: the app doesn't need it.
 

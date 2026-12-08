@@ -113,6 +113,11 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - Check after Section 9: the Pro dashboard's "… of … published" line was still English in Arabic; now translated. Web build checked (exports fine; the military-sites notice shows once).
 - **✅ Section 9 done.** 61 app tests, 58 logic tests and all database tests pass.
 
+## 🔄 Owner setup (8 Dec 2026)
+- ✅ Google Cloud: Maps SDK for Android and iOS enabled, a Maps key made (kept by the owner, not in git). Billing could not be completed yet (card), so the map won't load until billing works.
+- ✅ Expo: organization and project **SnapSpotter** made on expo.dev; Project ID `82368bb8-7c98-47c3-a090-1e092e846a5c` is now the default in `app.config.ts` (not a secret; `EAS_PROJECT_ID` still overrides it), removed from `check-env`'s list.
+- Next: the Expo organization name as `owner` in app.json, then Supabase (free plan).
+
 ## ⏳ Not started
 - Nothing from PLAN.md sections 1–12 and Parts D and H. What's left is the owner's setup (⚠️ below, LAUNCH_CHECKLIST.md).
 
