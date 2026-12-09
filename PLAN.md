@@ -685,3 +685,6 @@ The owner sent a full list of places by district with entry prices, free places,
 ## Owner's private rental places (9 Dec 2026)
 Yachts, villas and a production studio to rent for shoots, saved word for word in `docs/owner-rentals-2026-12-09.md`.
 Owner's rule, her words: «هودي بدنا ننتبه بس صحابينن يفتحو نحنا منشيلن».
+
+### Owner request, 9 Dec 2026 (bottom tab bar, with a screenshot pointing between "Book a Photographer" and "Saved")
+> Ken bady mahal ma hata osb3y ykon photograhy job be خانة w hada خانة photos for sale

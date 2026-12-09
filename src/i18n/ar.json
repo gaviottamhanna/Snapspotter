@@ -66,7 +66,9 @@
     "explore": "استكشف",
     "book_a_photographer": "احجز مصوّراً",
     "saved": "المحفوظات",
-    "account": "الحساب"
+    "account": "الحساب",
+    "jobs": "وظائف",
+    "sales": "للبيع"
   },
   "tabs_account": {
     "full_name": "الاسم الكامل",

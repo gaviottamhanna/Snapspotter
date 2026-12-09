@@ -2,7 +2,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { colors, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
 
@@ -16,7 +16,7 @@ export default function TabsLayout() {
         tabBarStyle: { height: 70 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 8 },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontSize: 11, lineHeight: 16, flexShrink: 0, ...weight('600') },
+        tabBarLabelStyle: { fontSize: 10, lineHeight: 14, flexShrink: 0, ...weight('600') },
       }}
     >
       <Tabs.Screen
@@ -42,8 +42,21 @@ export default function TabsLayout() {
               <Ionicons name="camera" size={18} color={focused ? colors.white : colors.primary} />
             </View>
           ),
-          tabBarLabelStyle: { fontSize: 11, lineHeight: 16, flexShrink: 0, ...weight('700'), color: colors.primary },
+          // Two short lines on narrow phones (6 tabs), so the whole label stays readable.
+          tabBarLabel: () => (
+            <Text numberOfLines={2} style={{ fontSize: 10, lineHeight: 12, textAlign: 'center', color: colors.primary, ...weight('700') }}>
+              {t('tabs__layout.book_a_photographer')}
+            </Text>
+          ),
         }}
+      />
+      <Tabs.Screen
+        name="work"
+        options={{ title: t('tabs__layout.jobs'), tabBarIcon: ({ color, size }) => <Ionicons name="briefcase-outline" color={color as string} size={size} /> }}
+      />
+      <Tabs.Screen
+        name="photo-sales"
+        options={{ title: t('tabs__layout.sales'), tabBarIcon: ({ color, size }) => <Ionicons name="pricetag-outline" color={color as string} size={size} /> }}
       />
       <Tabs.Screen
         name="saved"
