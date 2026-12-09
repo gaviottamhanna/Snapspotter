@@ -739,3 +739,6 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only photographers, studios and influencers post; a story is a photo that disappears after 24 hours; tapping it opens the page with a WhatsApp button; a Report button on every story; posts per day depend on the plan (free months 1 a day, paid plans more). The information section is renamed "Photo guide" (دليل التصوير) and shows as cards under the circles.
 
 > Don't put stories included subscription keep it same Instagram
+
+> لا، أجل هيدي الخبرية لأنه بدها مصاري حاليا ما قادرة أدفعها.
+(9 Dec 2026: the AI drafts for the Photo guide wait; articles are written by hand for now.)
