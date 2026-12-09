@@ -1174,5 +1174,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sidon2009c.JPG",
       "source": "wikimedia"
     }
+  ],
+  "v-hammana": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/54f7434f7559f19d.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/54f7434f7559f19d_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "ansam61@hotmail.com",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hammana,_Lebanon_-_panoramio.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/a968645db32460c6.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/a968645db32460c6_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "ansam61@hotmail.com",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hammana,_Lebanon_-_panoramio_(1).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/000a3b54bd50491c.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/000a3b54bd50491c_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "ansam61@hotmail.com",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hammana,_Lebanon_-_panoramio_(2).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/c869953443424fe3.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/c869953443424fe3_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "ansam61@hotmail.com",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hammana,_Lebanon_-_panoramio_(3).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/62118f303a93d4b0.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hammana/62118f303a93d4b0_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "ansam61@hotmail.com",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hammana,_Lebanon_-_panoramio_(4).jpg",
+      "source": "wikimedia"
+    }
   ]
 }
