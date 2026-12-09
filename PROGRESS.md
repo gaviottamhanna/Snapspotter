@@ -165,6 +165,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - 2026-12-09 Owner: Account → "Add a role" is now the first section (right under the name), and the creator page button is called "Influencers" / «المؤثرون».
 
+- 2026-12-09 Instant update (EAS Update, channel preview, runtime 1.0.0) published with the upload fix, 5 photos + 1 reel, Influencers and Add a role first: group 716efb3d. Use updates for JavaScript-only changes: `env -u EXPO_OFFLINE EXPO_TOKEN=… npx eas-cli update --channel preview --environment preview --platform android --message "…" --non-interactive`. New native packages still need a build.
+
 ## 💡 Suggestions (Hidden Gems)
 - Approved gems are only seen by the sender and admins for now. An admin can turn a good one into a place with Admin → Pages → new page. Later we could show approved gems on the map with the sender's name.
 - Codes have no end date (the rules don't give one). A 6- or 12-month limit would be safer for photographers.
