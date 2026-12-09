@@ -1277,5 +1277,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aley_overlooking_on_City_of_Beirut,_2011.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-akkar": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/99bcecb6d675c565.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/99bcecb6d675c565_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Possum14",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elhed_Akkar_-_Lebanon_a_view_of_the_village_from_Baino.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/497789e6b2563259.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/497789e6b2563259_thumb.jpg",
+      "width": 1600,
+      "height": 728,
+      "author": "Hichamelzein",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Qammouaa_-_Akkar_2.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/ea3ca5191dc52f15.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/ea3ca5191dc52f15_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Hichamelzein",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Qammouaa_-_Akkar_1.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/3c6017998a50bd22.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/3c6017998a50bd22_thumb.jpg",
+      "width": 1600,
+      "height": 736,
+      "author": "Hichamelzein",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Qammouaa_-_Akkar_3.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/551e836beb777bf7.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-akkar/551e836beb777bf7_thumb.jpg",
+      "width": 1600,
+      "height": 825,
+      "author": "Hichamelzein",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Qammouaa_-_Akkar_4.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
