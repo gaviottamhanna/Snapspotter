@@ -119,7 +119,10 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Expo organization `gaviottas-studios` set as `owner` in app.json.
 - Supabase project (free plan, Ireland, ref `xfzirpvpsnpabtssdnxa`): ✅ all 26 database migrations applied (part 1 by the owner in the SQL Editor, parts 2–4 by Claude through the Supabase API); every public table has RLS. ✅ Vault secrets `project_url` and `service_role_key` set (stored only in Supabase Vault).
 - ✅ All 6 edge functions deployed (send-push, revenuecat-webhook, moderate-photo and public-page without JWT check; delete-account and places-search with it).
-- Next: the owner adds EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (the project's publishable key, public by design) in expo.dev → Environment variables (the Expo token for Claude was refused). Then the owner signs up in the app and Claude makes that account an admin.
+- ✅ Owner added EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (publishable key) in expo.dev environment variables.
+- ✅ Hosted auth: email code 6 digits, valid 15 minutes; site URL `snapspotter://`, redirect `https://snapspotter.app`.
+- ⚠️ The email template with the 6-digit code can't be set yet: Supabase's free built-in mailer does not allow custom templates (and sends very few emails an hour). Needs a custom SMTP sender (e.g. Resend, SETUP_KEYS.md). Until then sign-in emails may contain a link instead of the code.
+- Next (old line kept for history): the owner adds EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (the project's publishable key, public by design) in expo.dev → Environment variables (the Expo token for Claude was refused). Then the owner signs up in the app and Claude makes that account an admin.
 
 ## ⏳ Not started
 - Nothing from PLAN.md sections 1–12 and Parts D and H. What's left is the owner's setup (⚠️ below, LAUNCH_CHECKLIST.md).
