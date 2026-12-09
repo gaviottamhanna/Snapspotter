@@ -1,7 +1,7 @@
 import { isRTL } from '../i18n';
 import type { Place } from '../types';
 
-type Field = 'name' | 'description' | 'rules' | 'bestTime' | 'permitNote' | 'warning';
+type Field = 'name' | 'description' | 'rules' | 'bestTime' | 'permitNote' | 'warning' | 'entryFee';
 const AR: Record<Field, keyof Place> = {
   name: 'nameAr',
   description: 'descriptionAr',
@@ -9,6 +9,7 @@ const AR: Record<Field, keyof Place> = {
   bestTime: 'bestTimeAr',
   permitNote: 'permitNoteAr',
   warning: 'warningAr',
+  entryFee: 'entryFeeAr',
 };
 
 /** A place text in the app language: the Arabic version in Arabic when there is one, else the English. */

@@ -57,6 +57,7 @@ type PlaceRow = {
   best_time?: string | null; crowd?: Place['crowd'] | null; permit_note?: string | null;
   name_ar?: string | null; description_ar?: string | null; rules_ar?: string | null; best_time_ar?: string | null;
   permit_note_ar?: string | null; warning?: string | null; warning_ar?: string | null;
+  entry_status?: Place['entryStatus'] | null; entry_fee?: string | null; entry_fee_ar?: string | null;
 };
 type PlacePhotoRow = {
   id: string;
@@ -134,6 +135,9 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     bestTimeAr: r.best_time_ar ?? undefined,
     permitNoteAr: r.permit_note_ar ?? undefined,
     warningAr: r.warning_ar ?? undefined,
+    entryStatus: r.entry_status ?? undefined,
+    entryFee: r.entry_fee ?? undefined,
+    entryFeeAr: r.entry_fee_ar ?? undefined,
   };
 }
 

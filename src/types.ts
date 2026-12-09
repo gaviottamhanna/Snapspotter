@@ -137,6 +137,10 @@ export type Place = {
   bestTime?: string;
   crowd?: 'quiet' | 'medium' | 'busy';
   permitNote?: string;
+  /** Entry for visitors (owner's list, 9 Dec 2026): free, paid (fee text), or price to be checked. */
+  entryStatus?: 'free' | 'paid' | 'check';
+  entryFee?: string;
+  entryFeeAr?: string;
   /** Safety or access warning (e.g. military area, closed road, no swimming). */
   warning?: string;
   /** Arabic versions of the texts above, shown when the app is in Arabic (see src/lib/localized.ts). */

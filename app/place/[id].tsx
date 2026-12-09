@@ -1,3 +1,4 @@
+import type { Place } from '../../src/types';
 import { router, useLocalSearchParams } from 'expo-router';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { SafetyActions } from '../../src/components/Safety';
@@ -115,6 +116,7 @@ export default function PlaceDetails() {
           <InfoRow icon="people-outline" label={t('place_id.max_people')} value={place.maxPeople ? String(place.maxPeople) : null} />
           <InfoRow icon="sunny-outline" label={t('place_id.best_time')} value={placeText(place, 'bestTime')} />
           <InfoRow icon="people-circle-outline" label={t('place_id.crowd')} value={place.crowd ? t(`place_id.crowd_${place.crowd}`) : null} />
+          <InfoRow icon="ticket-outline" label={t('place_id.entry')} value={entryText(place)} />
           <InfoRow icon="document-lock-outline" label={t('place_id.permit')} value={placeText(place, 'permitNote')} />
           <InfoRow icon="document-text-outline" label={t('place_id.shooting_rules')} value={placeText(place, 'rules')} />
           <InfoRow icon="checkbox-outline" label={t('place_id.terms')} value={terms || null} />
@@ -168,4 +170,13 @@ export default function PlaceDetails() {
       </View>
     </Screen>
   );
+}
+
+/** Entry for visitors: "Free to visit", the fee, or "Price to be confirmed" (owner's list, 9 Dec 2026). */
+function entryText(place: Place): string | null {
+  const fee = placeText(place, 'entryFee');
+  if (place.entryStatus === 'free') return fee ? `${t('place_id.entry_free')} · ${fee}` : t('place_id.entry_free');
+  if (place.entryStatus === 'check') return fee ? `${fee} · ${t('place_id.entry_check')}` : t('place_id.entry_check');
+  if (place.entryStatus === 'paid') return fee ? `${fee} · ${t('place_id.entry_paid_note')}` : null;
+  return null;
 }

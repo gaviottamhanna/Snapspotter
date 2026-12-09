@@ -63,6 +63,10 @@ const TEXT: Record<string, Record<Lang, (d: Record<string, string>) => [string, 
     en: () => ['Payment failed', 'Top up your Whish / card balance to keep your page live.'],
     ar: () => ['فشل الدفع', 'اشحن رصيد Whish أو بطاقتك لتبقى صفحتك ظاهرة.'],
   },
+  sale_screenshot: {
+    en: (d) => ['Screenshot of your photo', `Someone took a screenshot of your photo for sale${d.title ? ` "${d.title}"` : ''}. It carries your mark.`],
+    ar: (d) => ['لقطة شاشة لصورتك', `أخذ أحدهم لقطة شاشة لصورتك المعروضة للبيع${d.title ? ` «${d.title}»` : ''}. الصورة تحمل علامتك.`],
+  },
   admin: {
     en: (d) => [d.title || 'SnapSpotter admin', d.body || 'Something needs your attention.'],
     ar: (d) => [d.title || 'إدارة SnapSpotter', d.body || 'هناك ما يحتاج انتباهك.'],

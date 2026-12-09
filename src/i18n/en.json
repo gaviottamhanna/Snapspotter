@@ -384,7 +384,11 @@
     "crowd_quiet": "Quiet",
     "crowd_medium": "Medium",
     "crowd_busy": "Busy",
-    "permit": "Permits"
+    "permit": "Permits",
+    "entry": "Entry",
+    "entry_free": "Free to visit",
+    "entry_check": "price to be confirmed at the place",
+    "entry_paid_note": "per adult; check at the ticket desk. For a paid shoot with a client, ask about the commercial shooting fee."
   },
   "pro_creator": {
     "your_creator_page_is_free": "Your Creator page is free. Photographers and studios can find you and invite you to collaborate.",
