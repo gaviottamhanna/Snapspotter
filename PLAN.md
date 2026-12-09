@@ -694,3 +694,6 @@ Owner's rule, her words: «هودي بدنا ننتبه بس صحابينن يف
 
 ### Owner question, 9 Dec 2026 (account page, under "Add a Location", with a screenshot)
 > Baad shi hon fena nzid eno boats rent aw add a location alone
+
+### Owner request, 9 Dec 2026 (the "For sale" tab name)
+> ما بدي تنكتب for sale، بدي تنكتب إنه مثلا gallery أو شي خاص بإنه يعرفوا إنه نحن عم نبيع صور بهيدا المطرح.
