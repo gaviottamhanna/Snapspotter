@@ -675,3 +675,6 @@ Status: ideas, not yet decided when to build (see PROGRESS.md, Suggestions).
 
 ## Owner's request (9 Dec 2026, account page options and studio photos), owner's words
 > طيب بعد خبرية وقت نفتح الساين ان او الماي بروفايل ببين تحت 4 اوبشنز become a photographer or open a studio or whatever. هيدي بس عم فوت على وحدة منهم وارجع اطلع بيختفوا، يعني بطل اعرف انا وين لازم فوت. فانا بدي اياهم يضلوا مبينين على الصفحة وبفوت وبرجع بطلع. يعني بدي اوبشن الباك ورا فوق انه فيي ارجع فوت عليهم عادي طبيعي. بعد شغلة انه انا بس عم حط صور على الاب از فوتوغرافر. يعني انا بس امبارح فتحت الاستوديو عم حط الصور عليه ما عم ينزلوا، يعني 5 صور عم يسمح لي نزل صورة واحدة بس. So please check this also.
+
+## Owner's decision (9 Dec 2026): add photo sales and jobs now, owner's words
+> كلود زدت لي خبرية انه الناس فيها تشتري صور والناس فيها تلاقي شغل عبر الابليكيشن او ما زدتون؟ شو قولك بتزديهم دغري؟ خلينا نعمل نسخة جاهزة.
