@@ -48,7 +48,7 @@ Done:
 
 **Part D is done** apart from running the import (owner, see Problems).
 
-- 2026-12-09: the owner's own snow photo of Rashaya citadel is now the cover of place p6 (uploaded with `npm run import:my-photos`, credited "© Gaviotta, all rights reserved"). Live from the database, no new build needed.
+- 2026-12-09: the owner's own snow photo of Rashaya citadel is now the cover of place p6 (uploaded with `npm run import:my-photos`, credited "© Gaviotta, all rights reserved"). Live from the database, no new build needed. Same day: her 5 Baalbek photos on place p8 (columns photo as cover, then 4 in her order).
 
 ## 🔄 In progress
 - Nothing. (The notes below are the history of Section 10.)
