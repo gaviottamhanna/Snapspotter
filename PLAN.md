@@ -744,3 +744,6 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 (9 Dec 2026: the AI drafts for the Photo guide wait; articles are written by hand for now.)
 
 > Samile l creator influencers
+
+> Can we make that no one can post a job ela eza ken photographer or owner studio but the all the people can see the job offers
+(Already the rule since the jobs board: only photographer or studio page owners post, checked by the database; everyone sees open jobs.)
