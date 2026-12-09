@@ -27,6 +27,8 @@ export default function ManagePortfolio() {
   const limit = photoLimit(page, kind);
   // Owner (9 Dec 2026): the free months show 5 photos and 1 reel.
   const free = page.subscription.plan === 'trial';
+  // SnapSpotter's own pages: no limits (owner, 9 Dec 2026).
+  const house = page.subscription.plan === 'paid' && page.subscription.tier === 'house';
   const tile = (width - spacing.lg * 2 - spacing.sm) / 2;
 
   const showLimit = () =>
@@ -53,13 +55,19 @@ export default function ManagePortfolio() {
   return (
     <Screen edges={[]}>
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, marginBottom: spacing.lg }}>
-        <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, count: limit })}</Text>
-        <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
+        {house ? (
+          <Text style={font.h2}>{t('plans.house_photos', { count: used })}</Text>
+        ) : (
+          <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, count: limit })}</Text>
+        )}
+        {house ? null : <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
           <View style={{ width: `${Math.min(100, (used / limit) * 100)}%`, height: 8, backgroundColor: used >= limit ? colors.warning : colors.primary }} />
-        </View>
+        </View>}
         <Muted style={{ marginTop: spacing.sm }}>
           {page.subscription.plan === 'basic'
             ? t('pro_portfolio.basic_plan_drafts_stay_saved')
+            : house
+              ? t('plans.house_text')
             : free
               ? t('plans.free_limits', { date: page.subscription.trialEnd ? formatDate(page.subscription.trialEnd) : '—' })
               : t('plans.on_plan', { plan: t(`plans.tier_${page.subscription.tier ?? 'starter'}`) })}
@@ -73,7 +81,7 @@ export default function ManagePortfolio() {
         />
       </View>
 
-      <ReelsEditor kind={kind} uid={store.authUid} limit={limitsOf(kind, page.subscription).reels} />
+      <ReelsEditor kind={kind} uid={store.authUid} limit={limitsOf(kind, page.subscription).reels} unlimited={house} />
       <CodePartnerEditor kind={kind} uid={store.authUid} />
 
       <View style={{ marginBottom: spacing.lg }}>

@@ -1774,7 +1774,15 @@
     "buy_listing": "اشترِ نشر إعلان · {{price}}$",
     "what_listing": "نشر إعلان ({{price}}$)",
     "listing_bought": "نشر الإعلان جاهز. يمكنك إرسال إعلانك للمراجعة.",
-    "free_limits": "أشهر مجانية حتى {{date}}: 5 صور وريل واحد. لعرض المزيد اختر خطة."
+    "free_limits": "أشهر مجانية حتى {{date}}: 5 صور وريل واحد. لعرض المزيد اختر خطة.",
+    "tier_house": "صفحة SnapSpotter",
+    "house_text": "صفحة SnapSpotter الخاصة: كل شيء مفعّل، بلا حد وبلا تاريخ انتهاء.",
+    "house_photos_zero": "لا صور · بلا حد",
+    "house_photos_one": "صورة واحدة · بلا حد",
+    "house_photos_two": "صورتان · بلا حد",
+    "house_photos_few": "{{count}} صور · بلا حد",
+    "house_photos_many": "{{count}} صورة · بلا حد",
+    "house_photos_other": "{{count}} صورة · بلا حد"
   },
   "reels": {
     "title": "ريلز",
@@ -1782,7 +1790,8 @@
     "needs_connection": "الريلز تحتاج إلى اتصال بالإنترنت.",
     "not_in_plan": "خطتك لا تشمل الريلز.",
     "bad_link": "الصق رابطاً من Instagram أو TikTok أو YouTube (يبدأ بـ https://).",
-    "add": "أضف ريلز"
+    "add": "أضف ريلز",
+    "no_limit": "{{count}} ظاهرة · بلا حد"
   },
   "admin_plans": {
     "menu": "الخطط والدفعات",

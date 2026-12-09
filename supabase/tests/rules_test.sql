@@ -690,4 +690,18 @@ select pg_temp.expect_error($$select * from use_discount_code('photographer', 'p
 reset role;
 select pg_temp.check((select used_page_id = 'ph-00000000-0000-0000-0000-0000000000d1' from discount_codes), 'the code is marked used by that page');
 
+-- SnapSpotter's own pages: the house plan (owner, 9 Dec 2026)
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.expect_error($$select admin_set_house('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', true)$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select admin_set_house('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', true);
+reset role;
+select pg_temp.check(photo_limit('photographer', 'ph-00000000-0000-0000-0000-0000000000d1') = 1000 and reel_limit('photographer', 'ph-00000000-0000-0000-0000-0000000000d1') = 100, 'house plan: no practical limit');
+select pg_temp.check(can_sell('photographer', 'ph-00000000-0000-0000-0000-0000000000d1'), 'house plan can sell');
+select expire_subscriptions();
+select pg_temp.check((select plan = 'paid' and tier = 'house' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'house plan never expires');
+select pg_temp.check(exists(select 1 from pro_pages where page_id = 'ph-00000000-0000-0000-0000-0000000000d1' and top), 'house plan is top of search');
+
 \echo ALL RULE TESTS PASSED

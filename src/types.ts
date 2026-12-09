@@ -327,7 +327,8 @@ export type Subscription = {
   trialStart?: number;
   trialEnd?: number;
   /** Plan level when paid (src/lib/plans.ts). */
-  tier?: 'starter' | 'plus' | 'premium' | null;
+  /** 'house': SnapSpotter's own pages (owner, 9 Dec 2026), no limits, given by an admin only. */
+  tier?: 'starter' | 'plus' | 'premium' | 'house' | null;
   /** Paid the one-time $10 to sell during the free months. */
   sellingUnlocked?: boolean;
   periodEnd?: number;

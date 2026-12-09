@@ -25,11 +25,13 @@ export const BASIC_PHOTO_LIMIT = 5;
 
 export type Limits = { photos: number; reels: number; top: boolean };
 
-export function planLimits(kind: ProKind, plan: Subscription['plan'], tier?: Tier | null): Limits {
+export function planLimits(kind: ProKind, plan: Subscription['plan'], tier?: Tier | 'house' | null): Limits {
+  // SnapSpotter's own pages (owner, 9 Dec 2026): everything, no practical limit.
+  if (plan === 'paid' && tier === 'house') return { photos: 1000, reels: 100, top: true };
   // Owner (9 Dec 2026): the free months show 5 photos and 1 reel; more needs a plan.
   if (plan === 'trial') return { photos: 5, reels: 1, top: false };
   if (plan === 'basic') return { photos: BASIC_PHOTO_LIMIT, reels: 0, top: false };
-  const t = tier ?? 'starter';
+  const t = (tier === 'house' ? 'premium' : tier) ?? 'starter';
   if (kind === 'photographer') {
     return { photos: { starter: 15, plus: 30, premium: 50 }[t], reels: { starter: 0, plus: 3, premium: 10 }[t], top: t === 'premium' };
   }

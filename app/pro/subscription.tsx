@@ -90,7 +90,7 @@ export default function Subscription() {
     }
   };
 
-  const planName = (tier?: Tier | null) => t(`plans.tier_${tier ?? 'starter'}`);
+  const planName = (tier?: Tier | 'house' | null) => t(`plans.tier_${tier ?? 'starter'}`);
   const sellId = productId.sellUnlock(kind);
 
   return (
@@ -120,7 +120,7 @@ export default function Subscription() {
               <Text style={font.h2}>{planName(sub.tier)}</Text>
               {sub.periodEnd ? <Badge label={t('plans.until', { date: formatDate(sub.periodEnd) })} color={colors.primary} /> : null}
             </Row>
-            {sub.store === 'manual' ? <Muted>{t('plans.switched_on_by_us')}</Muted> : null}
+            {sub.tier === 'house' ? <Muted>{t('plans.house_text')}</Muted> : sub.store === 'manual' ? <Muted>{t('plans.switched_on_by_us')}</Muted> : null}
           </>
         ) : (
           <>

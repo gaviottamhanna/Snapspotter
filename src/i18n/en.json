@@ -1691,7 +1691,11 @@
     "listing_bought": "Your listing post is ready. You can send your listing for review.",
     "listing_credits_left_one": "You have 1 listing post left",
     "listing_credits_left_other": "Listing posts left: {{count}}",
-    "free_limits": "Free months until {{date}}: 5 photos and 1 reel. To show more, choose a plan."
+    "free_limits": "Free months until {{date}}: 5 photos and 1 reel. To show more, choose a plan.",
+    "tier_house": "SnapSpotter page",
+    "house_text": "SnapSpotter's own page: everything is on, with no limit and no end date.",
+    "house_photos_one": "1 photo · no limit",
+    "house_photos_other": "{{count}} photos · no limit"
   },
   "reels": {
     "title": "Reels",
@@ -1699,7 +1703,8 @@
     "needs_connection": "Reels need an internet connection.",
     "not_in_plan": "Your plan has no reels.",
     "bad_link": "Paste a link from Instagram, TikTok or YouTube (starting with https://).",
-    "add": "Add reel"
+    "add": "Add reel",
+    "no_limit": "{{count}} shown · no limit"
   },
   "admin_plans": {
     "menu": "Plans and payments",

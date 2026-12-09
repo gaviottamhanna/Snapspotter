@@ -1492,7 +1492,7 @@ export type AdminPlanRow = {
   name: string;
   ownerName: string | null;
   plan: 'basic' | 'trial' | 'paid';
-  tier: 'starter' | 'plus' | 'premium' | null;
+  tier: 'starter' | 'plus' | 'premium' | 'house' | null;
   trialEnd?: number;
   periodEnd?: number;
   store: string | null;

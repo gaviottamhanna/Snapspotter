@@ -726,3 +726,7 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 > بعد شغلة بدي غير شي، إنه بدي بالأكاونت اسم create a creator page إنه بدي يكون اسمه influencers.
 
 > وبدل add a rule تبين أول شيء قبل كل شيء، قبل professional قبل creator، بدي تبين أول شيء عند الناس، يعني بس يفوتوا على الأكاونت تبين عندهم.
+
+### Owner's message (9 Dec 2026), own studio page and a photography info section
+
+> Okay, keep them like this إنه free month إنه 5 photos وهيك ما بعرف شو هودي خليهم هيك. بس عمل لي future إلي إنه Gaviotto Studios فيه نزل عليه أنا everything يعني it's a pro لأنه هيدا إلي. بعد شغلة تنصحني إنه نحن نفتح كمان حد book a photographer وجوبس وفوتو، نعمل مطرح إنه محل الإكسبلور إنه أو حد الإكسبلور إنه فيهم يعرفوا أشياء عن التصوير بلبنان أو معلومات عامة AI مثلا، إنه نحن بنصير ننزلهم معلومات عامة عن كل بلدان العالم، قصص عن التصوير مثلا مسابقة عالمية، معلومة عن التصوير، هيك قصص يعني مثل كأنه فاتحين جوجل وعم نعرف تفاصيل عن التصوير.
