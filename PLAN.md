@@ -678,3 +678,6 @@ Status: ideas, not yet decided when to build (see PROGRESS.md, Suggestions).
 
 ## Owner's decision (9 Dec 2026): add photo sales and jobs now, owner's words
 > كلود زدت لي خبرية انه الناس فيها تشتري صور والناس فيها تلاقي شغل عبر الابليكيشن او ما زدتون؟ شو قولك بتزديهم دغري؟ خلينا نعمل نسخة جاهزة.
+
+## Owner's places and entry prices (9 Dec 2026)
+The owner sent a full list of places by district with entry prices, free places, places whose price needs checking, and the commercial-shoot note. Saved word for word in `docs/owner-places-2026-12-09.md`. To add to the app.

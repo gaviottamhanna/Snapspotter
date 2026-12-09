@@ -65,3 +65,7 @@ export async function uploadIdDocument(userId: string, name: 'front' | 'back' | 
   if (error) throw error;
   return path;
 }
+
+/** For other uploads (photos for sale): resize and re-encode as JPEG, then read the bytes. */
+export const compressForUpload = compress;
+export const readBytes = bytes;
