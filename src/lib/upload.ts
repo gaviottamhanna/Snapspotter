@@ -33,7 +33,9 @@ async function bytes(uri: string): Promise<ArrayBuffer> {
  */
 export async function uploadPhoto(bucket: Bucket, userId: string, photoId: string, localUri: string): Promise<Uploaded> {
   const client = sb();
-  const [full, thumb] = await Promise.all([compress(localUri, FULL_WIDTH, 0.8), compress(localUri, THUMB_WIDTH, 0.7)]);
+  // The thumbnail is made from the small copy: decoding a 12 MP photo once instead of twice is faster.
+  const full = await compress(localUri, FULL_WIDTH, 0.8);
+  const thumb = await compress(full, THUMB_WIDTH, 0.7);
   const path = `${userId}/${photoId}.jpg`;
   const thumbPath = `${userId}/${photoId}_thumb.jpg`;
   const opts = { contentType: 'image/jpeg', upsert: true, cacheControl: '31536000' };

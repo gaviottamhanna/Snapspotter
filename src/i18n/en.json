@@ -519,7 +519,9 @@
     "add": "Add",
     "being_checked": "Being checked",
     "not_shown": "Not shown",
-    "uploading": "Uploading…"
+    "uploading": "Uploading…",
+    "uploading_count_one": "Uploading 1 photo… You can keep using the app, it continues in the background.",
+    "uploading_count_other": "Uploading {{count}} photos… You can keep using the app, it continues in the background."
   },
   "pro_studio": {
     "studio_name": "Studio name",

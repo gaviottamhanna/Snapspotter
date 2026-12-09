@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { Avatar, Badge, Button, ChipSelect, Empty, formatDate, Muted, Row, Screen } from '../../src/components/ui';
 import { WATERMARKS, type Watermark } from '../../src/types';
 import { pickImages } from '../../src/pickImages';
@@ -23,6 +23,7 @@ export default function ManagePortfolio() {
   if (!page) return <Empty icon="images-outline" title={t('pro_portfolio.create_your_page_first')} />;
 
   const used = publishedCount(page);
+  const uploading = page.photos.filter((ph) => isLocalUri(ph.uri)).length;
   const limit = photoLimit(page, kind);
   // Owner (9 Dec 2026): the free months show 5 photos and 1 reel.
   const free = page.subscription.plan === 'trial';
@@ -107,6 +108,12 @@ export default function ManagePortfolio() {
       ) : null}
 
       <Button title={t('pro_portfolio.upload_photos')} icon="cloud-upload-outline" onPress={upload} />
+      {uploading > 0 ? (
+        <Row style={{ marginTop: spacing.sm, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: colors.surface }}>
+          <ActivityIndicator size="small" color={colors.primary} />
+          <Muted style={{ flex: 1 }}>{t('pro_portfolio.uploading_count', { count: uploading })}</Muted>
+        </Row>
+      ) : null}
       <Muted style={{ marginVertical: spacing.md }}>{t('pro_portfolio.tap_to_choose_the_cover')}</Muted>
 
       {page.photos.length === 0 ? (
@@ -120,6 +127,11 @@ export default function ManagePortfolio() {
                 <Photo uri={ph.uri} thumb
                   style={{ width: tile, height: tile * 1.2, borderRadius: radius.md, opacity: ph.published ? 1 : 0.45, backgroundColor: colors.surface }}
                 />
+                {isLocalUri(ph.uri) ? (
+                  <View style={{ position: 'absolute', top: 0, start: 0, width: tile, height: tile * 1.2, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.25)' }}>
+                    <ActivityIndicator color={colors.white} size="large" />
+                  </View>
+                ) : null}
                 <View style={{ position: 'absolute', top: 8, start: 8, gap: 4 }}>
                   {isCover ? <Badge label={t('pro_portfolio.cover')} color={colors.goldText} /> : null}
                   {!ph.published ? <Badge label={t('pro_portfolio.draft')} color={colors.text} /> : null}

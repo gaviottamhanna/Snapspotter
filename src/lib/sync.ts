@@ -15,6 +15,8 @@ export type Handler = (payload: any) => Promise<void>;
 
 const KEY = 'snapspotter-outbox-v1';
 const MAX_DELAY = 5 * 60_000;
+const PARALLEL = new Set(['photo.save']);
+const PARALLEL_MAX = 3;
 
 /** Delay before retry n (1-based): 2s, 4s, 8s … capped at 5 minutes, with jitter. */
 export const backoff = (attempt: number) => Math.min(MAX_DELAY, 1000 * 2 ** attempt) * (0.75 + Math.random() * 0.5);
@@ -115,6 +117,34 @@ class Outbox {
           // Written by an older app version: drop it rather than block the queue.
           this.jobs.shift();
           this.changed();
+          continue;
+        }
+        // Photo uploads don't depend on each other: send up to 3 at once (owner: uploads must not
+        // feel slow). They are side by side in the queue, so the order of other jobs is kept.
+        if (PARALLEL.has(job.type)) {
+          const batch: Job[] = [];
+          for (const j of this.jobs) {
+            if (j.type !== job.type || batch.length >= PARALLEL_MAX || j.nextAt > Date.now()) break;
+            batch.push(j);
+          }
+          const results = await Promise.allSettled(batch.map((j) => handler(j.payload)));
+          let wait = 0;
+          results.forEach((r, i) => {
+            const j = batch[i];
+            if (r.status === 'rejected' && isTransient(r.reason)) {
+              j.attempts += 1;
+              j.nextAt = Date.now() + backoff(j.attempts);
+              wait = wait ? Math.min(wait, j.nextAt) : j.nextAt;
+              return;
+            }
+            this.jobs = this.jobs.filter((x) => x.id !== j.id);
+            if (r.status === 'rejected') this.onRefused(j, r.reason);
+          });
+          this.changed();
+          if (wait) {
+            this.schedule(wait - Date.now());
+            return;
+          }
           continue;
         }
         try {
