@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
+import { CodePartnerEditor } from '../../src/components/CodePartner';
 import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProStatusBanner';
 import { Avatar, Button, Card, ChipSelect, Field, Muted, Row, Screen, Section } from '../../src/components/ui';
@@ -106,6 +107,8 @@ export default function CreatePhotographerProfile() {
           />
         </Card>
       </Section>
+
+      <CodePartnerEditor kind="photographer" uid={store.authUid} pageSaved={!!p} />
 
       <Section title={t('pro_photographer.portfolio_photos')}>
         <Muted>

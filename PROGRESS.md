@@ -58,6 +58,8 @@ Done:
 
 - 2026-12-09 "Creator" is now "Influencer" / "مؤثّر" in every app text (owner: "Samile l creator influencers").
 
+- 2026-12-09 "Accept SnapSpotter codes" switch also on the photographer and studio profile forms (`app/pro/photographer.tsx`, `app/pro/studio.tsx`), not only the portfolio screen (owner's request).
+
 ## 🔄 In progress
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
 - Earlier: Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk

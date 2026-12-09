@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
+import { CodePartnerEditor } from '../../src/components/CodePartner';
 import { ContactFields, checkContact, whatsappInput } from '../../src/components/contact';
 import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProStatusBanner';
 import { Button, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
@@ -61,6 +62,8 @@ export default function CreateStudioProfile() {
           <Toggle label={t('pro_studio.link_my_photographer_portfolio')} hint={t('pro_studio.shows_a_link_to_s', { displayName: store.photographer.displayName })} value={linkPhotographer} onChange={setLink} />
         ) : null}
       </Section>
+
+      <CodePartnerEditor kind="studio" uid={store.authUid} pageSaved={!!s} />
 
       <Section title={t('pro_studio.studio_photos')}>
         <Muted>

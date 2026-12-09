@@ -23,11 +23,12 @@ export function AcceptsCodesBadge({ kind, id }: { kind: ProKind; id: string }) {
 }
 
 /** For the page owner: accept the codes or not, and check / mark a client's code. */
-export function CodePartnerEditor({ kind, uid }: { kind: ProKind; uid: string | null }) {
+/** pageSaved=false: the page is not saved yet, so the switch waits until it is (shown on the profile form). */
+export function CodePartnerEditor({ kind, uid, pageSaved = true }: { kind: ProKind; uid: string | null; pageSaved?: boolean }) {
   const qc = useQueryClient();
-  const id = uid ? pageId(kind, uid) : '';
+  const id = uid && pageSaved ? pageId(kind, uid) : '';
   const key = ['accepts-codes', kind, id];
-  const q = useQuery({ queryKey: key, queryFn: () => acceptsCodes(kind, id), enabled: backendEnabled && !!uid });
+  const q = useQuery({ queryKey: key, queryFn: () => acceptsCodes(kind, id), enabled: backendEnabled && !!uid && pageSaved });
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const on = !!q.data;
@@ -77,9 +78,10 @@ export function CodePartnerEditor({ kind, uid }: { kind: ProKind; uid: string | 
     <View style={{ marginBottom: spacing.lg, padding: spacing.lg, backgroundColor: colors.surface, borderRadius: radius.md }}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Text style={[font.h3, { flex: 1 }]}>{t('gems.partner_title')}</Text>
-        <Switch value={on} disabled={busy || !backendEnabled || !uid} onValueChange={(v) => void toggle(v)} />
+        <Switch value={on} disabled={busy || !backendEnabled || !uid || !pageSaved} onValueChange={(v) => void toggle(v)} />
       </Row>
       <Muted style={{ marginTop: spacing.xs }}>{t(kind === 'studio' ? 'gems.partner_text_studio' : 'gems.partner_text_photographer')}</Muted>
+      {backendEnabled && uid && !pageSaved ? <Muted style={{ marginTop: spacing.xs }}>{t('gems.partner_after_save')}</Muted> : null}
       {!backendEnabled || !uid ? <Muted style={{ marginTop: spacing.xs }}>{t('gems.needs_connection')}</Muted> : null}
       {on ? (
         <>

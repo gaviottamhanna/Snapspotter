@@ -747,3 +747,5 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 
 > Can we make that no one can post a job ela eza ken photographer or owner studio but the all the people can see the job offers
 (Already the rule since the jobs board: only photographer or studio page owners post, checked by the database; everyone sees open jobs.)
+
+> Bady accept snapspotter codes tbayen 3nd studios w photographers w heni am ysawy their profile
