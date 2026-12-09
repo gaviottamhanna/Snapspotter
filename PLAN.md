@@ -720,3 +720,7 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 > No, I prefer if it's مثلا انه اوكي free trial active، بس مثلا at least يحطلن بيطارن 5 photos بس، واذا بدهم يزيدوا اكتر من 5 صور ساعتها بيعمل subscription.
 
 > 5 photos 1 reel
+
+### Owner's message (9 Dec 2026), account button name
+
+> بعد شغلة بدي غير شي، إنه بدي بالأكاونت اسم create a creator page إنه بدي يكون اسمه influencers.
