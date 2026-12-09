@@ -30,7 +30,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import sharp from 'sharp';
-import { Candidate, StoredPhoto, UA, dedupe, searchCommons, searchPexels, searchUnsplash, storageName } from './lib/photoSources';
+import { Candidate, StoredPhoto, UA, dedupe, politeFetch, searchCommons, searchPexels, searchUnsplash, storageName } from './lib/photoSources';
 
 try {
   process.loadEnvFile('.env');
@@ -45,7 +45,22 @@ const ROOT = join(__dirname, '..');
 const QUERIES = join(__dirname, 'place_photo_queries.json');
 const OUTPUT = join(ROOT, 'src/data/places_photos.json');
 
-type Query = { placeId: string; searchTerms: string[] };
+/**
+ * excludeIfNameHas: words in file names that showed the wrong place or no place (another
+ * country, a bird, a person, a festival crowd), found by checking the results by hand.
+ */
+type Query = { placeId: string; searchTerms: string[]; excludeIfNameHas?: string[] };
+
+/** "File name.jpg", "File_name.jpg" and "File%20name.jpg" are the same file. */
+export const fileKey = (name: string) => {
+  let n = name;
+  try {
+    n = decodeURIComponent(name);
+  } catch {
+    // not URL-encoded
+  }
+  return n.replace(/^File:/, '').replace(/ /g, '_').toLowerCase();
+};
 type Output = Record<string, StoredPhoto[]>;
 
 const args = process.argv.slice(2);
@@ -73,6 +88,8 @@ async function searchAll(terms: string[], search: (term: string) => Promise<Cand
     } catch (e) {
       console.warn(`   ${label} search failed (${term}): ${e instanceof Error ? e.message : e}`);
     }
+    // One search a second at most, so the sites don't block us.
+    await new Promise((r) => setTimeout(r, 1000));
     if (dedupe(found).length >= MAX_PHOTOS * 2) break;
   }
   return dedupe(found);
@@ -80,7 +97,9 @@ async function searchAll(terms: string[], search: (term: string) => Promise<Cand
 
 /** Commons first; Unsplash then Pexels only while there are fewer than 3. */
 async function candidatesFor(q: Query): Promise<Candidate[]> {
-  let picks = await searchAll(q.searchTerms, (t) => searchCommons(t), 'Commons');
+  const skip = (q.excludeIfNameHas ?? []).map((w) => w.toLowerCase());
+  const allowed = (cs: Candidate[]) => cs.filter((c) => !skip.some((w) => fileKey(c.title).includes(w)));
+  let picks = allowed(await searchAll(q.searchTerms, (t) => searchCommons(t), 'Commons'));
   // Stock sites search better in English; Arabic terms go to Commons only.
   const latin = q.searchTerms.filter((t) => /[a-z]/i.test(t));
   if (picks.length < MIN_PHOTOS && unsplashKey) {
@@ -93,7 +112,7 @@ async function candidatesFor(q: Query): Promise<Candidate[]> {
 }
 
 async function download(c: Candidate): Promise<Buffer> {
-  const res = await fetch(c.downloadUrl, { headers: { 'User-Agent': UA } });
+  const res = await politeFetch(c.downloadUrl, { headers: { 'User-Agent': UA } });
   if (!res.ok) throw new Error(`download ${res.status}`);
   // Unsplash API rule: report each download.
   if (c.trackUrl && unsplashKey) await fetch(c.trackUrl, { headers: { Authorization: `Client-ID ${unsplashKey}` } }).catch(() => {});

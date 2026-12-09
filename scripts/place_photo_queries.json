@@ -6,6 +6,11 @@
       "Mar Mikhael street",
       "مار مخايل بيروت",
       "Beirut rooftop view port"
+    ],
+    "excludeIfNameHas": [
+      "safita",
+      "east_village",
+      "_sign"
     ]
   },
   {
@@ -15,6 +20,11 @@
       "Pigeon Rocks Beirut",
       "صخرة الروشة",
       "Raouche Beirut"
+    ],
+    "excludeIfNameHas": [
+      "malka",
+      "irbid",
+      "jordan"
     ]
   },
   {
@@ -33,6 +43,9 @@
       "Byblos harbour",
       "Jbeil port",
       "ميناء جبيل"
+    ],
+    "excludeIfNameHas": [
+      "oil"
     ]
   },
   {
@@ -105,7 +118,15 @@
       "Tyre beach",
       "Tyre coast Lebanon",
       "Sour beach",
-      "شاطئ صور"
+      "شاطئ صور",
+      "Tyre Lebanon sea",
+      "Tyre old port",
+      "Tyre Lebanon coast sunset"
+    ],
+    "excludeIfNameHas": [
+      "talacre",
+      "restaurant",
+      "geograph"
     ]
   },
   {
@@ -141,7 +162,16 @@
       "Douma Lebanon",
       "Douma Batroun",
       "Douma souk",
-      "دوما"
+      "دوما",
+      "Douma village Lebanon",
+      "Douma Lebanon houses red roofs"
+    ],
+    "excludeIfNameHas": [
+      "ahmed_douma",
+      "edo-douma",
+      "pharmacie",
+      "richard",
+      "ubicaci"
     ]
   },
   {
@@ -149,7 +179,15 @@
     "searchTerms": [
       "Bkassine",
       "Bkassine pine forest",
-      "بكاسين"
+      "بكاسين",
+      "Bkassine forest Lebanon",
+      "Jezzine pine forest"
+    ],
+    "excludeIfNameHas": [
+      "snipe",
+      "fauteuil",
+      "gallinago",
+      "bécassine"
     ]
   },
   {
@@ -176,7 +214,12 @@
       "Jezzine waterfall",
       "Jezzine",
       "Jezzine Lebanon",
-      "جزين"
+      "جزين",
+      "Jezzine Lebanon waterfall",
+      "Jezzine town Lebanon"
+    ],
+    "excludeIfNameHas": [
+      "tyron"
     ]
   },
   {
@@ -228,6 +271,9 @@
       "Kfardebian",
       "Mzaar Kfardebian",
       "كفردبيان"
+    ],
+    "excludeIfNameHas": [
+      "spider"
     ]
   },
   {
@@ -244,7 +290,12 @@
     "searchTerms": [
       "Hammana",
       "Hammana Lebanon",
-      "حمانا"
+      "حمانا",
+      "Hammana village",
+      "Hammana valley Lebanon"
+    ],
+    "excludeIfNameHas": [
+      "festival"
     ]
   },
   {

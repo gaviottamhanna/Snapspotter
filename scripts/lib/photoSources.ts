@@ -127,8 +127,23 @@ export function commonsCandidates(pages: CommonsPage[]): Candidate[] {
   return out;
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * fetch that waits and tries again when a site says "too many requests" (429) or is busy (503),
+ * as Wikimedia asks of scripts. Waits Retry-After when given, else 5, 10, 20, 40 seconds.
+ */
+export async function politeFetch(url: string, init: RequestInit = {}, tries = 5): Promise<Response> {
+  for (let i = 0; ; i++) {
+    const res = await fetch(url, init);
+    if ((res.status !== 429 && res.status !== 503) || i >= tries - 1) return res;
+    const after = Number(res.headers.get('retry-after'));
+    await sleep(after > 0 ? after * 1000 : 5000 * 2 ** i);
+  }
+}
+
 async function getJson(url: string, headers: Record<string, string> = {}) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, ...headers } });
+  const res = await politeFetch(url, { headers: { 'User-Agent': UA, ...headers } });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} from ${new URL(url).host}`);
   return res.json();
 }
