@@ -704,4 +704,19 @@ select expire_subscriptions();
 select pg_temp.check((select plan = 'paid' and tier = 'house' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'house plan never expires');
 select pg_temp.check(exists(select 1 from pro_pages where page_id = 'ph-00000000-0000-0000-0000-0000000000d1' and top), 'house plan is top of search');
 
+-- Stories: admins write, everyone reads what is published
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.expect_error($$insert into stories (title_en, title_ar, body_en, body_ar) values ('Golden hour', 'الساعة الذهبية', 'Shoot in the hour after sunrise.', 'صوّر في الساعة التي تلي الشروق.')$$, 'row-level security');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+insert into stories (title_en, title_ar, body_en, body_ar, status) values ('Golden hour', 'الساعة الذهبية', 'Shoot in the hour after sunrise.', 'صوّر في الساعة التي تلي الشروق.', 'published');
+insert into stories (title_en, title_ar, body_en, body_ar) values ('Draft one', 'مسودة', 'Not ready to be read by anyone.', 'ليست جاهزة للقراءة بعد.');
+select pg_temp.check((select published_at is not null from stories where title_en = 'Golden hour'), 'publishing sets the date');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.check((select count(*) = 1 from stories), 'visitors see only published stories');
+update stories set title_en = 'Hacked';
+select pg_temp.check((select title_en = 'Golden hour' from stories), 'visitors cannot edit stories');
+
 \echo ALL RULE TESTS PASSED
