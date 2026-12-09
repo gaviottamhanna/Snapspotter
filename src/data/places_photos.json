@@ -217,5 +217,40 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lebanon_-_20150614_-_Batroun_-_The_phoenician_wall_1.jpg",
       "source": "wikimedia"
     }
+  ],
+  "p6": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p6/5379feb89943756b.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p6/5379feb89943756b_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Hardscarf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rashaya_Citadel.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p6/5a848051ccf83807.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p6/5a848051ccf83807_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Hardscarf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rashaya.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p6/cb2641f73b64b9db.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p6/cb2641f73b64b9db_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Jobas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Nicholas_church_in_Rashaya.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
