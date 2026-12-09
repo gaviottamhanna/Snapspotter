@@ -122,6 +122,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Owner added EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (publishable key) in expo.dev environment variables.
 - ✅ Hosted auth: email code 6 digits, valid 15 minutes; site URL `snapspotter://`, redirect `https://snapspotter.app`.
 - ⚠️ The email template with the 6-digit code can't be set yet: Supabase's free built-in mailer does not allow custom templates (and sends very few emails an hour). Needs a custom SMTP sender (e.g. Resend, SETUP_KEYS.md). Until then sign-in emails may contain a link instead of the code.
+- ✅ Expo token works for Claude. First Android preview build (APK) started on EAS: https://expo.dev/accounts/gaviottas-studios/projects/snapspotter/builds/e5ede8d6-56be-4c18-a48f-9d599de87159 (keystore created and kept on Expo's servers). No Google Maps key yet, so the map may show empty on Android.
+- Next: install the APK, owner signs up, Claude makes that account an admin.
 - Next (old line kept for history): the owner adds EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (the project's publishable key, public by design) in expo.dev → Environment variables (the Expo token for Claude was refused). Then the owner signs up in the app and Claude makes that account an admin.
 
 ## ⏳ Not started
