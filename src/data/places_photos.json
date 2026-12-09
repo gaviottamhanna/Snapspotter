@@ -611,5 +611,29 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_down_the_Kadisha_(Holy)_Valley,_Lebanon.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-douma": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-douma/f76217b610c369f1.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-douma/f76217b610c369f1_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Canaïma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Douma,_centre_du_village.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-douma/5dbafb718f508648.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-douma/5dbafb718f508648_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Canaïma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Douma,_rue_avec_arbres.JPG",
+      "source": "wikimedia"
+    }
   ]
 }
