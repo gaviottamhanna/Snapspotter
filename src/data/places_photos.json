@@ -762,5 +762,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beiteddine_-_canard.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-jezzine": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/bca934d2a4d4dd6c.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/bca934d2a4d4dd6c_thumb.jpg",
+      "width": 1200,
+      "height": 1600,
+      "author": "Freedom's Falcon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezzine_1.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/8c2eb8dc2b6a88ee.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/8c2eb8dc2b6a88ee_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Freedom's Falcon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezzine_2.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/592180a200dbd059.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/592180a200dbd059_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Freedom's Falcon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezzine_3.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/2f5d2388ca0fc98c.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/2f5d2388ca0fc98c_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Freedom's Falcon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezzine_4.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/a04cc689383a72d7.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-jezzine/a04cc689383a72d7_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Freedom's Falcon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezzine_6.JPG",
+      "source": "wikimedia"
+    }
   ]
 }
