@@ -265,5 +265,40 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_Barka_Vineyards.png",
       "source": "wikimedia"
     }
+  ],
+  "p8": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p8/e010b8ec727a6eb6.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p8/e010b8ec727a6eb6_thumb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "author": "yeowatzup",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Bacchus,_Baalbek,_Lebanon_(5074515590).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p8/ea360407523467d3.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p8/ea360407523467d3_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "kazuki_shimomura",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Bacchus_in_Baalbek_WLM_2014_-_10.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p8/138e2b030f8931c8.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p8/138e2b030f8931c8_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Institute for the Study of the Ancient World from New York, United States of America",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Bacchus_at_Baalbek_(IV)_(5491784871).jpg",
+      "source": "wikimedia"
+    }
   ]
 }
