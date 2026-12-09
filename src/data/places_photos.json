@@ -1117,5 +1117,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faqra_Ruins_-_Kfardebian.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-saidasouk": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/488314425d8de069.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/488314425d8de069_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_city_of_Sidon,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/cf886b6b5f9b5202.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/cf886b6b5f9b5202_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Streets_of_Sidon,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/65db2fa7425e9ebd.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/65db2fa7425e9ebd_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minarets_and_domes_in_the_old_city_of_Sidon,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/020560d48f7cb2aa.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/020560d48f7cb2aa_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_city,_Sidon,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/c957eeb1b7d18382.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-saidasouk/c957eeb1b7d18382_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Ankara",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sidon2009c.JPG",
+      "source": "wikimedia"
+    }
   ]
 }
