@@ -3,10 +3,11 @@
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
 
-insert into auth.users (id, email, raw_user_meta_data) values
-  ('00000000-0000-0000-0000-00000000000a', 'pro@test.lb', '{"full_name":"Pro","phone":"70123456"}'),
-  ('00000000-0000-0000-0000-00000000000b', 'client@test.lb', '{"full_name":"Client"}'),
-  ('00000000-0000-0000-0000-00000000000c', 'admin@test.lb', '{}');
+-- These accounts joined 3 months ago, so their free months are over (Basic rules apply).
+insert into auth.users (id, email, raw_user_meta_data, created_at) values
+  ('00000000-0000-0000-0000-00000000000a', 'pro@test.lb', '{"full_name":"Pro","phone":"70123456"}', now() - interval '3 months'),
+  ('00000000-0000-0000-0000-00000000000b', 'client@test.lb', '{"full_name":"Client"}', now() - interval '3 months'),
+  ('00000000-0000-0000-0000-00000000000c', 'admin@test.lb', '{}', now() - interval '3 months');
 insert into public.admins values ('00000000-0000-0000-0000-00000000000c');
 
 create function pg_temp.as_user(u text) returns void language plpgsql as $$
@@ -31,7 +32,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 insert into photographers (id, owner_id, name) values ('ph-a', '00000000-0000-0000-0000-00000000000a', 'Pro Photo');
 select pg_temp.expect_error($$update photographers set status = 'published' where id = 'ph-a'$$, 'Only an admin');
 update photographers set status = 'under_review' where id = 'ph-a';
-select pg_temp.expect_error($$select start_trial('photographer', 'ph-a')$$, 'TRIAL_NOT_PUBLISHED');
+select pg_temp.expect_error($$select start_trial('photographer', 'ph-a')$$, 'TRIAL_USED');
 
 -- 5 photos publish on Basic, the 6th is refused
 insert into portfolio_photos (page_kind, page_id, url, published, position)
@@ -69,11 +70,11 @@ select pg_temp.check((select status = 'verified' and front_path is null and back
   and decided_by = '00000000-0000-0000-0000-00000000000c' and decided_at is not null from verifications), 'verified: files forgotten, decision kept');
 select admin_review('photographer', 'ph-a', true);
 
--- trial: once per page, then 60 photos
+-- free months (set here by hand: this account is older): more than 5 photos
 reset role;
+update subscriptions set plan = 'trial', trial_used = true, trial_start = now(), trial_end = now() + interval '1 month' where page_id = 'ph-a';
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
-select start_trial('photographer', 'ph-a');
-select pg_temp.expect_error($$select start_trial('photographer', 'ph-a')$$, 'TRIAL_USED');
+select pg_temp.check((select (start_trial('photographer', 'ph-a')).plan = 'trial'), 'start_trial just reports the free months');
 update portfolio_photos set published = true where url = 'u6';
 insert into portfolio_photos (page_kind, page_id, url, published, position) values ('photographer', 'ph-a', 'u7', true, 7);
 select pg_temp.check((select count(*) = 7 from portfolio_photos where published), 'trial allows more than 5 photos');
@@ -89,6 +90,7 @@ select pg_temp.check((select bool_and(published) from portfolio_photos where pos
 select pg_temp.check((select plan = 'basic' from subscriptions where page_id = 'ph-a'), 'plan back to basic');
 
 -- private place: approximate for others, exact for the owner
+insert into listing_credits (user_id, credits) values ('00000000-0000-0000-0000-00000000000a', 1);
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 insert into places (id, owner_id, name, region, type, access, lat, lng, exact_location_visible, status)
   values ('loc-a', '00000000-0000-0000-0000-00000000000a', 'Villa', 'Chouf', 'Villa', 'private', 33.701234, 35.581234, false, 'live');
@@ -433,7 +435,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 select pg_temp.check((select featured from pro_pages where page_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'anyone sees Pro pages, featured by default');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.check((select not (s->>'limited')::boolean and s ? 'sources' from page_stats('photographer', 'ph-00000000-0000-0000-0000-00000000000a', 30) s), 'Pro page sees everything');
-select pg_temp.check(public.photo_limit('photographer', 'ph-00000000-0000-0000-0000-00000000000a') = 1000, 'Pro has no practical photo limit');
+select pg_temp.check(public.photo_limit('photographer', 'ph-00000000-0000-0000-0000-00000000000a') = 15, 'paid starter plan: 15 photos');
 update photographers set featured = false where id = 'ph-00000000-0000-0000-0000-00000000000a';
 select pg_temp.check((select not featured from pro_pages where page_id = 'ph-00000000-0000-0000-0000-00000000000a'), 'a Pro can turn off the Featured spot');
 -- featured places
@@ -569,5 +571,80 @@ select pg_temp.check(claim_code_for_page('studio', (select page_id from claim_pa
 select pg_temp.expect_error($$select claim_code_for_page('photographer', 'ph-00000000-0000-0000-0000-00000000000a')$$, 'NOT_CLAIMABLE');
 select pg_temp.check((select count(*) = 0 from page_invites), 'visitors cannot list invite codes');
 reset role;
+
+-- owner's business rules (9 Dec 2026): free months, plan levels, reels, selling, listing credits
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000d1', 'new@test.lb', '{"full_name":"New Pro"}');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+insert into photographers (id, owner_id, name) values ('ph-00000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000d1', 'New Pro');
+select pg_temp.check((select plan = 'trial' and trial_end > now() + interval '55 days' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'a new account gets its 2 free months without a button');
+select pg_temp.check(not can_sell('photographer', 'ph-00000000-0000-0000-0000-0000000000d1'), 'selling is not free in the free months');
+insert into page_reels (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://www.instagram.com/reel/abc/');
+select pg_temp.expect_error($$insert into page_reels (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://evil.example/x')$$, 'check');
+reset role;
+select pg_temp.check(apply_store_purchase('00000000-0000-0000-0000-0000000000d1', 'ev1', 'snapspotter_photographer_sell_unlock') = 'ok', '$10 unlock applied');
+select pg_temp.check(apply_store_purchase('00000000-0000-0000-0000-0000000000d1', 'ev1', 'snapspotter_photographer_sell_unlock') = 'duplicate', 'the same store event counts once');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.check(can_sell('photographer', 'ph-00000000-0000-0000-0000-0000000000d1'), 'after the $10 the page can sell');
+reset role;
+-- free months end: Basic, no selling, no reels on show
+update subscriptions set trial_end = now() - interval '1 day' where page_id = 'ph-00000000-0000-0000-0000-0000000000d1';
+select expire_subscriptions();
+select pg_temp.check((select plan = 'basic' and not selling_unlocked from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'after the free months: Basic, selling locked');
+select pg_temp.check((select count(*) = 0 from page_reels where published and page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'Basic shows no reels');
+-- plan levels from the store product name
+select apply_store_event('00000000-0000-0000-0000-0000000000d1', 'photographer', 'INITIAL_PURCHASE', 'NORMAL', now() + interval '30 days', 'PLAY_STORE', 'snapspotter_photographer_premium');
+select pg_temp.check((select tier = 'premium' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'premium product → premium plan');
+select pg_temp.check(photo_limit('photographer', 'ph-00000000-0000-0000-0000-0000000000d1') = 50 and reel_limit('photographer', 'ph-00000000-0000-0000-0000-0000000000d1') = 10, 'photographer $40: 50 photos, 10 reels');
+select pg_temp.check((select top from pro_pages where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'photographer $40 is top of search');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.check(can_sell('photographer', 'ph-00000000-0000-0000-0000-0000000000d1'), 'any plan includes selling');
+insert into page_reels (page_kind, page_id, url, position) select 'photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://youtu.be/v' || g, g from generate_series(1, 10) g;
+select pg_temp.expect_error($$insert into page_reels (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://www.tiktok.com/@a/video/11')$$, 'REEL_LIMIT');
+reset role;
+select apply_store_event('00000000-0000-0000-0000-0000000000d1', 'photographer', 'PRODUCT_CHANGE', 'NORMAL', now() + interval '30 days', 'PLAY_STORE', 'snapspotter_photographer_plus');
+select pg_temp.check((select count(*) = 3 from page_reels where published and page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'down to $25: 3 reels stay on show');
+select pg_temp.check(not coalesce((select top from pro_pages where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), false), '$25 is not top of search');
+select pg_temp.check((select photos = 15 and reels = 1 from plan_limits('studio', 'paid', 'starter'))
+  and (select photos = 25 and reels = 5 from plan_limits('studio', 'paid', 'plus'))
+  and (select photos = 60 and reels = 15 and not top from plan_limits('studio', 'paid', 'premium'))
+  and (select photos = 15 and reels = 0 from plan_limits('photographer', 'paid', 'starter'))
+  and (select photos = 30 and reels = 3 from plan_limits('photographer', 'paid', 'plus')), 'studio plans: 15+1, 25+5, 60+15, no top spot');
+-- admin switches a plan on by hand (paid outside the app)
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$select admin_set_plan('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'premium', 1)$$, 'Admins only');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select admin_set_plan('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'starter', 2);
+select pg_temp.check((select plan = 'paid' and tier = 'starter' and store = 'manual' and current_period_end > now() + interval '55 days' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'admin gives a plan for 2 months');
+select pg_temp.check((select count(*) = 0 from page_reels where published and page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'photographer $15 has no reels');
+select pg_temp.check(exists(select 1 from admin_plans() where page_id = 'ph-00000000-0000-0000-0000-0000000000d1' and tier = 'starter'), 'admin plan list');
+select admin_set_plan('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'starter', 0);
+select pg_temp.check((select plan = 'basic' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'admin can end a plan');
+-- listing credits: $5 a post
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.expect_error($$insert into places (id, owner_id, name, region, type, access, lat, lng, status, listing_paid) values ('loc-d0', '00000000-0000-0000-0000-0000000000d1', 'Boat', 'Jounieh', 'Yacht', 'private', 33.98, 35.61, 'under_review', true)$$, 'LISTING_NEEDS_CREDIT');
+select pg_temp.expect_error($$insert into places (id, owner_id, name, region, type, access, lat, lng, status) values ('loc-d1', '00000000-0000-0000-0000-0000000000d1', 'Boat', 'Jounieh', 'Yacht', 'private', 33.98, 35.61, 'under_review')$$, 'LISTING_NEEDS_CREDIT');
+insert into places (id, owner_id, name, region, type, access, lat, lng, status) values ('loc-d1', '00000000-0000-0000-0000-0000000000d1', 'Boat', 'Jounieh', 'Yacht', 'private', 33.98, 35.61, 'draft');
+select pg_temp.expect_error($$update places set status = 'under_review' where id = 'loc-d1'$$, 'LISTING_NEEDS_CREDIT');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select credits = 0 from admin_find_user('new@test.lb')), 'admin finds a user by email');
+select pg_temp.check(admin_add_listing_credits('00000000-0000-0000-0000-0000000000d1', 1) = 1, 'admin gives a listing credit');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+update places set status = 'under_review' where id = 'loc-d1';
+select pg_temp.check((select listing_paid from places where id = 'loc-d1'), 'sending the listing uses the credit');
+select pg_temp.check((select credits = 0 from listing_credits), 'credit used once');
+update places set status = 'draft' where id = 'loc-d1';
+update places set status = 'under_review' where id = 'loc-d1';
+select pg_temp.check((select status = 'under_review' from places where id = 'loc-d1'), 'sending the same listing again is free');
+update places set listing_paid = false where id = 'loc-d1';
+select pg_temp.check((select listing_paid from places where id = 'loc-d1'), 'owner cannot unmark a paid listing');
+reset role;
+select pg_temp.check(apply_store_purchase('00000000-0000-0000-0000-0000000000d1', 'ev2', 'snapspotter_listing_post') = 'ok', '$5 purchase applied');
+select pg_temp.check((select credits = 1 from listing_credits where user_id = '00000000-0000-0000-0000-0000000000d1'), 'a $5 store purchase gives one credit');
+select pg_temp.check((select credits = 0 from listing_credits where user_id = '00000000-0000-0000-0000-00000000000a'), 'the earlier listing used its credit');
 
 \echo ALL RULE TESTS PASSED

@@ -1,4 +1,6 @@
 // RevenueCat → Supabase. Keeps public.subscriptions in step with the App Store / Google Play.
+// Subscription product ids name the plan level (snapspotter_<kind>_starter|plus|premium);
+// one-time products: snapspotter_<kind>_sell_unlock ($10) and snapspotter_listing_post ($5).
 //
 // Deploy:  supabase functions deploy revenuecat-webhook --no-verify-jwt
 // Secrets: supabase secrets set REVENUECAT_WEBHOOK_AUTH=<long random string>
@@ -13,6 +15,8 @@ const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SE
 const secret = Deno.env.get('REVENUECAT_WEBHOOK_AUTH') ?? '';
 
 type RcEvent = {
+  id?: string;
+  transaction_id?: string;
   type: string;
   app_user_id: string;
   original_app_user_id?: string;
@@ -51,6 +55,17 @@ Deno.serve(async (req) => {
   if (!e) return new Response('bad request', { status: 400 });
 
   const uid = [e.app_user_id, e.original_app_user_id].find((x) => x && UUID.test(x));
+
+  // One-time products: the $10 selling unlock and the $5 listing credit.
+  if (e.type === 'NON_RENEWING_PURCHASE') {
+    const product = e.product_id ?? '';
+    const eventId = e.transaction_id ?? e.id;
+    if (!uid || !eventId || !/sell_unlock|listing/.test(product)) return Response.json({ result: 'ignored' });
+    const { data, error } = await db.rpc('apply_store_purchase', { p_uid: uid, p_event: eventId, p_product: product });
+    if (error) return new Response(error.message, { status: 500 });
+    return Response.json({ result: data });
+  }
+
   const kind = kindOf(e);
   // Anonymous RevenueCat ids, TEST events and unknown products: acknowledge so RevenueCat stops retrying.
   if (!uid || !kind) return Response.json({ result: 'ignored' });
