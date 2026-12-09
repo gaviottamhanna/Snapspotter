@@ -26,7 +26,8 @@ export const BASIC_PHOTO_LIMIT = 5;
 export type Limits = { photos: number; reels: number; top: boolean };
 
 export function planLimits(kind: ProKind, plan: Subscription['plan'], tier?: Tier | null): Limits {
-  if (plan === 'trial') return { photos: 1000, reels: 50, top: false }; // no quota in the free months
+  // Owner (9 Dec 2026): the free months show 5 photos and 1 reel; more needs a plan.
+  if (plan === 'trial') return { photos: 5, reels: 1, top: false };
   if (plan === 'basic') return { photos: BASIC_PHOTO_LIMIT, reels: 0, top: false };
   const t = tier ?? 'starter';
   if (kind === 'photographer') {

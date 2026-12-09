@@ -73,12 +73,13 @@ describe('the 5-photo limit on Basic', () => {
 });
 
 describe('free trial and subscription rules', () => {
-  it('starts the free months as soon as the page is made, and shows every photo during them', async () => {
+  it('starts the free months as soon as the page is made, with 5 photos on show', async () => {
     const { result } = await signedInPhotographer();
     await act(async () => result.current.savePhotographer({ displayName: 'Rami' }));
     expect(result.current.photographer!.subscription.plan).toBe('trial');
     await act(async () => result.current.addPhotos('photographer', [1, 2, 3, 4, 5, 6, 7].map((i) => `file:///t${i}.jpg`)));
-    expect(result.current.photographer!.photos.filter((p) => p.published)).toHaveLength(7);
+    expect(result.current.photographer!.photos).toHaveLength(7);
+    expect(result.current.photographer!.photos.filter((p) => p.published)).toHaveLength(5);
   });
 
   it('turns selling on during the free months only after the $10 unlock, and any plan includes it', async () => {
@@ -91,7 +92,7 @@ describe('free trial and subscription rules', () => {
     expect(canSellNow(result.current.photographer!.subscription)).toBe(false);
   });
 
-  it('gives one 2-month trial per page, with more photos, and only once', async () => {
+  it('gives one 2-month trial per page (5 photos), and only once', async () => {
     const { result } = await signedInPhotographer();
     await act(async () => result.current.savePhotographer({ displayName: 'Rami' }));
     await act(async () => result.current.submitForReview('photographer'));
@@ -103,7 +104,7 @@ describe('free trial and subscription rules', () => {
     expect(Math.round((sub.trialEnd! - sub.trialStart!) / 86400000)).toBe(TRIAL_DAYS);
 
     for (let i = 0; i < 8; i++) await act(async () => result.current.addPhoto('photographer', `file:///p${i}.jpg`));
-    expect(result.current.photographer!.photos.filter((p) => p.published)).toHaveLength(8);
+    expect(result.current.photographer!.photos.filter((p) => p.published)).toHaveLength(5);
 
     // Trial ends without subscribing: back to Basic, extra photos become drafts, nothing is deleted.
     await act(async () => result.current.expireTrial('photographer'));

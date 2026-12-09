@@ -24,7 +24,7 @@ export default function ManagePortfolio() {
 
   const used = publishedCount(page);
   const limit = photoLimit(page, kind);
-  // The free months have no limit (owner's rules: "Posting during the free 2 months has no quota").
+  // Owner (9 Dec 2026): the free months show 5 photos and 1 reel.
   const free = page.subscription.plan === 'trial';
   const tile = (width - spacing.lg * 2 - spacing.sm) / 2;
 
@@ -52,43 +52,27 @@ export default function ManagePortfolio() {
   return (
     <Screen edges={[]}>
       <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.lg, marginBottom: spacing.lg }}>
-        {free ? (
-          <Text style={font.h2}>{t('plans.free_photos_shown', { count: used })}</Text>
-        ) : (
-          <>
-            <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, count: limit })}</Text>
-            <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
-              <View style={{ width: `${Math.min(100, (used / limit) * 100)}%`, height: 8, backgroundColor: used >= limit ? colors.warning : colors.primary }} />
-            </View>
-          </>
-        )}
+        <Text style={font.h2}>{t('pro_portfolio.used_of_limit', { used, count: limit })}</Text>
+        <View style={{ height: 8, backgroundColor: colors.border, borderRadius: 4, marginTop: spacing.sm, overflow: 'hidden' }}>
+          <View style={{ width: `${Math.min(100, (used / limit) * 100)}%`, height: 8, backgroundColor: used >= limit ? colors.warning : colors.primary }} />
+        </View>
         <Muted style={{ marginTop: spacing.sm }}>
           {page.subscription.plan === 'basic'
             ? t('pro_portfolio.basic_plan_drafts_stay_saved')
             : free
-              ? t('plans.free_no_limit', { date: page.subscription.trialEnd ? formatDate(page.subscription.trialEnd) : '—' })
+              ? t('plans.free_limits', { date: page.subscription.trialEnd ? formatDate(page.subscription.trialEnd) : '—' })
               : t('plans.on_plan', { plan: t(`plans.tier_${page.subscription.tier ?? 'starter'}`) })}
         </Muted>
-        {free ? (
-          <Button
-            title={t('plans.see_after_free')}
-            variant="ghost"
-            small
-            style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
-            onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })}
-          />
-        ) : (
-          <Button
-            title={t('pro_portfolio.see_plans')}
-            variant="ghost"
-            small
-            style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
-            onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })}
-          />
-        )}
+        <Button
+          title={t('pro_portfolio.see_plans')}
+          variant="ghost"
+          small
+          style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
+          onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })}
+        />
       </View>
 
-      <ReelsEditor kind={kind} uid={store.authUid} limit={limitsOf(kind, page.subscription).reels} unlimited={free} />
+      <ReelsEditor kind={kind} uid={store.authUid} limit={limitsOf(kind, page.subscription).reels} />
       <CodePartnerEditor kind={kind} uid={store.authUid} />
 
       <View style={{ marginBottom: spacing.lg }}>

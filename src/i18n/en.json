@@ -1658,7 +1658,7 @@
     "thanks_title": "Thank you",
     "thanks": "Thank you! Your page is updated in a few seconds.",
     "free_months": "Free months",
-    "free_months_text": "Everything is free for your first 2 months, except selling photos.",
+    "free_months_text": "Your first 2 months are free, with 5 photos and 1 reel on your page. Selling photos is not included.",
     "until": "until {{date}}",
     "switched_on_by_us": "Switched on by SnapSpotter",
     "no_plan": "No plan",
@@ -1669,7 +1669,7 @@
     "unlock_selling": "Unlock selling · {{price}}",
     "what_unlock": "to sell photos during my free months (${{price}})",
     "choose_plan": "Plans",
-    "choose_after_free": "When your free months end, choose a plan to keep your page complete.",
+    "choose_after_free": "Want more photos and reels? Choose a plan now, or when your free months end.",
     "choose_text": "Paid monthly. Every plan includes selling photos.",
     "per_month": "{{price}}/month",
     "photos": "Up to {{count}} photos on your page",
@@ -1689,10 +1689,7 @@
     "listing_bought": "Your listing post is ready. You can send your listing for review.",
     "listing_credits_left_one": "You have 1 listing post left",
     "listing_credits_left_other": "Listing posts left: {{count}}",
-    "free_photos_shown_one": "1 photo shown · no limit",
-    "free_photos_shown_other": "{{count}} photos shown · no limit",
-    "free_no_limit": "Your free months (until {{date}}) have no limit on photos or reels. After them, your plan decides how many show; the rest stay saved as drafts.",
-    "see_after_free": "See plans for after the free months"
+    "free_limits": "Free months until {{date}}: 5 photos and 1 reel. To show more, choose a plan."
   },
   "reels": {
     "title": "Reels",
@@ -1700,8 +1697,7 @@
     "needs_connection": "Reels need an internet connection.",
     "not_in_plan": "Your plan has no reels.",
     "bad_link": "Paste a link from Instagram, TikTok or YouTube (starting with https://).",
-    "add": "Add reel",
-    "free_shown": "{{count}} shown · no limit in your free months"
+    "add": "Add reel"
   },
   "admin_plans": {
     "menu": "Plans and payments",

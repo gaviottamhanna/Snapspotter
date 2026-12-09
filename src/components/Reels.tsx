@@ -43,7 +43,7 @@ export function ReelsList({ kind, id }: { kind: ProKind; id: string }) {
 }
 
 /** The owner's reel links, within the plan's limit. */
-export function ReelsEditor({ kind, uid, limit, unlimited }: { kind: ProKind; uid: string | null; limit: number; unlimited?: boolean }) {
+export function ReelsEditor({ kind, uid, limit }: { kind: ProKind; uid: string | null; limit: number }) {
   const qc = useQueryClient();
   const key = ['my-reels', kind];
   const q = useQuery({ queryKey: key, queryFn: () => listMyReels(kind, uid!), enabled: backendEnabled && !!uid });
@@ -69,7 +69,7 @@ export function ReelsEditor({ kind, uid, limit, unlimited }: { kind: ProKind; ui
   return (
     <View style={{ marginBottom: spacing.lg, padding: spacing.lg, backgroundColor: colors.surface, borderRadius: radius.md }}>
       <Text style={font.h3}>{t('reels.title')}</Text>
-      <Muted style={{ marginVertical: spacing.xs }}>{unlimited ? t('reels.free_shown', { count: shown }) : t('reels.shown_of', { shown, count: limit })}</Muted>
+      <Muted style={{ marginVertical: spacing.xs }}>{t('reels.shown_of', { shown, count: limit })}</Muted>
       {!backendEnabled || !uid ? (
         <Muted>{t('reels.needs_connection')}</Muted>
       ) : limit === 0 && !reels.length ? (

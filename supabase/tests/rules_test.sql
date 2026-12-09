@@ -70,14 +70,16 @@ select pg_temp.check((select status = 'verified' and front_path is null and back
   and decided_by = '00000000-0000-0000-0000-00000000000c' and decided_at is not null from verifications), 'verified: files forgotten, decision kept');
 select admin_review('photographer', 'ph-a', true);
 
--- free months (set here by hand: this account is older): more than 5 photos
+-- free months (set here by hand: this account is older): 5 photos and 1 reel (owner, 9 Dec 2026)
 reset role;
 update subscriptions set plan = 'trial', trial_used = true, trial_start = now(), trial_end = now() + interval '1 month' where page_id = 'ph-a';
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.check((select (start_trial('photographer', 'ph-a')).plan = 'trial'), 'start_trial just reports the free months');
-update portfolio_photos set published = true where url = 'u6';
-insert into portfolio_photos (page_kind, page_id, url, published, position) values ('photographer', 'ph-a', 'u7', true, 7);
-select pg_temp.check((select count(*) = 7 from portfolio_photos where published), 'trial allows more than 5 photos');
+select pg_temp.expect_error($$update portfolio_photos set published = true where url = 'u6'$$, 'PHOTO_LIMIT');
+select pg_temp.expect_error($$insert into portfolio_photos (page_kind, page_id, url, published, position) values ('photographer', 'ph-a', 'u7', true, 7)$$, 'PHOTO_LIMIT');
+insert into portfolio_photos (page_kind, page_id, url, published, position) values ('photographer', 'ph-a', 'u7', false, 7);
+select pg_temp.check((select count(*) = 5 from portfolio_photos where published), 'the free months show 5 photos, the rest stay drafts');
+select pg_temp.check((select photos = 5 and reels = 1 and not top from plan_limits('photographer', 'trial', null)), 'free months: 5 photos and 1 reel');
 update subscriptions set plan = 'paid';  -- no update policy, so this changes nothing
 reset role;
 select pg_temp.check((select plan = 'trial' from subscriptions where page_id = 'ph-a'), 'owner cannot change own plan');
@@ -580,7 +582,8 @@ insert into photographers (id, owner_id, name) values ('ph-00000000-0000-0000-00
 select pg_temp.check((select plan = 'trial' and trial_end > now() + interval '55 days' from subscriptions where page_id = 'ph-00000000-0000-0000-0000-0000000000d1'), 'a new account gets its 2 free months without a button');
 select pg_temp.check(not can_sell('photographer', 'ph-00000000-0000-0000-0000-0000000000d1'), 'selling is not free in the free months');
 insert into page_reels (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://www.instagram.com/reel/abc/');
-select pg_temp.expect_error($$insert into page_reels (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://evil.example/x')$$, 'check');
+select pg_temp.expect_error($$insert into page_reels (page_kind, page_id, url, published) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://evil.example/x', false)$$, 'check');
+select pg_temp.expect_error($$insert into page_reels (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://www.tiktok.com/@a/video/2')$$, 'REEL_LIMIT');
 reset role;
 select pg_temp.check(apply_store_purchase('00000000-0000-0000-0000-0000000000d1', 'ev1', 'snapspotter_photographer_sell_unlock') = 'ok', '$10 unlock applied');
 select pg_temp.check(apply_store_purchase('00000000-0000-0000-0000-0000000000d1', 'ev1', 'snapspotter_photographer_sell_unlock') = 'duplicate', 'the same store event counts once');

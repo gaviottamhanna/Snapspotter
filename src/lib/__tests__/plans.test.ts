@@ -10,6 +10,7 @@ test('plan limits follow the owner\'s rules (9 Dec 2026)', () => {
   assert.deepEqual(planLimits('studio', 'paid', 'starter'), { photos: 15, reels: 1, top: false });
   assert.deepEqual(planLimits('studio', 'paid', 'plus'), { photos: 25, reels: 5, top: false });
   assert.deepEqual(planLimits('studio', 'paid', 'premium'), { photos: 60, reels: 15, top: false });
+  assert.deepEqual(planLimits('photographer', 'trial'), { photos: 5, reels: 1, top: false });
   assert.equal(planLimits('photographer', 'basic').photos, 5);
   assert.equal(planLimits('photographer', 'basic').reels, 0);
 });

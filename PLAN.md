@@ -714,3 +714,9 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 
 > Leave this 2 baaden bs eftah ra2m khas la snapspotter bftahala whish money
 > And how I open google play console account
+
+### Owner's messages (9 Dec 2026), photo limit in the free months
+
+> No, I prefer if it's مثلا انه اوكي free trial active، بس مثلا at least يحطلن بيطارن 5 photos بس، واذا بدهم يزيدوا اكتر من 5 صور ساعتها بيعمل subscription.
+
+> 5 photos 1 reel

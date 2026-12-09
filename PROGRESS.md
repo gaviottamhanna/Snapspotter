@@ -159,6 +159,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - Owner (9 Dec 2026): the SnapSpotter support WhatsApp number comes later (she will open a separate number with Whish Money); Play Console account not opened yet, I sent her the steps. SETUP_KEYS.md now lists the new store product ids.
 
+- Owner (9 Dec 2026): the free months now show 5 photos and 1 reel (was "no limit"); more needs a plan. Migration `20261209000700_trial_5_photos.sql` live; app, texts and tests updated.
+
 ## 💡 Suggestions (Hidden Gems)
 - Approved gems are only seen by the sender and admins for now. An admin can turn a good one into a place with Admin → Pages → new page. Later we could show approved gems on the map with the sender's name.
 - Codes have no end date (the rules don't give one). A 6- or 12-month limit would be safer for photographers.
