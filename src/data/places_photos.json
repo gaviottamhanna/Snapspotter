@@ -1506,5 +1506,53 @@
       "source": "wikimedia"
     }
   ],
-  "o-berdawni": []
+  "o-berdawni": [],
+  "o-yammouneh": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-yammouneh/58cf30daa74290b5.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-yammouneh/58cf30daa74290b5_thumb.jpg",
+      "width": 1600,
+      "height": 1064,
+      "author": "fouad awada",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yammoun%C3%A9_eau_0053.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-yammouneh/0cb0d6687d7b0d63.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-yammouneh/0cb0d6687d7b0d63_thumb.jpg",
+      "width": 1600,
+      "height": 1024,
+      "author": "Duja Jamaldine",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inbound5299241511730413184.jpg",
+      "source": "wikimedia"
+    }
+  ],
+  "o-hermel-pyramid": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-hermel-pyramid/77cf387951257195.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-hermel-pyramid/77cf387951257195_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Mabroukenta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vandalised_Hermel_monument_2018_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-hermel-pyramid/b44624243d4e7826.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/o-hermel-pyramid/b44624243d4e7826_thumb.jpg",
+      "width": 1600,
+      "height": 1036,
+      "author": "Rabih omeiri",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hermel_pyramid.jpg",
+      "source": "wikimedia"
+    }
+  ]
 }
