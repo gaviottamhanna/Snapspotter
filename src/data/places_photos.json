@@ -716,5 +716,51 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deir_El-Qamar_05.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-beiteddine": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/26610390ced06f3c.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/26610390ced06f3c_thumb.jpg",
+      "width": 1600,
+      "height": 1076,
+      "author": "Peripitus",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_at_Beiteddine_Palace_-_2009.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/8cde7729595d1a81.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/8cde7729595d1a81_thumb.jpg",
+      "width": 1071,
+      "height": 1600,
+      "author": "Peripitus",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_showing_arches_-_Beiteddine_Palace.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/3516ffc1ef5a79c7.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/3516ffc1ef5a79c7_thumb.jpg",
+      "width": 1600,
+      "height": 1102,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beiteddine_-_mosa%C3%AFque_l%C3%A9opard.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/d622289565a50f8c.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-beiteddine/d622289565a50f8c_thumb.jpg",
+      "width": 1600,
+      "height": 1600,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beiteddine_-_canard.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
