@@ -340,7 +340,9 @@
     "Silk museum Bsous",
     "Bsous Lebanon",
     "متحف الحرير بسوس"
-   ]
+   ],
+   "entry_fee": "No current fee found: ask on 71 454 277",
+   "entry_fee_ar": "لا رسم حالي واضح: للاستفسار 71 454 277"
   },
   {
    "id": "o-teleferique",
@@ -791,6 +793,168 @@
     "Souk al-Khan Hasbaya",
     "Hasbaya khan",
     "سوق الخان حاصبيا"
+   ]
+  },
+  {
+   "id": "o-jeita",
+   "name": "Jeita Grotto",
+   "name_ar": "مغارة جعيتا",
+   "region": "Keserwan",
+   "type": "Nature",
+   "lat": 33.9436,
+   "lng": 35.6414,
+   "entry_status": "paid",
+   "entry_fee": "$15 adults, $9 children (last published price, to confirm)",
+   "entry_fee_ar": "$15 للكبير و$9 للطفل (آخر سعر منشور، بحاجة لتأكيد)",
+   "desc": "Limestone caves with an upper gallery on foot and a lower river by boat. Photos are not allowed inside the caves; the gardens and cable car outside are fine.",
+   "desc_ar": "مغاور كلسية: طابق علوي سيراً على الأقدام ونهر سفلي بالقارب. التصوير ممنوع داخل المغارة؛ الحدائق والتلفريك في الخارج مسموح.",
+   "search": [
+    "Jeita Grotto",
+    "مغارة جعيتا"
+   ]
+  },
+  {
+   "id": "o-moussa-castle",
+   "name": "Moussa Castle",
+   "name_ar": "قلعة موسى",
+   "region": "Chouf",
+   "type": "Heritage",
+   "lat": 33.6995,
+   "lng": 35.5797,
+   "entry_status": "paid",
+   "entry_fee": "800,000 LBP adults, 400,000 LBP children",
+   "entry_fee_ar": "٨٠٠٬٠٠٠ ل.ل. للبالغ و٤٠٠٬٠٠٠ ل.ل. للطفل",
+   "desc": "A castle one man built by hand over decades, with towers, a moat and old-life scenes, on the road between Deir el Qamar and Beiteddine.",
+   "desc_ar": "قلعة بناها رجل واحد بيده على مدى عقود، بأبراج وخندق ومشاهد من الحياة القديمة، على الطريق بين دير القمر وبيت الدين.",
+   "search": [
+    "Moussa Castle",
+    "قلعة موسى"
+   ]
+  },
+  {
+   "id": "o-national-museum",
+   "name": "National Museum of Beirut",
+   "name_ar": "المتحف الوطني، بيروت",
+   "region": "Beirut",
+   "type": "Heritage",
+   "lat": 33.8786,
+   "lng": 35.5148,
+   "entry_status": "paid",
+   "entry_fee": "100,000 LBP (visitor reports, 2026)",
+   "entry_fee_ar": "١٠٠٬٠٠٠ ل.ل. (بحسب تقارير الزيارة، 2026)",
+   "desc": "Lebanon's main archaeology museum: Phoenician sarcophagi, mosaics and statues in a 1930s building.",
+   "desc_ar": "المتحف الأثري الأساسي في لبنان: نواويس فينيقية وفسيفساء وتماثيل في مبنى من ثلاثينيات القرن الماضي.",
+   "search": [
+    "National Museum Beirut",
+    "المتحف الوطني بيروت"
+   ]
+  },
+  {
+   "id": "o-sursock",
+   "name": "Sursock Museum",
+   "name_ar": "متحف سرسق",
+   "region": "Beirut",
+   "type": "Heritage",
+   "lat": 33.8916,
+   "lng": 35.517,
+   "entry_status": "free",
+   "entry_fee": null,
+   "entry_fee_ar": null,
+   "desc": "A white Ottoman-Venetian style mansion in Achrafieh with modern Lebanese art and a garden.",
+   "desc_ar": "قصر أبيض على الطراز العثماني والبندقي في الأشرفية، فيه فن لبناني حديث وحديقة.",
+   "search": [
+    "Sursock Museum",
+    "متحف سرسق"
+   ]
+  },
+  {
+   "id": "o-aub-museum",
+   "name": "AUB Archaeological Museum",
+   "name_ar": "متحف الجامعة الأميركية الأثري",
+   "region": "Beirut",
+   "type": "Heritage",
+   "lat": 33.9007,
+   "lng": 35.4813,
+   "entry_status": "free",
+   "entry_fee": null,
+   "entry_fee_ar": null,
+   "desc": "A small museum inside the green AUB campus, with pottery, glass and coins from across the region.",
+   "desc_ar": "متحف صغير داخل حرم الجامعة الأميركية الأخضر، فيه فخّار وزجاج وعملات من كل المنطقة.",
+   "search": [
+    "AUB Archaeological Museum",
+    "متحف الجامعة الأميركية"
+   ]
+  },
+  {
+   "id": "o-soap-museum",
+   "name": "Soap Museum, Saida",
+   "name_ar": "متحف الصابون، صيدا",
+   "region": "Saida",
+   "type": "Heritage",
+   "lat": 33.5627,
+   "lng": 35.3711,
+   "entry_status": "paid",
+   "entry_fee": "$1.50 adults, $1 ages 12–18, free under 12",
+   "entry_fee_ar": "$1.50 للبالغ، $1 لعمر 12–18، مجاني تحت 12 سنة",
+   "desc": "An old soap factory in the souk with stone vaults and stacks of olive-oil soap.",
+   "desc_ar": "مصبنة قديمة في السوق بعقود حجرية وأكوام من صابون زيت الزيتون.",
+   "search": [
+    "Soap Museum Saida",
+    "متحف الصابون صيدا"
+   ]
+  },
+  {
+   "id": "o-qana-grotto",
+   "name": "Qana Grotto",
+   "name_ar": "مغارة قانا",
+   "region": "Tyre",
+   "type": "Heritage",
+   "lat": 33.2089,
+   "lng": 35.2994,
+   "entry_status": "paid",
+   "entry_fee": "50,000 LBP (2025 price)",
+   "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر 2025)",
+   "desc": "A small grotto and rock carvings in a green valley above Qana.",
+   "desc_ar": "مغارة صغيرة ونقوش صخرية في وادٍ أخضر فوق قانا.",
+   "search": [
+    "Qana grotto",
+    "مغارة قانا"
+   ]
+  },
+  {
+   "id": "o-abbasiyeh-beach",
+   "name": "Abbasiyeh Beach Reserve",
+   "name_ar": "محمية شاطئ العباسية",
+   "region": "Tyre",
+   "type": "Beach",
+   "lat": 33.3,
+   "lng": 35.214,
+   "entry_status": "paid",
+   "entry_fee": "300,000 LBP",
+   "entry_fee_ar": "٣٠٠٬٠٠٠ ل.ل.",
+   "desc": "A protected sandy beach north of Tyre, quiet and wide, good at sunset.",
+   "desc_ar": "شاطئ رملي محمي شمال صور، هادئ وواسع، جميل وقت الغروب.",
+   "search": [
+    "Abbasiyeh beach",
+    "شاطئ العباسية"
+   ]
+  },
+  {
+   "id": "o-chnaniir",
+   "name": "Chnaniir Nature Reserve",
+   "name_ar": "محمية شننعير",
+   "region": "Keserwan",
+   "type": "Nature",
+   "lat": 34.005,
+   "lng": 35.668,
+   "entry_status": "paid",
+   "entry_fee": "300,000 LBP",
+   "entry_fee_ar": "٣٠٠٬٠٠٠ ل.ل.",
+   "desc": "A small wooded reserve on the hills above Jounieh bay, with trails and sea views.",
+   "desc_ar": "محمية مشجّرة صغيرة على التلال فوق خليج جونية، فيها دروب وإطلالات على البحر.",
+   "search": [
+    "Chnaniir reserve",
+    "محمية شننعير"
    ]
   }
  ],

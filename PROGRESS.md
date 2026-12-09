@@ -67,6 +67,8 @@ Done:
 - 2026-12-09 Stories: "See the page" on my own story opened "Studio not found" (my pages are under their me-… ids in the app); fixed in `pageHref`. Who watched my story: database `20261209001200_story_views.sql` live and tested (one view per person, the owner's own views not counted, only the owner and admins see the list); "Seen by N" with the list of names on my story and on Post a story (`src/components/StoryViewers.tsx`).
 - 2026-12-09 Photo shop: "Not listed — invalid input syntax for type uuid" when listing a photo; the id fallback was not a UUID. Now `newId()` (expo-crypto) like everywhere else (`src/lib/market.ts`).
 
+- 2026-12-09 Owner's price guides (docs/owner-prices-2026-12-09.md): the 7 rental locations got their published 2026 prices and details (Villa Zahle shows from $350/day; VIP Yachting lists both yachts); 9 landmarks with entry fees added (Jeita, Moussa Castle, National Museum, Sursock, AUB museum, Saida Soap Museum, Qana Grotto, Abbasiyeh and Chnaniir reserves; no photos yet); Bsous phone. Live in the database, no app update needed.
+
 ## 🔄 In progress
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
 - Earlier: Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk
