@@ -48,6 +48,8 @@ Done:
 
 **Part D is done** apart from running the import (owner, see Problems).
 
+- 2026-12-09: the owner's own snow photo of Rashaya citadel is now the cover of place p6 (uploaded with `npm run import:my-photos`, credited "© Gaviotta, all rights reserved"). Live from the database, no new build needed.
+
 ## 🔄 In progress
 - Nothing. (The notes below are the history of Section 10.)
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
