@@ -697,3 +697,5 @@ Owner's rule, her words: «هودي بدنا ننتبه بس صحابينن يف
 
 ### Owner request, 9 Dec 2026 (the "For sale" tab name)
 > ما بدي تنكتب for sale، بدي تنكتب إنه مثلا gallery أو شي خاص بإنه يعرفوا إنه نحن عم نبيع صور بهيدا المطرح.
+
+> Photo shop
