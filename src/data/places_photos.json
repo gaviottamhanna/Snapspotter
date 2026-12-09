@@ -79,5 +79,51 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pigeon_Rocks_of_Beirut,_Rock_of_Raouche,_Beirut,_Lebanon.jpg",
       "source": "wikimedia"
     }
+  ],
+  "p3": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/909d3bb695d64964.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/909d3bb695d64964_thumb.jpg",
+      "width": 1600,
+      "height": 1264,
+      "author": "Francisco Anzola",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gemmayzeh_(4694185351).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/41443c1d3c692c8e.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/41443c1d3c692c8e_thumb.jpg",
+      "width": 1600,
+      "height": 898,
+      "author": "Sluggh Mcgee",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lebanese_Street_Art_(157901291).jpeg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/481cb6add5c95377.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/481cb6add5c95377_thumb.jpg",
+      "width": 1600,
+      "height": 898,
+      "author": "Sluggh Mcgee",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beirut_Graffiti_(157912603).jpeg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/e555e1bd950d6240.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p3/e555e1bd950d6240_thumb.jpg",
+      "width": 1600,
+      "height": 898,
+      "author": "Sluggh Mcgee",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rue_Gouraud_(155509387).jpeg",
+      "source": "wikimedia"
+    }
   ]
 }
