@@ -129,7 +129,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Live database: 30 real places (all live) and their 116 photos with credits (`npm run seed -- --places-only`, no sample pages).
 - ✅ Second Android preview build finished: https://expo.dev/accounts/gaviottas-studios/projects/snapspotter/builds/271971a3-2762-45a4-aa7f-06d0699a3961 (APK for the owner to install and test).
 - ✅ Owner installed the APK and signed up; that account is now an admin (public.admins). The sign-in email did not arrive (Supabase's built-in mailer), so Claude made a one-time code with the admin API. Needs a real email sender (Resend + domain) before launch.
-- ✅ Owner created the Gaviotta Studios page in the app (Rashaya); Claude published it at the owner's request, so it shows on the map. Its pin is still the Rashaya town centre: waiting for the studio's exact location (a Google Maps link from the owner).
+- ✅ Owner created the Gaviotta Studios page in the app (Rashaya); Claude published it at the owner's request, so it shows on the map. Its pin is now at the studio's exact spot from the owner's Google Maps link (Gaviotta Studios, Rachaiya, plus code GR4J+3X2: 33.505137, 35.832391), set 9 Dec 2026.
 - Next: owner tests the app on the phone and sends notes.
 - Next (old line kept for history): the owner adds EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (the project's publishable key, public by design) in expo.dev → Environment variables (the Expo token for Claude was refused). Then the owner signs up in the app and Claude makes that account an admin.
 
