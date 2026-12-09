@@ -724,3 +724,5 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 ### Owner's message (9 Dec 2026), account button name
 
 > بعد شغلة بدي غير شي، إنه بدي بالأكاونت اسم create a creator page إنه بدي يكون اسمه influencers.
+
+> وبدل add a rule تبين أول شيء قبل كل شيء، قبل professional قبل creator، بدي تبين أول شيء عند الناس، يعني بس يفوتوا على الأكاونت تبين عندهم.

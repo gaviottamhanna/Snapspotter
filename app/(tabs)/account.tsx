@@ -52,6 +52,42 @@ export default function Account() {
         <Button title={t('tabs_account.edit_personal_details')} variant="secondary" icon="create-outline" onPress={() => setEditing(true)} />
       )}
 
+      <Section title={t('tabs_account.add_a_role')}>
+        <View style={{ gap: spacing.sm }}>
+          {/* Owner's requests (9 Dec 2026): first on the Account screen, before everything else; these always stay here, so you can go in, come back and go in again. */}
+          <Button
+            title={has('photographer') ? t('tabs_account.my_photographer_page') : t('tabs_account.become_a_photographer')}
+            variant="secondary"
+            icon="camera-outline"
+            onPress={() => { store.addRole('photographer'); router.push('/pro/photographer'); }}
+          />
+          <Button
+            title={has('studio') ? t('tabs_account.my_studio_page') : t('tabs_account.list_a_studio')}
+            variant="secondary"
+            icon="business-outline"
+            onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }}
+          />
+          <Button
+            title={t('tabs_account.add_a_location_2')}
+            variant="secondary"
+            icon="home-outline"
+            onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }}
+          />
+          <Button
+            title={t('tabs_account.rent_out_a_boat')}
+            variant="secondary"
+            icon="boat-outline"
+            onPress={() => { store.addRole('location_owner'); router.push({ pathname: '/location/new', params: { type: 'Yacht' } }); }}
+          />
+          <Button
+            title={has('creator') ? t('tabs_account.my_creator_page') : t('tabs_account.create_a_creator_page')}
+            variant="secondary"
+            icon="sparkles-outline"
+            onPress={() => { store.addRole('creator'); router.push('/pro/creator'); }}
+          />
+        </View>
+      </Section>
+
       <Section title={t('tabs_account.activity')}>
         <ListItem icon="chatbubbles-outline" title={t('tabs_account.messages')} subtitle={t('tabs_account.conversations', { count: conversations.length })} onPress={() => router.push('/messages')} />
         <ListItem
@@ -123,42 +159,6 @@ export default function Account() {
         <ListItem icon="diamond-outline" title={t('gems.title')} subtitle={t('gems.account_sub')} onPress={() => router.push('/gems')} />
         <ListItem icon="briefcase-outline" title={t('tabs_account.jobs')} subtitle={t('tabs_account.jobs_sub')} onPress={() => router.push('/jobs')} />
         <ListItem icon="pricetag-outline" title={t('tabs_account.sales')} subtitle={t('tabs_account.sales_sub')} onPress={() => router.push('/sales')} />
-      </Section>
-
-      <Section title={t('tabs_account.add_a_role')}>
-        <View style={{ gap: spacing.sm }}>
-          {/* Owner's request (9 Dec 2026): these four always stay here, so you can go in, come back and go in again. */}
-          <Button
-            title={has('photographer') ? t('tabs_account.my_photographer_page') : t('tabs_account.become_a_photographer')}
-            variant="secondary"
-            icon="camera-outline"
-            onPress={() => { store.addRole('photographer'); router.push('/pro/photographer'); }}
-          />
-          <Button
-            title={has('studio') ? t('tabs_account.my_studio_page') : t('tabs_account.list_a_studio')}
-            variant="secondary"
-            icon="business-outline"
-            onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }}
-          />
-          <Button
-            title={t('tabs_account.add_a_location_2')}
-            variant="secondary"
-            icon="home-outline"
-            onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }}
-          />
-          <Button
-            title={t('tabs_account.rent_out_a_boat')}
-            variant="secondary"
-            icon="boat-outline"
-            onPress={() => { store.addRole('location_owner'); router.push({ pathname: '/location/new', params: { type: 'Yacht' } }); }}
-          />
-          <Button
-            title={has('creator') ? t('tabs_account.my_creator_page') : t('tabs_account.create_a_creator_page')}
-            variant="secondary"
-            icon="sparkles-outline"
-            onPress={() => { store.addRole('creator'); router.push('/pro/creator'); }}
-          />
-        </View>
       </Section>
 
       <Section title={t('account_prices.title')}>

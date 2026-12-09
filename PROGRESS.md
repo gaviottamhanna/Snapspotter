@@ -163,6 +163,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - 2026-12-09 Fixed: portfolio photos stayed on "Uploading…" for ever. The upload job ran before the new photo was in the app's state and dropped it as "removed". `update()` now sets the state reference at once; photos still only on the phone are re-sent when the app opens. Uploads are faster: 3 photos at a time (`src/lib/sync.ts`), the thumbnail is made from the small copy, a spinner on each photo and "Uploading N photos… you can keep using the app" (owner: people must not wait or think it is an error).
 
+- 2026-12-09 Owner: Account → "Add a role" is now the first section (right under the name), and the creator page button is called "Influencers" / «المؤثرون».
+
 ## 💡 Suggestions (Hidden Gems)
 - Approved gems are only seen by the sender and admins for now. An admin can turn a good one into a place with Admin → Pages → new page. Later we could show approved gems on the map with the sender's name.
 - Codes have no end date (the rules don't give one). A 6- or 12-month limit would be safer for photographers.
