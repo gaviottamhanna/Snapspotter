@@ -131,17 +131,17 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * fetch that waits and tries again when a site says "too many requests" (429) or is busy (503),
- * as Wikimedia asks of scripts. Waits Retry-After when given, else 5, 10, 20, 40 seconds.
+ * as Wikimedia asks of scripts. Waits Retry-After (at most 15 s) when given, else 5 then 10 seconds.
  */
-export async function politeFetch(url: string, init: RequestInit = {}, tries = 5): Promise<Response> {
+export async function politeFetch(url: string, init: RequestInit = {}, tries = 3): Promise<Response> {
   for (let i = 0; ; i++) {
-    // Give up on one request after a minute instead of waiting forever.
-    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
+    // Give up on one request after 30 seconds instead of waiting forever.
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(30_000) });
     if ((res.status !== 429 && res.status !== 503) || i >= tries - 1) return res;
-    // Never wait more than a minute for one retry, whatever the site asks.
-    const after = Math.min(Number(res.headers.get('retry-after')) || 0, 60);
+    // Never wait long for one retry: after a few tries the photo is skipped instead.
+    const after = Math.min(Number(res.headers.get('retry-after')) || 0, 15);
     console.warn(`   ${new URL(url).host} is busy (${res.status}), waiting…`);
-    await sleep(after > 0 ? after * 1000 : 5000 * 2 ** i);
+    await sleep(after > 0 ? after * 1000 : 5000 * (i + 1));
   }
 }
 
