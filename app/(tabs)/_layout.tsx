@@ -59,10 +59,6 @@ export default function TabsLayout() {
         options={{ title: t('tabs__layout.sales'), tabBarIcon: ({ color, size }) => <Ionicons name="pricetag-outline" color={color as string} size={size} /> }}
       />
       <Tabs.Screen
-        name="saved"
-        options={{ title: t('tabs__layout.saved'), tabBarIcon: ({ color, size }) => <Ionicons name="bookmark-outline" color={color as string} size={size} /> }}
-      />
-      <Tabs.Screen
         name="account"
         options={{ title: t('tabs__layout.account'), tabBarIcon: ({ color, size }) => <Ionicons name="person-circle-outline" color={color as string} size={size} /> }}
       />

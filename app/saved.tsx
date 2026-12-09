@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { CompactCard, CreatorCompact, StudioCompact, photographerPrice } from '../../src/components/cards';
-import { Chip, Empty, Screen, Title, formatPrice } from '../../src/components/ui';
-import { useStore } from '../../src/store/AppStore';
-import { spacing } from '../../src/theme';
-import { t, tJoin, tOpt } from '../../src/i18n';
-import { placeThumb } from '../../src/lib/images';
-import { placeName } from '../../src/lib/localized';
-import { useViewSource } from '../../src/lib/viewSource';
+import { CompactCard, CreatorCompact, StudioCompact, photographerPrice } from '../src/components/cards';
+import { Chip, Empty, Screen, formatPrice } from '../src/components/ui';
+import { useStore } from '../src/store/AppStore';
+import { spacing } from '../src/theme';
+import { t, tJoin, tOpt } from '../src/i18n';
+import { placeThumb } from '../src/lib/images';
+import { placeName } from '../src/lib/localized';
+import { useViewSource } from '../src/lib/viewSource';
 
 const TABS = ['Places', 'Photographers', 'Studios', 'Creators'] as const;
 
@@ -50,8 +50,7 @@ export default function Saved() {
           : ids('creator').map((id) => creators.find((c) => c.id === id)).filter(Boolean).map((c) => <CreatorCompact key={c!.id} c={c!} />);
 
   return (
-    <Screen>
-      <Title>{t('tabs_saved.saved')}</Title>
+    <Screen edges={[]}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.md }}>
         {TABS.map((t) => (
           <Chip key={t} label={t} selected={tab === t} onPress={() => setTab(t)} />

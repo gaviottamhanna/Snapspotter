@@ -688,3 +688,9 @@ Owner's rule, her words: «هودي بدنا ننتبه بس صحابينن يف
 
 ### Owner request, 9 Dec 2026 (bottom tab bar, with a screenshot pointing between "Book a Photographer" and "Saved")
 > Ken bady mahal ma hata osb3y ykon photograhy job be خانة w hada خانة photos for sale
+
+### Owner request, 9 Dec 2026 (bottom tab bar)
+> Fek tshil save thotaa be profile
+
+### Owner question, 9 Dec 2026 (account page, under "Add a Location", with a screenshot)
+> Baad shi hon fena nzid eno boats rent aw add a location alone

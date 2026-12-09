@@ -21,12 +21,14 @@ const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only
 const rtlInput = { textAlign: 'right', writingDirection: 'rtl' } as const;
 
 export default function ListLocation() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, type: presetType } = useLocalSearchParams<{ id?: string; type?: string }>();
   const store = useStore();
   const existing = store.myLocations.find((l) => l.id === id);
 
   const [name, setName] = useState(existing?.name ?? '');
-  const [type, setType] = useState<PlaceType | null>(existing?.type ?? null);
+  const [type, setType] = useState<PlaceType | null>(
+    existing?.type ?? ((RENTAL_TYPES as readonly string[]).includes(presetType ?? '') ? (presetType as PlaceType) : null),
+  );
   const [region, setRegion] = useState<Region | null>(existing?.region ?? null);
   const [images, setImages] = useState<string[]>(existing?.images.map((i) => i.url) ?? []);
   const [description, setDescription] = useState(existing?.description ?? '');

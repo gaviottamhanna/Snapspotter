@@ -120,6 +120,7 @@ function Gate() {
       <Stack.Screen name="jobs/new" options={{ title: t('_layout.jobs_new') }} />
       <Stack.Screen name="sales/index" options={{ title: t('_layout.sales') }} />
       <Stack.Screen name="sales/[id]" options={{ title: t('_layout.sale') }} />
+      <Stack.Screen name="saved" options={{ title: t('tabs_saved.saved') }} />
       <Stack.Screen name="pro/sales" options={{ title: t('_layout.pro_sales') }} />
     </Stack>
   );
