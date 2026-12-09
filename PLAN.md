@@ -665,3 +665,10 @@ Tyb we will solve it late now put it like this but I want at least a picture goo
 Kermel sowar shu bdna nsawy
 
 (Agreed in chat: the map inside the app uses a free map (OpenStreetMap / OpenFreeMap) with no card and no key, and every place has an "Open in Google Maps" button for directions. Google Maps inside the app comes back later, once Google billing works.)
+
+## Owner's ideas (9 Dec 2026, photo sales and jobs), owner's words
+> هلأ أنا عندي فكرة بس ما بعرف إذا بحطها هلأ أول ما تفتح الأب أو بعدين، إنه الفوتوغرافر فيه يبيع صوره بقلب الابليكيشنز للناس اللي بتيجي من برات لبنان يعني، وفيه يعمل بت وهالقصص عليه. ما بعرف إذا it's legal in Lebanon. في اوبشن تاني هي إنه الفوتوغرافر أو الاستوديو فيه ينزل إنه هو بده مصورين يشتغلوا معه، يعني they can find work on it.
+
+> صراحة اوبشنز الصور هيدي بدها تكون كتير محمية. يعني إذا الفوتوغرافر نزل صورة مصورة بده يكون عليها لوجو، ممنوع حدا يعمل لها سكرين شوت، ممنوع حدا ينزلها. وبدي أعرف إذا انشرت أو لا. يعني ما بعرف بأي أسلوب بدي أعرف إنها انشرت. I want it legal way، يعني إنها تبين عندي. وأي حدا بده يبيع الصور he should subscribe. يعني ما بتكون free، يعني حتى لو من أول شهرين ما بتكون for free.
+
+Status: ideas, not yet decided when to build (see PROGRESS.md, Suggestions).
