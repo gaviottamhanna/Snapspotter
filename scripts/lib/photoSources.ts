@@ -135,9 +135,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  */
 export async function politeFetch(url: string, init: RequestInit = {}, tries = 5): Promise<Response> {
   for (let i = 0; ; i++) {
-    const res = await fetch(url, init);
+    // Give up on one request after a minute instead of waiting forever.
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
     if ((res.status !== 429 && res.status !== 503) || i >= tries - 1) return res;
-    const after = Number(res.headers.get('retry-after'));
+    // Never wait more than a minute for one retry, whatever the site asks.
+    const after = Math.min(Number(res.headers.get('retry-after')) || 0, 60);
+    console.warn(`   ${new URL(url).host} is busy (${res.status}), waiting…`);
     await sleep(after > 0 ? after * 1000 : 5000 * 2 ** i);
   }
 }
