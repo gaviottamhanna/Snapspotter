@@ -252,5 +252,18 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Nicholas_church_in_Rashaya.jpg",
       "source": "wikimedia"
     }
+  ],
+  "p7": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p7/21be24d62065d42d.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/p7/21be24d62065d42d_thumb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "author": "HebaAkasheh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_Barka_Vineyards.png",
+      "source": "wikimedia"
+    }
   ]
 }
