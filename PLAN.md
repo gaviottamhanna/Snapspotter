@@ -734,3 +734,6 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 
 ### Owner message (2026-12-09, Stories by users)
 > Can we add like Instagram instant or people can post stories??
+> Yess
+
+Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only photographers, studios and influencers post; a story is a photo that disappears after 24 hours; tapping it opens the page with a WhatsApp button; a Report button on every story; posts per day depend on the plan (free months 1 a day, paid plans more). The information section is renamed "Photo guide" (دليل التصوير) and shows as cards under the circles.

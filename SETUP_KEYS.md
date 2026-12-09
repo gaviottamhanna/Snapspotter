@@ -149,6 +149,15 @@ about $1.50 per 1,000. The key stays **on the server** (`GOOGLE_VISION_KEY`).
    Photos Google marks as likely nudity or violence stay hidden and wait for you there (Approve / Remove).
    If the check fails (no key, Google down), the photo also waits there after 10 minutes.
 
+## 2g. Anthropic (AI first drafts in Admin → Photo guide) – optional
+
+Without it you can still write Photo guide articles by hand.
+1. Go to console.anthropic.com → sign in → **Settings → Billing**: add a card and a small amount of credit, and set a monthly limit.
+2. **API keys** → **Create key** → name it "SnapSpotter photo guide" → copy it (it is shown once).
+3. Supabase dashboard → your project → **Edge Functions → Secrets** → **Add new secret**:
+   name `ANTHROPIC_API_KEY`, value = the key → **Save**. Never paste the key in a chat or in the code.
+4. In the app: Account → Admin → Photo guide → New article → write a topic → **Write a draft**.
+
 ## 2f. Website and public pages (snapspotter.app)
 
 Every live photographer, studio and place gets a public web page with a short link made from its

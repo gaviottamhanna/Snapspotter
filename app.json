@@ -55,7 +55,7 @@
         "expo-image-picker",
         {
           "photosPermission": "SnapSpotter needs access to your photos so you can upload them to your portfolio or location listing.",
-          "cameraPermission": "SnapSpotter uses the camera to take photos of your ID and a selfie when you verify your identity."
+          "cameraPermission": "SnapSpotter uses the camera to take photos for your stories, and photos of your ID and a selfie when you verify your identity."
         }
       ],
       "expo-image",
