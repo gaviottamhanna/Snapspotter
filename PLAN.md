@@ -755,3 +755,6 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 > Where can we put share hidden gems so people can reach it fast
 > Sawili 1 w 2
 (1 = a "+ Share a hidden gem, earn 50 points" card first in Explore's Hidden Gems row; 2 = a button on the map.)
+
+> Okay when i'm post a story and i put see the page am taatene studio not found
+> + i want to see who see my story

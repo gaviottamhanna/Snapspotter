@@ -1952,7 +1952,14 @@
     "ends_in_few": "تنتهي خلال {{count}} ساعات",
     "ends_in_many": "تنتهي خلال {{count}} ساعة",
     "ends_in_other": "تنتهي خلال {{count}} ساعة",
-    "limit_reached": "نشرت قصصاً كثيرة اليوم. حاول لاحقاً."
+    "limit_reached": "نشرت قصصاً كثيرة اليوم. حاول لاحقاً.",
+    "seen_by_zero": "لم يشاهدها أحد",
+    "seen_by_one": "شاهدها شخص واحد",
+    "seen_by_two": "شاهدها شخصان",
+    "seen_by_few": "شاهدها {{count}} أشخاص",
+    "seen_by_many": "شاهدها {{count}} شخصاً",
+    "seen_by_other": "شاهدها {{count}} شخص",
+    "no_views": "لم يشاهد أحد هذه القصة بعد."
   },
   "guide": {
     "title": "دليل التصوير",

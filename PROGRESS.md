@@ -64,6 +64,9 @@ Done:
 
 - 2026-12-09 Hidden Gems easy to reach: a green "+ Share a hidden gem / Earn 50 points" card first in Explore's Hidden Gems row (the row now always shows), and a diamond button on the map (`app/(tabs)/explore.tsx`, `app/map.tsx`).
 
+- 2026-12-09 Stories: "See the page" on my own story opened "Studio not found" (my pages are under their me-… ids in the app); fixed in `pageHref`. Who watched my story: database `20261209001200_story_views.sql` live and tested (one view per person, the owner's own views not counted, only the owner and admins see the list); "Seen by N" with the list of names on my story and on Post a story (`src/components/StoryViewers.tsx`).
+- 2026-12-09 Photo shop: "Not listed — invalid input syntax for type uuid" when listing a photo; the id fallback was not a UUID. Now `newId()` (expo-crypto) like everywhere else (`src/lib/market.ts`).
+
 ## 🔄 In progress
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
 - Earlier: Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk

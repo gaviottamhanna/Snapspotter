@@ -1845,7 +1845,10 @@
     "minutes_ago_other": "{{count}} minutes ago",
     "ends_in_one": "Ends in {{count}} hour",
     "ends_in_other": "Ends in {{count}} hours",
-    "limit_reached": "You posted a lot of stories today. Try again later."
+    "limit_reached": "You posted a lot of stories today. Try again later.",
+    "seen_by_one": "Seen by {{count}}",
+    "seen_by_other": "Seen by {{count}}",
+    "no_views": "Nobody has seen this story yet."
   },
   "guide": {
     "title": "Photo guide",

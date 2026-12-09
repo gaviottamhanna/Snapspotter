@@ -2,6 +2,7 @@
  * Photographer jobs and photos for sale (owner's decision, 9 Dec 2026, PLAN.md end).
  * Nothing is paid in the app: people reach each other on WhatsApp.
  */
+import { newId } from './ids';
 import { compressForUpload, readBytes } from './upload';
 import { pageId, type ProKind } from './remote';
 import { sb } from './supabase';
@@ -134,7 +135,7 @@ export async function canSell(kind: ProKind): Promise<boolean> {
  */
 export async function addSalePhoto(kind: ProKind, localUri: string, title: string, priceUsd: number | null): Promise<void> {
   const uid = await myUid();
-  const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
+  const id = newId(); // a real UUID: the table's id column refuses anything else
   const original = `${uid}/${id}.jpg`;
   const source = `${uid}/${id}_src.jpg`;
   const bucket = sb().storage.from('sale-originals');

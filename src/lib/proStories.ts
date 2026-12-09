@@ -9,17 +9,19 @@ import { uploadPhoto } from './upload';
 
 export type StoryKind = 'photographer' | 'studio' | 'creator';
 export type StoryPage = { kind: StoryKind; id: string; name: string; avatar: string | null; count: number; latest: number };
-export type Story = { id: string; kind: StoryKind; pageId: string; url: string; caption: string | null; createdAt: number; expiresAt: number };
+export type Story = { id: string; kind: StoryKind; pageId: string; url: string; caption: string | null; createdAt: number; expiresAt: number; views?: number };
+export type StoryViewer = { id: string; name: string; avatar: string | null; seenAt: number };
 
 function check<T>(r: { data: T; error: { message: string } | null }): T {
   if (r.error) throw new Error(r.error.message);
   return r.data;
 }
 
-type Row = { id: string; page_kind: StoryKind; page_id: string; url: string; caption: string | null; created_at: string; expires_at: string };
+type Row = { id: string; page_kind: StoryKind; page_id: string; url: string; caption: string | null; created_at: string; expires_at: string; pro_story_views?: { count: number }[] };
 const storyOf = (r: Row): Story => ({
   id: r.id, kind: r.page_kind, pageId: r.page_id, url: r.url, caption: r.caption,
   createdAt: new Date(r.created_at).getTime(), expiresAt: new Date(r.expires_at).getTime(),
+  views: r.pro_story_views?.[0]?.count,
 });
 const COLS = 'id,page_kind,page_id,url,caption,created_at,expires_at';
 
@@ -41,7 +43,7 @@ export async function pageStories(kind: StoryKind, id: string): Promise<Story[]>
 export async function myStories(kind: StoryKind, uid: string): Promise<{ stories: Story[]; limit: number }> {
   const id = pageId(kind, uid);
   const [rows, limit] = await Promise.all([
-    sb().from('pro_stories').select(COLS).eq('page_kind', kind).eq('page_id', id)
+    sb().from('pro_stories').select(`${COLS},pro_story_views(count)`).eq('page_kind', kind).eq('page_id', id)
       .gt('created_at', new Date(Date.now() - 24 * 3600e3).toISOString()).order('created_at', { ascending: false }),
     sb().rpc('story_limit', { p_kind: kind, p_id: id }),
   ]);
@@ -77,4 +79,21 @@ export const storyErrorKey = (e: unknown) => {
   return 'pro_stories.failed';
 };
 
-export const pageHref = (kind: StoryKind, id: string) => `/${kind}/${id}`;
+/** Seen by me (signed in, not my own story): counted once on the server. */
+const sent = new Set<string>();
+export function seeStory(id: string) {
+  if (sent.has(id)) return;
+  sent.add(id);
+  void sb().rpc('see_story', { p_story: id }).then(({ error }) => { if (error) sent.delete(id); });
+}
+
+/** Who watched one of my stories, newest first. */
+export async function storyViewers(id: string): Promise<StoryViewer[]> {
+  const rows = check(await sb().rpc('story_viewers', { p_story: id })) as { viewer_id: string; name: string; avatar_url: string | null; seen_at: string }[];
+  return rows.map((r) => ({ id: r.viewer_id, name: r.name, avatar: r.avatar_url, seenAt: new Date(r.seen_at).getTime() }));
+}
+
+const MY_IDS: Record<StoryKind, string> = { photographer: 'me-photographer', studio: 'me-studio', creator: 'me-creator' };
+/** The page's screen. My own pages are known in the app under their "me-…" ids. */
+export const pageHref = (kind: StoryKind, id: string, uid?: string | null) =>
+  `/${kind}/${uid && id === pageId(kind, uid) ? MY_IDS[kind] : id}`;

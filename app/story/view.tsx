@@ -7,7 +7,10 @@ import { WhatsAppButton } from '../../src/components/contact';
 import { ReportSheet } from '../../src/components/Safety';
 import { isRTL, t } from '../../src/i18n';
 import { whatsappMessage } from '../../src/lib/contact';
-import { markSeen, pageHref, pageStories, storyQueue, type Story } from '../../src/lib/proStories';
+import { markSeen, pageHref, pageStories, seeStory, storyQueue, storyViewers, type Story } from '../../src/lib/proStories';
+import { pageId } from '../../src/lib/remote';
+import { StoryViewersSheet } from '../../src/components/StoryViewers';
+import { useQuery } from '@tanstack/react-query';
 import { useStore, type SafetyTarget } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 
@@ -23,6 +26,7 @@ export default function StoryViewer() {
   const [ix, setIx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [report, setReport] = useState<SafetyTarget | null>(null);
+  const [viewersOf, setViewersOf] = useState<string | null>(null);
   const progress = useRef(new Animated.Value(0)).current;
   const page = pages[pageIx];
 
@@ -50,19 +54,26 @@ export default function StoryViewer() {
   useEffect(() => {
     if (!stories) return;
     if (!stories.length) return next();
-    if (paused || report) return progress.stopAnimation();
+    if (paused || report || viewersOf) return progress.stopAnimation();
     progress.setValue(0);
     const anim = Animated.timing(progress, { toValue: 1, duration: SHOW_MS, easing: Easing.linear, useNativeDriver: false });
     anim.start(({ finished }) => finished && next());
     return () => anim.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stories, ix, paused, report]);
+  }, [stories, ix, paused, report, viewersOf]);
+
+  const story = stories?.[ix];
+  const mine = !!page && !!store.authUid && page.id === pageId(page.kind, store.authUid);
+  // Count the view (others' stories), or load who watched (my own).
+  useEffect(() => {
+    if (story && store.authUid && !mine) seeStory(story.id);
+  }, [story, store.authUid, mine]);
+  const views = useQuery({ queryKey: ['story-viewers', story?.id], queryFn: () => storyViewers(story!.id), enabled: !!story && mine });
 
   if (!page) return null;
-  const story = stories?.[ix];
   const list = page.kind === 'photographer' ? store.photographers : page.kind === 'studio' ? store.studios : store.creators;
   const entry = (list as { id: string; whatsapp?: string; hasWhatsapp?: boolean }[]).find((p) => p.id === page.id);
-  const openPage = () => router.replace(pageHref(page.kind, page.id) as never);
+  const openPage = () => router.replace(pageHref(page.kind, page.id, store.authUid) as never);
 
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
@@ -105,10 +116,16 @@ export default function StoryViewer() {
         <View style={{ flex: 1 }} pointerEvents="none" />
 
         <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+          {story && mine ? (
+            <Pressable onPress={() => setViewersOf(story.id)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: spacing.xs }} accessibilityRole="button">
+              <Ionicons name="eye-outline" size={20} color={colors.white} />
+              <Text style={[font.label, { color: colors.white }]}>{t('pro_stories.seen_by', { count: views.data?.length ?? 0 })}</Text>
+            </Pressable>
+          ) : null}
           {story?.caption ? (
             <Text style={[font.body, { color: colors.white, backgroundColor: 'rgba(0,0,0,0.45)', padding: spacing.sm, borderRadius: radius.sm, overflow: 'hidden' }]}>{story.caption}</Text>
           ) : null}
-          {entry && store.authUid && entry.id !== `${page.kind === 'photographer' ? 'ph' : page.kind === 'studio' ? 'st' : 'cr'}-${store.authUid}` ? (
+          {entry && store.authUid && !mine ? (
             <WhatsAppButton page={{ ...entry, kind: page.kind }} message={whatsappMessage[page.kind](page.name)} title={t('pro_stories.whatsapp')} />
           ) : null}
           <Pressable onPress={openPage} style={{ alignSelf: 'center', paddingVertical: spacing.sm }} accessibilityRole="link">
@@ -118,6 +135,7 @@ export default function StoryViewer() {
       </SafeAreaView>
 
       <ReportSheet target={report} onClose={() => setReport(null)} canBlock={false} />
+      <StoryViewersSheet storyId={viewersOf} onClose={() => setViewersOf(null)} />
     </View>
   );
 }

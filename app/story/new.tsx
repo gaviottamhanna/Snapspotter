@@ -9,6 +9,7 @@ import { t } from '../../src/i18n';
 import { deleteStory, myStories, postStory, storyErrorKey, type StoryKind } from '../../src/lib/proStories';
 import { backendEnabled } from '../../src/lib/supabase';
 import { useStore } from '../../src/store/AppStore';
+import { StoryViewersSheet } from '../../src/components/StoryViewers';
 import { colors, font, radius, spacing } from '../../src/theme';
 
 /** Post a story (a photo for 24 hours) from one of my pages, and see or delete today's. */
@@ -21,6 +22,7 @@ export default function NewStory() {
   const [caption, setCaption] = useState('');
   const [own, setOwn] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [viewersOf, setViewersOf] = useState<string | null>(null);
   const uid = store.authUid;
   const live = backendEnabled && !!uid && !!kind;
   const { data, isLoading, refetch } = useQuery({ queryKey: ['my-stories', kind], queryFn: () => myStories(kind!, uid!), enabled: live });
@@ -107,6 +109,10 @@ export default function NewStory() {
               <Image source={{ uri: s.url }} style={{ width: 56, height: 80, borderRadius: radius.sm, backgroundColor: colors.surface }} />
               <View style={{ flex: 1 }}>
                 <Text style={font.body} numberOfLines={2}>{s.caption ?? '—'}</Text>
+                <Pressable onPress={() => setViewersOf(s.id)} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessibilityRole="button">
+                  <Ionicons name="eye-outline" size={14} color={colors.primary} />
+                  <Text style={[font.small, { color: colors.primary }]}>{t('pro_stories.seen_by', { count: s.views ?? 0 })}</Text>
+                </Pressable>
                 <Muted>{s.expiresAt > Date.now() ? t('pro_stories.ends_in', { count: Math.max(1, Math.ceil((s.expiresAt - Date.now()) / 3600e3)) }) : t('pro_stories.ended')}</Muted>
               </View>
               <Pressable onPress={() => remove(s.id)} hitSlop={10} accessibilityLabel={t('pro_stories.delete')}>
@@ -116,6 +122,7 @@ export default function NewStory() {
           ))}
         </View>
       ) : null}
+      <StoryViewersSheet storyId={viewersOf} onClose={() => setViewersOf(null)} />
     </Screen>
   );
 }
