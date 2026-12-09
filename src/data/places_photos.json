@@ -990,5 +990,51 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laqlouq_house_(4047819795).jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-faqra": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/b84e8625eec35b2f.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/b84e8625eec35b2f_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Synaps commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adonis_temple_in_the_snow,_Afqa,_Faqra,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/5aa025a1986c0bcd.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/5aa025a1986c0bcd_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Throwawayhack",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_temple_of_Adonis_at_Faqra_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/191c5924f700de6f.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/191c5924f700de6f_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Throwawayhack",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_temple_of_Adonis_at_Faqra_Lebanon_2.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/2d4ac826a238314e.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-faqra/2d4ac826a238314e_thumb.jpg",
+      "width": 1600,
+      "height": 629,
+      "author": "LBM1948",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faqra,_templo_(2001)_07.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
