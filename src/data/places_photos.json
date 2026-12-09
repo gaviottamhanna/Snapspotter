@@ -933,5 +933,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qadisha_Valley_-_panoramio_(1).jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-laqlouq": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/0f9b02d4b5b8ec5b.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/0f9b02d4b5b8ec5b_thumb.jpg",
+      "width": 1600,
+      "height": 1063,
+      "author": "Serge Melki from Indianapolis, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluttered_path_(4048564194).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/135306d42afea4b3.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/135306d42afea4b3_thumb.jpg",
+      "width": 1600,
+      "height": 1063,
+      "author": "Serge Melki from Indianapolis, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laqlouq_Trees_(4042705168).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/6c02cb04877b02fd.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/6c02cb04877b02fd_thumb.jpg",
+      "width": 1600,
+      "height": 900,
+      "author": "Serge Melki from Indianapolis, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Lebanese_house_(4043180072).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/edff8ba49d3e1040.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/edff8ba49d3e1040_thumb.jpg",
+      "width": 1600,
+      "height": 566,
+      "author": "Serge Melki from Indianapolis, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:From_beyond_the_trees_(4047811467).jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/2577f623d70dbacf.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-laqlouq/2577f623d70dbacf_thumb.jpg",
+      "width": 1600,
+      "height": 720,
+      "author": "Serge Melki from Indianapolis, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laqlouq_house_(4047819795).jpg",
+      "source": "wikimedia"
+    }
   ]
 }
