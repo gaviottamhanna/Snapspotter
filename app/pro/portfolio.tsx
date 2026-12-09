@@ -6,6 +6,7 @@ import { Avatar, Badge, Button, ChipSelect, Empty, Muted, Row, Screen } from '..
 import { WATERMARKS, type Watermark } from '../../src/types';
 import { pickImages } from '../../src/pickImages';
 import { ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
+import { CodePartnerEditor } from '../../src/components/CodePartner';
 import { ReelsEditor } from '../../src/components/Reels';
 import { limitsOf } from '../../src/lib/plans';
 import { isLocalUri } from '../../src/lib/upload';
@@ -72,6 +73,7 @@ export default function ManagePortfolio() {
       </View>
 
       <ReelsEditor kind={kind} uid={store.authUid} limit={limitsOf(kind, page.subscription).reels} />
+      <CodePartnerEditor kind={kind} uid={store.authUid} />
 
       <View style={{ marginBottom: spacing.lg }}>
         <Text style={font.h3}>{t('watermark.title')}</Text>

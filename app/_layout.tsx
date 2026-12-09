@@ -104,6 +104,9 @@ function Gate() {
       <Stack.Screen name="help" options={{ title: t('_layout.help') }} />
       <Stack.Screen name="verify-id" options={{ title: t('_layout.verify_id') }} />
       <Stack.Screen name="place-info" options={{ title: t('_layout.place_info') }} />
+      <Stack.Screen name="admin-gems" options={{ title: t('admin_gems.menu') }} />
+      <Stack.Screen name="gems/index" options={{ title: t('gems.title') }} />
+      <Stack.Screen name="gems/new" options={{ title: t('gems.send') }} />
       <Stack.Screen name="admin-plans" options={{ title: t('admin_plans.menu') }} />
       <Stack.Screen name="admin-featured" options={{ title: t('_layout.admin_featured') }} />
       <Stack.Screen name="p/[slug]" options={{ title: t('_layout.p_slug') }} />

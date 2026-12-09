@@ -52,8 +52,10 @@ Done:
 
 - 2026-12-09 Plans & fees (owner's business rules, docs/owner-business-rules-2026-12-09.md): database `20261209000500_plans_v2.sql` live and tested (2 free months for everyone, $10 selling unlock during them, photographer $15/$25/$40 and studio $25/$35/$50 with photo and reel limits, $40 photographer plan top of search, $5 per house/boat post with credits, store purchases through the RevenueCat webhook, admin RPCs). App: new Plans screen (`app/pro/subscription.tsx`), reels (links to Instagram/TikTok/YouTube) on the portfolio and public pages, $5 listing box on "Add a location", Admin → Plans and payments (`app/admin-plans.tsx`) to switch plans on after Whish/OMT/cash payments, "pay outside the app for now" box (`src/components/PayOutside.tsx`). All texts in English and Arabic; unit, app and database tests pass. Store product ids are in `src/lib/plans.ts` (to create in Play Console / RevenueCat later).
 
+- 2026-12-09 Hidden Gems (owner's rules part 6): database `20261209000600_hidden_gems.sql` live and tested (gems with the sender's own photo, max 5 waiting per person, admin approval gives 50 points, points history, 100/250/500 points → 10/25/50% code for a photo session or a studio booking, pages opt in to accept codes, the pro checks a code and marks it used, push texts). Also fixed: the notification list refused 'sale_screenshot', so photo-shop screenshot alerts were never saved. App: Account → Hidden Gems (`app/gems/index.tsx`, `app/gems/new.tsx`), Admin → Hidden Gems (`app/admin-gems.tsx`), "Accept SnapSpotter codes" on the portfolio screen and an "Accepts SnapSpotter codes" badge on public pages (`src/components/CodePartner.tsx`). Unit tests for the plan rules (`src/lib/__tests__/plans.test.ts`).
+
 ## 🔄 In progress
-- Hidden Gems (visitor places → points → discount codes), then a new Android build with plans.
+- New Android build with plans, reels, $5 listings and Hidden Gems.
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
 - Section 10.A done so far: `.env.example` with every key explained, keys read in `app.config.ts` (Maps keys removed from app.json), `src/lib/config.ts`, `npm run check-env`, optional Sentry and PostHog (`src/lib/monitoring.ts`), `SUBSCRIPTIONS_ENABLED` flag.
 - SETUP_KEYS.md written (step-by-step for every account, which are free). **10.A done.**
@@ -154,6 +156,10 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 ## ⏳ Not started
 - Nothing from PLAN.md sections 1–12 and Parts D and H. What's left is the owner's setup (⚠️ below, LAUNCH_CHECKLIST.md).
+
+## 💡 Suggestions (Hidden Gems)
+- Approved gems are only seen by the sender and admins for now. An admin can turn a good one into a place with Admin → Pages → new page. Later we could show approved gems on the map with the sender's name.
+- Codes have no end date (the rules don't give one). A 6- or 12-month limit would be safer for photographers.
 
 ## ⚠️ Problems / decisions for the owner
 - **Public pages need the domain snapspotter.app** (buy it if you don't have it) and a free Netlify account: SETUP_KEYS.md 2f. Until then share links point to snapspotter.app but show nothing.
