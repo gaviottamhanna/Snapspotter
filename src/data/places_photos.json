@@ -876,5 +876,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anjar_vu_du_palais.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-hasroun": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/d26a227e18bb07e9.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/d26a227e18bb07e9_thumb.jpg",
+      "width": 1600,
+      "height": 1068,
+      "author": "Canaïma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasroun_au_Liban-Nord.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/1dad3474235233d4.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/1dad3474235233d4_thumb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "author": "Canaïma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasroun_village_du_Liban.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/d36f03d92ac85860.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/d36f03d92ac85860_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "See below",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasroun.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/2c4b0da26f37be93.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/2c4b0da26f37be93_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Evilscaught",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qadisha_valley_-_panoramio.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/804a5468411cf66e.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-hasroun/804a5468411cf66e_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Evilscaught",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qadisha_Valley_-_panoramio_(1).jpg",
+      "source": "wikimedia"
+    }
   ]
 }
