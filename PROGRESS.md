@@ -55,7 +55,7 @@ Done:
 - 2026-12-09 Hidden Gems (owner's rules part 6): database `20261209000600_hidden_gems.sql` live and tested (gems with the sender's own photo, max 5 waiting per person, admin approval gives 50 points, points history, 100/250/500 points → 10/25/50% code for a photo session or a studio booking, pages opt in to accept codes, the pro checks a code and marks it used, push texts). Also fixed: the notification list refused 'sale_screenshot', so photo-shop screenshot alerts were never saved. App: Account → Hidden Gems (`app/gems/index.tsx`, `app/gems/new.tsx`), Admin → Hidden Gems (`app/admin-gems.tsx`), "Accept SnapSpotter codes" on the portfolio screen and an "Accepts SnapSpotter codes" badge on public pages (`src/components/CodePartner.tsx`). Unit tests for the plan rules (`src/lib/__tests__/plans.test.ts`).
 
 ## 🔄 In progress
-- New Android build with plans, reels, $5 listings and Hidden Gems.
+- Nothing. Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
 - Section 10.A done so far: `.env.example` with every key explained, keys read in `app.config.ts` (Maps keys removed from app.json), `src/lib/config.ts`, `npm run check-env`, optional Sentry and PostHog (`src/lib/monitoring.ts`), `SUBSCRIPTIONS_ENABLED` flag.
 - SETUP_KEYS.md written (step-by-step for every account, which are free). **10.A done.**
