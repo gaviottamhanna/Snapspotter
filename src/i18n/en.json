@@ -1824,7 +1824,6 @@
     "as_photographer": "Photographer page",
     "as_studio": "Studio page",
     "as_creator": "Influencer page",
-    "see_plans": "See plans",
     "choose_photo": "Choose a photo",
     "take_photo": "Take a photo",
     "caption": "Text (optional)",
@@ -1837,16 +1836,13 @@
     "failed": "Something went wrong. Try again.",
     "post_story": "Post a story",
     "post_story_sub": "A photo for 24 hours at the top of Explore",
-    "today_one": "{{used}} of {{count}} story today",
-    "today_other": "{{used}} of {{count}} stories today",
-    "limit_reached_one": "Your plan posts {{count}} story a day. A new one is possible 24 hours after the first.",
-    "limit_reached_other": "Your plan posts {{count}} stories a day. A new one is possible 24 hours after the first.",
     "hours_ago_one": "{{count}} hour ago",
     "hours_ago_other": "{{count}} hours ago",
     "minutes_ago_one": "{{count}} minute ago",
     "minutes_ago_other": "{{count}} minutes ago",
     "ends_in_one": "Ends in {{count}} hour",
-    "ends_in_other": "Ends in {{count}} hours"
+    "ends_in_other": "Ends in {{count}} hours",
+    "limit_reached": "You posted a lot of stories today. Try again later."
   },
   "guide": {
     "title": "Photo guide",

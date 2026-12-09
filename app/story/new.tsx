@@ -73,14 +73,11 @@ export default function NewStory() {
         </View>
       ) : null}
 
-      {isLoading ? <ActivityIndicator /> : (
-        <Muted style={{ marginBottom: spacing.md, color: full ? colors.danger : colors.textMuted }}>{t('pro_stories.today', { used, count: limit })}</Muted>
-      )}
+      {isLoading ? <ActivityIndicator style={{ marginBottom: spacing.md }} /> : null}
 
       {full ? (
         <View style={{ gap: spacing.sm, marginBottom: spacing.lg }}>
           <Muted>{t('pro_stories.limit_reached', { count: limit })}</Muted>
-          {kind !== 'creator' ? <Button title={t('pro_stories.see_plans')} variant="secondary" onPress={() => router.push('/pro/subscription')} /> : null}
         </View>
       ) : (
         <>
