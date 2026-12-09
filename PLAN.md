@@ -656,3 +656,12 @@ Put for me song and not Arabic
 ## Owner's request (8 Dec 2026)
 
 Make this video as for al kiram and make it higher quality with song
+
+## Owner's request (9 Dec 2026, map without Google billing)
+
+Free google maps
+
+Tyb we will solve it late now put it like this but I want at least a picture google maps bdy shuf kif bdamttl3
+Kermel sowar shu bdna nsawy
+
+(Agreed in chat: the map inside the app uses a free map (OpenStreetMap / OpenFreeMap) with no card and no key, and every place has an "Open in Google Maps" button for directions. Google Maps inside the app comes back later, once Google billing works.)

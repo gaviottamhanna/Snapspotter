@@ -301,7 +301,8 @@
     "all_of_lebanon": "All of Lebanon",
     "service_area": "Service area",
     "approximate_area_exact_address_after": "Approximate area — exact address after booking",
-    "show_region": "Show region"
+    "show_region": "Show region",
+    "open_in_google_maps": "Open in Google Maps"
   },
   "map_web": {
     "map_is_available_in_the": "Map is available in the mobile app",

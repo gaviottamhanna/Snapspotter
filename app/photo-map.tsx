@@ -1,14 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, Text, View } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { Camera, Map, Marker } from '@maplibre/maplibre-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RatingLine } from '../src/components/Reviews';
 import { Button, Chip, IconButton, Muted } from '../src/components/ui';
 import { dirIcon, t } from '../src/i18n';
-import { HIDE_POI_STYLE, LEBANON_CAMERA, MAP_FILTERS, PhotoMapError, directionsUrl, fetchPhotoMap, filterPlaces, heritagePlaces, withHeritage, type Category, type MapFilter, type MapPlace } from '../src/lib/photoMap';
+import { LEBANON_CAMERA, MAP_FILTERS, PhotoMapError, directionsUrl, fetchPhotoMap, filterPlaces, heritagePlaces, withHeritage, type Category, type MapFilter, type MapPlace } from '../src/lib/photoMap';
+import { useMapStyle } from '../src/lib/mapStyle';
 import { colors, font, radius, spacing } from '../src/theme';
 
 /** One color and one icon per kind, so the kinds differ by shape too (not by color alone). */
@@ -31,7 +32,7 @@ function Pin({ kind, selected }: { kind: Category; selected: boolean }) {
 /**
  * Lebanon photo map (PLAN.md Part H): only photography studios, photographers and heritage sites.
  * Our 8 main heritage sites always show; studios, photographers and more heritage sites come from
- * Google Places once its key is on the server. Google's own shops and restaurants are hidden.
+ * Google Places once its key is on the server. The free map's own shops and restaurants are hidden.
  */
 export default function PhotoMap() {
   const q = useQuery({
@@ -43,46 +44,34 @@ export default function PhotoMap() {
   });
   const [filter, setFilter] = useState<MapFilter>('all');
   const [selected, setSelected] = useState<MapPlace | null>(null);
-  // Custom markers draw once, then stop redrawing (Android shows them blank if they never draw).
-  const [drawn, setDrawn] = useState(false);
-  useEffect(() => {
-    setDrawn(false);
-    const id = setTimeout(() => setDrawn(true), 800);
-    return () => clearTimeout(id);
-  }, [filter, q.data]);
-
   // Heritage sites first and always, even if Google Places is not switched on or fails.
   const all = useMemo(() => withHeritage(q.data?.places ?? [], heritagePlaces((k) => t(`photo_map.site_${k}`))), [q.data]);
   const shown = useMemo(() => filterPlaces(all, filter), [all, filter]);
   const count = (f: MapFilter) => filterPlaces(all, f).length;
+  // The free map without its own shops and restaurants: only our three kinds show.
+  const mapStyle = useMapStyle(true);
   const errorCode = q.error instanceof PhotoMapError ? q.error.code : q.error ? 'FAILED' : null;
 
   return (
     <View style={{ flex: 1 }}>
-      <MapView
-        style={{ flex: 1 }}
-        provider={PROVIDER_GOOGLE}
-        initialCamera={LEBANON_CAMERA}
-        customMapStyle={HIDE_POI_STYLE}
-        showsPointsOfInterests={false}
-        toolbarEnabled={false}
-        onPress={() => setSelected(null)}
-      >
-        {shown.map((p) => (
-          <Marker
-            key={p.id}
-            coordinate={{ latitude: p.lat, longitude: p.lng }}
-            tracksViewChanges={!drawn || selected?.id === p.id}
-            accessibilityLabel={`${p.name}, ${t(`photo_map.kind_${p.category}`)}`}
-            onPress={(e) => {
-              e.stopPropagation();
-              setSelected(p);
-            }}
-          >
-            <Pin kind={p.category} selected={selected?.id === p.id} />
-          </Marker>
-        ))}
-      </MapView>
+      {mapStyle ? (
+        <Map testID="map" style={{ flex: 1 }} mapStyle={mapStyle} compass={false} touchPitch={false} onPress={() => setSelected(null)}>
+          <Camera initialViewState={{ center: [LEBANON_CAMERA.center.longitude, LEBANON_CAMERA.center.latitude], zoom: LEBANON_CAMERA.zoom }} />
+          {shown.map((p) => (
+            <Marker
+              key={p.id}
+              id={p.id}
+              lngLat={[p.lng, p.lat]}
+              accessibilityLabel={`${p.name}, ${t(`photo_map.kind_${p.category}`)}`}
+              onPress={() => setSelected(p)}
+            >
+              <Pin kind={p.category} selected={selected?.id === p.id} />
+            </Marker>
+          ))}
+        </Map>
+      ) : (
+        <View style={{ flex: 1, backgroundColor: colors.surface }} />
+      )}
 
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}>

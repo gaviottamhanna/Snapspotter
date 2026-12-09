@@ -313,7 +313,8 @@
     "all_of_lebanon": "كل لبنان",
     "service_area": "منطقة الخدمة",
     "approximate_area_exact_address_after": "منطقة تقريبية — العنوان الدقيق بعد الاتفاق",
-    "show_region": "اعرض المنطقة"
+    "show_region": "اعرض المنطقة",
+    "open_in_google_maps": "افتح بـ Google Maps"
   },
   "map_web": {
     "map_is_available_in_the": "الخريطة متاحة في تطبيق الهاتف",

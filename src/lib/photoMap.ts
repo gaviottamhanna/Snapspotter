@@ -13,10 +13,7 @@ export type MapFilter = Category | 'all';
 export const MAP_FILTERS: readonly MapFilter[] = ['studio', 'photographer', 'heritage', 'all'];
 
 /** Center and zoom from the plan. */
-export const LEBANON_CAMERA = { center: { latitude: 33.8547, longitude: 35.8623 }, zoom: 8, heading: 0, pitch: 0 };
-
-/** Hides Google's own points of interest (shops, restaurants…), so only our three kinds show. */
-export const HIDE_POI_STYLE = [{ featureType: 'poi', stylers: [{ visibility: 'off' }] }];
+export const LEBANON_CAMERA = { center: { latitude: 33.8547, longitude: 35.8623 }, zoom: 7, heading: 0, pitch: 0 };
 
 export class PhotoMapError extends Error {
   constructor(public code: 'NO_SERVER' | 'NO_KEY' | 'FAILED', message = code) {

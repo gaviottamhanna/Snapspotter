@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/cairo": "^0.4.2",
     "@expo/vector-icons": "^15.1.1",
+    "@maplibre/maplibre-react-native": "^11.5.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/netinfo": "12.0.1",
     "@sentry/react-native": "~8.28.1",
@@ -12,6 +13,7 @@
     "@tanstack/query-async-storage-persister": "^5.108.4",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-query-persist-client": "^5.108.4",
+    "@types/geojson": "^7946.0.16",
     "base64-arraybuffer": "^1.0.2",
     "expo": "~58.1.1",
     "expo-application": "~58.1.2",
@@ -38,7 +40,6 @@
     "react-dom": "19.3.0",
     "react-i18next": "^18.0.3",
     "react-native": "0.88.1",
-    "react-native-maps": "1.29.11",
     "react-native-purchases": "^12.1.0",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",

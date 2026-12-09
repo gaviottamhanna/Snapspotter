@@ -2,12 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
-import MapView, { Circle, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Camera, GeoJSONSource, Layer, Map, Marker, NativeUserLocation, type CameraRef } from '@maplibre/maplibre-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { photographerPrice } from '../src/components/cards';
 import { Chip, IconButton, Muted, PickerSheet, formatPrice, withLbp } from '../src/components/ui';
-import { LEBANON_REGION, REGION_CENTERS } from '../src/data/mock';
+import { REGION_CENTERS } from '../src/data/mock';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 import { REGIONS, isGovernorate, type Coords, type Region } from '../src/types';
@@ -16,6 +16,10 @@ import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
 import { placeName } from '../src/lib/localized';
 import { useViewSource } from '../src/lib/viewSource';
+import { ZOOM, circlePolygon, useMapStyle } from '../src/lib/mapStyle';
+import { directionsUrl } from '../src/lib/photoMap';
+
+const LEBANON_CENTER: [number, number] = [35.86, 33.87];
 
 type Layer = 'Places' | 'Photographers' | 'Studios';
 type Pin = {
@@ -45,7 +49,8 @@ const PIN_COLORS: Record<Layer, string> = {
 export default function MapScreen() {
   const { places, photographers, studios, track } = useStore();
   useViewSource('map', () => track({ kind: 'feature', source: 'map' }));
-  const mapRef = useRef<MapView>(null);
+  const cameraRef = useRef<CameraRef>(null);
+  const mapStyle = useMapStyle(false);
   const [layer, setLayer] = useState<Layer>('Places');
   const [selected, setSelected] = useState<Pin | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
@@ -61,7 +66,7 @@ export default function MapScreen() {
       // Only zoom to the user if they are in/near Lebanon.
       const { latitude, longitude } = pos.coords;
       if (latitude > 32.9 && latitude < 34.8 && longitude > 35 && longitude < 36.8) {
-        mapRef.current?.animateToRegion({ latitude, longitude, latitudeDelta: 0.15, longitudeDelta: 0.15 }, 600);
+        cameraRef.current?.flyTo({ center: [longitude, latitude], zoom: ZOOM.nearMe, duration: 600 });
       }
     })().catch(() => {});
   }, []);
@@ -69,10 +74,12 @@ export default function MapScreen() {
   const goToRegion = (r: Region | null) => {
     setRegion(r);
     setSelected(null);
-    mapRef.current?.animateToRegion(
-      r ? { ...REGION_CENTERS[r], latitudeDelta: 0.25, longitudeDelta: 0.25 } : LEBANON_REGION,
-      600,
-    );
+    const c = r ? REGION_CENTERS[r] : null;
+    cameraRef.current?.flyTo({
+      center: c ? [c.longitude, c.latitude] : LEBANON_CENTER,
+      zoom: c ? ZOOM.region : ZOOM.lebanon,
+      duration: 600,
+    });
   };
 
   const pins: Pin[] = useMemo(() => {
@@ -119,35 +126,30 @@ export default function MapScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <MapView
-        ref={mapRef}
-        style={{ flex: 1 }}
-        provider={Platform.OS === 'web' ? undefined : PROVIDER_GOOGLE}
-        initialRegion={LEBANON_REGION}
-        showsUserLocation={hasLocation}
-        showsMyLocationButton={false}
-        onPress={() => setSelected(null)}
-      >
-        {pins.map((p) => (
-          <Marker
-            key={p.key}
-            coordinate={p.coords}
-            pinColor={PIN_COLORS[p.layer]}
-            onPress={(e) => {
-              e.stopPropagation();
-              setSelected(p);
-            }}
-          />
-        ))}
-        {selected?.approximate ? (
-          <Circle
-            center={selected.coords}
-            radius={selected.layer === 'Photographers' ? 12000 : 1200}
-            fillColor={PIN_COLORS[selected.layer] + '22'}
-            strokeColor={PIN_COLORS[selected.layer]}
-          />
-        ) : null}
-      </MapView>
+      {mapStyle ? (
+        <Map style={{ flex: 1 }} mapStyle={mapStyle} compass={false} touchPitch={false} onPress={() => setSelected(null)}>
+          <Camera ref={cameraRef} initialViewState={{ center: LEBANON_CENTER, zoom: ZOOM.lebanon }} />
+          {hasLocation ? <NativeUserLocation /> : null}
+          {selected?.approximate ? (
+            <GeoJSONSource
+              id="approximate-area"
+              data={circlePolygon(selected.coords.longitude, selected.coords.latitude, selected.layer === 'Photographers' ? 12000 : 1200)}
+            >
+              <Layer type="fill" id="approximate-area-fill" style={{ fillColor: PIN_COLORS[selected.layer], fillOpacity: 0.13 }} />
+              <Layer type="line" id="approximate-area-line" style={{ lineColor: PIN_COLORS[selected.layer], lineWidth: 1.5 }} />
+            </GeoJSONSource>
+          ) : null}
+          {pins.map((p) => (
+            <Marker key={p.key} id={p.key} lngLat={[p.coords.longitude, p.coords.latitude]} anchor="bottom" onPress={() => setSelected(p)}>
+              <View accessibilityLabel={p.title} style={{ alignItems: 'center' }}>
+                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={PIN_COLORS[p.layer]} />
+              </View>
+            </Marker>
+          ))}
+        </Map>
+      ) : (
+        <View style={{ flex: 1, backgroundColor: colors.surface }} />
+      )}
 
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
         <View style={{ flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}>
@@ -208,6 +210,16 @@ export default function MapScreen() {
             </View>
             <Ionicons name={dirIcon('chevron-forward')} size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />
           </Pressable>
+          {selected.approximate ? null : (
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL(directionsUrl({ id: selected.key, lat: selected.coords.latitude, lng: selected.coords.longitude, fixed: true }))}
+              style={{ marginHorizontal: spacing.lg, marginTop: -spacing.sm, marginBottom: spacing.lg, height: 44, borderRadius: 22, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, elevation: 4, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8 }}
+            >
+              <Ionicons name="navigate-outline" size={18} color={colors.text} />
+              <Text style={font.label}>{t('map.open_in_google_maps')}</Text>
+            </Pressable>
+          )}
         </SafeAreaView>
       ) : null}
 

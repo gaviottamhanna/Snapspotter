@@ -6,20 +6,30 @@ import { Providers } from './render';
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() } }));
 // The map itself is native: draw markers as plain views so they can be pressed.
-jest.mock('react-native-maps', () => {
+jest.mock('@maplibre/maplibre-react-native', () => {
   const { View: V } = jest.requireActual('react-native');
-  const MapView = ({ children, customMapStyle, initialCamera }: { children: React.ReactNode; customMapStyle: unknown; initialCamera: unknown }) => (
-    <V testID="map" accessibilityHint={JSON.stringify({ customMapStyle, initialCamera })}>
+  const Map = ({ children, mapStyle }: { children: React.ReactNode; mapStyle: unknown }) => (
+    <V testID="map" accessibilityHint={JSON.stringify({ mapStyle })}>
       {children}
     </V>
   );
-  const Marker = ({ children, onPress, accessibilityLabel }: { children: React.ReactNode; onPress: (e: { stopPropagation: () => void }) => void; accessibilityLabel: string }) => (
-    <V accessibilityLabel={accessibilityLabel} onTouchEnd={() => onPress({ stopPropagation: () => {} })}>
+  const Camera = ({ initialViewState }: { initialViewState: unknown }) => <V testID="camera" accessibilityHint={JSON.stringify(initialViewState)} />;
+  const Marker = ({ children, onPress, accessibilityLabel }: { children: React.ReactNode; onPress: () => void; accessibilityLabel: string }) => (
+    <V accessibilityLabel={accessibilityLabel} onTouchEnd={() => onPress()}>
       {children}
     </V>
   );
-  return { __esModule: true, default: MapView, Marker, PROVIDER_GOOGLE: 'google' };
+  return { __esModule: true, Map, Camera, Marker };
 });
+// The free map's style, as downloaded: one point-of-interest layer and one label layer.
+const mockStyle = {
+  version: 8,
+  layers: [
+    { id: 'poi_r1', type: 'symbol', 'source-layer': 'poi', layout: { 'text-field': '{name}' } },
+    { id: 'place_city', type: 'symbol', 'source-layer': 'place', layout: { 'text-field': ['get', 'name:latin'] } },
+  ],
+};
+global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(mockStyle) })) as unknown as typeof fetch;
 
 const mockPlaces = [
   { id: 's1', name: 'Light Room', address: 'Jounieh', rating: 4.8, ratingCount: 20, lat: 33.98, lng: 35.62, category: 'studio', mapsUrl: null },
@@ -39,10 +49,11 @@ it('shows only the three kinds, filters them, and opens directions from a marker
   // 8 heritage sites of our own + studio + photographer + Mseilha (Google's Baalbek is merged).
   await waitFor(() => expect(screen.getByText('All (11)')).toBeTruthy());
   expect(screen.queryByLabelText('Baalbek Temples, Heritage / historical site')).toBeNull();
-  // Lebanon center, zoom 8, Google's points of interest hidden.
-  const setup = JSON.parse(screen.getByTestId('map').props.accessibilityHint);
-  expect(setup.initialCamera).toMatchObject({ center: { latitude: 33.8547, longitude: 35.8623 }, zoom: 8 });
-  expect(setup.customMapStyle).toEqual([{ featureType: 'poi', stylers: [{ visibility: 'off' }] }]);
+  // Lebanon center; the map's own points of interest removed, labels in the app's language.
+  expect(JSON.parse(screen.getByTestId('camera').props.accessibilityHint)).toEqual({ center: [35.8623, 33.8547], zoom: 7 });
+  const { mapStyle } = JSON.parse(screen.getByTestId('map').props.accessibilityHint);
+  expect(mapStyle.layers.map((l: { id: string }) => l.id)).toEqual(['place_city']);
+  expect(mapStyle.layers[0].layout['text-field'][0]).toBe('coalesce');
 
   expect(screen.getByText('Studios (1)')).toBeTruthy();
   await fireEvent.press(screen.getByText('Heritage (9)'));
