@@ -48,7 +48,7 @@ Done:
 
 **Part D is done** apart from running the import (owner, see Problems).
 
-- 2026-12-09: the owner's own snow photo of Rashaya citadel is now the cover of place p6 (uploaded with `npm run import:my-photos`, credited "© Gaviotta, all rights reserved"). Live from the database, no new build needed. Same day: her 5 Baalbek photos on place p8 (columns photo as cover, then 4 in her order).
+- 2026-12-09: the owner's own snow photo of Rashaya citadel is now the cover of place p6 (uploaded with `npm run import:my-photos`, credited "© Gaviotta, all rights reserved"). Live from the database, no new build needed. Same day: Wikimedia import for the 38 new places done and reviewed by eye; 45 wrong matches removed from the database, storage and places_photos.json (other countries, a politician, a herbarium sheet, close-up strangers). 24 of the 38 have photos; still without: o-berdawni, o-deirharf, o-bsous, o-jaj, o-hasbaya-citadel, o-souk-khan, o-jabalmoussa, o-khan-saboun, o-palm-islands, o-sfireh, o-fnaydeq, o-minjez, o-marjayoun, o-tebnine (the owner's own photos are best there). Also: her 5 Baalbek photos on place p8 (columns photo as cover, then 4 in her order).
 
 ## 🔄 In progress
 - Nothing. (The notes below are the history of Section 10.)
