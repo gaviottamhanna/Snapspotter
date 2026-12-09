@@ -56,6 +56,8 @@ Done:
 
 - 2026-12-09 Stories like Instagram + Photo guide (owner: "Can we add like Instagram instant or people can post stories??" → "Yess"): database `20261209001000_pro_stories.sql` live and tested (photographers, studios and influencers post a photo that ends after 24 hours; free for every page like Instagram, not tied to any plan (owner, same day; only a 100-a-day spam guard, `20261209001100_stories_no_plan.sql`); visitors can report a story, 3 reports hide it; old rows cleaned every hour). App: circles at the top of Explore with "Your story" (`src/components/StoriesBar.tsx`), full-screen viewer with progress bars, WhatsApp button, see page and report (`app/story/view.tsx`), post / delete screen (`app/story/new.tsx`, also in Account). The earlier "Stories" information section is now called **Photo guide**: database `20261209000900_stories.sql` (table `stories`), cards in Explore, `app/guide/index.tsx`, `app/guide/[id].tsx`, Admin → Photo guide (`app/admin-guide.tsx`) with an AI first draft (Edge Function `story-draft`, deployed; needs the secret ANTHROPIC_API_KEY, SETUP_KEYS.md 2g). Live data checked as a visitor with a test story and article (removed after).
 
+- 2026-12-09 "Creator" is now "Influencer" / "مؤثّر" in every app text (owner: "Samile l creator influencers").
+
 ## 🔄 In progress
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
 - Earlier: Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk

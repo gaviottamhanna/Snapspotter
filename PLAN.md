@@ -742,3 +742,5 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 
 > لا، أجل هيدي الخبرية لأنه بدها مصاري حاليا ما قادرة أدفعها.
 (9 Dec 2026: the AI drafts for the Photo guide wait; articles are written by hand for now.)
+
+> Samile l creator influencers
