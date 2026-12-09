@@ -1688,7 +1688,11 @@
     "what_listing": "a listing post (${{price}})",
     "listing_bought": "Your listing post is ready. You can send your listing for review.",
     "listing_credits_left_one": "You have 1 listing post left",
-    "listing_credits_left_other": "Listing posts left: {{count}}"
+    "listing_credits_left_other": "Listing posts left: {{count}}",
+    "free_photos_shown_one": "1 photo shown · no limit",
+    "free_photos_shown_other": "{{count}} photos shown · no limit",
+    "free_no_limit": "Your free months (until {{date}}) have no limit on photos or reels. After them, your plan decides how many show; the rest stay saved as drafts.",
+    "see_after_free": "See plans for after the free months"
   },
   "reels": {
     "title": "Reels",
@@ -1696,7 +1700,8 @@
     "needs_connection": "Reels need an internet connection.",
     "not_in_plan": "Your plan has no reels.",
     "bad_link": "Paste a link from Instagram, TikTok or YouTube (starting with https://).",
-    "add": "Add reel"
+    "add": "Add reel",
+    "free_shown": "{{count}} shown · no limit in your free months"
   },
   "admin_plans": {
     "menu": "Plans and payments",
