@@ -709,3 +709,8 @@ Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept
 4. Studio plans: $25 → 15 pics + 1 reel | $35 → 25 pics + 5 reels | $50 → 60 pics + 15 reels.
 5. Posting a house or a boat: $5 per post.
 6. Visitors submit Hidden Gems (photo + details); approved → points → discount code on a photo session or studio booking.
+
+### Owner's message (9 Dec 2026), about the support number and Google Play
+
+> Leave this 2 baaden bs eftah ra2m khas la snapspotter bftahala whish money
+> And how I open google play console account

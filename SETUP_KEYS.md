@@ -196,8 +196,13 @@ Do this after your Apple and Google developer accounts and bank details are read
 2. **+ Add app** → **App Store** → bundle ID `com.gaviotta.snapspotter` (it asks for an App Store Connect
    in-app purchase key; RevenueCat's screen links to Apple's steps).
 3. **+ Add app** → **Play Store** → package `com.gaviotta.snapspotter` (it asks for a Google service account; follow the link on that screen).
-4. In App Store Connect and Google Play Console, create the two monthly subscriptions:
-   `snapspotter_photographer_monthly` ($15) and `snapspotter_studio_monthly` ($25), each with a 2-month free trial.
+4. In App Store Connect and Google Play Console, create these products (owner's prices, 9 Dec 2026;
+   the ids are in `src/lib/plans.ts`). The 2 free months are given by the app itself, so no store trial.
+   - Monthly subscriptions: `snapspotter_photographer_starter` ($15), `snapspotter_photographer_plus` ($25),
+     `snapspotter_photographer_premium` ($40), `snapspotter_studio_starter` ($25), `snapspotter_studio_plus` ($35),
+     `snapspotter_studio_premium` ($50).
+   - One-time purchases: `snapspotter_photographer_sell_unlock` and `snapspotter_studio_sell_unlock` ($10, selling
+     during the free months), `snapspotter_listing_post` ($5, one house or boat post, can be bought again).
 5. In RevenueCat: **Products** → import them. **Entitlements** → create `photographer_pro` and `studio_pro`,
    attach one product to each.
 6. **API keys** (left menu) → copy the **App Store** public key (starts with `appl_`) → `REVENUECAT_IOS_KEY=`;
