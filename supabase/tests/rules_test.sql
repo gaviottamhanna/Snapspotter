@@ -647,4 +647,44 @@ select pg_temp.check(apply_store_purchase('00000000-0000-0000-0000-0000000000d1'
 select pg_temp.check((select credits = 1 from listing_credits where user_id = '00000000-0000-0000-0000-0000000000d1'), 'a $5 store purchase gives one credit');
 select pg_temp.check((select credits = 0 from listing_credits where user_id = '00000000-0000-0000-0000-00000000000a'), 'the earlier listing used its credit');
 
+-- Hidden Gems: points and discount codes
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$insert into hidden_gems (title, location, description, photo_url, own_photo) values ('Secret cove', 'Batroun coast', 'A quiet cove with clear water', 'https://x.test/a.jpg', false)$$, 'own_photo');
+insert into hidden_gems (title, location, description, photo_url, own_photo) values ('Secret cove', 'Batroun coast', 'A quiet cove with clear water', 'https://x.test/a.jpg', true);
+insert into hidden_gems (title, location, description, photo_url, own_photo) values ('Old mill', 'Chouf', 'A stone mill by the river', 'https://x.test/b.jpg', true);
+select pg_temp.expect_error($$insert into hidden_gems (title, location, description, photo_url, own_photo, status) values ('Cheat', 'Chouf', 'Approving my own gem', 'https://x.test/c.jpg', true, 'approved')$$, 'row-level security');
+select pg_temp.expect_error($$update hidden_gems set status = 'approved'$$, 'permission denied');
+select pg_temp.expect_error($$select admin_review_gem((select id from hidden_gems where title = 'Old mill'), true)$$, 'NOT_ADMIN');
+select pg_temp.expect_error($$select redeem_points(100, 'photo_session')$$, 'NOT_ENOUGH_POINTS');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select pg_temp.check((select count(*) = 2 from admin_gems('pending')), 'admin sees the gems waiting');
+select admin_review_gem((select id from hidden_gems where title = 'Secret cove'), true);
+select pg_temp.expect_error($$select admin_review_gem((select id from hidden_gems where title = 'Secret cove'), true)$$, 'GEM_ALREADY_REVIEWED');
+select pg_temp.check((select balance = 50 from user_points where user_id = '00000000-0000-0000-0000-00000000000b'), 'an approved gem gives 50 points, once');
+select admin_review_gem((select id from hidden_gems where title = 'Old mill'), true);
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$select redeem_points(150, 'photo_session')$$, 'BAD_TIER');
+select pg_temp.check(redeem_points(100, 'photo_session') ~ '^GEM10-[A-Z2-9]{6}$', '100 points give a 10% code');
+select pg_temp.check((select balance = 0 from user_points), 'points are spent');
+select pg_temp.check((select count(*) = 3 from points_events), 'points history: +50, +50, -100');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.expect_error($$select * from use_discount_code('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', (select code from discount_codes limit 1), false)$$, 'CODES_NOT_ACCEPTED');
+insert into code_partners (page_kind, page_id) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1');
+select pg_temp.expect_error($$insert into code_partners (page_kind, page_id) values ('photographer', 'ph-00000000-0000-0000-0000-00000000000a')$$, 'row-level security');
+reset role;
+create temp table gem_code as select code from discount_codes limit 1;
+grant select on gem_code to authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.check((select count(*) = 0 from discount_codes), 'a pro cannot list other people''s codes');
+select pg_temp.expect_error($$select * from use_discount_code('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'GEM10-NOPE22', false)$$, 'CODE_NOT_FOUND');
+select pg_temp.check((select percent_off = 10 from use_discount_code('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', lower((select code from gem_code)), false)), 'a pro checks a code (any letter case)');
+select * from use_discount_code('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', (select code from gem_code), true);
+select pg_temp.expect_error($$select * from use_discount_code('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', (select code from gem_code), true)$$, 'CODE_USED');
+reset role;
+select pg_temp.check((select used_page_id = 'ph-00000000-0000-0000-0000-0000000000d1' from discount_codes), 'the code is marked used by that page');
+
 \echo ALL RULE TESTS PASSED

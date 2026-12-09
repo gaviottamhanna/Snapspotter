@@ -67,6 +67,18 @@ const TEXT: Record<string, Record<Lang, (d: Record<string, string>) => [string, 
     en: (d) => ['Screenshot of your photo', `Someone took a screenshot of your photo for sale${d.title ? ` "${d.title}"` : ''}. It carries your mark.`],
     ar: (d) => ['لقطة شاشة لصورتك', `أخذ أحدهم لقطة شاشة لصورتك المعروضة للبيع${d.title ? ` «${d.title}»` : ''}. الصورة تحمل علامتك.`],
   },
+  gem_approved: {
+    en: (d) => ['Your Hidden Gem was approved', `"${d.title}" earned you ${d.points} points.`],
+    ar: (d) => ['تمت الموافقة على جوهرتك المخفية', `ربحت ${d.points} نقطة عن «${d.title}».`],
+  },
+  gem_rejected: {
+    en: (d) => ['Hidden Gem not approved', `"${d.title}" was not approved. Open the app to see why.`],
+    ar: (d) => ['لم تتم الموافقة على الجوهرة المخفية', `لم تتم الموافقة على «${d.title}». افتح التطبيق لمعرفة السبب.`],
+  },
+  code_used: {
+    en: (d) => ['Discount code used', `Your ${d.percent}% code ${d.code} was used for a booking.`],
+    ar: (d) => ['تم استخدام رمز الخصم', `استُخدم رمز الخصم ${d.code} (${d.percent}٪) في حجز.`],
+  },
   admin: {
     en: (d) => [d.title || 'SnapSpotter admin', d.body || 'Something needs your attention.'],
     ar: (d) => [d.title || 'إدارة SnapSpotter', d.body || 'هناك ما يحتاج انتباهك.'],
