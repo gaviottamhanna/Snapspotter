@@ -659,5 +659,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pine_Seed_Germination_in_Bkassine_Forest.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-deirqamar": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/46b0bf500931470a.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/46b0bf500931470a_thumb.jpg",
+      "width": 1600,
+      "height": 316,
+      "author": "Elie plus",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deir_el_qamar_square.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/806ceed53390dbf3.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/806ceed53390dbf3_thumb.jpg",
+      "width": 1600,
+      "height": 833,
+      "author": "Elgaard",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deir_El-Qamar.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/240aaaf404fb18e9.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/240aaaf404fb18e9_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Patrice Bon",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deir_El-Qamar_Minist%C3%A8re_du_tourisme.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/f5b82e569fad7ab2.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/f5b82e569fad7ab2_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Patrice Bon",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deir_El-Qamar_03.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/3dbcabfdf2729690.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-deirqamar/3dbcabfdf2729690_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Patrice Bon",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deir_El-Qamar_05.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
