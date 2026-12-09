@@ -5,7 +5,9 @@ import { Alert, Pressable, Text, View, useWindowDimensions } from 'react-native'
 import { Avatar, Badge, Button, ChipSelect, Empty, Muted, Row, Screen } from '../../src/components/ui';
 import { WATERMARKS, type Watermark } from '../../src/types';
 import { pickImages } from '../../src/pickImages';
-import { BASIC_PHOTO_LIMIT, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
+import { ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
+import { ReelsEditor } from '../../src/components/Reels';
+import { limitsOf } from '../../src/lib/plans';
 import { isLocalUri } from '../../src/lib/upload';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { Photo } from '../../src/components/Photo';
@@ -20,17 +22,17 @@ export default function ManagePortfolio() {
   if (!page) return <Empty icon="images-outline" title={t('pro_portfolio.create_your_page_first')} />;
 
   const used = publishedCount(page);
-  const limit = photoLimit(page);
+  const limit = photoLimit(page, kind);
   const tile = (width - spacing.lg * 2 - spacing.sm) / 2;
 
   const showLimit = () =>
     Alert.alert(
       t('pro_portfolio.photo_limit_reached'),
-      page.subscription.trialUsed ? t('pro_portfolio.your_basic_profile_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT }) : t('store.photo_limit', { count: BASIC_PHOTO_LIMIT }),
+      t('plans.photo_limit_upgrade', { count: limit }),
       [
         { text: t('pro_portfolio.not_now'), style: 'cancel' },
         {
-          text: page.subscription.trialUsed ? t('pro_portfolio.see_plans') : t('pro_portfolio.start_free_trial'),
+          text: t('pro_portfolio.see_plans'),
           onPress: () => router.push({ pathname: '/pro/subscription', params: { kind } }),
         },
       ],
@@ -56,11 +58,11 @@ export default function ManagePortfolio() {
             ? t('pro_portfolio.basic_plan_drafts_stay_saved')
             : page.subscription.plan === 'trial'
               ? t('pro_portfolio.free_trial_active_publish_more')
-              : t('pro_portfolio.paid_plan')}
+              : t('plans.on_plan', { plan: t(`plans.tier_${page.subscription.tier ?? 'starter'}`) })}
         </Muted>
-        {page.subscription.plan === 'basic' ? (
+        {page.subscription.plan !== 'trial' ? (
           <Button
-            title={page.subscription.trialUsed ? t('pro_portfolio.see_plans') : t('pro_portfolio.start_2_month_free_trial')}
+            title={t('pro_portfolio.see_plans')}
             variant="ghost"
             small
             style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
@@ -68,6 +70,8 @@ export default function ManagePortfolio() {
           />
         ) : null}
       </View>
+
+      <ReelsEditor kind={kind} uid={store.authUid} limit={limitsOf(kind, page.subscription).reels} />
 
       <View style={{ marginBottom: spacing.lg }}>
         <Text style={font.h3}>{t('watermark.title')}</Text>

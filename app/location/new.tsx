@@ -13,6 +13,13 @@ import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '.
 import { Photo } from '../../src/components/Photo';
 import { t } from '../../src/i18n';
 import { WarningPresets } from '../../src/components/WarningPresets';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { PayOutside } from '../../src/components/PayOutside';
+import { config } from '../../src/lib/config';
+import { LISTING_PRICE, productId } from '../../src/lib/plans';
+import * as IAP from '../../src/lib/purchases';
+import * as remote from '../../src/lib/remote';
+import { backendEnabled } from '../../src/lib/supabase';
 
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
@@ -24,6 +31,27 @@ export default function ListLocation() {
   const { id, type: presetType } = useLocalSearchParams<{ id?: string; type?: string }>();
   const store = useStore();
   const existing = store.myLocations.find((l) => l.id === id);
+  // Owner's rules (9 Dec 2026): each listing post costs $5 (one listing credit), used when it is sent for review.
+  const qc = useQueryClient();
+  const needsCredit = backendEnabled && !store.isAdmin && !existing?.listingPaid;
+  const credits = useQuery({ queryKey: ['listing-credits'], queryFn: () => remote.fetchListingCredits(store.authUid!), enabled: needsCredit && !!store.authUid });
+  const [buying, setBuying] = useState(false);
+  const buyListing = async () => {
+    setBuying(true);
+    try {
+      const offer = (await IAP.getOffers([productId.listing]))[productId.listing];
+      if (!offer) return Alert.alert(t('pro_subscription.not_available'), t('pro_subscription.the_subscription_could_not_be'));
+      const res = await IAP.buy(offer);
+      if (res.ok) {
+        Alert.alert(t('plans.thanks_title'), t('plans.listing_bought'));
+        // The store tells our server a few seconds later.
+        setTimeout(() => void qc.invalidateQueries({ queryKey: ['listing-credits'] }), 4000);
+        setTimeout(() => void qc.invalidateQueries({ queryKey: ['listing-credits'] }), 15000);
+      } else if (!res.cancelled) Alert.alert(t('pro_subscription.payment_not_completed'), res.error ?? '');
+    } finally {
+      setBuying(false);
+    }
+  };
 
   const [name, setName] = useState(existing?.name ?? '');
   const [type, setType] = useState<PlaceType | null>(
@@ -214,6 +242,21 @@ export default function ListLocation() {
       </Section>
 
       <View style={{ gap: spacing.sm, marginTop: spacing.xl }}>
+        {needsCredit ? (
+          <View style={{ padding: spacing.lg, backgroundColor: colors.surface, borderRadius: radius.md }}>
+            <Text style={font.h3}>{t('plans.listing_title', { price: LISTING_PRICE })}</Text>
+            <Muted style={{ marginTop: spacing.xs }}>
+              {credits.data ? t('plans.listing_credits_left', { count: credits.data }) : t('plans.listing_text', { price: LISTING_PRICE })}
+            </Muted>
+            {!credits.data ? (
+              config.subscriptionsEnabled && IAP.purchasesEnabled ? (
+                <Button title={buying ? t('pro_subscription.opening_store') : t('plans.buy_listing', { price: LISTING_PRICE })} icon="cart-outline" style={{ marginTop: spacing.md }} disabled={buying} onPress={buyListing} />
+              ) : (
+                <PayOutside what={t('plans.what_listing', { price: LISTING_PRICE })} />
+              )
+            ) : null}
+          </View>
+        ) : null}
         <Button
           title={t('location_new.save_draft')}
           variant="secondary"
@@ -226,7 +269,7 @@ export default function ListLocation() {
         {existing?.status !== 'live' ? (
           <Button
             title={t('location_new.submit_for_review')}
-            disabled={!valid}
+            disabled={!valid || (needsCredit && !credits.data)}
             onPress={() => {
               store.saveLocation(build('under_review'));
               Alert.alert(t('location_new.submitted'), t('location_new.once_approved_your_place_will'));

@@ -1,53 +1,47 @@
-import { config } from '../../src/lib/config';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
+import { PayOutside } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
+import { config } from '../../src/lib/config';
+import { PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, type Tier } from '../../src/lib/plans';
 import * as IAP from '../../src/lib/purchases';
-import {
-  BASIC_PHOTO_LIMIT,
-  PRICE_PHOTOGRAPHER,
-  PRICE_STUDIO,
-  ProKind,
-  TRIAL_DAYS,
-  backendEnabled,
-  purchasesEnabled,
-  useStore,
-} from '../../src/store/AppStore';
+import { ProKind, backendEnabled, purchasesEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
-import { language, t } from '../../src/i18n';
+import { t } from '../../src/i18n';
 
 const Feature = ({ on, text }: { on: boolean; text: string }) => (
-  <Row style={{ paddingVertical: 4 }}>
+  <Row style={{ paddingVertical: 3 }}>
     <Ionicons name={on ? 'checkmark-circle' : 'close-circle-outline'} size={18} color={on ? colors.success : colors.textMuted} />
     <Body style={{ flex: 1, color: on ? colors.text : colors.textMuted }}>{text}</Body>
   </Row>
 );
 
-type Pkg = Awaited<ReturnType<typeof IAP.getPackages>>[ProKind];
-
 /**
- * Store sales are on only with SUBSCRIPTIONS_ENABLED=true (src/lib/config.ts). Until then a live
- * app shows Basic and the free trial only; demo mode (no backend) keeps showing everything.
+ * Plans (owner's rules, 9 Dec 2026): 2 free months from joining, then a plan level per page.
+ * With store payments on (SUBSCRIPTIONS_ENABLED and RevenueCat keys) people buy in the app;
+ * before that they ask SnapSpotter and an admin switches the plan on (Admin → Plans).
+ * Demo mode (no backend) switches plans on the phone so every screen can be tried.
  */
-const selling = config.subscriptionsEnabled || !backendEnabled;
+const storeSelling = purchasesEnabled && config.subscriptionsEnabled;
 
 export default function Subscription() {
   const params = useLocalSearchParams<{ kind?: ProKind }>();
   const store = useStore();
   const available: ProKind[] = [store.photographer && 'photographer', store.studio && 'studio'].filter(Boolean) as ProKind[];
   const [kind, setKind] = useState<ProKind | undefined>(params.kind ?? available[0]);
-  const [packages, setPackages] = useState<Partial<Record<ProKind, Pkg>>>({});
+  const [offers, setOffers] = useState<Record<string, IAP.Offer>>({});
   const [loadError, setLoadError] = useState<string>();
-  const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
 
   const loadProducts = () => {
-    if (!purchasesEnabled) return;
+    if (!storeSelling) return;
     setLoadError(undefined);
-    IAP.getPackages()
-      .then(setPackages)
+    const ids = (['photographer', 'studio'] as const).flatMap((k) => [...TIERS.map((tier) => productId.plan(k, tier)), productId.sellUnlock(k)]);
+    IAP.getOffers(ids)
+      .then(setOffers)
       .catch((e) => setLoadError(e instanceof Error ? e.message : String(e)));
   };
   useEffect(loadProducts, []);
@@ -63,36 +57,19 @@ export default function Subscription() {
       />
     );
 
-  const pkg = packages[kind];
-  const fallbackPrice = `$${kind === 'photographer' ? PRICE_PHOTOGRAPHER : PRICE_STUDIO}`;
-  // The store's own price string is shown in the user's currency, as Apple and Google require.
-  const priceText = pkg?.product.priceString ?? fallbackPrice;
   const sub = page.subscription;
-  const start = sub.trialStart ?? Date.now();
-  const end = sub.trialEnd ?? Date.now() + TRIAL_DAYS * 86400000;
-  const isPublished = page.status === 'published';
-  const canTrial = sub.plan === 'basic' && !sub.trialUsed;
+  const priceOf = (id: string, usd: number) => offers[id]?.priceString ?? `$${usd}`;
 
-  const purchase = async (trial: boolean) => {
-    if (trial && !isPublished) return Alert.alert(t('pro_subscription.publish_first'), t('pro_subscription.your_page_must_be_published'));
-    if (!purchasesEnabled) {
-      // Demo / web preview: no store. The trial still goes through the server's rules.
-      if (trial) {
-        const res = await store.startTrial(kind);
-        return res.ok ? Alert.alert(t('pro_subscription.trial_started'), t('pro_subscription.enjoy_2_months_of_paid', { end: formatDate(end) })) : Alert.alert(t('pro_subscription.trial_not_started'), res.error);
-      }
-      return Alert.alert(t('pro_subscription.subscribe'), t('pro_subscription.subscribe_for_month', { fallbackPrice: fallbackPrice }), [
-        { text: t('pro_subscription.cancel'), style: 'cancel' },
-        { text: t('pro_subscription.subscribe'), onPress: () => store.subscribe(kind) },
-      ]);
-    }
-    if (!pkg) return Alert.alert(t('pro_subscription.not_available'), t('pro_subscription.the_subscription_could_not_be'));
-    setBusy('buy');
-    const res = await IAP.buy(pkg as Parameters<typeof IAP.buy>[0]);
+  const buy = async (id: string, onDemo: () => void) => {
+    if (!backendEnabled) return onDemo();
+    const offer = offers[id];
+    if (!offer) return Alert.alert(t('pro_subscription.not_available'), t('pro_subscription.the_subscription_could_not_be'));
+    setBusy(id);
+    const res = await IAP.buy(offer);
     setBusy(null);
     if (res.ok) {
       store.applyEntitlements(res.entitlements);
-      Alert.alert(trial ? t('pro_subscription.trial_started') : t('pro_subscription.subscribed'), trial ? t('pro_subscription.enjoy_2_months_of_paid_2') : t('pro_subscription.thank_you_your_page_now'));
+      Alert.alert(t('pro_subscription.subscribed'), t('plans.thanks'));
     } else if (!res.cancelled) {
       Alert.alert(t('pro_subscription.payment_not_completed'), t('pro_subscription.using_a_whish_card_make', { again: res.error ?? t('pro_subscription.please_try_again') }));
     }
@@ -113,6 +90,9 @@ export default function Subscription() {
     }
   };
 
+  const planName = (tier?: Tier | null) => t(`plans.tier_${tier ?? 'starter'}`);
+  const sellId = productId.sellUnlock(kind);
+
   return (
     <Screen edges={[]}>
       <BillingIssueBanner visible={store.billingIssue[kind]} />
@@ -126,88 +106,109 @@ export default function Subscription() {
 
       <Card style={{ backgroundColor: colors.surface, borderWidth: 0 }}>
         <Muted>{t('pro_subscription.current_plan')}</Muted>
-        <Row>
-          <Text style={font.h2}>{sub.plan === 'basic' ? t('pro_subscription.basic') : sub.plan === 'trial' ? t('pro_subscription.free_trial') : t('pro_subscription.paid_plan')}</Text>
-          {sub.plan === 'trial' ? <Badge label={t('pro_subscription.ends', { end: formatDate(end) })} color={colors.goldText} /> : null}
-        </Row>
-        {sub.plan === 'trial' ? <Muted>{t('pro_subscription.started')}{' '}{formatDate(start)}{t('pro_subscription.inquiries_during_trial')}{' '}{page.inquiriesDuringTrial}</Muted> : null}
+        {sub.plan === 'trial' ? (
+          <>
+            <Row>
+              <Text style={font.h2}>{t('plans.free_months')}</Text>
+              {sub.trialEnd ? <Badge label={t('pro_subscription.ends', { end: formatDate(sub.trialEnd) })} color={colors.goldText} /> : null}
+            </Row>
+            <Muted>{t('plans.free_months_text')}</Muted>
+          </>
+        ) : sub.plan === 'paid' ? (
+          <>
+            <Row>
+              <Text style={font.h2}>{planName(sub.tier)}</Text>
+              {sub.periodEnd ? <Badge label={t('plans.until', { date: formatDate(sub.periodEnd) })} color={colors.primary} /> : null}
+            </Row>
+            {sub.store === 'manual' ? <Muted>{t('plans.switched_on_by_us')}</Muted> : null}
+          </>
+        ) : (
+          <>
+            <Text style={font.h2}>{t('plans.no_plan')}</Text>
+            <Muted>{t('plans.no_plan_text')}</Muted>
+          </>
+        )}
       </Card>
 
-      <Section title={t('pro_subscription.basic_free')}>
-        <Card>
-          <Feature on text={t('pro_subscription.public_professional_page')} />
-          <Feature on text={t('pro_subscription.up_to_published_photos', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })} />
-          <Feature on text={t('pro_subscription.receive_inquiries_and_whatsapp_contacts')} />
-          <Feature on text={t('pro_subscription.basic_stats')} />
-          <Feature on={false} text={t('pro_subscription.publish_more_photos')} />
-        </Card>
-      </Section>
-
-      <Section title={selling ? t('pro_subscription.paid_month', { priceText: priceText }) : t('pro_subscription.pro_features')}>
-        <Card style={{ borderColor: colors.primary, borderWidth: 2 }}>
-          <Feature on text={t('pro_subscription.everything_in_basic')} />
-          <Feature on text={t('pro_subscription.unlimited_photos')} />
-          <Feature on text={t('pro_subscription.ranks_higher')} />
-          <Feature on text={t('pro_subscription.featured_spot')} />
-          <Feature on text={t('pro_subscription.full_stats')} />
-          <Feature on text={t('pro_subscription.pro_badge')} />
-          <Feature on text={t('pro_subscription.find_and_invite_creators')} />
-          {!selling ? <Muted style={{ marginTop: spacing.sm }}>{t('pro_subscription.paid_plans_soon')}</Muted> : null}
-        </Card>
-      </Section>
-
-      {canTrial ? (
-        <Section title={t('pro_subscription.2_month_free_trial')}>
-          <Body>
-            {t('pro_subscription.try_the_paid_features_free')}{' '}
-            <Text style={{ ...weight('700') }}>{formatDate(start)}</Text>{t('pro_subscription.to')}<Text style={{ ...weight('700') }}>{formatDate(end)}</Text>
-            {purchasesEnabled ? t('pro_subscription.then_month_unless_you_cancel', { priceText: priceText }) : '.'}
-          </Body>
-          <Muted style={{ marginTop: spacing.sm }}>
-            {t('pro_subscription.one_trial_per_professional_page')}</Muted>
-          <Button title={busy === 'buy' ? t('pro_subscription.opening_store') : t('pro_subscription.start_free_trial')} style={{ marginTop: spacing.lg }} disabled={!isPublished || !!busy} onPress={() => purchase(true)} />
-          {!isPublished ? <Muted style={{ marginTop: spacing.sm }}>{t('pro_subscription.your_page_must_be_published_2')}</Muted> : null}
+      {sub.plan === 'trial' ? (
+        <Section title={t('plans.sell_in_free_months', { price: SELL_UNLOCK_PRICE })}>
+          {sub.sellingUnlocked ? (
+            <Feature on text={t('plans.selling_unlocked')} />
+          ) : (
+            <>
+              <Body>{t('plans.sell_unlock_text', { price: SELL_UNLOCK_PRICE })}</Body>
+              {storeSelling || !backendEnabled ? (
+                <Button
+                  title={busy === sellId ? t('pro_subscription.opening_store') : t('plans.unlock_selling', { price: priceOf(sellId, SELL_UNLOCK_PRICE) })}
+                  icon="pricetag-outline"
+                  style={{ marginTop: spacing.md }}
+                  disabled={!!busy}
+                  onPress={() => void buy(sellId, () => store.unlockSellingDemo(kind))}
+                />
+              ) : (
+                <PayOutside what={t('plans.what_unlock', { price: SELL_UNLOCK_PRICE })} />
+              )}
+            </>
+          )}
         </Section>
       ) : null}
 
-      {selling && sub.plan === 'basic' && !canTrial ? (
-        <Button
-          title={busy === 'buy' ? t('pro_subscription.opening_store') : t('pro_subscription.subscribe_month', { priceText: priceText })}
-          style={{ marginTop: spacing.xl }}
-          disabled={!!busy}
-          onPress={() => purchase(false)}
-        />
-      ) : null}
-      {sub.plan === 'paid' ? <Muted style={{ marginTop: spacing.xl, textAlign: 'center' }}>{t('pro_subscription.you_re_subscribed_thank_you')}</Muted> : null}
+      <Section title={t('plans.choose_plan')}>
+        <Muted style={{ marginBottom: spacing.md }}>{sub.plan === 'trial' ? t('plans.choose_after_free') : t('plans.choose_text')}</Muted>
+        {TIERS.map((tier) => {
+          const lim = planLimits(kind, 'paid', tier);
+          const id = productId.plan(kind, tier);
+          const current = sub.plan === 'paid' && (sub.tier ?? 'starter') === tier;
+          return (
+            <Card key={tier} style={{ marginBottom: spacing.md, borderColor: current ? colors.primary : colors.border, borderWidth: current ? 2 : 1 }}>
+              <Row style={{ justifyContent: 'space-between' }}>
+                <Text style={font.h3}>{planName(tier)}</Text>
+                <Text style={[font.h3, { color: colors.primary }]}>
+                  {t('plans.per_month', { price: priceOf(id, PLAN_PRICES[kind][tier]) })}
+                </Text>
+              </Row>
+              <View style={{ marginTop: spacing.sm }}>
+                <Feature on text={t('plans.photos', { count: lim.photos })} />
+                <Feature on={lim.reels > 0} text={lim.reels > 0 ? t('plans.reels', { count: lim.reels }) : t('plans.no_reels')} />
+                <Feature on text={t('plans.selling_included')} />
+                {kind === 'photographer' ? <Feature on={lim.top} text={t('plans.top_of_search')} /> : null}
+                <Feature on text={t('plans.full_stats_badge')} />
+              </View>
+              {current ? (
+                <Badge label={t('plans.your_plan')} color={colors.success} />
+              ) : storeSelling || !backendEnabled ? (
+                <Button
+                  title={busy === id ? t('pro_subscription.opening_store') : t('plans.choose_this', { plan: planName(tier) })}
+                  small
+                  style={{ marginTop: spacing.sm }}
+                  disabled={!!busy}
+                  onPress={() => void buy(id, () => store.subscribe(kind, tier))}
+                />
+              ) : null}
+            </Card>
+          );
+        })}
+        {!storeSelling && backendEnabled ? <PayOutside what={t('plans.what_plan', { kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page') })} /> : null}
+      </Section>
 
-      {purchasesEnabled ? (
+      <Muted style={{ marginTop: spacing.md }}>{t('plans.basic_note', { count: planLimits(kind, 'basic').photos })}</Muted>
+
+      {storeSelling ? (
         <View style={{ marginTop: spacing.xl, gap: spacing.sm }}>
           {loadError ? (
             <Card>
-              <Muted>{t('pro_subscription.could_not_load_prices_from')}{' '}{loadError}</Muted>
+              <Muted>
+                {t('pro_subscription.could_not_load_prices_from')} {loadError}
+              </Muted>
               <Button title={t('pro_subscription.try_again')} small variant="secondary" style={{ marginTop: spacing.sm }} onPress={loadProducts} />
             </Card>
           ) : null}
           <Button title={busy === 'restore' ? t('pro_subscription.restoring') : t('pro_subscription.restore_purchases')} variant="secondary" disabled={!!busy} onPress={restore} />
-          {sub.plan !== 'basic' ? <Button title={t('pro_subscription.manage_subscription')} variant="ghost" onPress={() => void IAP.manageSubscriptions()} /> : null}
-        </View>
-      ) : null}
-
-      {selling ? (
-      <Card style={{ marginTop: spacing.xl, backgroundColor: colors.surface, borderWidth: 0 }}>
-        <Text style={font.label}>{t('pro_subscription.paying_with_whish_money')}</Text>
-        <Muted>
-          {t('pro_subscription.add_your_whish_money_visa')}</Muted>
-        {/* The Arabic note is shown under the English one for Arabic readers using the app in English. */}
-        {language === 'en' ? (
-          <Muted style={{ writingDirection: 'rtl', textAlign: 'right', marginTop: spacing.sm }}>{t('pro_subscription.whish_money_visa_apple_id')}</Muted>
-        ) : null}
-      </Card>
-      ) : null}
-
-      {__DEV__ && !purchasesEnabled && sub.plan === 'trial' ? (
-        <View style={{ marginTop: spacing.xl }}>
-          <Button title={t('pro_subscription.dev_simulate_trial_ending')} variant="ghost" onPress={() => store.expireTrial(kind)} />
+          {sub.plan === 'paid' && sub.store !== 'manual' ? <Button title={t('pro_subscription.manage_subscription')} variant="ghost" onPress={() => void IAP.manageSubscriptions()} /> : null}
+          <Card style={{ backgroundColor: colors.surface, borderWidth: 0 }}>
+            <Text style={[font.label, { ...weight('700') }]}>{t('pro_subscription.paying_with_whish_money')}</Text>
+            <Muted>{t('pro_subscription.add_your_whish_money_visa')}</Muted>
+          </Card>
         </View>
       ) : null}
     </Screen>

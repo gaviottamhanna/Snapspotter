@@ -64,7 +64,7 @@ export default function CreateStudioProfile() {
 
       <Section title={t('pro_studio.studio_photos')}>
         <Muted>
-          {s ? t('pro_studio.of_photos_published', { s: publishedCount(s), s2: photoLimit(s) }) : t('pro_studio.your_basic_page_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })} {t('pro_studio.show_the_space_backdrops_lighting')}</Muted>
+          {s ? t('pro_studio.of_photos_published', { s: publishedCount(s), s2: photoLimit(s, 'studio') }) : t('pro_studio.your_basic_page_includes_up', { bASIC_PHOTO_LIMIT: BASIC_PHOTO_LIMIT })} {t('pro_studio.show_the_space_backdrops_lighting')}</Muted>
         <Button
           title={t('pro_studio.manage_photos')}
           icon="images-outline"

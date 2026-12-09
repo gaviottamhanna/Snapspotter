@@ -122,6 +122,8 @@ export type Place = {
   featuredUntil?: number;
   isNew?: boolean;
   status: ListingStatus;
+  /** Owner listings: the $5 post was paid (one listing credit used). */
+  listingPaid?: boolean;
   minBookingHours?: number;
   allowsCommercial?: boolean;
   allowsVideo?: boolean;
@@ -181,6 +183,8 @@ export type Photographer = {
   rating?: Rating;
   /** On the free trial or a paid plan: Pro badge, ranks higher. */
   pro?: boolean;
+  /** Top of search (photographer $40 plan). */
+  top?: boolean;
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
   featured?: boolean;
   watermark?: Watermark;
@@ -215,6 +219,8 @@ export type Studio = {
   rating?: Rating;
   /** On the free trial or a paid plan: Pro badge, ranks higher. */
   pro?: boolean;
+  /** Top of search (photographer $40 plan). */
+  top?: boolean;
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
   featured?: boolean;
   watermark?: Watermark;
@@ -315,10 +321,18 @@ export type PortfolioPhoto = {
 export type ProStatus = 'draft' | 'under_review' | 'published';
 
 export type Subscription = {
+  /** basic: no plan (5 photos) · trial: the 2 free months · paid: a plan level below. */
   plan: 'basic' | 'trial' | 'paid';
   trialUsed: boolean;
   trialStart?: number;
   trialEnd?: number;
+  /** Plan level when paid (src/lib/plans.ts). */
+  tier?: 'starter' | 'plus' | 'premium' | null;
+  /** Paid the one-time $10 to sell during the free months. */
+  sellingUnlocked?: boolean;
+  periodEnd?: number;
+  /** 'manual' when an admin switched the plan on (paid outside the app). */
+  store?: string | null;
 };
 
 export type ProPage = {

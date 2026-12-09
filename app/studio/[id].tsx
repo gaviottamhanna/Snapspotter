@@ -11,6 +11,8 @@ import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_STUDIO_ID, useStore } from '../../src/store/AppStore';
 import { SafetyActions } from '../../src/components/Safety';
 import { ReviewsSection } from '../../src/components/Reviews';
+import { ReelsList } from '../../src/components/Reels';
+import { pageId as serverPageId } from '../../src/lib/remote';
 import { colors, font, spacing } from '../../src/theme';
 import type { Studio } from '../../src/types';
 import { t, tOpt } from '../../src/i18n';
@@ -148,6 +150,7 @@ export default function StudioProfile() {
           onPress={() => router.push(`/messages/${store.openConversation(studio.name, studio.images[0] ?? '', 'Studio profile', false, { kind: 'studio', id: studio.id })}`)}
         />
         {studio.unclaimed && !isPreview ? <ClaimThisPage kind="studio" id={studio.id} /> : null}
+        <ReelsList kind="studio" id={id === MY_STUDIO_ID ? (store.authUid ? serverPageId('studio', store.authUid) : '') : studio.id} />
         <ReviewsSection kind="studio" id={studio.id} name={studio.name} isOwner={id === MY_STUDIO_ID} />
         {id !== MY_STUDIO_ID ? (
           <SafetyActions target={{ kind: 'studio', id: studio.id, name: studio.name }} alsoHide={studio.photographerId ? [studio.photographerId] : []} afterBlock={() => router.back()} />

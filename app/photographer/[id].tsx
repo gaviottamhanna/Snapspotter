@@ -9,6 +9,8 @@ import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
 import { MY_PHOTOGRAPHER_ID, useStore } from '../../src/store/AppStore';
 import { SafetyActions } from '../../src/components/Safety';
 import { ReviewsSection } from '../../src/components/Reviews';
+import { ReelsList } from '../../src/components/Reels';
+import { pageId as serverPageId } from '../../src/lib/remote';
 import { colors, font, radius, spacing } from '../../src/theme';
 import type { Photographer } from '../../src/types';
 import { REGION_CENTERS } from '../../src/data/mock';
@@ -144,6 +146,7 @@ export default function PhotographerProfile() {
         <AddPhotosPrompt onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />
       ) : null}
       {p.unclaimed && !isPreview ? <ClaimThisPage kind="photographer" id={p.id} /> : null}
+      <ReelsList kind="photographer" id={id === MY_PHOTOGRAPHER_ID ? (store.authUid ? serverPageId('photographer', store.authUid) : '') : p.id} />
       {!isPreview || id === MY_PHOTOGRAPHER_ID ? <ReviewsSection kind="photographer" id={p.id} name={p.name} isOwner={id === MY_PHOTOGRAPHER_ID} /> : null}
       {id !== MY_PHOTOGRAPHER_ID && !isPreview ? (
         <SafetyActions target={{ kind: 'photographer', id: p.id, name: p.name }} alsoHide={p.studioId ? [p.studioId] : []} afterBlock={() => router.back()} />

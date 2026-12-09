@@ -10,16 +10,16 @@
  * for digital subscriptions, so do not add one here.
  */
 import { Platform } from 'react-native';
-import Purchases, { LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
+import Purchases, { LOG_LEVEL, PRODUCT_CATEGORY, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage, type PurchasesStoreProduct } from 'react-native-purchases';
 import { config } from './config';
 import type { ProKind } from './remote';
 
-/** Store product ids (create them in App Store Connect and Google Play Console). */
-export const PRODUCTS: Record<ProKind, string> = {
-  photographer: 'snapspotter_photographer_monthly', // $15/month, 2-month free trial (introductory offer)
-  studio: 'snapspotter_studio_monthly', // $25/month, 2-month free trial
-};
-/** RevenueCat entitlements, each attached to one product above. */
+/**
+ * Store product ids: src/lib/plans.ts (productId). Monthly subscriptions per plan level, e.g.
+ * snapspotter_photographer_plus, plus one-time products for the $10 selling unlock and the
+ * $5 listing post. The free months are given by the server, so the products have no store trial.
+ */
+/** RevenueCat entitlements: every plan level of a kind is attached to that kind's entitlement. */
 export const ENTITLEMENTS: Record<ProKind, string> = { photographer: 'photographer_pro', studio: 'studio_pro' };
 
 // Public SDK keys from RevenueCat → Project → API keys (safe in the app).
@@ -76,20 +76,35 @@ export async function currentEntitlements(): Promise<Entitlements | null> {
   return entitlementsFrom(await Purchases.getCustomerInfo());
 }
 
-/** The monthly package for each kind of page, from the current RevenueCat offering. */
-export async function getPackages(): Promise<Partial<Record<ProKind, PurchasesPackage>>> {
+/** Something to buy in the store, with the store's own price text (in the buyer's currency). */
+export type Offer = { productId: string; priceString: string; pkg?: PurchasesPackage; product?: PurchasesStoreProduct };
+
+/** Google names subscriptions "<product>:<base plan>"; compare the product part. */
+const baseId = (id: string) => id.split(':')[0];
+
+/** Offers for these product ids: subscriptions from the RevenueCat offerings, one-time products from the store. */
+export async function getOffers(ids: string[]): Promise<Record<string, Offer>> {
   if (!apiKey || !configured) return {};
+  const out: Record<string, Offer> = {};
   const offerings = await Purchases.getOfferings();
-  const all = Object.values(offerings.all).flatMap((o) => o.availablePackages);
-  const find = (kind: ProKind) => all.find((p) => p.product.identifier.startsWith(PRODUCTS[kind]));
-  return { photographer: find('photographer'), studio: find('studio') };
+  for (const pkg of Object.values(offerings.all).flatMap((o) => o.availablePackages)) {
+    const id = baseId(pkg.product.identifier);
+    if (ids.includes(id) && !out[id]) out[id] = { productId: id, priceString: pkg.product.priceString, pkg };
+  }
+  const missing = ids.filter((id) => !out[id]);
+  if (missing.length) {
+    for (const product of await Purchases.getProducts(missing, PRODUCT_CATEGORY.NON_SUBSCRIPTION)) {
+      out[baseId(product.identifier)] = { productId: baseId(product.identifier), priceString: product.priceString, product };
+    }
+  }
+  return out;
 }
 
 export type BuyResult = { ok: true; entitlements: Entitlements } | { ok: false; cancelled: boolean; error?: string };
 
-export async function buy(pkg: PurchasesPackage): Promise<BuyResult> {
+export async function buy(offer: Offer): Promise<BuyResult> {
   try {
-    const { customerInfo } = await Purchases.purchasePackage(pkg);
+    const { customerInfo } = offer.pkg ? await Purchases.purchasePackage(offer.pkg) : await Purchases.purchaseStoreProduct(offer.product!);
     return { ok: true, entitlements: entitlementsFrom(customerInfo) };
   } catch (e) {
     const err = e as { code?: string; userCancelled?: boolean; message?: string };

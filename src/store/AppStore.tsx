@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BASIC_PHOTO_LIMIT, LISTING_PRICE, limitsOf, type Tier } from '../lib/plans';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, AppState } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -42,12 +43,11 @@ import { placeThumb } from '../lib/images';
 // The same rules are enforced by the database (supabase/migrations); these copies
 // let the app explain a limit before the server refuses it.
 
-export const BASIC_PHOTO_LIMIT = 5;
-/** Pro: "unlimited"; the same high cap as the server keeps a script from filling storage. */
+// Plan levels, prices and limits: src/lib/plans.ts (owner's rules of 9 Dec 2026).
+export { BASIC_PHOTO_LIMIT };
+/** Free months: the cap that stops a script from filling storage. */
 export const PAID_PHOTO_LIMIT = 1000;
-export const TRIAL_DAYS = 60; // 2-month free trial
-export const PRICE_PHOTOGRAPHER = 15; // USD / month
-export const PRICE_STUDIO = 25; // USD / month
+export const TRIAL_DAYS = 60; // the 2 free months
 /** Demo mode only (no Supabase keys): the code that "verifies" an email. */
 export const DEMO_CODE = '123456';
 export { backendEnabled, purchasesEnabled };
@@ -61,7 +61,7 @@ export const MY_CREATOR_ID = 'me-creator';
 export type CodeChannel = 'email' | 'sms' | 'whatsapp';
 type PendingAuth = { channel: CodeChannel; to: string; signup: boolean; meta?: Record<string, string> };
 
-export const photoLimit = (p: ProPage) => (p.subscription.plan === 'basic' ? BASIC_PHOTO_LIMIT : PAID_PHOTO_LIMIT);
+export const photoLimit = (p: ProPage, kind: ProKind = 'photographer') => limitsOf(kind, p.subscription).photos;
 export const publishedCount = (p: ProPage) => p.photos.filter((x) => x.published).length;
 
 export type ProKind = 'photographer' | 'studio';
@@ -113,7 +113,8 @@ export type SafetyTarget = { kind: remote.ReportKind; id: string; name: string }
 const emptyPro = (): ProPage => ({
   status: 'draft',
   photos: [],
-  subscription: { plan: 'basic', trialUsed: false },
+  // Free months start with the account (the server sets the exact dates from the account's sign-up).
+  subscription: { plan: 'trial', trialUsed: true, trialStart: Date.now(), trialEnd: Date.now() + TRIAL_DAYS * 86400000 },
   views: 0,
   inquiriesDuringTrial: 0,
 });
@@ -276,7 +277,9 @@ type Store = State & {
   movePhoto: (kind: ProKind, photoId: string, dir: -1 | 1) => void;
   setCover: (kind: ProKind, photoId: string) => void;
   startTrial: (kind: ProKind) => Promise<AuthResult>;
-  subscribe: (kind: ProKind) => void;
+  subscribe: (kind: ProKind, tier?: Tier) => void;
+  /** Demo mode only: the $10 selling unlock in the free months. */
+  unlockSellingDemo: (kind: ProKind) => void;
   /** After a store purchase or restore. */
   applyEntitlements: (e: Entitlements) => void;
   /** Demo helper: simulate the trial ending without subscribing. */
@@ -347,7 +350,7 @@ export function enforceBasic(p: ProPage): ProPage {
   let kept = 0;
   return {
     ...p,
-    subscription: { ...p.subscription, plan: 'basic' },
+    subscription: { ...p.subscription, plan: 'basic', tier: null, sellingUnlocked: false },
     photos: p.photos.map((ph) => {
       if (!ph.published) return ph;
       kept += 1;
@@ -368,7 +371,9 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 /** Turn a server refusal into a sentence for people. */
 function refusalMessage(job: Pick<Job, 'type'>, err: unknown): string {
   const msg = errorText(err);
-  if (msg.includes('PHOTO_LIMIT')) return t('store.photo_limit', { count: BASIC_PHOTO_LIMIT });
+  if (msg.includes('PHOTO_LIMIT')) return t('store.photo_limit', { count: Number(/up to (\d+)/.exec(msg)?.[1] ?? BASIC_PHOTO_LIMIT) });
+  if (msg.includes('REEL_LIMIT')) return t('plans.reel_limit', { count: Number(/up to (\d+)/.exec(msg)?.[1] ?? 0) });
+  if (msg.includes('LISTING_NEEDS_CREDIT')) return t('plans.listing_needs_credit', { price: LISTING_PRICE });
   if (msg.includes('RATE_LIMIT')) return t('store.rate_limit');
   if (msg.includes('TRIAL_USED')) return t('store.trial_used');
   if (msg.includes('TRIAL_NOT_PUBLISHED')) return t('store.trial_not_published');
@@ -610,9 +615,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
                 ? { plan: 'trial', trialUsed: true, trialStart: page.subscription.trialStart ?? now(), trialEnd: ent.expiresAt ?? page.subscription.trialEnd }
                 : { ...page.subscription, plan: 'paid' },
             };
-          } else if (page.subscription.plan !== 'basic') {
-            p = enforceBasic(page);
           }
+          // Not active in the store: the server decides (free months, a plan an admin switched
+          // on, or Basic). The refresh below brings its answer.
           (next as Record<ProKind, ProPage | null>)[kind] = p;
         }
         return next;
@@ -1151,7 +1156,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       addPhoto: (kind, uri) => {
         const p = proOf(kind);
         if (!p) return;
-        const photo: PortfolioPhoto = { id: newId(), uri, published: publishedCount(p) < photoLimit(p) };
+        const photo: PortfolioPhoto = { id: newId(), uri, published: publishedCount(p) < photoLimit(p, kind) };
         updatePro(kind, (q) => ({ ...q, photos: [...q.photos, photo], coverId: q.coverId ?? photo.id }));
         send('photo.save', { kind, photoId: photo.id });
         if (!p.coverId) send('photo.cover', { kind, photoId: photo.id });
@@ -1159,7 +1164,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       addPhotos: (kind, uris) => {
         const p = proOf(kind);
         if (!p || !uris.length) return;
-        let free = photoLimit(p) - publishedCount(p);
+        let free = photoLimit(p, kind) - publishedCount(p);
         const photos: PortfolioPhoto[] = uris.map((uri) => ({ id: newId(), uri, published: free-- > 0 }));
         updatePro(kind, (q) => ({ ...q, photos: [...q.photos, ...photos], coverId: q.coverId ?? photos[0].id }));
         photos.forEach((ph) => send('photo.save', { kind, photoId: ph.id }));
@@ -1170,7 +1175,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         if (!p) return { ok: false };
         const photo = p.photos.find((x) => x.id === photoId);
         if (!photo) return { ok: false };
-        if (!photo.published && publishedCount(p) >= photoLimit(p)) return { ok: false, limitReached: true };
+        if (!photo.published && publishedCount(p) >= photoLimit(p, kind)) return { ok: false, limitReached: true };
         updatePro(kind, (q) => ({ ...q, photos: q.photos.map((x) => (x.id === photoId ? { ...x, published: !x.published } : x)) }));
         send('photo.publish', { photoId, published: !photo.published });
         return { ok: true };
@@ -1202,8 +1207,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       startTrial: async (kind) => {
         const p = proOf(kind);
         if (!p) return { ok: false, error: t('store.create_page_first') };
+        // The free months are automatic now: this only confirms them.
+        if (p.subscription.plan === 'trial') return { ok: true };
         if (p.subscription.trialUsed) return { ok: false, error: t('store.trial_used') };
-        if (p.status !== 'published') return { ok: false, error: t('store.trial_not_published') };
         if (isLive) {
           // The server checks the rules again; this needs a connection.
           try {
@@ -1220,7 +1226,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         return { ok: true };
       },
       applyEntitlements,
-      subscribe: (kind) => updatePro(kind, (p) => ({ ...p, subscription: { ...p.subscription, plan: 'paid' } })),
+      // Demo mode only: live plans come from the store (webhook) or an admin.
+      subscribe: (kind, tier = 'starter') => updatePro(kind, (p) => ({ ...p, subscription: { ...p.subscription, plan: 'paid', tier } })),
+      unlockSellingDemo: (kind) => updatePro(kind, (p) => ({ ...p, subscription: { ...p.subscription, sellingUnlocked: true } })),
       expireTrial: (kind) => updatePro(kind, (p) => enforceBasic(p)),
 
       /* -------------------------------- locations -------------------------------- */

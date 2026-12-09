@@ -21,10 +21,13 @@ export function sortByRating<T extends { rating?: { average: number; count: numb
 /** Ranks higher: a Pro page (trial or paid), or a place featured right now. */
 const promoted = (x: { pro?: boolean; featuredUntil?: number }, now: number) => !!x.pro || (x.featuredUntil ?? 0) > now;
 
-/** Pro pages and featured places before the others, keeping the order within each group. */
-export function proFirst<T extends { pro?: boolean; featuredUntil?: number }>(xs: T[], now = Date.now()): T[] {
+/**
+ * Top-of-search pages (photographer $40 plan) first, then Pro pages and featured places, then
+ * the others, keeping the order within each group.
+ */
+export function proFirst<T extends { pro?: boolean; top?: boolean; featuredUntil?: number }>(xs: T[], now = Date.now()): T[] {
   return xs
-    .map((x, i) => ({ x, i, p: promoted(x, now) }))
+    .map((x, i) => ({ x, i, p: (x.top ? 2 : 0) + Number(promoted(x, now)) }))
     .sort((a, b) => Number(b.p) - Number(a.p) || a.i - b.i)
     .map((e) => e.x);
 }

@@ -1,6 +1,7 @@
 import { act } from '@testing-library/react-native';
 import { PLACES } from '../src/data/mock';
-import { DEMO_CODE, MY_PHOTOGRAPHER_ID, PAID_PHOTO_LIMIT, photoLimit } from '../src/store/AppStore';
+import { planLimits } from '../src/lib/plans';
+import { DEMO_CODE, MY_PHOTOGRAPHER_ID, photoLimit } from '../src/store/AppStore';
 import { renderStore } from './render';
 
 async function publishedPhotographer() {
@@ -18,18 +19,19 @@ async function publishedPhotographer() {
 }
 
 describe('Pro perks', () => {
-  it('Basic sees only views; Pro gets the badge, Featured spot, all statistics and no practical photo limit', async () => {
+  it('Basic sees only views; a plan gives the badge, Featured spot, all statistics and its photo limit', async () => {
     const { result } = await publishedPhotographer();
     const mine = () => result.current.photographers.find((p) => p.id === MY_PHOTOGRAPHER_ID)!;
+    await act(async () => result.current.expireTrial('photographer'));
     expect(mine().pro).toBe(false);
     let stats = await result.current.pageStats('photographer', MY_PHOTOGRAPHER_ID, 30);
     expect(stats.limited).toBe(true);
     expect(stats.sources).toEqual([]);
 
-    await act(async () => expect((await result.current.startTrial('photographer')).ok).toBe(true));
+    await act(async () => result.current.subscribe('photographer', 'plus'));
     expect(mine().pro).toBe(true);
     expect(mine().featured).toBe(true);
-    expect(photoLimit(result.current.photographer!)).toBe(PAID_PHOTO_LIMIT);
+    expect(photoLimit(result.current.photographer!)).toBe(planLimits('photographer', 'paid', 'plus').photos);
     stats = await result.current.pageStats('photographer', MY_PHOTOGRAPHER_ID, 30);
     expect(stats.limited).toBe(false);
     expect(stats.sources.length).toBeGreaterThan(0);

@@ -79,6 +79,7 @@ type PortfolioRow = {
 type SubRow = {
   page_kind: ProKind; page_id: string; plan: Subscription['plan']; trial_used: boolean;
   trial_start: string | null; trial_end: string | null; billing_issue: boolean;
+  tier?: Subscription['tier']; selling_unlocked?: boolean; current_period_end?: string | null; store?: string | null;
 };
 
 /* ------------------------------ row → app type ----------------------------- */
@@ -216,15 +217,18 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     c.from('verified_users').select('user_id').then(check),
     fetchRatings().catch(() => new Map<string, Rating>()),
     // Pro pages (trial or paid) and places featured now. Optional: an older database has neither.
-    c.from('pro_pages').select('page_kind,page_id,featured').then((r) => (r.error ? [] : r.data)),
+    c.from('pro_pages').select('*').then((r) => (r.error ? [] : r.data)),
     c.from('featured_places').select('place_id,featured_until').then((r) => (r.error ? [] : r.data)),
     // Unclaimed pages made by admins (claim button). Optional too.
     c.from('claimable_pages').select('page_kind,page_id').then((r) => (r.error ? [] : r.data)),
   ]);
-  const proMap = new Map(((proRows ?? []) as { page_kind: string; page_id: string; featured: boolean }[]).map((r) => [`${r.page_kind}:${r.page_id}`, r.featured]));
+  const proRowsTyped = (proRows ?? []) as { page_kind: string; page_id: string; featured: boolean; top?: boolean }[];
+  const proMap = new Map(proRowsTyped.map((r) => [`${r.page_kind}:${r.page_id}`, r.featured]));
+  const topSet = new Set(proRowsTyped.filter((r) => r.top).map((r) => `${r.page_kind}:${r.page_id}`));
   const claimable = new Set(((claimableRows ?? []) as { page_kind: string; page_id: string }[]).map((r) => `${r.page_kind}:${r.page_id}`));
   const unclaimed = (kind: string, id: string) => (claimable.has(`${kind}:${id}`) ? { unclaimed: true } : {});
-  const proOf = (kind: string, id: string) => (proMap.has(`${kind}:${id}`) ? { pro: true, featured: proMap.get(`${kind}:${id}`) } : {});
+  const proOf = (kind: string, id: string) =>
+    proMap.has(`${kind}:${id}`) ? { pro: true, featured: proMap.get(`${kind}:${id}`), ...(topSet.has(`${kind}:${id}`) ? { top: true } : {}) } : {};
   const featuredUntil = new Map(((featuredRows ?? []) as { place_id: string; featured_until: string }[]).map((r) => [r.place_id, new Date(r.featured_until).getTime()]));
   const verifiedSet = new Set(((verifiedRows ?? []) as { user_id: string }[]).map((v) => v.user_id));
   const verified = (r: { owner_id: string | null }) => !!r.owner_id && verifiedSet.has(r.owner_id);
@@ -323,6 +327,10 @@ const subOf = (s?: SubRow): Subscription => ({
   trialUsed: s?.trial_used ?? false,
   trialStart: ms(s?.trial_start),
   trialEnd: ms(s?.trial_end),
+  tier: s?.tier ?? null,
+  sellingUnlocked: s?.selling_unlocked ?? false,
+  periodEnd: ms(s?.current_period_end ?? null),
+  store: s?.store ?? null,
 });
 
 const portfolioOf = (rows: PortfolioRow[], kind: ProKind, id: string): PortfolioPhoto[] =>
@@ -506,6 +514,7 @@ export async function fetchMine(uid: string): Promise<Mine> {
     myLocations: (places as PlaceRow[]).map((r) => ({
       ...placeFromRow(r, (placePhotos as PlacePhotoRow[]).map((x) => ({ ...x, is_owner_upload: true }))),
       ...contactOf('place', r.id),
+      listingPaid: !!(r as PlaceRow & { listing_paid?: boolean }).listing_paid,
     })),
     saved: (saved as any[]).map((s) => ({ kind: s.kind as SavedKind, id: s.item_id })),
     requests,
@@ -1466,4 +1475,67 @@ export async function adminSetFeedbackStatus(id: string, status: 'new' | 'done')
 /** The claim code of an unclaimed page ("This is my business – claim this page"). */
 export async function claimCodeForPage(kind: 'photographer' | 'studio' | 'place', id: string): Promise<string> {
   return check(await sb().rpc('claim_code_for_page', { p_kind: kind, p_id: id })) as string;
+}
+
+/* ------------------------- plans and fees (owner's rules, 9 Dec 2026) ------------------------- */
+
+/** How many paid listing posts ($5 each) I have left. */
+export async function fetchListingCredits(uid: string): Promise<number> {
+  const { data, error } = await sb().from('listing_credits').select('credits').eq('user_id', uid).maybeSingle();
+  if (error) throw error;
+  return (data as { credits: number } | null)?.credits ?? 0;
+}
+
+export type AdminPlanRow = {
+  pageKind: ProKind;
+  pageId: string;
+  name: string;
+  ownerName: string | null;
+  plan: 'basic' | 'trial' | 'paid';
+  tier: 'starter' | 'plus' | 'premium' | null;
+  trialEnd?: number;
+  periodEnd?: number;
+  store: string | null;
+  sellingUnlocked: boolean;
+  listingCredits: number;
+};
+
+export async function adminPlans(): Promise<AdminPlanRow[]> {
+  const { data, error } = await sb().rpc('admin_plans');
+  if (error) throw error;
+  return ((data ?? []) as any[]).map((r) => ({
+    pageKind: r.page_kind,
+    pageId: r.page_id,
+    name: r.name ?? r.page_id,
+    ownerName: r.owner_name,
+    plan: r.plan,
+    tier: r.tier,
+    trialEnd: ms(r.trial_end),
+    periodEnd: ms(r.current_period_end),
+    store: r.store,
+    sellingUnlocked: !!r.selling_unlocked,
+    listingCredits: r.listing_credits ?? 0,
+  }));
+}
+
+/** Paid outside the app: switch a plan level on for some months (0 ends the plan). */
+export async function adminSetPlan(kind: ProKind, id: string, tier: string, months: number) {
+  check(await sb().rpc('admin_set_plan', { p_kind: kind, p_page: id, p_tier: tier, p_months: months }));
+}
+
+export async function adminSetSelling(kind: ProKind, id: string, on: boolean) {
+  check(await sb().rpc('admin_set_selling', { p_kind: kind, p_page: id, p_on: on }));
+}
+
+export async function adminFindUser(email: string): Promise<{ userId: string; name: string | null; credits: number } | null> {
+  const { data, error } = await sb().rpc('admin_find_user', { p_email: email });
+  if (error) throw error;
+  const r = ((data ?? []) as any[])[0];
+  return r ? { userId: r.user_id, name: r.full_name, credits: r.credits ?? 0 } : null;
+}
+
+export async function adminAddListingCredits(userId: string, count: number): Promise<number> {
+  const { data, error } = await sb().rpc('admin_add_listing_credits', { p_user: userId, p_count: count });
+  if (error) throw error;
+  return data as number;
 }

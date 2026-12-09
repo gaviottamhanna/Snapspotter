@@ -1,0 +1,63 @@
+/**
+ * The owner's business rules (9 Dec 2026, docs/owner-business-rules-2026-12-09.md).
+ * The database enforces the same numbers (supabase/migrations/20261209000500_plans_v2.sql,
+ * plan_limits); these copies let the app explain a limit before the server refuses it.
+ */
+import type { Subscription } from '../types';
+
+export type ProKind = 'photographer' | 'studio';
+export type Tier = 'starter' | 'plus' | 'premium';
+export const TIERS: Tier[] = ['starter', 'plus', 'premium'];
+
+/** Monthly price in USD. */
+export const PLAN_PRICES: Record<ProKind, Record<Tier, number>> = {
+  photographer: { starter: 15, plus: 25, premium: 40 },
+  studio: { starter: 25, plus: 35, premium: 50 },
+};
+
+export const FREE_MONTHS = 2;
+/** One-time price to sell photos during the free months. */
+export const SELL_UNLOCK_PRICE = 10;
+/** Price of posting one house / boat / place listing. */
+export const LISTING_PRICE = 5;
+/** Basic (no plan after the free months): the page stays up with this many photos. */
+export const BASIC_PHOTO_LIMIT = 5;
+
+export type Limits = { photos: number; reels: number; top: boolean };
+
+export function planLimits(kind: ProKind, plan: Subscription['plan'], tier?: Tier | null): Limits {
+  if (plan === 'trial') return { photos: 1000, reels: 50, top: false }; // no quota in the free months
+  if (plan === 'basic') return { photos: BASIC_PHOTO_LIMIT, reels: 0, top: false };
+  const t = tier ?? 'starter';
+  if (kind === 'photographer') {
+    return { photos: { starter: 15, plus: 30, premium: 50 }[t], reels: { starter: 0, plus: 3, premium: 10 }[t], top: t === 'premium' };
+  }
+  return { photos: { starter: 15, plus: 25, premium: 60 }[t], reels: { starter: 1, plus: 5, premium: 15 }[t], top: false };
+}
+
+export const limitsOf = (kind: ProKind, s: Subscription) => planLimits(kind, s.plan, s.tier);
+
+/** Can this page sell photos now? (Admins always can: the server checks is_admin too.) */
+export function canSellNow(s: Subscription, now = Date.now()) {
+  if (s.plan === 'paid') return !s.periodEnd || s.periodEnd > now;
+  if (s.plan === 'trial') return !!s.sellingUnlocked;
+  return false;
+}
+
+/** Store product ids. Create them in Google Play Console / App Store Connect with these names. */
+export const productId = {
+  plan: (kind: ProKind, tier: Tier) => `snapspotter_${kind}_${tier}`,
+  sellUnlock: (kind: ProKind) => `snapspotter_${kind}_sell_unlock`,
+  listing: 'snapspotter_listing_post',
+};
+
+/** Links people may add as reels. Same rule as the database check on page_reels.url. */
+export const REEL_URL = /^https:\/\/([a-z0-9-]+\.)?(instagram\.com|tiktok\.com|youtube\.com|youtu\.be)\/\S+$/i;
+
+export function reelPlatform(url: string): 'instagram' | 'tiktok' | 'youtube' | null {
+  const u = url.toLowerCase();
+  if (u.includes('instagram.com')) return 'instagram';
+  if (u.includes('tiktok.com')) return 'tiktok';
+  if (u.includes('youtube.com') || u.includes('youtu.be')) return 'youtube';
+  return null;
+}
