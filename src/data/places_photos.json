@@ -554,5 +554,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bsharri_winter_2009.png",
       "source": "wikimedia"
     }
+  ],
+  "v-qadisha": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/041106d93d953975.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/041106d93d953975_thumb.jpg",
+      "width": 1600,
+      "height": 1199,
+      "author": "Evan Williams",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qadisha_Valley,_Aerial_View_From_Qannoubine_Monastery.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/70af9cc4c429dc9b.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/70af9cc4c429dc9b_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monk_cell_in_the_Monastery_of_Deir_Mar_Elisha,_Kadisha_Valley,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/e92f32b45867c7ba.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/e92f32b45867c7ba_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Monastery_of_Mar_Elisha,_Kadisha_Valley,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/d4100ad02be715e8.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/d4100ad02be715e8_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Monastery_of_Mar_Elisha_2,_Kadisha_Valley,_Lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/56f1249abedc8d2f.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-qadisha/56f1249abedc8d2f_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_down_the_Kadisha_(Holy)_Valley,_Lebanon.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
