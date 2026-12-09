@@ -1082,5 +1082,40 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cedars_of_Tannourine_1.jpg",
       "source": "wikimedia"
     }
+  ],
+  "v-kfardebian": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-kfardebian/66de426579c33cfe.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-kfardebian/66de426579c33cfe_thumb.jpg",
+      "width": 1200,
+      "height": 1600,
+      "author": "Potatoes8895",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warde_ski_station.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-kfardebian/c12552808554ae61.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-kfardebian/c12552808554ae61_thumb.jpg",
+      "width": 1600,
+      "height": 1200,
+      "author": "Swmehanna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Ephrem_Church.JPG",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-kfardebian/5f6e12cdbc910ed7.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-kfardebian/5f6e12cdbc910ed7_thumb.jpg",
+      "width": 1600,
+      "height": 1281,
+      "author": "Crypto961",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faqra_Ruins_-_Kfardebian.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
