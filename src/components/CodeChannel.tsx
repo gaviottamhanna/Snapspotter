@@ -6,9 +6,11 @@ import { font, spacing } from '../theme';
 import { ChipSelect, Muted } from './ui';
 import { Text } from 'react-native';
 
-const CHANNELS: readonly CodeChannel[] = ['email', 'sms', 'whatsapp'];
+// Owner (9 Dec 2026): "remove sms on the app first". SMS stays possible in the code; WhatsApp will go
+// through Meta's WhatsApp Business API instead of Twilio.
+const CHANNELS: readonly CodeChannel[] = ['email', 'whatsapp'];
 
-/** "Send my code by: Email · SMS · WhatsApp" — the person chooses. */
+/** "Send my code by: Email · WhatsApp" — the person chooses. */
 export function CodeChannelPicker({ value, onChange }: { value: CodeChannel; onChange: (c: CodeChannel) => void }) {
   return (
     <View style={{ marginBottom: spacing.lg }}>

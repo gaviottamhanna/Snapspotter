@@ -758,3 +758,5 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 
 > Okay when i'm post a story and i put see the page am taatene studio not found
 > + i want to see who see my story
+
+> Tayeb remove sms on the app first
