@@ -117,7 +117,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ Google Cloud: Maps SDK for Android and iOS enabled, a Maps key made (kept by the owner, not in git). Billing could not be completed yet (card), so the map won't load until billing works.
 - ✅ Expo: organization and project **SnapSpotter** made on expo.dev; Project ID `82368bb8-7c98-47c3-a090-1e092e846a5c` is now the default in `app.config.ts` (not a secret; `EAS_PROJECT_ID` still overrides it), removed from `check-env`'s list.
 - ✅ Expo organization `gaviottas-studios` set as `owner` in app.json.
-- Next: Supabase (free plan).
+- Supabase project (free plan, Ireland, ref `xfzirpvpsnpabtssdnxa`): ✅ all 26 database migrations applied (part 1 by the owner in the SQL Editor, parts 2–4 by Claude through the Supabase API); every public table has RLS. ✅ Vault secrets `project_url` and `service_role_key` set (stored only in Supabase Vault).
+- Next: deploy the 6 edge functions (waiting for the owner's OK), make the owner an admin, put EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in EAS environment variables.
 
 ## ⏳ Not started
 - Nothing from PLAN.md sections 1–12 and Parts D and H. What's left is the owner's setup (⚠️ below, LAUNCH_CHECKLIST.md).
