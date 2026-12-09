@@ -119,6 +119,11 @@ export default function Account() {
         </Section>
       )}
 
+      <Section title={t('tabs_account.market')}>
+        <ListItem icon="briefcase-outline" title={t('tabs_account.jobs')} subtitle={t('tabs_account.jobs_sub')} onPress={() => router.push('/jobs')} />
+        <ListItem icon="pricetag-outline" title={t('tabs_account.sales')} subtitle={t('tabs_account.sales_sub')} onPress={() => router.push('/sales')} />
+      </Section>
+
       <Section title={t('tabs_account.add_a_role')}>
         <View style={{ gap: spacing.sm }}>
           {/* Owner's request (9 Dec 2026): these four always stay here, so you can go in, come back and go in again. */}

@@ -116,6 +116,11 @@ function Gate() {
       <Stack.Screen name="delete-account" options={{ title: t('_layout.delete_account') }} />
       <Stack.Screen name="legal/privacy" options={{ title: t('legal.privacy') }} />
       <Stack.Screen name="legal/terms" options={{ title: t('legal.terms') }} />
+      <Stack.Screen name="jobs/index" options={{ title: t('_layout.jobs') }} />
+      <Stack.Screen name="jobs/new" options={{ title: t('_layout.jobs_new') }} />
+      <Stack.Screen name="sales/index" options={{ title: t('_layout.sales') }} />
+      <Stack.Screen name="sales/[id]" options={{ title: t('_layout.sale') }} />
+      <Stack.Screen name="pro/sales" options={{ title: t('_layout.pro_sales') }} />
     </Stack>
   );
 }
