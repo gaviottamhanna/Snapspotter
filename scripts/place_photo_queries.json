@@ -315,5 +315,613 @@
       "القموعة",
       "عكار"
     ]
+  },
+  {
+    "placeId": "o-qaraoun",
+    "searchTerms": [
+      "Qaraoun lake",
+      "Qaraoun dam",
+      "بحيرة القرعون"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-ammiq",
+    "searchTerms": [
+      "Aammiq wetland",
+      "Ammiq wetland",
+      "عميق البقاع"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-niha",
+    "searchTerms": [
+      "Niha temples",
+      "Niha Roman temple Bekaa",
+      "معابد نيحا"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-berdawni",
+    "searchTerms": [
+      "Berdawni Zahle",
+      "Bardouni river Zahle",
+      "البردوني زحلة"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-yammouneh",
+    "searchTerms": [
+      "Yammouneh",
+      "Yammouneh lake",
+      "اليمونة"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-hermel-pyramid",
+    "searchTerms": [
+      "Hermel pyramid",
+      "Qamouaa el Hermel",
+      "قاموع الهرمل"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-assi",
+    "searchTerms": [
+      "Orontes river Hermel",
+      "Assi river Hermel",
+      "نهر العاصي الهرمل"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-manara",
+    "searchTerms": [
+      "Corniche Beirut",
+      "Manara lighthouse Beirut",
+      "كورنيش بيروت"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-mtein",
+    "searchTerms": [
+      "Mtein",
+      "Mtein square",
+      "المتين"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-broummana",
+    "searchTerms": [
+      "Broummana",
+      "Brummana Lebanon",
+      "برمانا"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-deirharf",
+    "searchTerms": [
+      "Deir el Harf",
+      "Deir al Harf monastery",
+      "دير الحرف"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-bhamdoun",
+    "searchTerms": [
+      "Bhamdoun",
+      "Bhamdoun village",
+      "بحمدون"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-bsous",
+    "searchTerms": [
+      "Silk museum Bsous",
+      "Bsous Lebanon",
+      "متحف الحرير بسوس"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-teleferique",
+    "searchTerms": [
+      "Teleferique Jounieh",
+      "Harissa cable car",
+      "تلفريك جونية"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-jabalmoussa",
+    "searchTerms": [
+      "Jabal Moussa",
+      "Jabal Moussa reserve",
+      "جبل موسى"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-byblos-souk",
+    "searchTerms": [
+      "Byblos old souk",
+      "Byblos souk",
+      "سوق جبيل"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-byblos-citadel",
+    "searchTerms": [
+      "Byblos castle",
+      "Byblos citadel",
+      "قلعة جبيل"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-jaj",
+    "searchTerms": [
+      "Jaj cedars",
+      "Cedars of Jaj",
+      "أرز جاج"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-bentael",
+    "searchTerms": [
+      "Bentael",
+      "Bentael reserve",
+      "بنتاعل"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-batroun-wall",
+    "searchTerms": [
+      "Phoenician wall Batroun",
+      "Batroun sea wall",
+      "السور الفينيقي البترون"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-baatara",
+    "searchTerms": [
+      "Baatara gorge waterfall",
+      "Balaa sinkhole",
+      "بلعا"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-balamand",
+    "searchTerms": [
+      "Balamand monastery",
+      "Our Lady of Balamand",
+      "دير البلمند"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-natour",
+    "searchTerms": [
+      "Deir el Natour",
+      "Enfeh monastery",
+      "دير الناطور"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-tripoli-citadel",
+    "searchTerms": [
+      "Citadel of Raymond de Saint-Gilles",
+      "Tripoli citadel Lebanon",
+      "قلعة طرابلس"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-khan-saboun",
+    "searchTerms": [
+      "Khan al Saboun Tripoli",
+      "Khan es Saboun",
+      "خان الصابون"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-palm-islands",
+    "searchTerms": [
+      "Palm Islands Lebanon",
+      "Rabbit island Tripoli",
+      "جزر النخل"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-sfireh",
+    "searchTerms": [
+      "Sfireh temples",
+      "Sfire Lebanon",
+      "السفيرة"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-sir-danniyeh",
+    "searchTerms": [
+      "Sir Danniyeh",
+      "Sir ed-Danniyeh",
+      "سير الضنية"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-fnaydeq",
+    "searchTerms": [
+      "Fnaydeq forest",
+      "Fnaideq Akkar",
+      "فنيدق"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-minjez",
+    "searchTerms": [
+      "Mounjez",
+      "Minjez Akkar",
+      "منجز"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-khan-franj",
+    "searchTerms": [
+      "Khan el Franj",
+      "Khan al-Franj Sidon",
+      "خان الإفرنج"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-tyre-bass",
+    "searchTerms": [
+      "Al-Bass Tyre",
+      "Tyre hippodrome",
+      "آثار البص"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-tyre-mina",
+    "searchTerms": [
+      "Al Mina Tyre archaeological",
+      "Tyre columns sea",
+      "آثار صور"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-beaufort",
+    "searchTerms": [
+      "Beaufort castle Lebanon",
+      "Qalaat al-Shaqif",
+      "قلعة الشقيف"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-tebnine",
+    "searchTerms": [
+      "Tebnine castle",
+      "Toron castle Tibnin",
+      "قلعة تبنين"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-marjayoun",
+    "searchTerms": [
+      "Marjayoun",
+      "Jdeidet Marjayoun",
+      "مرجعيون"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-hasbaya-citadel",
+    "searchTerms": [
+      "Chehab citadel Hasbaya",
+      "Hasbaya castle",
+      "قلعة حاصبيا"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
+  },
+  {
+    "placeId": "o-souk-khan",
+    "searchTerms": [
+      "Souk al-Khan Hasbaya",
+      "Hasbaya khan",
+      "سوق الخان حاصبيا"
+    ],
+    "excludeIfNameHas": [
+      "syria",
+      "jordan",
+      "israel",
+      "map",
+      "_logo",
+      "flag"
+    ]
   }
 ]
