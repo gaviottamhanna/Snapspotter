@@ -1,75 +1,897 @@
 {
-  "_about": "Owner's lists of 9 Dec 2026 (docs/owner-places-2026-12-09.md, docs/owner-rentals-2026-12-09.md). Applied by scripts/apply_owner_places.py. Coordinates are approximate (to the site, within a few hundred metres). Regions the app doesn't have yet are mapped to the nearest one: Hermel→Baalbek, Minieh-Danniyeh→Tripoli, Bint Jbeil/Marjayoun/Hasbaya→Nabatieh.",
-  "update": [
-    { "id": "p6", "entry_status": "check", "entry_fee": "No confirmed current price (the 2,000 LBP on the Ministry of Tourism list is old). Citadel: 03 701 064. The old souk is free.", "entry_fee_ar": "لا يوجد سعر حالي مؤكّد (الـ٢٬٠٠٠ ل.ل. على لائحة وزارة السياحة قديمة). القلعة: 03 701 064. السوق القديم مجاني." },
-    { "id": "p2", "entry_status": "free" },
-    { "id": "p3", "entry_status": "free" },
-    { "id": "p4", "entry_status": "free" },
-    { "id": "v-deirqamar", "entry_status": "free" },
-    { "id": "v-saidasouk", "entry_status": "free" },
-    { "id": "v-hammana", "entry_status": "free" },
-    { "id": "v-jezzine", "entry_status": "free", "entry_fee": "View from the main road", "entry_fee_ar": "المطلّ من الطريق العام" },
-    { "id": "v-beiteddine", "entry_status": "check" },
-    { "id": "v-bcharre", "entry_status": "check" },
-    { "id": "v-qadisha", "entry_status": "check" },
-    { "id": "v-akkar", "entry_status": "check" },
-    { "id": "v-bkassine", "entry_status": "check", "entry_fee": "Depends on the entry point or tour", "entry_fee_ar": "يتعلّق بنقطة الدخول أو الجولة" },
-    { "id": "v-faqra", "entry_status": "paid", "entry_fee": "50,000 LBP (2025 price)", "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)" },
-    { "id": "v-anjar", "entry_status": "paid", "entry_fee": "100,000 LBP (2025 price)", "entry_fee_ar": "١٠٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)" },
-    { "id": "p8", "entry_status": "paid", "entry_fee": "200,000 LBP (2025 price)", "entry_fee_ar": "٢٠٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)" },
-    { "id": "p10", "entry_status": "paid", "entry_fee": "75,000 LBP (2025 price)", "entry_fee_ar": "٧٥٬٠٠٠ ل.ل. (سعر ٢٠٢٥)" },
-    { "id": "p11", "entry_status": "paid", "entry_fee": "Barouk cedars, Shouf Cedar Reserve: 500,000 LBP by decree; the reserve's site shows $5", "entry_fee_ar": "أرز الباروك، محمية أرز الشوف: ٥٠٠٬٠٠٠ ل.ل. بالمرسوم، وموقع المحمية يعرض $5" },
-    { "id": "p12", "entry_status": "paid", "entry_fee": "Tyre Coast Nature Reserve: 300,000 LBP", "entry_fee_ar": "محمية شاطئ صور: ٣٠٠٬٠٠٠ ل.ل." },
-    { "id": "v-tannourine", "entry_status": "paid", "entry_fee": "300,000 LBP. Commercial shoots: 40 million LBP a day, after a request and approval", "entry_fee_ar": "٣٠٠٬٠٠٠ ل.ل. التصوير التجاري: ٤٠ مليون ل.ل. باليوم بعد طلب وموافقة" },
-    { "id": "v-ehden", "entry_status": "paid", "entry_fee": "Horsh Ehden reserve: 300,000 LBP. Midan square: free", "entry_fee_ar": "محمية حرج إهدن: ٣٠٠٬٠٠٠ ل.ل. ساحة الميدان: مجانية" }
-  ],
-  "new": [
-    { "id": "o-qaraoun", "name": "Qaraoun Lake", "name_ar": "بحيرة القرعون", "region": "West Bekaa", "type": "Nature", "lat": 33.567, "lng": 35.700, "entry_status": "check", "entry_fee": "Depends on the entry point or rest house", "entry_fee_ar": "يتعلّق بنقطة الدخول أو الاستراحة", "desc": "Lebanon's largest lake, with the dam and the Bekaa mountains around it. Calm water and reflections at sunrise.", "desc_ar": "أكبر بحيرة في لبنان، مع السدّ وجبال البقاع حولها. مياه هادئة وانعكاسات جميلة عند الشروق.", "search": ["Qaraoun lake", "Qaraoun dam", "بحيرة القرعون"] },
-    { "id": "o-ammiq", "name": "Ammiq Wetland", "name_ar": "مستنقع عمّيق", "region": "West Bekaa", "type": "Nature", "lat": 33.728, "lng": 35.787, "entry_status": "check", "entry_fee": "Depends on the entry point or tour", "entry_fee_ar": "يتعلّق بنقطة الدخول أو الجولة", "desc": "The last big wetland of the Bekaa: reeds, water and migrating birds under the Barouk mountains.", "desc_ar": "آخر أكبر مستنقع في البقاع: قصب ومياه وطيور مهاجرة تحت جبال الباروك.", "search": ["Aammiq wetland", "Ammiq wetland", "عميق البقاع"] },
-    { "id": "o-niha", "name": "Niha Roman Temples", "name_ar": "معابد نيحا الرومانية", "region": "Zahle", "type": "Heritage", "lat": 33.8745, "lng": 35.9772, "entry_status": "paid", "entry_fee": "50,000 LBP (2025 price)", "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)", "desc": "Two Roman temples on the hillside above Zahle, with big stone steps and columns.", "desc_ar": "معبدان رومانيان على سفح الجبل فوق زحلة، مع درج حجري كبير وأعمدة.", "search": ["Niha temples", "Niha Roman temple Bekaa", "معابد نيحا"] },
-    { "id": "o-berdawni", "name": "Berdawni River, Zahle", "name_ar": "نهر البردوني، زحلة", "region": "Zahle", "type": "Nature", "lat": 33.86, "lng": 35.905, "entry_status": "check", "entry_fee": "Depends on the café or rest house", "entry_fee_ar": "يتعلّق بالمقهى أو الاستراحة", "desc": "The river through Wadi el Arayesh, with trees, small bridges and riverside cafés.", "desc_ar": "النهر في وادي العرايش، مع الأشجار والجسور الصغيرة والمقاهي على ضفّته.", "search": ["Berdawni Zahle", "Bardouni river Zahle", "البردوني زحلة"] },
-    { "id": "o-yammouneh", "name": "Yammouneh Nature Reserve", "name_ar": "محمية اليمونة", "region": "Baalbek", "type": "Nature", "lat": 34.135, "lng": 36.03, "entry_status": "paid", "entry_fee": "500,000 LBP", "entry_fee_ar": "٥٠٠٬٠٠٠ ل.ل.", "desc": "A high mountain lake and juniper slopes above the Bekaa.", "desc_ar": "بحيرة جبلية عالية ومنحدرات من شجر اللزّاب فوق البقاع.", "search": ["Yammouneh", "Yammouneh lake", "اليمونة"] },
-    { "id": "o-hermel-pyramid", "name": "Hermel Pyramid (Qamouaa el Hermel)", "name_ar": "قاموع الهرمل", "region": "Baalbek", "type": "Heritage", "lat": 34.344, "lng": 36.393, "entry_status": "check", "desc": "A lone stone monument with hunting scenes, standing on a hill in the open Hermel plain.", "desc_ar": "نصب حجري وحيد عليه مشاهد صيد، على تلّة وسط سهل الهرمل المفتوح.", "search": ["Hermel pyramid", "Qamouaa el Hermel", "قاموع الهرمل"] },
-    { "id": "o-assi", "name": "Assi (Orontes) River, Hermel", "name_ar": "نهر العاصي، الهرمل", "region": "Baalbek", "type": "Nature", "lat": 34.393, "lng": 36.38, "entry_status": "check", "entry_fee": "Depends on the rest house or rafting tour", "entry_fee_ar": "يتعلّق بالاستراحة أو جولة التجديف", "desc": "Fast clear water, rafting and riverside restaurants in the north Bekaa.", "desc_ar": "مياه سريعة وصافية وتجديف ومطاعم على ضفّة النهر في شمال البقاع.", "search": ["Orontes river Hermel", "Assi river Hermel", "نهر العاصي الهرمل"] },
-    { "id": "o-manara", "name": "Manara Corniche", "name_ar": "كورنيش المنارة", "region": "Beirut", "type": "Street", "lat": 33.902, "lng": 35.471, "entry_status": "free", "desc": "Beirut's seaside walk with the lighthouse, palm trees and the open sea.", "desc_ar": "ممشى بيروت البحري مع المنارة وأشجار النخيل والبحر المفتوح.", "search": ["Corniche Beirut", "Manara lighthouse Beirut", "كورنيش بيروت"] },
-    { "id": "o-mtein", "name": "Mtein Old Square", "name_ar": "ساحة المتين", "region": "Metn", "type": "Heritage", "lat": 33.881, "lng": 35.781, "entry_status": "free", "desc": "An old stone square with arches and red-roofed houses in the upper Metn.", "desc_ar": "ساحة حجرية قديمة بقناطر وبيوت بقرميد أحمر في المتن الأعلى.", "search": ["Mtein", "Mtein square", "المتين"] },
-    { "id": "o-broummana", "name": "Broummana", "name_ar": "برمّانا", "region": "Metn", "type": "Street", "lat": 33.882, "lng": 35.62, "entry_status": "free", "desc": "A summer town with pine trees, old houses and views down to Beirut.", "desc_ar": "بلدة اصطياف مع أشجار الصنوبر والبيوت القديمة وإطلالة على بيروت.", "search": ["Broummana", "Brummana Lebanon", "برمانا"] },
-    { "id": "o-deirharf", "name": "Deir el Harf", "name_ar": "دير الحرف", "region": "Baabda", "type": "Nature", "lat": 33.853, "lng": 35.676, "entry_status": "free", "desc": "A quiet monastery hill with pines and a wide view over the Metn valleys.", "desc_ar": "تلّة دير هادئة مع صنوبر وإطلالة واسعة على أودية المتن.", "search": ["Deir el Harf", "Deir al Harf monastery", "دير الحرف"] },
-    { "id": "o-bhamdoun", "name": "Bhamdoun Village", "name_ar": "بحمدون الضيعة", "region": "Aley", "type": "Street", "lat": 33.801, "lng": 35.66, "entry_status": "free", "desc": "Old stone houses, terraces and mountain lanes.", "desc_ar": "بيوت حجرية قديمة وجلول وزواريب جبلية.", "search": ["Bhamdoun", "Bhamdoun village", "بحمدون"] },
-    { "id": "o-bsous", "name": "Silk Museum Garden, Bsous", "name_ar": "حديقة ومتحف الحرير، بسوس", "region": "Aley", "type": "Heritage", "lat": 33.812, "lng": 35.556, "entry_status": "check", "desc": "An old silk factory with stone arches, terraces and a garden of mulberry trees.", "desc_ar": "معمل حرير قديم بقناطر حجرية وجلول وحديقة من أشجار التوت.", "search": ["Silk museum Bsous", "Bsous Lebanon", "متحف الحرير بسوس"] },
-    { "id": "o-teleferique", "name": "Jounieh–Harissa Cable Car", "name_ar": "تلفريك جونية وحريصا", "region": "Jounieh", "type": "Nature", "lat": 33.975, "lng": 35.616, "entry_status": "paid", "entry_fee": "500,000 LBP one way, 700,000 LBP return", "entry_fee_ar": "٥٠٠٬٠٠٠ ل.ل. اتجاه واحد، ٧٠٠٬٠٠٠ ل.ل. روحة ورجعة", "desc": "The cable car from Jounieh bay up to Our Lady of Lebanon in Harissa, over the whole bay.", "desc_ar": "التلفريك من خليج جونية إلى سيدة لبنان في حريصا، فوق الخليج كلّه.", "search": ["Teleferique Jounieh", "Harissa cable car", "تلفريك جونية"] },
-    { "id": "o-jabalmoussa", "name": "Jabal Moussa Reserve", "name_ar": "محمية جبل موسى", "region": "Keserwan", "type": "Nature", "lat": 34.05, "lng": 35.708, "entry_status": "paid", "entry_fee": "$4", "entry_fee_ar": "$4", "desc": "A UNESCO biosphere reserve: forest trails, old stone stairs and valley views.", "desc_ar": "محمية محيط حيوي لليونسكو: دروب في الغابة، درج حجري قديم وإطلالات على الوادي.", "search": ["Jabal Moussa", "Jabal Moussa reserve", "جبل موسى"] },
-    { "id": "o-byblos-souk", "name": "Byblos Old Souk", "name_ar": "سوق جبيل القديم", "region": "Byblos", "type": "Street", "lat": 34.1208, "lng": 35.647, "entry_status": "free", "desc": "Stone lanes, old shop fronts and bougainvillea in the heart of Byblos.", "desc_ar": "زواريب حجرية وواجهات محلات قديمة والجهنّمية في قلب جبيل.", "search": ["Byblos old souk", "Byblos souk", "سوق جبيل"] },
-    { "id": "o-byblos-citadel", "name": "Byblos Citadel and Archaeological Site", "name_ar": "قلعة جبيل والموقع الأثري", "region": "Byblos", "type": "Heritage", "lat": 34.1197, "lng": 35.645, "entry_status": "paid", "entry_fee": "150,000 LBP (2025 price)", "entry_fee_ar": "١٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)", "desc": "The Crusader castle and ruins of one of the oldest cities in the world, above the sea.", "desc_ar": "القلعة الصليبية وآثار واحدة من أقدم مدن العالم، فوق البحر.", "search": ["Byblos castle", "Byblos citadel", "قلعة جبيل"] },
-    { "id": "o-jaj", "name": "Jaj Cedars Reserve", "name_ar": "محمية أرز جاج", "region": "Byblos", "type": "Nature", "lat": 34.164, "lng": 35.795, "entry_status": "paid", "entry_fee": "200,000 LBP", "entry_fee_ar": "٢٠٠٬٠٠٠ ل.ل.", "desc": "Old cedar trees on a high ridge above Byblos, often in mist.", "desc_ar": "أرز معمّر على قمّة عالية فوق جبيل، غالباً في الضباب.", "search": ["Jaj cedars", "Cedars of Jaj", "أرز جاج"] },
-    { "id": "o-bentael", "name": "Bentael Nature Reserve", "name_ar": "محمية بنتاعل", "region": "Byblos", "type": "Nature", "lat": 34.13, "lng": 35.693, "entry_status": "paid", "entry_fee": "300,000 LBP", "entry_fee_ar": "٣٠٠٬٠٠٠ ل.ل.", "desc": "Pine and oak forest with trails and a stone chapel, close to the coast.", "desc_ar": "غابة صنوبر وسنديان مع دروب وكنيسة حجرية، قريبة من الساحل.", "search": ["Bentael", "Bentael reserve", "بنتاعل"] },
-    { "id": "o-batroun-wall", "name": "Batroun Phoenician Wall", "name_ar": "السور الفينيقي، البترون", "region": "Batroun", "type": "Heritage", "lat": 34.255, "lng": 35.656, "entry_status": "free", "desc": "An ancient sea wall of stone right on the water, with waves breaking over it at sunset.", "desc_ar": "سور بحري قديم من الحجر على الماء مباشرة، تتكسّر عليه الأمواج عند الغروب.", "search": ["Phoenician wall Batroun", "Batroun sea wall", "السور الفينيقي البترون"] },
-    { "id": "o-baatara", "name": "Baatara Gorge Waterfall (Balaa)", "name_ar": "شلال بلعا", "region": "Tannourine", "type": "Nature", "lat": 34.173, "lng": 35.87, "entry_status": "check", "desc": "A waterfall dropping through three natural stone bridges into a deep sinkhole. Best in spring.", "desc_ar": "شلال يسقط عبر ثلاثة جسور صخرية طبيعية في هوّة عميقة. الأجمل في الربيع.", "search": ["Baatara gorge waterfall", "Balaa sinkhole", "بلعا"] },
-    { "id": "o-balamand", "name": "Balamand Monastery", "name_ar": "دير البلمند", "region": "Koura", "type": "Heritage", "lat": 34.371, "lng": 35.788, "entry_status": "check", "desc": "A 12th-century monastery of honey-coloured stone among olive groves.", "desc_ar": "دير من القرن الثاني عشر من حجر بلون العسل بين كروم الزيتون.", "search": ["Balamand monastery", "Our Lady of Balamand", "دير البلمند"] },
-    { "id": "o-natour", "name": "Deir el Natour, Enfeh", "name_ar": "دير الناطور، أنفه", "region": "Koura", "type": "Heritage", "lat": 34.354, "lng": 35.727, "entry_status": "check", "desc": "A small old monastery right on the sea below the Enfeh cliffs.", "desc_ar": "دير قديم صغير على البحر مباشرة تحت صخور أنفه.", "search": ["Deir el Natour", "Enfeh monastery", "دير الناطور"] },
-    { "id": "o-tripoli-citadel", "name": "Tripoli Citadel", "name_ar": "قلعة طرابلس", "region": "Tripoli", "type": "Heritage", "lat": 34.4335, "lng": 35.8445, "entry_status": "paid", "entry_fee": "75,000 LBP (2025 price)", "entry_fee_ar": "٧٥٬٠٠٠ ل.ل. (سعر ٢٠٢٥)", "desc": "The Crusader castle of Saint-Gilles above the old city and the Abou Ali river.", "desc_ar": "قلعة سان جيل الصليبية فوق المدينة القديمة ونهر أبو علي.", "search": ["Citadel of Raymond de Saint-Gilles", "Tripoli citadel Lebanon", "قلعة طرابلس"] },
-    { "id": "o-khan-saboun", "name": "Khan al Saboun, Tripoli", "name_ar": "خان الصابون، طرابلس", "region": "Tripoli", "type": "Heritage", "lat": 34.4363, "lng": 35.8423, "entry_status": "check", "desc": "An Ottoman caravanserai where olive-oil soap is still made, with a stone courtyard.", "desc_ar": "خان عثماني ما زال يُصنع فيه صابون زيت الزيتون، مع باحة حجرية.", "search": ["Khan al Saboun Tripoli", "Khan es Saboun", "خان الصابون"] },
-    { "id": "o-palm-islands", "name": "Palm Islands Nature Reserve", "name_ar": "محمية جزر النخل", "region": "Tripoli", "type": "Beach", "lat": 34.494, "lng": 35.775, "entry_status": "paid", "entry_fee": "3,000,000 LBP reserve entry. Check the boat price with the operator", "entry_fee_ar": "٣٬٠٠٠٬٠٠٠ ل.ل. رسم دخول المحمية. تأكّد من سعر القارب مع المشغّل", "desc": "Small islands off Tripoli with sandy beaches and clear water, reached by boat.", "desc_ar": "جزر صغيرة قبالة طرابلس مع شواطئ رملية ومياه صافية، يُوصل إليها بالقارب.", "search": ["Palm Islands Lebanon", "Rabbit island Tripoli", "جزر النخل"] },
-    { "id": "o-sfireh", "name": "Sfireh Roman Ruins, Danniyeh", "name_ar": "آثار السفيرة، الضنية", "region": "Tripoli", "type": "Heritage", "lat": 34.385, "lng": 36.064, "entry_status": "check", "desc": "Roman temple ruins in the green Danniyeh mountains.", "desc_ar": "آثار معابد رومانية في جبال الضنية الخضراء.", "search": ["Sfireh temples", "Sfire Lebanon", "السفيرة"] },
-    { "id": "o-sir-danniyeh", "name": "Sir ed-Danniyeh", "name_ar": "سير الضنية", "region": "Tripoli", "type": "Nature", "lat": 34.381, "lng": 36.032, "entry_status": "free", "desc": "A mountain town with waterfalls, springs and terraced valleys.", "desc_ar": "بلدة جبلية مع شلالات وينابيع وأودية مدرّجة.", "search": ["Sir Danniyeh", "Sir ed-Danniyeh", "سير الضنية"] },
-    { "id": "o-fnaydeq", "name": "Adhr Forest, Fnaydeq", "name_ar": "غابة العذر، فنيدق", "region": "Akkar", "type": "Nature", "lat": 34.484, "lng": 36.207, "entry_status": "check", "desc": "One of the largest forests in Lebanon: fir, cedar and oak on the Akkar mountains.", "desc_ar": "من أكبر غابات لبنان: شوح وأرز وسنديان على جبال عكار.", "search": ["Fnaydeq forest", "Fnaideq Akkar", "فنيدق"] },
-    { "id": "o-minjez", "name": "Minjez Temple", "name_ar": "معبد منجز", "region": "Akkar", "type": "Heritage", "lat": 34.641, "lng": 36.336, "entry_status": "check", "desc": "Old temple ruins near the river on the far north border of Akkar.", "desc_ar": "آثار معبد قديم قرب النهر على الحدود الشمالية لعكار.", "search": ["Mounjez", "Minjez Akkar", "منجز"] },
-    { "id": "o-khan-franj", "name": "Khan el Franj, Saida", "name_ar": "خان الإفرنج، صيدا", "region": "Saida", "type": "Heritage", "lat": 33.5632, "lng": 35.372, "entry_status": "check", "desc": "A 17th-century inn with a big arched courtyard and a fountain in old Saida.", "desc_ar": "خان من القرن السابع عشر مع باحة كبيرة بقناطر ونافورة في صيدا القديمة.", "search": ["Khan el Franj", "Khan al-Franj Sidon", "خان الإفرنج"] },
-    { "id": "o-tyre-bass", "name": "Tyre Al-Bass Ruins", "name_ar": "آثار البص، صور", "region": "Tyre", "type": "Heritage", "lat": 33.2706, "lng": 35.2085, "entry_status": "paid", "entry_fee": "50,000 LBP (2025 price)", "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)", "desc": "The Roman arch, the long colonnaded road and the hippodrome of Tyre.", "desc_ar": "القوس الروماني والطريق الطويل بالأعمدة وميدان سباق الخيل في صور.", "search": ["Al-Bass Tyre", "Tyre hippodrome", "آثار البص"] },
-    { "id": "o-tyre-mina", "name": "Tyre Al-Mina Ruins", "name_ar": "آثار المدينة، المينا، صور", "region": "Tyre", "type": "Heritage", "lat": 33.273, "lng": 35.194, "entry_status": "paid", "entry_fee": "100,000 LBP (2025 price)", "entry_fee_ar": "١٠٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)", "desc": "Columns and mosaic streets of old Tyre right by the sea.", "desc_ar": "أعمدة وشوارع بالفسيفساء من صور القديمة على البحر مباشرة.", "search": ["Al Mina Tyre archaeological", "Tyre columns sea", "آثار صور"] },
-    { "id": "o-beaufort", "name": "Beaufort Castle (Qalaat al-Shaqif), Arnoun", "name_ar": "قلعة الشقيف، أرنون", "region": "Nabatieh", "type": "Heritage", "lat": 33.3272, "lng": 35.5301, "entry_status": "paid", "entry_fee": "50,000 LBP (2025 price)", "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)", "warning": "Near the southern border: check the security situation before you go.", "warning_ar": "قرب الحدود الجنوبية: تأكّد من الوضع الأمني قبل الذهاب.", "desc": "A Crusader castle on a cliff above the Litani river.", "desc_ar": "قلعة صليبية على جرف فوق نهر الليطاني.", "search": ["Beaufort castle Lebanon", "Qalaat al-Shaqif", "قلعة الشقيف"] },
-    { "id": "o-tebnine", "name": "Tebnine Castle", "name_ar": "قلعة تبنين", "region": "Nabatieh", "type": "Heritage", "lat": 33.1955, "lng": 35.412, "entry_status": "check", "warning": "Near the southern border: check the security situation before you go.", "warning_ar": "قرب الحدود الجنوبية: تأكّد من الوضع الأمني قبل الذهاب.", "desc": "A Crusader hilltop castle in Bint Jbeil district.", "desc_ar": "قلعة صليبية على تلّة في قضاء بنت جبيل.", "search": ["Tebnine castle", "Toron castle Tibnin", "قلعة تبنين"] },
-    { "id": "o-marjayoun", "name": "Jdeidet Marjayoun", "name_ar": "جديدة مرجعيون", "region": "Nabatieh", "type": "Street", "lat": 33.3597, "lng": 35.5895, "entry_status": "free", "warning": "Near the southern border: check the security situation before you go.", "warning_ar": "قرب الحدود الجنوبية: تأكّد من الوضع الأمني قبل الذهاب.", "desc": "Old stone houses with red roofs and arched windows in Marjayoun.", "desc_ar": "بيوت حجرية قديمة بقرميد أحمر ونوافذ مقنطرة في مرجعيون.", "search": ["Marjayoun", "Jdeidet Marjayoun", "مرجعيون"] },
-    { "id": "o-hasbaya-citadel", "name": "Chehab Citadel, Hasbaya", "name_ar": "قلعة الشهابيين، حاصبيا", "region": "Nabatieh", "type": "Heritage", "lat": 33.3976, "lng": 35.6847, "entry_status": "check", "desc": "The old palace-fortress of the Chehab emirs, still lived in, under Mount Hermon.", "desc_ar": "القصر القلعة القديم للأمراء الشهابيين، ما زال مسكوناً، تحت جبل الشيخ.", "search": ["Chehab citadel Hasbaya", "Hasbaya castle", "قلعة حاصبيا"] },
-    { "id": "o-souk-khan", "name": "Souk al-Khan, Hasbaya", "name_ar": "سوق الخان، حاصبيا", "region": "Nabatieh", "type": "Heritage", "lat": 33.391, "lng": 35.661, "entry_status": "free", "desc": "An old caravan market by the Hasbani river, with stone arches and plane trees.", "desc_ar": "سوق قوافل قديم قرب نهر الحاصباني، مع قناطر حجرية وأشجار الدلب.", "search": ["Souk al-Khan Hasbaya", "Hasbaya khan", "سوق الخان حاصبيا"] }
-  ],
-  "rentals": [
-    { "kind": "place", "name": "VIP Yachting, Dbayeh Marina", "name_ar": "VIP Yachting، مارينا ضبيّة", "region": "Metn", "type": "Yacht", "lat": 33.935, "lng": 35.585, "whatsapp": "96170293293", "desc": "Luxury yachts for fashion, jewellery or couples shoots, best at sunset. Price depends on the yacht and how long. For shots on deck, ask for an hour with the yacht moored in the marina. Rough guide for Lebanon: about $80–200 an hour for a small motor boat, $200–400 medium, $400–900+ for a big yacht.", "desc_ar": "يخوت فخمة لتصوير الأزياء أو المجوهرات أو الأزواج، خصوصاً وقت الغروب. السعر حسب اليخت والمدة. للقطات على السطح، اسأل عن ساعة واليخت راسٍ في المارينا. فكرة عامة للبنان: حوالى $80–200 بالساعة لقارب موتور صغير، $200–400 لقارب متوسط، و$400–900+ ليخت كبير." },
-    { "kind": "place", "name": "Batroun Yacht Rental", "name_ar": "Batroun Yacht Rental، البترون", "region": "Batroun", "type": "Yacht", "lat": 34.256, "lng": 35.655, "whatsapp": "9613331169", "desc": "A private yacht with the sea and the Batroun coast behind, good for a summer reel or an engagement shoot. Shoot price not published: ask.", "desc_ar": "يخت خاص مع البحر وساحل البترون خلفه، مناسب لريل صيفي أو تصوير خطوبة. سعر التصوير غير منشور: اسأل." },
-    { "kind": "place", "name": "Amani Batroun, Ghouma", "name_ar": "Amani Batroun، غوما", "region": "Batroun", "type": "Villa", "lat": 34.243, "lng": 35.71, "whatsapp": "9613485348", "desc": "A luxurious heritage villa: high-ceilinged salon, antique furniture, outdoor spaces and a view. Lovely for evening dresses, jewellery or bridal editorials. Shoot price not published: ask.", "desc_ar": "فيلا تراثية فخمة: صالون بسقف عالٍ وأثاث أنتيك ومساحات خارجية وإطلالة. جميلة لفساتين السهرة أو المجوهرات أو تصوير العرائس. سعر جلسة التصوير غير منشور: اسأل." },
-    { "kind": "place", "name": "Beit Noun, Mechmech", "name_ar": "Beit Noun، مشمش", "region": "Byblos", "type": "Villa", "lat": 34.155, "lng": 35.735, "whatsapp": "9613272121", "desc": "A private stone house with an outdoor salon, gardens and an open view, for a bride or a brand campaign that needs shots inside and out. Exclusive packages for events; shoot price on request.", "desc_ar": "بيت حجري خاص مع صالون خارجي وحدائق ومنظر مفتوح، لتصوير عروس أو حملة براند تحتاج لقطات داخلية وخارجية. باقات حجز حصري للمناسبات؛ سعر جلسة التصوير عند الطلب." },
-    { "kind": "place", "name": "Villa Zahle", "name_ar": "Villa Zahle، زحلة", "region": "Zahle", "type": "Villa", "lat": 33.85, "lng": 35.9, "whatsapp": "96176354811", "desc": "A villa with a private pool: a Bekaa option for swimwear or lifestyle shoots without going to the coast. From $350 a night (stay, per its listing); a 2-hour shoot price and the owner's OK need confirming.", "desc_ar": "فيلا مع مسبح خاص: خيار في البقاع لتصوير ملابس السباحة أو الـlifestyle من دون مشوار إلى الساحل. من $350 لليلة (مبيت، حسب الإعلان)؛ سعر ساعتين تصوير وموافقة المالك بحاجة لتأكيد." },
-    { "kind": "place", "name": "Al Haush, Haouch el Ghanam", "name_ar": "Al Haush، حوش الغنم", "region": "Baalbek", "type": "Villa", "lat": 33.93, "lng": 36.06, "whatsapp": "96176884474", "desc": "A guesthouse and farm with a country feel, for family shoots or a food and local-products brand. Shoot price not published: ask.", "desc_ar": "بيت ضيافة ومزرعة بأجواء ريفية، للتصوير العائلي أو لبراند أكل ومنتجات محلية. سعر جلسة التصوير غير منشور: اسأل." },
-    { "kind": "place", "name": "XPERA Studio, Dekwaneh", "name_ar": "XPERA، الدكوانة", "region": "Metn", "type": "Apartment", "lat": 33.88, "lng": 35.545, "whatsapp": "96176983676", "desc": "A production studio with an outdoor space, booked in 4-hour slots. Price on request.", "desc_ar": "استوديو إنتاج مع مساحة خارجية، يُحجز بفترات ٤ ساعات. السعر عند الطلب." }
-  ]
+ "_about": "Owner's lists of 9 Dec 2026 (docs/owner-places-2026-12-09.md, docs/owner-rentals-2026-12-09.md). Applied by scripts/apply_owner_places.py. Coordinates are approximate (to the site, within a few hundred metres). Regions the app doesn't have yet are mapped to the nearest one: Hermel→Baalbek, Minieh-Danniyeh→Tripoli, Bint Jbeil/Marjayoun/Hasbaya→Nabatieh.",
+ "update": [
+  {
+   "id": "p6",
+   "entry_status": "check",
+   "entry_fee": "No confirmed current price (the 2,000 LBP on the Ministry of Tourism list is old). Citadel: 03 701 064. The old souk is free.",
+   "entry_fee_ar": "لا يوجد سعر حالي مؤكّد (الـ٢٬٠٠٠ ل.ل. على لائحة وزارة السياحة قديمة). القلعة: 03 701 064. السوق القديم مجاني."
+  },
+  {
+   "id": "p2",
+   "entry_status": "free"
+  },
+  {
+   "id": "p3",
+   "entry_status": "free"
+  },
+  {
+   "id": "p4",
+   "entry_status": "free"
+  },
+  {
+   "id": "v-deirqamar",
+   "entry_status": "free"
+  },
+  {
+   "id": "v-saidasouk",
+   "entry_status": "free"
+  },
+  {
+   "id": "v-hammana",
+   "entry_status": "free"
+  },
+  {
+   "id": "v-jezzine",
+   "entry_status": "free",
+   "entry_fee": "View from the main road",
+   "entry_fee_ar": "المطلّ من الطريق العام"
+  },
+  {
+   "id": "v-beiteddine",
+   "entry_status": "check"
+  },
+  {
+   "id": "v-bcharre",
+   "entry_status": "check"
+  },
+  {
+   "id": "v-qadisha",
+   "entry_status": "check"
+  },
+  {
+   "id": "v-akkar",
+   "entry_status": "check"
+  },
+  {
+   "id": "v-bkassine",
+   "entry_status": "check",
+   "entry_fee": "Depends on the entry point or tour",
+   "entry_fee_ar": "يتعلّق بنقطة الدخول أو الجولة"
+  },
+  {
+   "id": "v-faqra",
+   "entry_status": "paid",
+   "entry_fee": "50,000 LBP (2025 price)",
+   "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)"
+  },
+  {
+   "id": "v-anjar",
+   "entry_status": "paid",
+   "entry_fee": "100,000 LBP (2025 price)",
+   "entry_fee_ar": "١٠٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)"
+  },
+  {
+   "id": "p8",
+   "entry_status": "paid",
+   "entry_fee": "200,000 LBP (2025 price)",
+   "entry_fee_ar": "٢٠٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)"
+  },
+  {
+   "id": "p10",
+   "entry_status": "paid",
+   "entry_fee": "75,000 LBP (2025 price)",
+   "entry_fee_ar": "٧٥٬٠٠٠ ل.ل. (سعر ٢٠٢٥)"
+  },
+  {
+   "id": "p11",
+   "entry_status": "paid",
+   "entry_fee": "Barouk cedars, Shouf Cedar Reserve: 500,000 LBP by decree; the reserve's site shows $5",
+   "entry_fee_ar": "أرز الباروك، محمية أرز الشوف: ٥٠٠٬٠٠٠ ل.ل. بالمرسوم، وموقع المحمية يعرض $5"
+  },
+  {
+   "id": "p12",
+   "entry_status": "paid",
+   "entry_fee": "Tyre Coast Nature Reserve: 300,000 LBP",
+   "entry_fee_ar": "محمية شاطئ صور: ٣٠٠٬٠٠٠ ل.ل."
+  },
+  {
+   "id": "v-tannourine",
+   "entry_status": "paid",
+   "entry_fee": "300,000 LBP. Commercial shoots: 40 million LBP a day, after a request and approval",
+   "entry_fee_ar": "٣٠٠٬٠٠٠ ل.ل. التصوير التجاري: ٤٠ مليون ل.ل. باليوم بعد طلب وموافقة"
+  },
+  {
+   "id": "v-ehden",
+   "entry_status": "paid",
+   "entry_fee": "Horsh Ehden reserve: 300,000 LBP. Midan square: free",
+   "entry_fee_ar": "محمية حرج إهدن: ٣٠٠٬٠٠٠ ل.ل. ساحة الميدان: مجانية"
+  }
+ ],
+ "new": [
+  {
+   "id": "o-qaraoun",
+   "name": "Qaraoun Lake",
+   "name_ar": "بحيرة القرعون",
+   "region": "West Bekaa",
+   "type": "Nature",
+   "lat": 33.567,
+   "lng": 35.7,
+   "entry_status": "check",
+   "entry_fee": "Depends on the entry point or rest house",
+   "entry_fee_ar": "يتعلّق بنقطة الدخول أو الاستراحة",
+   "desc": "Lebanon's largest lake, with the dam and the Bekaa mountains around it. Calm water and reflections at sunrise.",
+   "desc_ar": "أكبر بحيرة في لبنان، مع السدّ وجبال البقاع حولها. مياه هادئة وانعكاسات جميلة عند الشروق.",
+   "search": [
+    "Qaraoun lake",
+    "Qaraoun dam",
+    "بحيرة القرعون"
+   ]
+  },
+  {
+   "id": "o-ammiq",
+   "name": "Ammiq Wetland",
+   "name_ar": "مستنقع عمّيق",
+   "region": "West Bekaa",
+   "type": "Nature",
+   "lat": 33.728,
+   "lng": 35.787,
+   "entry_status": "check",
+   "entry_fee": "Depends on the entry point or tour",
+   "entry_fee_ar": "يتعلّق بنقطة الدخول أو الجولة",
+   "desc": "The last big wetland of the Bekaa: reeds, water and migrating birds under the Barouk mountains.",
+   "desc_ar": "آخر أكبر مستنقع في البقاع: قصب ومياه وطيور مهاجرة تحت جبال الباروك.",
+   "search": [
+    "Aammiq wetland",
+    "Ammiq wetland",
+    "عميق البقاع"
+   ]
+  },
+  {
+   "id": "o-niha",
+   "name": "Niha Roman Temples",
+   "name_ar": "معابد نيحا الرومانية",
+   "region": "Zahle",
+   "type": "Heritage",
+   "lat": 33.8745,
+   "lng": 35.9772,
+   "entry_status": "paid",
+   "entry_fee": "50,000 LBP (2025 price)",
+   "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)",
+   "desc": "Two Roman temples on the hillside above Zahle, with big stone steps and columns.",
+   "desc_ar": "معبدان رومانيان على سفح الجبل فوق زحلة، مع درج حجري كبير وأعمدة.",
+   "search": [
+    "Niha temples",
+    "Niha Roman temple Bekaa",
+    "معابد نيحا"
+   ]
+  },
+  {
+   "id": "o-berdawni",
+   "name": "Berdawni River, Zahle",
+   "name_ar": "نهر البردوني، زحلة",
+   "region": "Zahle",
+   "type": "Nature",
+   "lat": 33.86,
+   "lng": 35.905,
+   "entry_status": "check",
+   "entry_fee": "Depends on the café or rest house",
+   "entry_fee_ar": "يتعلّق بالمقهى أو الاستراحة",
+   "desc": "The river through Wadi el Arayesh, with trees, small bridges and riverside cafés.",
+   "desc_ar": "النهر في وادي العرايش، مع الأشجار والجسور الصغيرة والمقاهي على ضفّته.",
+   "search": [
+    "Berdawni Zahle",
+    "Bardouni river Zahle",
+    "البردوني زحلة"
+   ]
+  },
+  {
+   "id": "o-yammouneh",
+   "name": "Yammouneh Nature Reserve",
+   "name_ar": "محمية اليمونة",
+   "region": "Baalbek",
+   "type": "Nature",
+   "lat": 34.135,
+   "lng": 36.03,
+   "entry_status": "paid",
+   "entry_fee": "500,000 LBP",
+   "entry_fee_ar": "٥٠٠٬٠٠٠ ل.ل.",
+   "desc": "A high mountain lake and juniper slopes above the Bekaa.",
+   "desc_ar": "بحيرة جبلية عالية ومنحدرات من شجر اللزّاب فوق البقاع.",
+   "search": [
+    "Yammouneh",
+    "Yammouneh lake",
+    "اليمونة"
+   ]
+  },
+  {
+   "id": "o-hermel-pyramid",
+   "name": "Hermel Pyramid (Qamouaa el Hermel)",
+   "name_ar": "قاموع الهرمل",
+   "region": "Baalbek",
+   "type": "Heritage",
+   "lat": 34.344,
+   "lng": 36.393,
+   "entry_status": "check",
+   "desc": "A lone stone monument with hunting scenes, standing on a hill in the open Hermel plain.",
+   "desc_ar": "نصب حجري وحيد عليه مشاهد صيد، على تلّة وسط سهل الهرمل المفتوح.",
+   "search": [
+    "Hermel pyramid",
+    "Qamouaa el Hermel",
+    "قاموع الهرمل"
+   ]
+  },
+  {
+   "id": "o-assi",
+   "name": "Assi (Orontes) River, Hermel",
+   "name_ar": "نهر العاصي، الهرمل",
+   "region": "Baalbek",
+   "type": "Nature",
+   "lat": 34.393,
+   "lng": 36.38,
+   "entry_status": "check",
+   "entry_fee": "Depends on the rest house or rafting tour",
+   "entry_fee_ar": "يتعلّق بالاستراحة أو جولة التجديف",
+   "desc": "Fast clear water, rafting and riverside restaurants in the north Bekaa.",
+   "desc_ar": "مياه سريعة وصافية وتجديف ومطاعم على ضفّة النهر في شمال البقاع.",
+   "search": [
+    "Orontes river Hermel",
+    "Assi river Hermel",
+    "نهر العاصي الهرمل"
+   ]
+  },
+  {
+   "id": "o-manara",
+   "name": "Manara Corniche",
+   "name_ar": "كورنيش المنارة",
+   "region": "Beirut",
+   "type": "Street",
+   "lat": 33.902,
+   "lng": 35.471,
+   "entry_status": "free",
+   "desc": "Beirut's seaside walk with the lighthouse, palm trees and the open sea.",
+   "desc_ar": "ممشى بيروت البحري مع المنارة وأشجار النخيل والبحر المفتوح.",
+   "search": [
+    "Corniche Beirut",
+    "Manara lighthouse Beirut",
+    "كورنيش بيروت"
+   ]
+  },
+  {
+   "id": "o-mtein",
+   "name": "Mtein Old Square",
+   "name_ar": "ساحة المتين",
+   "region": "Metn",
+   "type": "Heritage",
+   "lat": 33.881,
+   "lng": 35.781,
+   "entry_status": "free",
+   "desc": "An old stone square with arches and red-roofed houses in the upper Metn.",
+   "desc_ar": "ساحة حجرية قديمة بقناطر وبيوت بقرميد أحمر في المتن الأعلى.",
+   "search": [
+    "Mtein",
+    "Mtein square",
+    "المتين"
+   ]
+  },
+  {
+   "id": "o-broummana",
+   "name": "Broummana",
+   "name_ar": "برمّانا",
+   "region": "Metn",
+   "type": "Street",
+   "lat": 33.882,
+   "lng": 35.62,
+   "entry_status": "free",
+   "desc": "A summer town with pine trees, old houses and views down to Beirut.",
+   "desc_ar": "بلدة اصطياف مع أشجار الصنوبر والبيوت القديمة وإطلالة على بيروت.",
+   "search": [
+    "Broummana",
+    "Brummana Lebanon",
+    "برمانا"
+   ]
+  },
+  {
+   "id": "o-deirharf",
+   "name": "Deir el Harf",
+   "name_ar": "دير الحرف",
+   "region": "Baabda",
+   "type": "Nature",
+   "lat": 33.853,
+   "lng": 35.676,
+   "entry_status": "free",
+   "desc": "A quiet monastery hill with pines and a wide view over the Metn valleys.",
+   "desc_ar": "تلّة دير هادئة مع صنوبر وإطلالة واسعة على أودية المتن.",
+   "search": [
+    "Deir el Harf",
+    "Deir al Harf monastery",
+    "دير الحرف"
+   ]
+  },
+  {
+   "id": "o-bhamdoun",
+   "name": "Bhamdoun Village",
+   "name_ar": "بحمدون الضيعة",
+   "region": "Aley",
+   "type": "Street",
+   "lat": 33.801,
+   "lng": 35.66,
+   "entry_status": "free",
+   "desc": "Old stone houses, terraces and mountain lanes.",
+   "desc_ar": "بيوت حجرية قديمة وجلول وزواريب جبلية.",
+   "search": [
+    "Bhamdoun",
+    "Bhamdoun village",
+    "بحمدون"
+   ]
+  },
+  {
+   "id": "o-bsous",
+   "name": "Silk Museum Garden, Bsous",
+   "name_ar": "حديقة ومتحف الحرير، بسوس",
+   "region": "Aley",
+   "type": "Heritage",
+   "lat": 33.812,
+   "lng": 35.556,
+   "entry_status": "check",
+   "desc": "An old silk factory with stone arches, terraces and a garden of mulberry trees.",
+   "desc_ar": "معمل حرير قديم بقناطر حجرية وجلول وحديقة من أشجار التوت.",
+   "search": [
+    "Silk museum Bsous",
+    "Bsous Lebanon",
+    "متحف الحرير بسوس"
+   ]
+  },
+  {
+   "id": "o-teleferique",
+   "name": "Jounieh–Harissa Cable Car",
+   "name_ar": "تلفريك جونية وحريصا",
+   "region": "Jounieh",
+   "type": "Nature",
+   "lat": 33.975,
+   "lng": 35.616,
+   "entry_status": "paid",
+   "entry_fee": "500,000 LBP one way, 700,000 LBP return",
+   "entry_fee_ar": "٥٠٠٬٠٠٠ ل.ل. اتجاه واحد، ٧٠٠٬٠٠٠ ل.ل. روحة ورجعة",
+   "desc": "The cable car from Jounieh bay up to Our Lady of Lebanon in Harissa, over the whole bay.",
+   "desc_ar": "التلفريك من خليج جونية إلى سيدة لبنان في حريصا، فوق الخليج كلّه.",
+   "search": [
+    "Teleferique Jounieh",
+    "Harissa cable car",
+    "تلفريك جونية"
+   ]
+  },
+  {
+   "id": "o-jabalmoussa",
+   "name": "Jabal Moussa Reserve",
+   "name_ar": "محمية جبل موسى",
+   "region": "Keserwan",
+   "type": "Nature",
+   "lat": 34.05,
+   "lng": 35.708,
+   "entry_status": "paid",
+   "entry_fee": "$4",
+   "entry_fee_ar": "$4",
+   "desc": "A UNESCO biosphere reserve: forest trails, old stone stairs and valley views.",
+   "desc_ar": "محمية محيط حيوي لليونسكو: دروب في الغابة، درج حجري قديم وإطلالات على الوادي.",
+   "search": [
+    "Jabal Moussa",
+    "Jabal Moussa reserve",
+    "جبل موسى"
+   ]
+  },
+  {
+   "id": "o-byblos-souk",
+   "name": "Byblos Old Souk",
+   "name_ar": "سوق جبيل القديم",
+   "region": "Byblos",
+   "type": "Street",
+   "lat": 34.1208,
+   "lng": 35.647,
+   "entry_status": "free",
+   "desc": "Stone lanes, old shop fronts and bougainvillea in the heart of Byblos.",
+   "desc_ar": "زواريب حجرية وواجهات محلات قديمة والجهنّمية في قلب جبيل.",
+   "search": [
+    "Byblos old souk",
+    "Byblos souk",
+    "سوق جبيل"
+   ]
+  },
+  {
+   "id": "o-byblos-citadel",
+   "name": "Byblos Citadel and Archaeological Site",
+   "name_ar": "قلعة جبيل والموقع الأثري",
+   "region": "Byblos",
+   "type": "Heritage",
+   "lat": 34.1197,
+   "lng": 35.645,
+   "entry_status": "paid",
+   "entry_fee": "150,000 LBP (2025 price)",
+   "entry_fee_ar": "١٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)",
+   "desc": "The Crusader castle and ruins of one of the oldest cities in the world, above the sea.",
+   "desc_ar": "القلعة الصليبية وآثار واحدة من أقدم مدن العالم، فوق البحر.",
+   "search": [
+    "Byblos castle",
+    "Byblos citadel",
+    "قلعة جبيل"
+   ]
+  },
+  {
+   "id": "o-jaj",
+   "name": "Jaj Cedars Reserve",
+   "name_ar": "محمية أرز جاج",
+   "region": "Byblos",
+   "type": "Nature",
+   "lat": 34.164,
+   "lng": 35.795,
+   "entry_status": "paid",
+   "entry_fee": "200,000 LBP",
+   "entry_fee_ar": "٢٠٠٬٠٠٠ ل.ل.",
+   "desc": "Old cedar trees on a high ridge above Byblos, often in mist.",
+   "desc_ar": "أرز معمّر على قمّة عالية فوق جبيل، غالباً في الضباب.",
+   "search": [
+    "Jaj cedars",
+    "Cedars of Jaj",
+    "أرز جاج"
+   ]
+  },
+  {
+   "id": "o-bentael",
+   "name": "Bentael Nature Reserve",
+   "name_ar": "محمية بنتاعل",
+   "region": "Byblos",
+   "type": "Nature",
+   "lat": 34.13,
+   "lng": 35.693,
+   "entry_status": "paid",
+   "entry_fee": "300,000 LBP",
+   "entry_fee_ar": "٣٠٠٬٠٠٠ ل.ل.",
+   "desc": "Pine and oak forest with trails and a stone chapel, close to the coast.",
+   "desc_ar": "غابة صنوبر وسنديان مع دروب وكنيسة حجرية، قريبة من الساحل.",
+   "search": [
+    "Bentael",
+    "Bentael reserve",
+    "بنتاعل"
+   ]
+  },
+  {
+   "id": "o-batroun-wall",
+   "name": "Batroun Phoenician Wall",
+   "name_ar": "السور الفينيقي، البترون",
+   "region": "Batroun",
+   "type": "Heritage",
+   "lat": 34.255,
+   "lng": 35.656,
+   "entry_status": "free",
+   "desc": "An ancient sea wall of stone right on the water, with waves breaking over it at sunset.",
+   "desc_ar": "سور بحري قديم من الحجر على الماء مباشرة، تتكسّر عليه الأمواج عند الغروب.",
+   "search": [
+    "Phoenician wall Batroun",
+    "Batroun sea wall",
+    "السور الفينيقي البترون"
+   ]
+  },
+  {
+   "id": "o-baatara",
+   "name": "Baatara Gorge Waterfall (Balaa)",
+   "name_ar": "شلال بلعا",
+   "region": "Tannourine",
+   "type": "Nature",
+   "lat": 34.173,
+   "lng": 35.87,
+   "entry_status": "check",
+   "desc": "A waterfall dropping through three natural stone bridges into a deep sinkhole. Best in spring.",
+   "desc_ar": "شلال يسقط عبر ثلاثة جسور صخرية طبيعية في هوّة عميقة. الأجمل في الربيع.",
+   "search": [
+    "Baatara gorge waterfall",
+    "Balaa sinkhole",
+    "بلعا"
+   ]
+  },
+  {
+   "id": "o-balamand",
+   "name": "Balamand Monastery",
+   "name_ar": "دير البلمند",
+   "region": "Koura",
+   "type": "Heritage",
+   "lat": 34.371,
+   "lng": 35.788,
+   "entry_status": "check",
+   "desc": "A 12th-century monastery of honey-coloured stone among olive groves.",
+   "desc_ar": "دير من القرن الثاني عشر من حجر بلون العسل بين كروم الزيتون.",
+   "search": [
+    "Balamand monastery",
+    "Our Lady of Balamand",
+    "دير البلمند"
+   ]
+  },
+  {
+   "id": "o-natour",
+   "name": "Deir el Natour, Enfeh",
+   "name_ar": "دير الناطور، أنفه",
+   "region": "Koura",
+   "type": "Heritage",
+   "lat": 34.354,
+   "lng": 35.727,
+   "entry_status": "check",
+   "desc": "A small old monastery right on the sea below the Enfeh cliffs.",
+   "desc_ar": "دير قديم صغير على البحر مباشرة تحت صخور أنفه.",
+   "search": [
+    "Deir el Natour",
+    "Enfeh monastery",
+    "دير الناطور"
+   ]
+  },
+  {
+   "id": "o-tripoli-citadel",
+   "name": "Tripoli Citadel",
+   "name_ar": "قلعة طرابلس",
+   "region": "Tripoli",
+   "type": "Heritage",
+   "lat": 34.4335,
+   "lng": 35.8445,
+   "entry_status": "paid",
+   "entry_fee": "75,000 LBP (2025 price)",
+   "entry_fee_ar": "٧٥٬٠٠٠ ل.ل. (سعر ٢٠٢٥)",
+   "desc": "The Crusader castle of Saint-Gilles above the old city and the Abou Ali river.",
+   "desc_ar": "قلعة سان جيل الصليبية فوق المدينة القديمة ونهر أبو علي.",
+   "search": [
+    "Citadel of Raymond de Saint-Gilles",
+    "Tripoli citadel Lebanon",
+    "قلعة طرابلس"
+   ]
+  },
+  {
+   "id": "o-khan-saboun",
+   "name": "Khan al Saboun, Tripoli",
+   "name_ar": "خان الصابون، طرابلس",
+   "region": "Tripoli",
+   "type": "Heritage",
+   "lat": 34.4363,
+   "lng": 35.8423,
+   "entry_status": "check",
+   "desc": "An Ottoman caravanserai where olive-oil soap is still made, with a stone courtyard.",
+   "desc_ar": "خان عثماني ما زال يُصنع فيه صابون زيت الزيتون، مع باحة حجرية.",
+   "search": [
+    "Khan al Saboun Tripoli",
+    "Khan es Saboun",
+    "خان الصابون"
+   ]
+  },
+  {
+   "id": "o-palm-islands",
+   "name": "Palm Islands Nature Reserve",
+   "name_ar": "محمية جزر النخل",
+   "region": "Tripoli",
+   "type": "Beach",
+   "lat": 34.494,
+   "lng": 35.775,
+   "entry_status": "paid",
+   "entry_fee": "3,000,000 LBP reserve entry. Check the boat price with the operator",
+   "entry_fee_ar": "٣٬٠٠٠٬٠٠٠ ل.ل. رسم دخول المحمية. تأكّد من سعر القارب مع المشغّل",
+   "desc": "Small islands off Tripoli with sandy beaches and clear water, reached by boat.",
+   "desc_ar": "جزر صغيرة قبالة طرابلس مع شواطئ رملية ومياه صافية، يُوصل إليها بالقارب.",
+   "search": [
+    "Palm Islands Lebanon",
+    "Rabbit island Tripoli",
+    "جزر النخل"
+   ]
+  },
+  {
+   "id": "o-sfireh",
+   "name": "Sfireh Roman Ruins, Danniyeh",
+   "name_ar": "آثار السفيرة، الضنية",
+   "region": "Tripoli",
+   "type": "Heritage",
+   "lat": 34.385,
+   "lng": 36.064,
+   "entry_status": "check",
+   "desc": "Roman temple ruins in the green Danniyeh mountains.",
+   "desc_ar": "آثار معابد رومانية في جبال الضنية الخضراء.",
+   "search": [
+    "Sfireh temples",
+    "Sfire Lebanon",
+    "السفيرة"
+   ]
+  },
+  {
+   "id": "o-sir-danniyeh",
+   "name": "Sir ed-Danniyeh",
+   "name_ar": "سير الضنية",
+   "region": "Tripoli",
+   "type": "Nature",
+   "lat": 34.381,
+   "lng": 36.032,
+   "entry_status": "free",
+   "desc": "A mountain town with waterfalls, springs and terraced valleys.",
+   "desc_ar": "بلدة جبلية مع شلالات وينابيع وأودية مدرّجة.",
+   "search": [
+    "Sir Danniyeh",
+    "Sir ed-Danniyeh",
+    "سير الضنية"
+   ]
+  },
+  {
+   "id": "o-fnaydeq",
+   "name": "Adhr Forest, Fnaydeq",
+   "name_ar": "غابة العذر، فنيدق",
+   "region": "Akkar",
+   "type": "Nature",
+   "lat": 34.484,
+   "lng": 36.207,
+   "entry_status": "check",
+   "desc": "One of the largest forests in Lebanon: fir, cedar and oak on the Akkar mountains.",
+   "desc_ar": "من أكبر غابات لبنان: شوح وأرز وسنديان على جبال عكار.",
+   "search": [
+    "Fnaydeq forest",
+    "Fnaideq Akkar",
+    "فنيدق"
+   ]
+  },
+  {
+   "id": "o-minjez",
+   "name": "Minjez Temple",
+   "name_ar": "معبد منجز",
+   "region": "Akkar",
+   "type": "Heritage",
+   "lat": 34.641,
+   "lng": 36.336,
+   "entry_status": "check",
+   "desc": "Old temple ruins near the river on the far north border of Akkar.",
+   "desc_ar": "آثار معبد قديم قرب النهر على الحدود الشمالية لعكار.",
+   "search": [
+    "Mounjez",
+    "Minjez Akkar",
+    "منجز"
+   ]
+  },
+  {
+   "id": "o-khan-franj",
+   "name": "Khan el Franj, Saida",
+   "name_ar": "خان الإفرنج، صيدا",
+   "region": "Saida",
+   "type": "Heritage",
+   "lat": 33.5632,
+   "lng": 35.372,
+   "entry_status": "check",
+   "desc": "A 17th-century inn with a big arched courtyard and a fountain in old Saida.",
+   "desc_ar": "خان من القرن السابع عشر مع باحة كبيرة بقناطر ونافورة في صيدا القديمة.",
+   "search": [
+    "Khan el Franj",
+    "Khan al-Franj Sidon",
+    "خان الإفرنج"
+   ]
+  },
+  {
+   "id": "o-tyre-bass",
+   "name": "Tyre Al-Bass Ruins",
+   "name_ar": "آثار البص، صور",
+   "region": "Tyre",
+   "type": "Heritage",
+   "lat": 33.2706,
+   "lng": 35.2085,
+   "entry_status": "paid",
+   "entry_fee": "50,000 LBP (2025 price)",
+   "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)",
+   "desc": "The Roman arch, the long colonnaded road and the hippodrome of Tyre.",
+   "desc_ar": "القوس الروماني والطريق الطويل بالأعمدة وميدان سباق الخيل في صور.",
+   "search": [
+    "Al-Bass Tyre",
+    "Tyre hippodrome",
+    "آثار البص"
+   ]
+  },
+  {
+   "id": "o-tyre-mina",
+   "name": "Tyre Al-Mina Ruins",
+   "name_ar": "آثار المدينة، المينا، صور",
+   "region": "Tyre",
+   "type": "Heritage",
+   "lat": 33.273,
+   "lng": 35.194,
+   "entry_status": "paid",
+   "entry_fee": "100,000 LBP (2025 price)",
+   "entry_fee_ar": "١٠٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)",
+   "desc": "Columns and mosaic streets of old Tyre right by the sea.",
+   "desc_ar": "أعمدة وشوارع بالفسيفساء من صور القديمة على البحر مباشرة.",
+   "search": [
+    "Al Mina Tyre archaeological",
+    "Tyre columns sea",
+    "آثار صور"
+   ]
+  },
+  {
+   "id": "o-beaufort",
+   "name": "Beaufort Castle (Qalaat al-Shaqif), Arnoun",
+   "name_ar": "قلعة الشقيف، أرنون",
+   "region": "Nabatieh",
+   "type": "Heritage",
+   "lat": 33.3272,
+   "lng": 35.5301,
+   "entry_status": "paid",
+   "entry_fee": "50,000 LBP (2025 price)",
+   "entry_fee_ar": "٥٠٬٠٠٠ ل.ل. (سعر ٢٠٢٥)",
+   "warning": "Near the southern border: check the security situation before you go.",
+   "warning_ar": "قرب الحدود الجنوبية: تأكّد من الوضع الأمني قبل الذهاب.",
+   "desc": "A Crusader castle on a cliff above the Litani river.",
+   "desc_ar": "قلعة صليبية على جرف فوق نهر الليطاني.",
+   "search": [
+    "Beaufort castle Lebanon",
+    "Qalaat al-Shaqif",
+    "قلعة الشقيف"
+   ]
+  },
+  {
+   "id": "o-tebnine",
+   "name": "Tebnine Castle",
+   "name_ar": "قلعة تبنين",
+   "region": "Nabatieh",
+   "type": "Heritage",
+   "lat": 33.1955,
+   "lng": 35.412,
+   "entry_status": "check",
+   "warning": "Near the southern border: check the security situation before you go.",
+   "warning_ar": "قرب الحدود الجنوبية: تأكّد من الوضع الأمني قبل الذهاب.",
+   "desc": "A Crusader hilltop castle in Bint Jbeil district.",
+   "desc_ar": "قلعة صليبية على تلّة في قضاء بنت جبيل.",
+   "search": [
+    "Tebnine castle",
+    "Toron castle Tibnin",
+    "قلعة تبنين"
+   ]
+  },
+  {
+   "id": "o-marjayoun",
+   "name": "Jdeidet Marjayoun",
+   "name_ar": "جديدة مرجعيون",
+   "region": "Nabatieh",
+   "type": "Street",
+   "lat": 33.3597,
+   "lng": 35.5895,
+   "entry_status": "free",
+   "warning": "Near the southern border: check the security situation before you go.",
+   "warning_ar": "قرب الحدود الجنوبية: تأكّد من الوضع الأمني قبل الذهاب.",
+   "desc": "Old stone houses with red roofs and arched windows in Marjayoun.",
+   "desc_ar": "بيوت حجرية قديمة بقرميد أحمر ونوافذ مقنطرة في مرجعيون.",
+   "search": [
+    "Marjayoun",
+    "Jdeidet Marjayoun",
+    "مرجعيون"
+   ]
+  },
+  {
+   "id": "o-hasbaya-citadel",
+   "name": "Chehab Citadel, Hasbaya",
+   "name_ar": "قلعة الشهابيين، حاصبيا",
+   "region": "Nabatieh",
+   "type": "Heritage",
+   "lat": 33.3976,
+   "lng": 35.6847,
+   "entry_status": "check",
+   "desc": "The old palace-fortress of the Chehab emirs, still lived in, under Mount Hermon.",
+   "desc_ar": "القصر القلعة القديم للأمراء الشهابيين، ما زال مسكوناً، تحت جبل الشيخ.",
+   "search": [
+    "Chehab citadel Hasbaya",
+    "Hasbaya castle",
+    "قلعة حاصبيا"
+   ]
+  },
+  {
+   "id": "o-souk-khan",
+   "name": "Souk al-Khan, Hasbaya",
+   "name_ar": "سوق الخان، حاصبيا",
+   "region": "Nabatieh",
+   "type": "Heritage",
+   "lat": 33.391,
+   "lng": 35.661,
+   "entry_status": "free",
+   "desc": "An old caravan market by the Hasbani river, with stone arches and plane trees.",
+   "desc_ar": "سوق قوافل قديم قرب نهر الحاصباني، مع قناطر حجرية وأشجار الدلب.",
+   "search": [
+    "Souk al-Khan Hasbaya",
+    "Hasbaya khan",
+    "سوق الخان حاصبيا"
+   ]
+  }
+ ],
+ "rentals": [
+  {
+   "kind": "place",
+   "name": "VIP Yachting, Dbayeh Marina",
+   "name_ar": "VIP Yachting، مارينا ضبيّة",
+   "region": "Metn",
+   "type": "Yacht",
+   "lat": 33.935,
+   "lng": 35.585,
+   "whatsapp": "96170293293",
+   "desc": "Luxury yachts for fashion, jewellery or couples shoots, best at sunset. Reference charter prices: Posillipo 70, $3,000 half day / $4,000 full day; Astondoa 102, $6,500 half day / $8,500 full day. For shots on deck, ask for an hour with the yacht moored in the marina. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "يخوت فخمة لتصوير الأزياء أو المجوهرات أو الأزواج، خصوصاً وقت الغروب. أسعار مرجعية للاستئجار: Posillipo 70، $3,000 نصف نهار / $4,000 نهار كامل؛ Astondoa 102، $6,500 نصف نهار / $8,500 نهار كامل. للقطات على السطح، اسأل عن ساعة واليخت راسٍ في المارينا. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "ask",
+   "price_amount": null
+  },
+  {
+   "kind": "place",
+   "name": "Batroun Yacht Rental",
+   "name_ar": "Batroun Yacht Rental، البترون",
+   "region": "Batroun",
+   "type": "Yacht",
+   "lat": 34.256,
+   "lng": 35.655,
+   "whatsapp": "9613331169",
+   "desc": "A private yacht with the sea and the Batroun coast behind, good for a summer reel or an engagement shoot. Price for a shoot booking not published: ask. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "يخت خاص مع البحر وساحل البترون خلفه، مناسب لريل صيفي أو تصوير خطوبة. سعر الحجز للتصوير غير منشور: اسأل. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "ask",
+   "price_amount": null
+  },
+  {
+   "kind": "place",
+   "name": "Amani Batroun, Ghouma",
+   "name_ar": "Amani Batroun، غوما",
+   "region": "Batroun",
+   "type": "Villa",
+   "lat": 34.243,
+   "lng": 35.71,
+   "whatsapp": "9613485348",
+   "desc": "A luxurious heritage villa in Ghouma, Batroun: high-ceilinged salon, antique furniture, outdoor spaces and a view. Shoot price not published: ask. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "فيلا تراثية فخمة في غوما، البترون: صالون بسقف عالٍ، أثاث قديم، مساحات خارجية وإطلالة. سعر جلسة التصوير غير منشور: اسأل. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "ask",
+   "price_amount": null
+  },
+  {
+   "kind": "place",
+   "name": "Beit Noun, Mechmech",
+   "name_ar": "Beit Noun، مشمش",
+   "region": "Byblos",
+   "type": "Villa",
+   "lat": 34.155,
+   "lng": 35.735,
+   "whatsapp": "9613272121",
+   "desc": "A stone house with gardens and outdoor spaces in Mechmech, Byblos, for a bride or a brand campaign that needs shots inside and out. Shoot price not published: ask. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "بيت حجري مع حدائق ومساحات خارجية في مشمش، جبيل، لعروس أو حملة لعلامة تجارية تحتاج لقطات في الداخل والخارج. سعر جلسة التصوير غير منشور: اسأل. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "ask",
+   "price_amount": null
+  },
+  {
+   "kind": "place",
+   "name": "Villa Zahle",
+   "name_ar": "Villa Zahle، زحلة",
+   "region": "Zahle",
+   "type": "Villa",
+   "lat": 33.85,
+   "lng": 35.9,
+   "whatsapp": "96176354811",
+   "desc": "A villa with a private pool: a Bekaa option for swimwear or lifestyle shoots without going to the coast. From $350 a night. The price of a 2-hour shoot and the owner's OK need to be confirmed. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "فيلا مع مسبح خاص: خيار في البقاع لتصوير ملابس السباحة أو اللايف ستايل بدون النزول إلى الساحل. من $350 لليلة. سعر جلسة تصوير لساعتين وموافقة المالك بحاجة إلى تأكيد. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "daily",
+   "price_amount": 350
+  },
+  {
+   "kind": "place",
+   "name": "Al Haush, Haouch el Ghanam",
+   "name_ar": "Al Haush، حوش الغنم",
+   "region": "Baalbek",
+   "type": "Villa",
+   "lat": 33.93,
+   "lng": 36.06,
+   "whatsapp": "96176884474",
+   "desc": "A guesthouse and farm in Haouch el Ghanam, Bekaa, for country-style shoots: family photos or a food and local-products brand. Shoot price not published: ask. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "بيت ضيافة ومزرعة في حوش الغنم، البقاع، للتصوير الريفي: صور عائلية أو علامة للأكل والمنتجات المحلية. سعر جلسة التصوير غير منشور: اسأل. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "ask",
+   "price_amount": null
+  },
+  {
+   "kind": "place",
+   "name": "XPERA Studio, Dekwaneh",
+   "name_ar": "XPERA، الدكوانة",
+   "region": "Metn",
+   "type": "Apartment",
+   "lat": 33.88,
+   "lng": 35.545,
+   "whatsapp": "96176983676",
+   "desc": "A photo and video production studio, Monday to Thursday, booked in 4-hour slots: from $450 for 4 hours. Prices as published in December 2026; for 2027 the final price is confirmed with the place (date, length, and whether the shoot is commercial).",
+   "desc_ar": "استوديو تصوير وإنتاج من الاثنين إلى الخميس، يُحجز بفترات 4 ساعات: من $450 لـ4 ساعات. الأسعار كما نُشرت في كانون الأول 2026؛ لحجوزات 2027 يُؤكَّد السعر النهائي مع المكان (التاريخ، المدة، وإن كان التصوير تجارياً).",
+   "price_kind": "ask",
+   "price_amount": null
+  }
+ ]
 }

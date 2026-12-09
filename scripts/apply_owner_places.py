@@ -44,7 +44,8 @@ for i, r in enumerate(data["rentals"]):
     pid = "pl-r-" + "".join(ch for ch in r["name"].lower() if ch.isalnum())[:24]
     cols = dict(
         id=pid, owner_id=None, name=r["name"], name_ar=r["name_ar"], region=r["region"], type=r["type"],
-        description=r["desc"], description_ar=r["desc_ar"], access="private", price_kind="ask",
+        description=r["desc"], description_ar=r["desc_ar"], access="private",
+        price_kind=r.get("price_kind", "ask"), price_amount=r.get("price_amount"),
         lat=r["lat"], lng=r["lng"], exact_location_visible=False, is_rental=True, status="live",
         allows_commercial=True,
     )
