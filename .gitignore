@@ -54,3 +54,4 @@ supabase/.branches/
 /data/*.csv
 !/data/pages_template.csv
 /backups/
+snapspotter-backup-*.json
