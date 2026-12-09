@@ -12,6 +12,7 @@ import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 import { REGIONS, isGovernorate, type Coords, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
+import { PinTapLayer, usePinTap } from '../src/components/PinTapLayer';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
 import { placeThumb } from '../src/lib/images';
 import { placeName } from '../src/lib/localized';
@@ -53,6 +54,7 @@ export default function MapScreen() {
   const mapStyle = useMapStyle(false);
   const [layer, setLayer] = useState<Layer>('Places');
   const [selected, setSelected] = useState<Pin | null>(null);
+  const tap = usePinTap<Pin>(setSelected);
   const [region, setRegion] = useState<Region | null>(null);
   const [picker, setPicker] = useState(false);
   const [hasLocation, setHasLocation] = useState(false);
@@ -127,7 +129,7 @@ export default function MapScreen() {
   return (
     <View style={{ flex: 1 }}>
       {mapStyle ? (
-        <Map style={{ flex: 1 }} mapStyle={mapStyle} compass={false} touchPitch={false} onPress={() => setSelected(null)}>
+        <Map style={{ flex: 1 }} mapStyle={mapStyle} compass={false} touchPitch={false} onPress={tap.onMapPress}>
           <Camera ref={cameraRef} initialViewState={{ center: LEBANON_CENTER, zoom: ZOOM.lebanon }} />
           {hasLocation ? <NativeUserLocation /> : null}
           {selected?.approximate ? (
@@ -139,8 +141,13 @@ export default function MapScreen() {
               <Layer type="line" id="approximate-area-line" style={{ lineColor: PIN_COLORS[selected.layer], lineWidth: 1.5 }} />
             </GeoJSONSource>
           ) : null}
+          <PinTapLayer
+            id="pin-taps"
+            pins={pins.map((p) => ({ key: p.key, lng: p.coords.longitude, lat: p.coords.latitude }))}
+            onPick={(key, e) => { const p = pins.find((x) => x.key === key); if (p) tap.pick(p, e); }}
+          />
           {pins.map((p) => (
-            <Marker key={p.key} id={p.key} lngLat={[p.coords.longitude, p.coords.latitude]} anchor="bottom" onPress={() => setSelected(p)}>
+            <Marker key={p.key} id={p.key} lngLat={[p.coords.longitude, p.coords.latitude]} anchor="bottom" onPress={(e) => tap.pick(p, e)}>
               <View accessibilityLabel={p.title} style={{ alignItems: 'center' }}>
                 <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={PIN_COLORS[p.layer]} />
               </View>

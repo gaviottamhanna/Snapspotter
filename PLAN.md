@@ -749,3 +749,5 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 (Already the rule since the jobs board: only photographer or studio page owners post, checked by the database; everyone sees open jobs.)
 
 > Bady accept snapspotter codes tbayen 3nd studios w photographers w heni am ysawy their profile
+
+> بدي قلك شي انو بدي بس الناس تفتح الخريطة ادا كبست على شي بالخريطة انو يفتح شو هيدا انو بس تكبس على النقطة الخصرا يفتحلا شو هيدا

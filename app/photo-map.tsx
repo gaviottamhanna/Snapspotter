@@ -5,6 +5,7 @@ import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { Camera, Map, Marker } from '@maplibre/maplibre-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { PinTapLayer, usePinTap } from '../src/components/PinTapLayer';
 import { RatingLine } from '../src/components/Reviews';
 import { Button, Chip, IconButton, Muted } from '../src/components/ui';
 import { dirIcon, t } from '../src/i18n';
@@ -44,6 +45,7 @@ export default function PhotoMap() {
   });
   const [filter, setFilter] = useState<MapFilter>('all');
   const [selected, setSelected] = useState<MapPlace | null>(null);
+  const tap = usePinTap<MapPlace>(setSelected);
   // Heritage sites first and always, even if Google Places is not switched on or fails.
   const all = useMemo(() => withHeritage(q.data?.places ?? [], heritagePlaces((k) => t(`photo_map.site_${k}`))), [q.data]);
   const shown = useMemo(() => filterPlaces(all, filter), [all, filter]);
@@ -55,15 +57,21 @@ export default function PhotoMap() {
   return (
     <View style={{ flex: 1 }}>
       {mapStyle ? (
-        <Map testID="map" style={{ flex: 1 }} mapStyle={mapStyle} compass={false} touchPitch={false} onPress={() => setSelected(null)}>
+        <Map testID="map" style={{ flex: 1 }} mapStyle={mapStyle} compass={false} touchPitch={false} onPress={tap.onMapPress}>
           <Camera initialViewState={{ center: [LEBANON_CAMERA.center.longitude, LEBANON_CAMERA.center.latitude], zoom: LEBANON_CAMERA.zoom }} />
+          <PinTapLayer
+            id="photo-pin-taps"
+            raise={0}
+            pins={shown.map((p) => ({ key: p.id, lng: p.lng, lat: p.lat }))}
+            onPick={(key, e) => { const p = shown.find((x) => x.id === key); if (p) tap.pick(p, e); }}
+          />
           {shown.map((p) => (
             <Marker
               key={p.id}
               id={p.id}
               lngLat={[p.lng, p.lat]}
               accessibilityLabel={`${p.name}, ${t(`photo_map.kind_${p.category}`)}`}
-              onPress={() => setSelected(p)}
+              onPress={(e) => tap.pick(p, e)}
             >
               <Pin kind={p.category} selected={selected?.id === p.id} />
             </Marker>
