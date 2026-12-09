@@ -819,5 +819,62 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezzine_6.JPG",
       "source": "wikimedia"
     }
+  ],
+  "v-anjar": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/6e753354f02bd0cb.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/6e753354f02bd0cb_thumb.jpg",
+      "width": 1600,
+      "height": 1110,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anjar_-_chapiteau.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/e0db3320cf372eeb.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/e0db3320cf372eeb_thumb.jpg",
+      "width": 1600,
+      "height": 1054,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anjar_-_Cardo_vu_du_nord_1.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/0103a73071d7e250.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/0103a73071d7e250_thumb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anjar_-_decumanus_vue_de_l%27est.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/03e1d049a7fe58c3.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/03e1d049a7fe58c3_thumb.jpg",
+      "width": 1600,
+      "height": 1085,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anjar_-_Cardo_vu_du_nord_2.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/219d717db9d29a6a.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-anjar/219d717db9d29a6a_thumb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "author": "Eusebius",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anjar_vu_du_palais.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
