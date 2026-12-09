@@ -681,3 +681,7 @@ Status: ideas, not yet decided when to build (see PROGRESS.md, Suggestions).
 
 ## Owner's places and entry prices (9 Dec 2026)
 The owner sent a full list of places by district with entry prices, free places, places whose price needs checking, and the commercial-shoot note. Saved word for word in `docs/owner-places-2026-12-09.md`. To add to the app.
+
+## Owner's private rental places (9 Dec 2026)
+Yachts, villas and a production studio to rent for shoots, saved word for word in `docs/owner-rentals-2026-12-09.md`.
+Owner's rule, her words: «هودي بدنا ننتبه بس صحابينن يفتحو نحنا منشيلن».
