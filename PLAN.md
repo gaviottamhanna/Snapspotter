@@ -699,3 +699,13 @@ Owner's rule, her words: «هودي بدنا ننتبه بس صحابينن يف
 > ما بدي تنكتب for sale، بدي تنكتب إنه مثلا gallery أو شي خاص بإنه يعرفوا إنه نحن عم نبيع صور بهيدا المطرح.
 
 > Photo shop
+
+### Owner's business rules, 9 Dec 2026 (subscriptions, fees, Hidden Gems points)
+Sent as a code document right after "ليك بدي زبط subscriptionsss". Kept word for word in
+`docs/owner-business-rules-2026-12-09.md`. Summary of its rules (the document wins if this differs):
+1. First 2 months free for everyone; selling photos during them costs $10 to unlock.
+2. After 2 months photographers / studios pick a plan; any plan includes selling.
+3. Photographer plans: $15 → 15 pics | $25 → 30 pics + 3 reels | $40 → 50 pics + 10 reels + top of search.
+4. Studio plans: $25 → 15 pics + 1 reel | $35 → 25 pics + 5 reels | $50 → 60 pics + 15 reels.
+5. Posting a house or a boat: $5 per post.
+6. Visitors submit Hidden Gems (photo + details); approved → points → discount code on a photo session or studio booking.
