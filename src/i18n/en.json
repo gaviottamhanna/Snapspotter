@@ -1791,7 +1791,9 @@
     "code_valid_text": "Give {{percent}}% off this booking, then mark the code as used so it cannot be used again.",
     "mark_used": "Mark as used",
     "marked_used": "The code is marked as used.",
-    "partner_after_save": "Save your page first, then switch this on."
+    "partner_after_save": "Save your page first, then switch this on.",
+    "share_card": "Share a hidden gem",
+    "share_card_points": "Earn 50 points"
   },
   "admin_gems": {
     "menu": "Hidden Gems",

@@ -169,6 +169,7 @@ export default function MapScreen() {
             <Text style={font.label}>{region ? tOpt(region) : (hasLocation ? t('map.near_me') : t('map.all_of_lebanon'))}</Text>
             <Ionicons name="chevron-down" size={16} color={colors.textMuted} style={{ marginStart: 'auto' }} />
           </Pressable>
+          <IconButton icon="diamond-outline" label={t('gems.share_card')} bg={colors.white} onPress={() => router.push('/gems/new')} />
           <IconButton icon="aperture-outline" label={t('photo_map.open')} bg={colors.white} onPress={() => router.push('/photo-map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm }}>

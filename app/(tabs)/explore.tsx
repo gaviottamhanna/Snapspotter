@@ -90,7 +90,7 @@ export default function Explore() {
               <StoryCircles />
               {featured.length ? <Featured items={featured} /> : null}
               <GuideStrip />
-              {gems.length ? <HiddenGems gems={gems} /> : null}
+              <HiddenGems gems={gems} />
             </>
           ) : undefined
         }
@@ -142,6 +142,8 @@ function HiddenGems({ gems }: { gems: Place[] }) {
         keyExtractor={(p) => p.id}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: spacing.md }}
+        ListHeaderComponent={<ShareGemCard />}
+        ListHeaderComponentStyle={{ marginEnd: gems.length ? spacing.md : 0 }}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/place/${item.id}`)} style={{ width: 150 }}>
             <Photo uri={placeThumb(item.images[0])} thumb style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
@@ -153,5 +155,25 @@ function HiddenGems({ gems }: { gems: Place[] }) {
         )}
       />
     </View>
+  );
+}
+
+/** First card of the Hidden Gems row: send a place with your own photo and earn points (owner, 9 Dec 2026). */
+function ShareGemCard() {
+  return (
+    <Pressable
+      onPress={() => router.push('/gems/new')}
+      accessibilityRole="button"
+      accessibilityLabel={t('gems.share_card')}
+      style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.primary, padding: spacing.md, justifyContent: 'space-between' }}
+    >
+      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name="add" size={28} color={colors.white} />
+      </View>
+      <View>
+        <Text style={[font.h3, { color: colors.white }]}>{t('gems.share_card')}</Text>
+        <Text style={[font.small, { color: colors.white, marginTop: 4 }]}>{t('gems.share_card_points')}</Text>
+      </View>
+    </Pressable>
   );
 }

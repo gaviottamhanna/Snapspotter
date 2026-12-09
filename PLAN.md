@@ -751,3 +751,7 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 > Bady accept snapspotter codes tbayen 3nd studios w photographers w heni am ysawy their profile
 
 > بدي قلك شي انو بدي بس الناس تفتح الخريطة ادا كبست على شي بالخريطة انو يفتح شو هيدا انو بس تكبس على النقطة الخصرا يفتحلا شو هيدا
+
+> Where can we put share hidden gems so people can reach it fast
+> Sawili 1 w 2
+(1 = a "+ Share a hidden gem, earn 50 points" card first in Explore's Hidden Gems row; 2 = a button on the map.)

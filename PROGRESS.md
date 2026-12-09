@@ -62,6 +62,8 @@ Done:
 
 - 2026-12-09 Map pins: a tap on a green pin opens its card again. On Android the tap also reached the map, whose own tap closed the card at once; now the pin tap stops there, and an invisible tap area on each pin head catches taps the pin misses (`src/components/PinTapLayer.tsx`, used in `app/map.tsx` and `app/photo-map.tsx`). Not testable on a phone from here: owner to try.
 
+- 2026-12-09 Hidden Gems easy to reach: a green "+ Share a hidden gem / Earn 50 points" card first in Explore's Hidden Gems row (the row now always shows), and a diamond button on the map (`app/(tabs)/explore.tsx`, `app/map.tsx`).
+
 ## 🔄 In progress
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
 - Earlier: Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk
