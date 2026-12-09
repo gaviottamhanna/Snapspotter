@@ -107,6 +107,11 @@ function Gate() {
       <Stack.Screen name="admin-gems" options={{ title: t('admin_gems.menu') }} />
       <Stack.Screen name="gems/index" options={{ title: t('gems.title') }} />
       <Stack.Screen name="gems/new" options={{ title: t('gems.send') }} />
+      <Stack.Screen name="story/view" options={{ headerShown: false, animation: 'fade', presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="story/new" options={{ title: t('pro_stories.your_story') }} />
+      <Stack.Screen name="guide/index" options={{ title: t('guide.title') }} />
+      <Stack.Screen name="guide/[id]" options={{ title: t('guide.title') }} />
+      <Stack.Screen name="admin-guide" options={{ title: t('admin_guide.title') }} />
       <Stack.Screen name="admin-plans" options={{ title: t('admin_plans.menu') }} />
       <Stack.Screen name="admin-featured" options={{ title: t('_layout.admin_featured') }} />
       <Stack.Screen name="p/[slug]" options={{ title: t('_layout.p_slug') }} />

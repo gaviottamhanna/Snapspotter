@@ -16,6 +16,7 @@ import { placeName } from '../../src/lib/localized';
 import { useViewSource } from '../../src/lib/viewSource';
 import { dailyPick, proFirst } from '../../src/lib/rating';
 import { beirutDay } from '../../src/lib/sun';
+import { GuideStrip, StoryCircles } from '../../src/components/StoriesBar';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
@@ -84,9 +85,11 @@ export default function Explore() {
         keyExtractor={(p) => p.id}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}
         ListHeaderComponent={
-          feed === 'For you' && !region && (gems.length || featured.length) ? (
+          feed === 'For you' && !region ? (
             <>
+              <StoryCircles />
               {featured.length ? <Featured items={featured} /> : null}
+              <GuideStrip />
               {gems.length ? <HiddenGems gems={gems} /> : null}
             </>
           ) : undefined

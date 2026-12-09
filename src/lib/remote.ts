@@ -945,7 +945,7 @@ export async function requestClaim(code: string): Promise<{ ok: true } | { ok: f
 
 /* ---------------------------- reports and blocks ---------------------------- */
 
-export type ReportKind = 'photographer' | 'studio' | 'creator' | 'place' | 'review' | 'message' | 'conversation' | 'photo' | 'user';
+export type ReportKind = 'photographer' | 'studio' | 'creator' | 'place' | 'review' | 'message' | 'conversation' | 'photo' | 'user' | 'story';
 export const REPORT_REASONS = ['fake_profile', 'scam', 'no_show', 'harassment', 'inappropriate_photos', 'wrong_location', 'other'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 export type SafetyResult = { ok: true } | { ok: false; error: 'SIGN_IN_REQUIRED' | 'SELF' | 'RATE_LIMIT' | 'NO_OWNER' | 'OFFLINE' | 'OTHER' };
