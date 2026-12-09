@@ -30,6 +30,19 @@ describe('creating a pro page', () => {
   });
 });
 
+describe('picking several photos at once', () => {
+  it('keeps all of them, publishes the first 5 and makes the first the cover', async () => {
+    const { result } = await signedInPhotographer();
+    await act(async () => result.current.savePhotographer({ displayName: 'Rami', regions: ['Beirut'], specialties: ['Wedding'] }));
+    await act(async () => result.current.addPhotos('photographer', [1, 2, 3, 4, 5, 6, 7].map((i) => `file:///pick${i}.jpg`)));
+
+    const page = result.current.photographer!;
+    expect(page.photos).toHaveLength(7);
+    expect(page.photos.filter((p) => p.published)).toHaveLength(BASIC_PHOTO_LIMIT);
+    expect(page.coverId).toBe(page.photos[0].id);
+  });
+});
+
 describe('the 5-photo limit on Basic', () => {
   it('publishes the first 5 photos and keeps the 6th as a draft', async () => {
     const { result } = await signedInPhotographer();

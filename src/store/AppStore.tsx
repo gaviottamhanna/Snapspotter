@@ -269,6 +269,8 @@ type Store = State & {
   saveCreator: (patch: Partial<MyCreatorProfile>) => void;
   submitForReview: (kind: ProKind) => void;
   addPhoto: (kind: ProKind, uri: string) => void;
+  /** Several photos at once (one state change, so none of them is lost). */
+  addPhotos: (kind: ProKind, uris: string[]) => void;
   togglePublish: (kind: ProKind, photoId: string) => { ok: boolean; limitReached?: boolean };
   removePhoto: (kind: ProKind, photoId: string) => void;
   movePhoto: (kind: ProKind, photoId: string, dir: -1 | 1) => void;
@@ -427,8 +429,12 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       await outbox.flush();
       if (outbox.pending > 0) return;
     }
+    const writesBefore = outbox.enqueued;
     try {
       const mine = await remote.fetchMine(uid);
+      // A change made while we were loading (e.g. photos just picked from the gallery) is newer
+      // than this server copy: keep it, and let the next reload pick everything up.
+      if (outbox.enqueued !== writesBefore || outbox.pending > 0) return;
       update((x) => ({
         ...x,
         user: mine.user,
@@ -1149,6 +1155,15 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         updatePro(kind, (q) => ({ ...q, photos: [...q.photos, photo], coverId: q.coverId ?? photo.id }));
         send('photo.save', { kind, photoId: photo.id });
         if (!p.coverId) send('photo.cover', { kind, photoId: photo.id });
+      },
+      addPhotos: (kind, uris) => {
+        const p = proOf(kind);
+        if (!p || !uris.length) return;
+        let free = photoLimit(p) - publishedCount(p);
+        const photos: PortfolioPhoto[] = uris.map((uri) => ({ id: newId(), uri, published: free-- > 0 }));
+        updatePro(kind, (q) => ({ ...q, photos: [...q.photos, ...photos], coverId: q.coverId ?? photos[0].id }));
+        photos.forEach((ph) => send('photo.save', { kind, photoId: ph.id }));
+        if (!p.coverId) send('photo.cover', { kind, photoId: photos[0].id });
       },
       togglePublish: (kind, photoId) => {
         const p = proOf(kind);

@@ -112,7 +112,10 @@
     "log_out_2": "Log out?",
     "help": "Help and contact",
     "open_one": "{{count}} sent",
-    "open_other": "{{count}} sent"
+    "open_other": "{{count}} sent",
+    "my_photographer_page": "My photographer page",
+    "my_studio_page": "My studio page",
+    "my_creator_page": "My creator page"
   },
   "tabs_explore": {
     "snapspotter": "SnapSpotter",
@@ -498,7 +501,8 @@
     "change": "Change",
     "add": "Add",
     "being_checked": "Being checked",
-    "not_shown": "Not shown"
+    "not_shown": "Not shown",
+    "uploading": "Uploading…"
   },
   "pro_studio": {
     "studio_name": "Studio name",

@@ -39,6 +39,8 @@ class Outbox {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private listeners = new Set<Listener>();
   private canRun: () => boolean = () => true;
+  /** Goes up on every new write, so a reload that started earlier can tell it is out of date. */
+  enqueued = 0;
   onRefused: (job: Job, err: unknown) => void = () => {};
 
   constructor() {
@@ -71,6 +73,7 @@ class Outbox {
 
   enqueue(type: string, payload: unknown) {
     const now = Date.now();
+    this.enqueued += 1;
     this.jobs.push({ id: `${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`, type, payload, attempts: 0, nextAt: now, createdAt: now });
     this.changed();
     void this.flush();

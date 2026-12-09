@@ -6,6 +6,7 @@ import { Avatar, Badge, Button, ChipSelect, Empty, Muted, Row, Screen } from '..
 import { WATERMARKS, type Watermark } from '../../src/types';
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
+import { isLocalUri } from '../../src/lib/upload';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { Photo } from '../../src/components/Photo';
 import { dirIcon, t } from '../../src/i18n';
@@ -37,7 +38,7 @@ export default function ManagePortfolio() {
 
   const upload = async () => {
     const uris = await pickImages(true);
-    uris.forEach((u) => store.addPhoto(kind, u));
+    store.addPhotos(kind, uris);
     if (uris.length && used + uris.length > limit) {
       Alert.alert(t('pro_portfolio.saved_as_drafts'), t('pro_portfolio.photo_s_were_saved_as', { limit: used + uris.length - limit, limit2: limit }));
     }
@@ -116,6 +117,7 @@ export default function ManagePortfolio() {
                 <View style={{ position: 'absolute', top: 8, start: 8, gap: 4 }}>
                   {isCover ? <Badge label={t('pro_portfolio.cover')} color={colors.goldText} /> : null}
                   {!ph.published ? <Badge label={t('pro_portfolio.draft')} color={colors.text} /> : null}
+                  {isLocalUri(ph.uri) ? <Badge label={t('pro_portfolio.uploading')} color={colors.primary} /> : null}
                   {ph.moderation === 'pending' ? <Badge label={t('pro_portfolio.being_checked')} color={colors.goldText} /> : null}
                   {ph.moderation === 'flagged' ? <Badge label={t('pro_portfolio.not_shown')} color={colors.danger} /> : null}
                 </View>

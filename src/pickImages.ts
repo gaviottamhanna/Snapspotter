@@ -12,6 +12,8 @@ export async function pickImages(multiple = true): Promise<string[]> {
   const res = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     allowsMultipleSelection: multiple,
+    selectionLimit: multiple ? 0 : 1, // 0 = as many as you like
+    orderedSelection: multiple,
     quality: 0.85,
   });
   return res.canceled ? [] : res.assets.map((a) => a.uri);

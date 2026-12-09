@@ -121,18 +121,31 @@ export default function Account() {
 
       <Section title={t('tabs_account.add_a_role')}>
         <View style={{ gap: spacing.sm }}>
-          {!has('photographer') && (
-            <Button title={t('tabs_account.become_a_photographer')} variant="secondary" icon="camera-outline" onPress={() => { store.addRole('photographer'); router.push('/pro/photographer'); }} />
-          )}
-          {!has('studio') && (
-            <Button title={t('tabs_account.list_a_studio')} variant="secondary" icon="business-outline" onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }} />
-          )}
-          {!has('location_owner') && (
-            <Button title={t('tabs_account.add_a_location_2')} variant="secondary" icon="home-outline" onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }} />
-          )}
-          {!has('creator') && (
-            <Button title={t('tabs_account.create_a_creator_page')} variant="secondary" icon="sparkles-outline" onPress={() => { store.addRole('creator'); router.push('/pro/creator'); }} />
-          )}
+          {/* Owner's request (9 Dec 2026): these four always stay here, so you can go in, come back and go in again. */}
+          <Button
+            title={has('photographer') ? t('tabs_account.my_photographer_page') : t('tabs_account.become_a_photographer')}
+            variant="secondary"
+            icon="camera-outline"
+            onPress={() => { store.addRole('photographer'); router.push('/pro/photographer'); }}
+          />
+          <Button
+            title={has('studio') ? t('tabs_account.my_studio_page') : t('tabs_account.list_a_studio')}
+            variant="secondary"
+            icon="business-outline"
+            onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }}
+          />
+          <Button
+            title={t('tabs_account.add_a_location_2')}
+            variant="secondary"
+            icon="home-outline"
+            onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }}
+          />
+          <Button
+            title={has('creator') ? t('tabs_account.my_creator_page') : t('tabs_account.create_a_creator_page')}
+            variant="secondary"
+            icon="sparkles-outline"
+            onPress={() => { store.addRole('creator'); router.push('/pro/creator'); }}
+          />
         </View>
       </Section>
 

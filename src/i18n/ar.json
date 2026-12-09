@@ -124,7 +124,10 @@
     "open_two": "استفساران",
     "open_few": "{{count}} استفسارات",
     "open_many": "{{count}} استفساراً",
-    "open_other": "{{count}} استفسار"
+    "open_other": "{{count}} استفسار",
+    "my_photographer_page": "صفحتي كمصوّر",
+    "my_studio_page": "صفحة الاستوديو",
+    "my_creator_page": "صفحتي كصانع محتوى"
   },
   "tabs_explore": {
     "snapspotter": "SnapSpotter",
@@ -518,7 +521,8 @@
     "change": "تغيير",
     "add": "إضافة",
     "being_checked": "قيد الفحص",
-    "not_shown": "غير معروضة"
+    "not_shown": "غير معروضة",
+    "uploading": "جارٍ الرفع…"
   },
   "pro_studio": {
     "studio_name": "اسم الستوديو",
