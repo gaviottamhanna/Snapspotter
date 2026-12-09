@@ -10,7 +10,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
-const BUCKETS = ['portfolio', 'places', 'id-documents'];
+const BUCKETS = ['portfolio', 'places', 'id-documents', 'sale-originals', 'sale-previews'];
 
 async function removeFolder(bucket: string, folder: string) {
   // Lists in pages of 1000 and removes everything under "<user id>/".
