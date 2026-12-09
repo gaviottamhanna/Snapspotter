@@ -62,6 +62,14 @@ class Outbox {
     return () => this.listeners.delete(fn);
   }
 
+  whenLoaded() {
+    return this.loaded;
+  }
+
+  has(match: (job: Job) => boolean) {
+    return this.jobs.some(match);
+  }
+
   get pending() {
     return this.jobs.length;
   }

@@ -13,6 +13,7 @@ import { DEFAULT_USD_LBP_RATE, priceDisplay } from '../lib/price';
 import { registerForPush, unregisterPush } from '../lib/push';
 import { initPurchases, onEntitlements, purchasesEnabled, type Entitlements } from '../lib/purchases';
 import * as remote from '../lib/remote';
+import { isLocalUri } from '../lib/upload';
 import { BUILT_IN_ALIASES, normalize, searchTerms, setExtraAliases } from '../lib/searchText';
 import { phoneE164 } from '../lib/contactFormat';
 import { backendEnabled, supabase } from '../lib/supabase';
@@ -397,7 +398,12 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   /** The phone number being confirmed from the claim screen. */
   const phoneCheck = useRef<string | null>(null);
 
-  const update = useCallback((fn: (s: State) => State) => setState(fn), []);
+  // The latest state is kept in stateRef at once, not on the next render: the outbox runs a job
+  // (e.g. upload the photo just added) before React renders, and must see the change.
+  const update = useCallback((fn: (s: State) => State) => {
+    stateRef.current = fn(stateRef.current);
+    setState(stateRef.current);
+  }, []);
   const uidOrThrow = () => {
     const id = stateRef.current.authUid;
     if (!id) throw new Error('Not signed in');
@@ -592,6 +598,19 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       stopNet();
     };
   }, [update, refresh, refreshMine]);
+
+  // Photos still only on this phone with no upload waiting (a job lost by an older version):
+  // send them again once the saved state is loaded.
+  useEffect(() => {
+    if (!ready || !backendEnabled || !stateRef.current.authUid) return;
+    void outbox.whenLoaded().then(() => {
+      (['photographer', 'studio'] as const).forEach((kind) =>
+        stateRef.current[kind]?.photos
+          .filter((p) => isLocalUri(p.uri) && !outbox.has((j) => j.type === 'photo.save' && j.payload?.photoId === p.id))
+          .forEach((p) => outbox.enqueue('photo.save', { kind, photoId: p.id })),
+      );
+    });
+  }, [ready]);
 
   /* ------------------------- in-app subscriptions -------------------------- */
 
