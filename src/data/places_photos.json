@@ -635,5 +635,29 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Douma,_rue_avec_arbres.JPG",
       "source": "wikimedia"
     }
+  ],
+  "v-bkassine": [
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-bkassine/541b0957b46b9b83.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-bkassine/541b0957b46b9b83_thumb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "author": "Elbeyrouthy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bekassen,_Jezzain,_South_lebanon.jpg",
+      "source": "wikimedia"
+    },
+    {
+      "url": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-bkassine/27b11f77a9bf516e.jpg",
+      "thumbUrl": "https://xfzirpvpsnpabtssdnxa.supabase.co/storage/v1/object/public/place-photos/v-bkassine/27b11f77a9bf516e_thumb.jpg",
+      "width": 898,
+      "height": 1600,
+      "author": "Habibhelou",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pine_Seed_Germination_in_Bkassine_Forest.jpg",
+      "source": "wikimedia"
+    }
   ]
 }
