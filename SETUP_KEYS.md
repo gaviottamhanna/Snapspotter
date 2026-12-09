@@ -80,7 +80,39 @@ which is fine for testing but not for launch.
 These match `supabase/config.toml`. Messages, inquiries, reports, reviews and new listings have their
 own limits inside the database (`supabase/migrations/20261205001000_rate_limits.sql`), nothing to set.
 
-## 2c. Codes by SMS and WhatsApp (Twilio, connected in Supabase)
+## 2c. Codes by WhatsApp (Meta WhatsApp Business, no Twilio)
+
+The app offers **Email** and **WhatsApp** codes (SMS was removed on 9 Dec 2026: Twilio could not reach
+Lebanese numbers). WhatsApp codes go through Meta's WhatsApp Business API and the server function
+`send-whatsapp-code` (already deployed). Nothing goes in the app or in `.env`.
+
+1. **business.facebook.com** → create a business account "SnapSpotter".
+2. **developers.facebook.com** → **Create app** → type **Business** → add the **WhatsApp** product.
+3. **Phone number**: WhatsApp → **API setup** → **Add phone number**. Use a number that is NOT on WhatsApp
+   or WhatsApp Business (for example the new Whish number, before installing WhatsApp on it). Display
+   name: **SnapSpotter**. Copy the **Phone number ID** (a long number, not the phone number itself).
+4. **Template**: WhatsApp Manager → **Message templates** → **Create** → category **Authentication** →
+   name `snapspotter_code`, language **English**, with the **Copy code** button → submit (usually
+   approved quickly).
+5. **Payment**: WhatsApp Manager → **Payment settings** → add a card. Each code is charged (see Meta's
+   WhatsApp pricing for Lebanon, "Authentication").
+6. **Token**: Business settings → **Users → System users** → **Add** (Admin) → **Assign assets**: the app
+   and the WhatsApp account (full control) → **Generate token** with `whatsapp_business_messaging` and
+   `whatsapp_business_management`, expiry **Never**. Copy it.
+7. **Supabase → Authentication → Hooks** → **Add hook** → **Send SMS hook** → type **HTTPS** → URL
+   `https://xfzirpvpsnpabtssdnxa.supabase.co/functions/v1/send-whatsapp-code` → **Generate secret** → copy
+   the secret (starts with `v1,whsec_`) → **Create**.
+8. **Supabase → Edge Functions → Secrets** → add: `WHATSAPP_TOKEN` (step 6), `WHATSAPP_PHONE_ID` (step 3),
+   `SEND_SMS_HOOK_SECRET` (step 7). Optional: `WHATSAPP_TEMPLATE` if the template has another name,
+   `WHATSAPP_LANG` if it is not English (`ar` for Arabic). Never paste these in a chat.
+9. **Supabase → Authentication → Sign In / Providers → Phone** → turn on **Enable phone provider**
+   (the hook sends the codes, so no SMS provider keys are needed) → "SMS OTP expiry" **900**, length **6**.
+10. Try it: Log in → **WhatsApp** → your number. The code arrives from "SnapSpotter" on WhatsApp.
+
+Note: Meta limits how many people an unverified business can message a day; for more, Meta asks to
+verify the business (Business settings → Security center).
+
+## 2c-old. Codes by SMS and WhatsApp (Twilio) – not used
 
 People choose how they get their 6-digit code: **Email**, **SMS** or **WhatsApp**. Email works with the
 steps above. SMS and WhatsApp need a **Twilio** account; until it is connected the app tells people

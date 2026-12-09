@@ -69,7 +69,7 @@ Done:
 
 - 2026-12-09 Owner's price guides (docs/owner-prices-2026-12-09.md): the 7 rental locations got their published 2026 prices and details (Villa Zahle shows from $350/day; VIP Yachting lists both yachts); 9 landmarks with entry fees added (Jeita, Moussa Castle, National Museum, Sursock, AUB museum, Saida Soap Museum, Qana Grotto, Abbasiyeh and Chnaniir reserves; no photos yet); Bsous phone. Live in the database, no app update needed.
 
-- 2026-12-09 SMS removed from the sign-in choices (owner's request after Twilio could not verify her Lebanese number): Email and WhatsApp remain (`src/components/CodeChannel.tsx`). Next, if she wants: WhatsApp codes through Meta's WhatsApp Business API with a Supabase Send SMS hook (needs WHATSAPP_TOKEN and WHATSAPP_PHONE_ID secrets).
+- 2026-12-09 SMS removed from the sign-in choices (owner's request after Twilio could not verify her Lebanese number): Email and WhatsApp remain (`src/components/CodeChannel.tsx`). WhatsApp codes through Meta's WhatsApp Business API: function `send-whatsapp-code` (Supabase Send SMS hook) written and deployed; owner to do SETUP_KEYS.md 2c (Meta app, number, template, token, hook, secrets).
 
 ## 🔄 In progress
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
