@@ -719,4 +719,33 @@ select pg_temp.check((select count(*) = 1 from stories), 'visitors see only publ
 update stories set title_en = 'Hacked';
 select pg_temp.check((select title_en = 'Golden hour' from stories), 'visitors cannot edit stories');
 
+-- Stories like Instagram (owner, 9 Dec 2026): pages post photos that disappear after 24 hours
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+update photographers set status = 'published', hidden = false where id = 'ph-00000000-0000-0000-0000-0000000000d1';
+reset role;
+update subscriptions set plan = 'trial', tier = null where page_id = 'ph-00000000-0000-0000-0000-0000000000d1';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$insert into pro_stories (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://x.test/s.jpg')$$, 'row-level security');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+insert into pro_stories (page_kind, page_id, url, caption, expires_at) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://x.test/s.jpg', 'Today in Byblos', now() + interval '30 days');
+select pg_temp.check((select expires_at < now() + interval '25 hours' from pro_stories), 'a story always ends after 24 hours');
+select pg_temp.expect_error($$insert into pro_stories (page_kind, page_id, url) values ('photographer', 'ph-00000000-0000-0000-0000-0000000000d1', 'https://x.test/s2.jpg')$$, 'STORY_LIMIT');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select count(*) = 1 from live_story_pages()), 'visitors see the page circle');
+select pg_temp.check((select count(*) = 1 from pro_stories), 'visitors see the story');
+delete from pro_stories;
+insert into reports (target_kind, target_id, reason) values ('story', (select id::text from pro_stories), 'inappropriate_photos');
+reset role;
+select pg_temp.check((select count(*) = 1 from pro_stories), 'visitors cannot delete stories');
+select pg_temp.check((select target_user = '00000000-0000-0000-0000-0000000000d1' from reports where target_kind = 'story'), 'a story report points to its owner');
+update subscriptions set plan = 'paid', tier = 'plus' where page_id = 'ph-00000000-0000-0000-0000-0000000000d1';
+select pg_temp.check(story_limit('photographer', 'ph-00000000-0000-0000-0000-0000000000d1') = 5, 'Plus posts 5 stories a day');
+update pro_stories set expires_at = now() - interval '1 minute';
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.check((select count(*) = 0 from live_story_pages()), 'ended stories are gone');
+reset role;
+
 \echo ALL RULE TESTS PASSED
