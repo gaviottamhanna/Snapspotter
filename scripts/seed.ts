@@ -3,6 +3,7 @@
  * Safe to run again: rows are upserted by id and their sample photos replaced.
  *
  *   SUPABASE_URL=https://xxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=... npm run seed
+ *   ... npm run seed -- --places-only   # real places and their photos only, no sample pages
  *
  * The service-role key bypasses Row Level Security. Keep it on your computer or in CI
  * secrets; never put it in the app or in git.
@@ -17,6 +18,8 @@ if (!url || !key) {
   process.exit(1);
 }
 const db = createClient(url, key, { auth: { persistSession: false } });
+// For the live app: the sample photographers, studios and creators are not real people.
+const placesOnly = process.argv.includes('--places-only');
 
 async function run<T>(what: string, p: PromiseLike<{ error: { message: string } | null; data?: T }>) {
   const { error } = await p;
@@ -87,6 +90,11 @@ async function main() {
         ),
       ),
   );
+
+  if (placesOnly) {
+    console.log(`Seeded ${PLACES.length} places (pages skipped: --places-only).`);
+    return;
+  }
 
   // Pages (sample pages get a paid plan so all their sample photos can be published)
   await run(
