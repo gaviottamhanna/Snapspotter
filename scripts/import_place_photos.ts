@@ -188,6 +188,8 @@ async function main() {
     for (const c of picks) {
       console.log(`   ${c.source} · ${c.license} · ${c.author} · ${c.sourceUrl}`);
       if (dryRun) continue;
+      // Two seconds between downloads, so Wikimedia doesn't refuse us.
+      await new Promise((r) => setTimeout(r, 2000));
       try {
         photos.push(await importOne(q.placeId, c, 100 + photos.length));
       } catch (e) {

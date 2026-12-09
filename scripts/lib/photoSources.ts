@@ -160,7 +160,8 @@ export async function searchCommons(term: string, limit = 20): Promise<Candidate
     gsrlimit: String(limit),
     prop: 'imageinfo',
     iiprop: 'url|extmetadata|size|mime',
-    iiurlwidth: '1600',
+    // 1920 is one of Wikimedia's standard sizes: already made and cached, so far fewer refusals.
+    iiurlwidth: '1920',
     format: 'json',
   });
   const json = await getJson(`https://commons.wikimedia.org/w/api.php?${q}`);
