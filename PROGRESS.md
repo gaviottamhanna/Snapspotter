@@ -211,6 +211,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
 
 ## Suggestions
+- 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.
 - Watermark: right now it is drawn on top of the photo in the app, so the stored photo file itself is clean. If you want the mark inside the file too (so a screenshot-free copy of the link also carries it), I can add a server step that stamps it when the photo is uploaded.
 - Section 10.B: the subscription screen also holds the free-trial button, so with `SUBSCRIPTIONS_ENABLED=false` it stays reachable but shows only Basic and the free trial (no prices or buy buttons), instead of being hidden completely.
 - Card carousels on Explore are large (420px tall): they use the full photo instead of the 400px thumbnail so they don't look blurry. Small lists and map previews use the thumbnail as asked.
