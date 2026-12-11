@@ -773,3 +773,6 @@ W bs equipments btftah alone kamen page la hal"
 
 ## Owner request (11 Dec 2026): role on the sign-up screen
 "Hon msh lzm ytla3lo deghry eza howi user aade aw photographer aw studio aw house owner aw influencer" (on the Create your account screen)
+
+### Owner request (11 Dec 2026)
+"Rent out a boat or yacht hyee same add a location fa enta hota add a boat" / "Or you can remove it because it's already in add a location"

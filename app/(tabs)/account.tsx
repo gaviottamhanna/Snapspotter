@@ -73,12 +73,7 @@ export default function Account() {
             icon="home-outline"
             onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }}
           />
-          <Button
-            title={t('tabs_account.rent_out_a_boat')}
-            variant="secondary"
-            icon="boat-outline"
-            onPress={() => { store.addRole('location_owner'); router.push({ pathname: '/location/new', params: { type: 'Yacht' } }); }}
-          />
+          {/* Owner (11 Dec 2026): no separate boat button; boats/yachts are a type inside "Add a Location". */}
           <Button
             title={has('creator') ? t('tabs_account.my_creator_page') : t('tabs_account.create_a_creator_page')}
             variant="secondary"
