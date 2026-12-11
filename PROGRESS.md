@@ -72,7 +72,7 @@ Done:
 - 2026-12-09 SMS removed from the sign-in choices (owner's request after Twilio could not verify her Lebanese number): Email and WhatsApp remain (`src/components/CodeChannel.tsx`). WhatsApp codes through Meta's WhatsApp Business API: function `send-whatsapp-code` (Supabase Send SMS hook) written and deployed; owner to do SETUP_KEYS.md 2c (Meta app, number, template, token, hook, secrets).
 
 ## 🔄 In progress
-- New simple app icon (green pin + camera aperture, no bird or rings), approved by the owner 11 Dec 2026: icon.png, Android foreground and monochrome, favicon. Drawn by `scripts/make_icons.py`. Splash screen and `assets/logo.png` keep the full logo. Icons need a new build (not an instant update).
+- New simple app icon (green pin + camera aperture, no bird or rings), approved by the owner 11 Dec 2026: icon.png, Android foreground and monochrome, favicon. Drawn by `scripts/make_icons.py`. Splash screen and `assets/logo.png` keep the full logo. Android build fa1a0858 with the new icon: https://expo.dev/artifacts/eas/kUYSAZafazqYcuadlFLaS79jTQZU6EayCD0vHq1kwxY.apk
 - Nothing open. AI drafts in the Photo guide are postponed by the owner (cost); articles are written by hand. When she is ready: ANTHROPIC_API_KEY in Supabase (SETUP_KEYS.md 2g), nothing else to change. Next build will carry the new camera permission text (stories).
 - Earlier: Android build 33a238f5 (plans, reels, $5 listings, Hidden Gems) finished: https://expo.dev/artifacts/eas/Utv-yv8o90nAPR2qjvzuRcVb0evLfmwIhflX7lUW5vY.apk
 Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) → Section 12 (launch essentials) → rest of Section 8 → Section 9.
