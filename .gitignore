@@ -56,3 +56,6 @@ supabase/.branches/
 /backups/
 snapspotter-backup-*.json
 __pycache__/
+
+# Firebase config (comes from the EAS file variable GOOGLE_SERVICES_JSON)
+google-services.json
