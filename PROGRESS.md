@@ -236,3 +236,8 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Testers: Google Group snapspotter@googlegroups.com (join: https://groups.google.com/g/snapspotter). Feedback email snapspotter.app@gmail.com.
 - Next: replace the draft release bundle with versionCode 3, roll out, send testers the group link + opt-in link, 12+ testers for 14 days, then apply for production.
 - Suggestion: the AAB still lists RECORD_AUDIO (from the image picker) and SYSTEM_ALERT_WINDOW; block them in a later build if Play asks.
+
+### Update (11 Dec 2026, evening)
+- Closed testing (Alpha) release 3 (1.0.0) submitted: **In review**.
+- Internal testing release 3 (1.0.0) **live now** (no review needed), email list "Friends". Testers' Gmail addresses still to be added; then share the "Join on the web" link from Internal testing → Testers.
+- The "crawlerrobo@gmail.com" bounce emails are Google's automatic test robot trying the sign-in code: harmless.
