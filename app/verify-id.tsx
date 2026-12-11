@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import { libraryAccess } from '../src/pickImages';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
@@ -14,7 +15,7 @@ const SLOTS: readonly Slot[] = ['front', 'back', 'selfie'];
 /** Take a photo with the camera (front camera for the selfie), or choose one for the ID sides. */
 async function getPhoto(slot: Slot, fromLibrary: boolean): Promise<string | null> {
   if (fromLibrary) {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const perm = await libraryAccess();
     if (!perm.granted) {
       Alert.alert(t('photos_permission.title'), t('photos_permission.text'));
       return null;

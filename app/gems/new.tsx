@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useQueryClient } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
+import { libraryAccess } from '../../src/pickImages';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Image, Pressable, Switch, Text, View } from 'react-native';
@@ -24,7 +25,7 @@ export default function NewGem() {
   const [busy, setBusy] = useState(false);
 
   const pick = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const perm = await libraryAccess();
     if (!perm.granted) return Alert.alert(t('gems.photo_permission'));
     const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 });
     if (!res.canceled && res.assets[0]) setPhoto(res.assets[0].uri);

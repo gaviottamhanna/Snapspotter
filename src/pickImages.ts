@@ -1,10 +1,19 @@
 import * as ImagePicker from 'expo-image-picker';
-import { Alert } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import { t } from './i18n';
+
+/**
+ * Access to choose photos. On Android the system photo picker needs no permission, and the app
+ * does not ask for READ_MEDIA_IMAGES (Google Play's photo permissions policy). iOS still asks.
+ */
+export async function libraryAccess(): Promise<{ granted: boolean }> {
+  if (Platform.OS === 'android') return { granted: true };
+  return ImagePicker.requestMediaLibraryPermissionsAsync();
+}
 
 /** Opens the photo library and returns the chosen image URIs. */
 export async function pickImages(multiple = true): Promise<string[]> {
-  const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  const perm = await libraryAccess();
   if (!perm.granted) {
     Alert.alert(t('photos_permission.title'), t('photos_permission.text'));
     return [];

@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
+import { libraryAccess } from '../../src/pickImages';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, Switch, Text, View } from 'react-native';
@@ -36,7 +37,7 @@ export default function NewStory() {
   const full = !!data && used >= limit;
 
   const pick = async (camera: boolean) => {
-    const perm = camera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const perm = camera ? await ImagePicker.requestCameraPermissionsAsync() : await libraryAccess();
     if (!perm.granted) return Alert.alert(t('pro_stories.photo_permission'));
     const opts = { mediaTypes: ['images'] as ImagePicker.MediaType[], quality: 0.9 };
     const res = camera ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
