@@ -41,7 +41,10 @@
     "country_code": "Country code",
     "enter_full_name": "Enter your full name",
     "enter_valid_email": "Enter a valid email address",
-    "enter_valid_phone": "Enter a valid phone number"
+    "enter_valid_phone": "Enter a valid phone number",
+    "i_am": "I'm a… (pick one or more)",
+    "role_explorer": "Regular user",
+    "choose_role": "Choose what describes you"
   },
   "auth_verify": {
     "verify_your_account": "Verify your account",

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
-import { Button, Field, Muted, PickerSheet, Screen, styles as ui } from '../../src/components/ui';
+import { Button, Chip, Field, Muted, PickerSheet, Screen, styles as ui } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
@@ -9,6 +9,9 @@ import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 import { CodeChannelPicker } from '../../src/components/CodeChannel';
 import type { CodeChannel } from '../../src/store/AppStore';
 import { phoneE164 } from '../../src/lib/contactFormat';
+import { setSignupRoles } from '../../src/lib/signupRoles';
+import type { Role } from '../../src/types';
+import { ROLE_OPTIONS } from './role';
 
 export const COUNTRY_CODES = ['+961', '+1', '+33', '+44', '+49', '+61', '+966', '+971', '+974', '+965', '+20', '+962', '+90'] as const;
 
@@ -24,13 +27,16 @@ export default function SignUp() {
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [channel, setChannel] = useState<CodeChannel>('email');
+  const [roles, setRolesPicked] = useState<Role[]>([]);
+  const toggleRole = (r: Role) => setRolesPicked((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]));
 
   const errors = {
     fullName: fullName.trim().length < 2 ? t('auth_signup.enter_full_name') : undefined,
     email: !emailOk(email) ? t('auth_signup.enter_valid_email') : undefined,
     phone: phone.replace(/\D/g, '').length < 6 || !phoneE164(code, phone) ? t('auth_signup.enter_valid_phone') : undefined,
+    roles: roles.length === 0 ? t('auth_signup.choose_role') : undefined,
   };
-  const valid = !errors.fullName && !errors.email && !errors.phone;
+  const valid = !errors.fullName && !errors.email && !errors.phone && !errors.roles;
 
   const submit = async () => {
     setTouched(true);
@@ -39,6 +45,7 @@ export default function SignUp() {
     const res = await signUp({ fullName: fullName.trim(), email: email.trim().toLowerCase(), countryCode: code, phone: phone.trim() }, channel);
     setBusy(false);
     if (!res.ok) return Alert.alert(t('auth_signup.code_not_sent'), res.error);
+    setSignupRoles(roles);
     router.replace('/verify');
   };
 
@@ -82,6 +89,21 @@ export default function SignUp() {
             />
           </View>
         </View>
+
+        <Text style={[font.label, { marginTop: spacing.sm, marginBottom: 6 }]}>{t('auth_signup.i_am')}</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {ROLE_OPTIONS.map((o) => (
+            <Chip
+              key={o.role}
+              icon={o.icon}
+              label={o.role === 'explorer' ? t('auth_signup.role_explorer') : o.title}
+              selected={roles.includes(o.role)}
+              onPress={() => toggleRole(o.role)}
+            />
+          ))}
+        </View>
+        {touched && errors.roles ? <Text style={[font.small, { color: colors.danger, marginTop: 4 }]}>{errors.roles}</Text> : null}
+        <View style={{ height: spacing.md }} />
 
         <CodeChannelPicker value={channel} onChange={setChannel} />
 

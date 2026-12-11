@@ -41,7 +41,10 @@
     "country_code": "رمز البلد",
     "enter_full_name": "أدخل اسمك الكامل",
     "enter_valid_email": "أدخل بريداً إلكترونياً صحيحاً",
-    "enter_valid_phone": "أدخل رقم هاتف صحيحاً"
+    "enter_valid_phone": "أدخل رقم هاتف صحيحاً",
+    "i_am": "أنا… (اختر واحداً أو أكثر)",
+    "role_explorer": "مستخدم عادي",
+    "choose_role": "اختر ما يناسبك"
   },
   "auth_verify": {
     "verify_your_account": "تأكيد حسابك",
