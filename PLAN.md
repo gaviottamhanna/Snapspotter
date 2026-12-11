@@ -763,3 +763,4 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 
 ## Owner request (11 Dec 2026)
 "Fek taamli wahad la aarf azdk" / "Fek thoto a app" (make a simpler app icon, then put it in the app)
+"Laa khls khale ha logo hek hata jowa app" (use the new simple logo inside the app too)

@@ -37,3 +37,6 @@ render(1024,0.82,bg=(255,255,255)).convert('RGB').save(f'{out}/icon.png')
 render(1024,0.56).save(f'{out}/android-icon-foreground.png')   # inside Android's safe zone
 render(1024,0.56,mono=True).save(f'{out}/android-icon-monochrome.png')
 render(48,0.86,bg=(255,255,255)).convert('RGB').save(f'{out}/favicon.png')
+# In-app logo (tight crop, transparent) and splash screen.
+logo=render(1024,0.98); logo.crop(logo.getbbox()).save(f'{out}/logo.png')
+render(1024,0.5).save(f'{out}/splash-icon.png')
