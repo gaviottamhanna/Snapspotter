@@ -164,6 +164,7 @@ export default function Account() {
         <ListItem icon="diamond-outline" title={t('gems.title')} subtitle={t('gems.account_sub')} onPress={() => router.push('/gems')} />
         <ListItem icon="briefcase-outline" title={t('tabs_account.jobs')} subtitle={t('tabs_account.jobs_sub')} onPress={() => router.push('/jobs')} />
         <ListItem icon="pricetag-outline" title={t('tabs_account.sales')} subtitle={t('tabs_account.sales_sub')} onPress={() => router.push('/sales')} />
+        <ListItem icon="camera-outline" title={t('tabs_account.gear')} subtitle={t('tabs_account.gear_sub')} onPress={() => router.push('/gear')} />
       </Section>
 
       <Section title={t('account_prices.title')}>

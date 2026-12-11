@@ -54,18 +54,31 @@ const hasInstagram = (p: ContactPage) => !!p.instagram || !!p.hasInstagram;
 export const pageHasWhatsApp = hasWhatsApp;
 
 /** Main call to action: booking and prices are agreed on WhatsApp, not in the app. */
-export function WhatsAppButton({ page, message, title = t('c_contact.book_on_whatsapp'), onOpened }: { page: ContactPage; message: string; title?: string; onOpened?: () => void }) {
+export function WhatsAppButton({
+  page,
+  getNumber,
+  message,
+  title = t('c_contact.book_on_whatsapp'),
+  onOpened,
+}: {
+  page?: ContactPage;
+  /** For things that are not pages (equipment for sale): fetches the number on tap. */
+  getNumber?: () => Promise<string | undefined>;
+  message: string;
+  title?: string;
+  onOpened?: () => void;
+}) {
   const [busy, setBusy] = useState(false);
-  if (!hasWhatsApp(page)) return null;
+  if (page ? !hasWhatsApp(page) : !getNumber) return null;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={page.whatsapp ? t('c_contact.text', { title: title, number: formatWhatsApp(page.whatsapp) }) : title}
+      accessibilityLabel={page?.whatsapp ? t('c_contact.text', { title: title, number: formatWhatsApp(page.whatsapp) }) : title}
       disabled={busy}
       onPress={async () => {
         setBusy(true);
         try {
-          const number = await getContact(page, 'whatsapp');
+          const number = getNumber ? await getNumber() : await getContact(page!, 'whatsapp');
           if (!number) return;
           onOpened?.();
           await openWhatsApp(number, message);

@@ -126,7 +126,9 @@
     "sales": "Photos for sale",
     "sales_sub": "Buy photos of Lebanon from local photographers",
     "market": "Work and photos",
-    "rent_out_a_boat": "Rent out a boat / yacht"
+    "rent_out_a_boat": "Rent out a boat / yacht",
+    "gear": "Equipment for sale",
+    "gear_sub": "Buy or sell cameras, lenses, lights and more"
   },
   "tabs_explore": {
     "snapspotter": "SnapSpotter",
@@ -190,7 +192,10 @@
     "jobs_new": "Post a job",
     "sales": "Photos for sale",
     "sale": "Photo for sale",
-    "pro_sales": "Sell your photos"
+    "pro_sales": "Sell your photos",
+    "gear": "Equipment for sale",
+    "gear_item": "Equipment",
+    "gear_new": "Sell your equipment"
   },
   "admin": {
     "admins_only": "Admins only",
@@ -1166,7 +1171,9 @@
     "kind_message": "Message",
     "kind_conversation": "Chat",
     "kind_photo": "Photo",
-    "kind_user": "Account"
+    "kind_user": "Account",
+    "kind_story": "Story",
+    "kind_gear": "Equipment"
   },
   "verify_id": {
     "status_not_submitted": "Not verified yet",
@@ -1912,5 +1919,66 @@
     "delete": "Delete",
     "delete_q": "Delete this article?",
     "save_failed": "Could not save"
+  },
+  "shop": {
+    "intro": "Buy and sell photos and photography equipment. Everything is agreed with the seller on WhatsApp.",
+    "photos": "Sell photos",
+    "photos_text": "Photos of Lebanon from local photographers and studios",
+    "gear": "Sell equipment",
+    "gear_text": "Cameras, lenses, lights, drones and more, new or used"
+  },
+  "gear": {
+    "intro": "Equipment from photographers and other users. You agree on the price and the handover with the seller on WhatsApp; SnapSpotter takes no part in the sale.",
+    "sell_yours": "Sell your equipment",
+    "none": "No equipment for sale yet",
+    "none_text": "Cameras, lenses and lights that people list will show here.",
+    "not_found": "This item is no longer for sale",
+    "failed": "Something went wrong",
+    "check": "Check your item",
+    "err_verify": "Confirm your email or phone first.",
+    "err_limit": "You can have up to 20 items for sale at once. Mark some as sold or delete them.",
+    "cat_camera": "Camera",
+    "cat_lens": "Lens",
+    "cat_lighting": "Lighting",
+    "cat_drone": "Drone",
+    "cat_tripod": "Tripod & support",
+    "cat_audio": "Audio",
+    "cat_bag": "Bag",
+    "cat_accessory": "Accessory",
+    "cat_other": "Other",
+    "cond_new": "New",
+    "cond_like_new": "Like new",
+    "cond_good": "Good",
+    "cond_fair": "Fair",
+    "swipe_one": "{{count}} photo",
+    "swipe_other": "Swipe to see {{count}} photos",
+    "seller": "Sold by {{name}} · listed {{date}}",
+    "a_seller": "a SnapSpotter user",
+    "buy_on_whatsapp": "Ask the seller on WhatsApp",
+    "whatsapp_message": "Hi! I saw your \"{{title}}\" on SnapSpotter. Is it still for sale?",
+    "safety_tip": "Meet in a public place and check the item before you pay. Never send money in advance.",
+    "report": "Report this item",
+    "seller_intro": "Add clear photos of the real item, an honest condition and a price. Buyers contact you on WhatsApp.",
+    "photos": "Photos (up to {{max}})",
+    "add_photos": "Add photos",
+    "remove_photo": "Remove photo",
+    "title": "What are you selling?",
+    "title_hint": "e.g. Canon EOS R6 body, 12k shutter count",
+    "category": "Type",
+    "condition": "Condition",
+    "details": "Details (optional)",
+    "details_hint": "What is included, any marks, why you sell it",
+    "whatsapp": "Your WhatsApp number",
+    "whatsapp_note": "Shown only to signed-in buyers who tap \"Ask the seller\".",
+    "post": "Put it for sale",
+    "need_photo": "Add at least one photo.",
+    "need_title": "Write what you are selling.",
+    "need_category": "Choose the type.",
+    "need_condition": "Choose the condition.",
+    "need_whatsapp": "Enter a valid WhatsApp number.",
+    "listed": "It’s for sale",
+    "listed_text": "Your item now shows in Equipment for sale.",
+    "my_items": "Your items",
+    "none_yet": "You have nothing for sale yet."
   }
 }
