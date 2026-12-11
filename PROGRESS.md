@@ -229,3 +229,10 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 
 ## ⚠️ Owner decisions (8 Dec 2026)
 - Offer poster: say until when the $40 offer runs (for example "December only")? Show the offer on the studio website too?
+
+### Google Play closed testing (11 Dec 2026)
+- App content declarations, Data safety, store listing (text, icon, feature graphic, 4 phone screenshots in store/google-play/screenshots/) all done by the owner in Play Console.
+- Play flagged the photo permissions: fixed. Android now uses the system photo picker (no READ_MEDIA_* permissions, blocked in app.json). New AAB build dac8d676, versionCode 3: https://expo.dev/artifacts/eas/AfyfU94MCyr5ZoT_TVl07R8SAvGEyI2Lc1MyHmMXQ2I.aab (checked: no READ_MEDIA permissions).
+- Testers: Google Group snapspotter@googlegroups.com (join: https://groups.google.com/g/snapspotter). Feedback email snapspotter.app@gmail.com.
+- Next: replace the draft release bundle with versionCode 3, roll out, send testers the group link + opt-in link, 12+ testers for 14 days, then apply for production.
+- Suggestion: the AAB still lists RECORD_AUDIO (from the image picker) and SYSTEM_ALERT_WINDOW; block them in a later build if Play asks.
