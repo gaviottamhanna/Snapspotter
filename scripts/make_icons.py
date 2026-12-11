@@ -32,11 +32,12 @@ def render(size, scale, bg=None, mono=False):
         im=Image.new('RGBA',(N,N),bg+(255,) if bg else (255,255,255,0))
         im.paste(GREEN+(255,),(0,0),G); im.paste((255,255,255,255),(0,0),W); im.paste(BLACK+(255,),(0,0),B)
     return im.resize((size,size),Image.LANCZOS)
-out=sys.argv[1]
-render(1024,0.82,bg=(255,255,255)).convert('RGB').save(f'{out}/icon.png')
-render(1024,0.56).save(f'{out}/android-icon-foreground.png')   # inside Android's safe zone
-render(1024,0.56,mono=True).save(f'{out}/android-icon-monochrome.png')
-render(48,0.86,bg=(255,255,255)).convert('RGB').save(f'{out}/favicon.png')
-# In-app logo (tight crop, transparent) and splash screen.
-logo=render(1024,0.98); logo.crop(logo.getbbox()).save(f'{out}/logo.png')
-render(1024,0.5).save(f'{out}/splash-icon.png')
+if __name__ == '__main__':
+    out=sys.argv[1]
+    render(1024,0.82,bg=(255,255,255)).convert('RGB').save(f'{out}/icon.png')
+    render(1024,0.56).save(f'{out}/android-icon-foreground.png')   # inside Android's safe zone
+    render(1024,0.56,mono=True).save(f'{out}/android-icon-monochrome.png')
+    render(48,0.86,bg=(255,255,255)).convert('RGB').save(f'{out}/favicon.png')
+    # In-app logo (tight crop, transparent) and splash screen.
+    logo=render(1024,0.98); logo.crop(logo.getbbox()).save(f'{out}/logo.png')
+    render(1024,0.5).save(f'{out}/splash-icon.png')

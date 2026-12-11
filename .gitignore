@@ -55,3 +55,4 @@ supabase/.branches/
 !/data/pages_template.csv
 /backups/
 snapspotter-backup-*.json
+__pycache__/
