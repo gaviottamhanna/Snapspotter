@@ -6,16 +6,16 @@
  */
 export type LegalDoc = { title: string; updated: string; sections: { heading: string; body: string }[] };
 
-export const CONTACT_EMAIL = 'privacy@snapspotter.app';
+export const CONTACT_EMAIL = 'snapspotter.app@gmail.com';
 /**
  * DRAFT: these texts were written to match the app, not by a lawyer. While this is true, the app
  * and the web pages show a "draft" notice. Set it to false once a lawyer has reviewed them.
  */
 export const LEGAL_DRAFT = true;
 /** TODO(owner): your full name or company name and address, as the lawyer advises. */
-export const OPERATOR_EN = '[Owner or company name, address in Lebanon]';
-export const OPERATOR_AR = '[اسم المالك أو الشركة، العنوان في لبنان]';
-const UPDATED = '2026-12-05';
+export const OPERATOR_EN = 'Gaviotta Mhanna, Rashaya, Lebanon';
+export const OPERATOR_AR = 'كافيوتا مهنا، راشيا، لبنان';
+const UPDATED = '2026-12-11';
 
 export const privacy: Record<'en' | 'ar', LegalDoc> = {
   en: {
@@ -49,6 +49,10 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       {
         heading: 'How long we keep data',
         body: 'As long as your account exists. When you delete your account in Account → Delete account, we delete your profile, pages, photos, messages, saved items and tokens. We keep only what the law or safety requires, such as anonymised reports of scams.',
+      },
+      {
+        heading: 'Deleting your account',
+        body: 'In the app: Account → Delete account. Without the app: email ' + CONTACT_EMAIL + ' from the email address of your account and write "Delete my account". We delete the account and its data within 30 days and reply to confirm.',
       },
       {
         heading: 'Your rights',
@@ -95,6 +99,10 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       {
         heading: 'مدة الاحتفاظ بالبيانات',
         body: 'طالما حسابك موجود. عندما تحذف حسابك من الحساب ← حذف الحساب، نحذف ملفك وصفحاتك وصورك ورسائلك ومحفوظاتك ورموز الإشعارات. نحتفظ فقط بما يفرضه القانون أو الأمان، مثل بلاغات الاحتيال بعد إخفاء هوية أصحابها.',
+      },
+      {
+        heading: 'حذف الحساب',
+        body: 'في التطبيق: الحساب ← حذف الحساب. من دون التطبيق: أرسل رسالة إلى ' + CONTACT_EMAIL + ' من البريد الإلكتروني المسجّل في حسابك واكتب «احذف حسابي». نحذف الحساب وبياناته خلال 30 يومًا ونرد عليك للتأكيد.',
       },
       {
         heading: 'حقوقك',
