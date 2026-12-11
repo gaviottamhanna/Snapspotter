@@ -764,3 +764,12 @@ Agreed design (9 Dec 2026): circles at the top of Explore like Instagram; only p
 ## Owner request (11 Dec 2026)
 "Fek taamli wahad la aarf azdk" / "Fek thoto a app" (make a simpler app icon, then put it in the app)
 "Laa khls khale ha logo hek hata jowa app" (use the new simple logo inside the app too)
+
+## Owner request (11 Dec 2026): sell equipment
+"Tayb baad shi i have an idea inside it matrah ma nhna haten eno gallery sell photos shu ra2yak nhot + eno they can sell equipments bs ma mnftahla safha jdidi be nafs matrah bytl3 2 options sell photos 
+Tahta sell equipments 
+Bas ykbso a sell photos btftah page elon
+W bs equipments btftah alone kamen page la hal"
+
+## Owner request (11 Dec 2026): role on the sign-up screen
+"Hon msh lzm ytla3lo deghry eza howi user aade aw photographer aw studio aw house owner aw influencer" (on the Create your account screen)

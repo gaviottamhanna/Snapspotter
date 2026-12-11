@@ -761,4 +761,49 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 select pg_temp.check((select count(*) = 0 from live_story_pages()), 'ended stories are gone');
 reset role;
 
+-- equipment for sale (owner, 11 Dec 2026)
+insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000e1', 'unconfirmed@test.lb', null, '{"full_name":"Not Yet"}');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000e1');
+select pg_temp.expect_error($$insert into gear_items (title, category, condition, photos, whatsapp) values ('Canon R6', 'camera', 'good', array['https://x/a.jpg'], '+96170000000')$$, 'GEAR_VERIFY');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$insert into gear_items (owner_id, title, category, condition, photos, whatsapp, hidden) values ('00000000-0000-0000-0000-00000000000a', 'Canon R6', 'camera', 'good', array['https://x/a.jpg'], '+96170000000', true)$$, 'permission denied');
+insert into gear_items (title, category, condition, price_usd, photos, whatsapp)
+  values ('Canon R6', 'camera', 'good', 1200, array['https://x/a.jpg'], '+96170000000');
+select pg_temp.check((select owner_id = '00000000-0000-0000-0000-00000000000b' and not hidden and status = 'listed' and seller_name = 'Client' from gear_items), 'a new item belongs to the seller, is listed and shows their first name');
+select pg_temp.expect_error($$insert into gear_items (title, category, condition, photos, whatsapp) values ('X', 'camera', 'good', array['https://x/a.jpg'], '+96170000000')$$, 'check');
+select pg_temp.expect_error($$insert into gear_items (title, category, condition, photos, whatsapp) values ('Lens', 'lens', 'good', array[]::text[], '+96170000000')$$, 'check');
+select pg_temp.expect_error($$select whatsapp from gear_items$$, 'permission denied');
+select pg_temp.check(gear_contact((select id from gear_items)) = '+96170000000', 'the seller can read their own number');
+select pg_temp.expect_error($$update gear_items set hidden = true$$, 'permission denied');
+update gear_items set title = 'Canon R6 body';
+select pg_temp.check((select not hidden and owner_id = '00000000-0000-0000-0000-00000000000b' and title = 'Canon R6 body' from gear_items), 'the seller edits the item but not its moderation');
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+set role anon;
+select pg_temp.check((select count(*) = 1 from gear_items), 'visitors see equipment for sale');
+select pg_temp.expect_error($$select gear_contact((select id from gear_items))$$, 'permission denied');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+select pg_temp.check(gear_contact((select id from gear_items)) = '+96170000000', 'a signed-in buyer gets the number on WhatsApp tap');
+update gear_items set status = 'hidden';
+delete from gear_items;
+select pg_temp.check((select count(*) = 1 from gear_items where status = 'listed'), 'others cannot change or delete an item');
+insert into reports (target_kind, target_id, reason) values ('gear', (select id::text from gear_items), 'scam');
+reset role;
+select pg_temp.check((select count(*) = 1 from gear_contact_events), 'the tap is counted');
+select pg_temp.check((select target_user = '00000000-0000-0000-0000-00000000000b' from reports where target_kind = 'gear'), 'an equipment report points to its seller');
+select hide_content('gear', (select id::text from gear_items));
+set role anon;
+select pg_temp.check((select count(*) = 0 from gear_items), 'hidden items disappear');
+reset role;
+select hide_content('gear', (select id::text from gear_items), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+update gear_items set status = 'sold';
+select pg_temp.expect_error($$select gear_contact((select id from gear_items where owner_id <> auth.uid() limit 1))$$, 'NOT_FOUND');
+delete from gear_items;
+select pg_temp.check((select count(*) = 0 from gear_items), 'the seller deletes the item');
+reset role;
+
 \echo ALL RULE TESTS PASSED
