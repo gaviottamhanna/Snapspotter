@@ -28,6 +28,8 @@ type Pin = {
   layer: Layer;
   coords: Coords;
   approximate: boolean;
+  /** The page's own Google Maps link: "Open in Google Maps" opens it as it is (owner, 12 Dec 2026). */
+  mapsUrl?: string;
   title: string;
   subtitle: string;
   price: string;
@@ -102,7 +104,8 @@ export default function MapScreen() {
         key: p.id,
         layer,
         coords: p.coords,
-        approximate: true,
+        approximate: !p.pinSet,
+        mapsUrl: p.mapsUrl,
         title: p.name,
         subtitle: t('map.covers', { join: tJoin(p.regions, ', ') }),
         price: photographerPrice(p),
@@ -115,6 +118,7 @@ export default function MapScreen() {
       coords: s.coords,
       // Only the region's centre until the studio sets its exact spot.
       approximate: !s.pinSet,
+      mapsUrl: s.mapsUrl,
       title: s.name,
       subtitle: t('map.text_2', { region: tOpt(s.region), address: s.address }),
       price: s.offersSessions && s.sessionPrice
@@ -219,10 +223,12 @@ export default function MapScreen() {
             </View>
             <Ionicons name={dirIcon('chevron-forward')} size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />
           </Pressable>
-          {selected.approximate ? null : (
+          {selected.approximate && !selected.mapsUrl ? null : (
             <Pressable
               accessibilityRole="link"
-              onPress={() => void Linking.openURL(directionsUrl({ id: selected.key, lat: selected.coords.latitude, lng: selected.coords.longitude, fixed: true }))}
+              onPress={() =>
+                void Linking.openURL(selected.mapsUrl ?? directionsUrl({ id: selected.key, lat: selected.coords.latitude, lng: selected.coords.longitude, fixed: true }))
+              }
               style={{ marginHorizontal: spacing.lg, marginTop: -spacing.sm, marginBottom: spacing.lg, height: 44, borderRadius: 22, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, elevation: 4, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8 }}
             >
               <Ionicons name="navigate-outline" size={18} color={colors.text} />
