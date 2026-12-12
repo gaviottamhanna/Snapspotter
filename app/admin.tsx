@@ -1,17 +1,20 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Badge, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } from '../src/components/ui';
 import { backendEnabled, useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 import { Photo } from '../src/components/Photo';
 import { t, tJoin, tOpt } from '../src/i18n';
 
-const Stat = ({ label, value }: { label: string; value: number }) => (
-  <Card style={{ flex: 1, padding: spacing.md }}>
-    <Text style={font.h2}>{value}</Text>
-    <Muted>{label}</Muted>
-  </Card>
+// Owner (12 Dec 2026): every number opens its list.
+const Stat = ({ label, value, href }: { label: string; value: number; href: string }) => (
+  <Pressable style={{ flex: 1 }} onPress={() => router.push(href as never)} accessibilityRole="button" accessibilityLabel={`${value} ${label}`}>
+    <Card style={{ padding: spacing.md }}>
+      <Text style={font.h2}>{value}</Text>
+      <Muted>{label}</Muted>
+    </Card>
+  </Pressable>
 );
 
 /** Admin dashboard: approvals, Hidden Gems and stats. Admins are set on the server (public.admins). */
@@ -51,14 +54,14 @@ export default function Admin() {
         </Card>
       ) : null}
       <Row>
-        <Stat label={t('admin.published_pages')} value={(stats?.photographers ?? 0) + (stats?.studios ?? 0)} />
-        <Stat label={t('admin.free_trials')} value={stats?.trials ?? 0} />
-        <Stat label={t('admin.paid')} value={stats?.paid ?? 0} />
+        <Stat label={t('admin.published_pages')} value={(stats?.photographers ?? 0) + (stats?.studios ?? 0)} href="/admin-pages" />
+        <Stat label={t('admin.free_trials')} value={stats?.trials ?? 0} href="/admin-plans" />
+        <Stat label={t('admin.paid')} value={stats?.paid ?? 0} href="/admin-plans" />
       </Row>
       <Row style={{ marginTop: spacing.sm }}>
-        <Stat label={t('admin.users')} value={stats?.users ?? 0} />
-        <Stat label={t('admin.live_places')} value={stats?.places ?? 0} />
-        <Stat label={t('admin.requests')} value={stats?.requests ?? 0} />
+        <Stat label={t('admin.users')} value={stats?.users ?? 0} href="/admin-users" />
+        <Stat label={t('admin.live_places')} value={stats?.places ?? 0} href="/admin-places" />
+        <Stat label={t('admin.requests')} value={stats?.requests ?? 0} href="/admin-stats" />
       </Row>
 
       <ListItem

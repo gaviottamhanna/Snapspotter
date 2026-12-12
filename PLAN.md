@@ -886,3 +886,4 @@ Can we do the studio website 3d?
 "Adeh security 2awy b app? Fe hada mmkn y5tr2o??"
 "Yala" (yes to: password 8 characters and captcha)
 "Haw baaden mnzbton" (pages without photos last, Stories: later)
+"Baadne bs am ekbos a mslan 14 users ma fye fout 3leha" (screenshot of Admin dashboard)
