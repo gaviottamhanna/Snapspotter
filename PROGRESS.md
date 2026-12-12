@@ -224,7 +224,10 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Admin → Statistics → tap "Users": new admin-only Users list (app/admin-users.tsx, RPC admin_users in migration 20261212000700, applied live). Shows name, roles, email (tap to email), phone (tap for WhatsApp), joined, last sign-in, ID verified, and their pages with plan. Search and role filter.
 
+- ✅ (12 Dec) Security check. FIXED a real hole: the 7 public views (places_public, contact_flags, claimable_pages, featured_places, verified_users, pro_pages, review_stats) were writable by anyone with the public key and skipped Row Level Security (tested: anon could update places through places_public, or delete WhatsApp rows through contact_flags). Now read-only (migration 20261212000800, applied live; reads still work). Checked: RLS on every table, admin functions check is_admin, ID documents and sale originals private, storage writes only to own folder, 1 admin.
+
 ## Suggestions
+- (12 Dec, security) Raise the minimum password length from 6 to 8, and turn on leaked-password protection (needs the Supabase Pro plan). Add a captcha on sign-up before a big launch.
 - (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.
 - Watermark: right now it is drawn on top of the photo in the app, so the stored photo file itself is clean. If you want the mark inside the file too (so a screenshot-free copy of the link also carries it), I can add a server step that stamps it when the photo is uploaded.
