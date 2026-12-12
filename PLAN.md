@@ -798,3 +798,7 @@ W bs equipments btftah alone kamen page la hal"
 ### Owner message (12 Dec 2026), switching plans and seeing all plans
 
 > بعد شي إذا أنا عاملة subscription مثلا أي آخر وحدة، فأنا إذا بدي غير لل 35 فيه اكبس ويغير. ما عم بتبين هيدي الخبرية كمان. شو كمان بدي أقولك إنه كمان بدي بالسبسكريبشنز حتى لو أنا مثلا I'm a studio بدي بين subscriptions الفوتوغرافي كيف
+
+### Owner idea (12 Dec 2026), commission on photo sales (waiting for her decision)
+
+> ليك عم فكر مش أحسن إذا هن بدو يبيعوا صورهم، أنه في أخد تقريبا 3% من ربح الصورة اللي عم ببيع أو 5%، فهو المفروض يحط الكريدت كارد تعوله هالقصص ويتم الشراء بنص الابليكيشن، ما بيحكوا واتساب يعني.
