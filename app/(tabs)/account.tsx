@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Switch, Text, View } from 'react-native';
-import { Avatar, Badge, Button, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Avatar, Badge, Button, PremiumTick, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { t } from '../../src/i18n';
@@ -16,6 +16,7 @@ export default function Account() {
   if (!user) return null;
 
   const has = (r: string) => user.roles.includes(r as never);
+  const isPremium = (sub?: { plan: string; tier?: string | null }) => sub?.plan === 'paid' && (sub.tier === 'premium' || sub.tier === 'house');
   const sentInquiries = requests.filter((r) => r.direction === 'sent').length;
 
   return (
@@ -23,8 +24,19 @@ export default function Account() {
       <Row style={{ marginBottom: spacing.lg }}>
         <Avatar size={64} uri={photographer?.avatar ?? creator?.avatar} name={user.fullName} />
         <View style={{ flex: 1 }}>
-          {/* Owner (12 Dec 2026): no blue tick on the person's own name; it shows beside the page name only. */}
+          {/* Owner (12 Dec 2026): the blue tick goes beside the Premium page's name (photographer, studio), not the person's own name. */}
           <Text style={font.h2}>{user.fullName}</Text>
+          {[
+            photographer && isPremium(photographer.subscription) ? photographer.displayName : null,
+            studio && isPremium(studio.subscription) ? studio.name : null,
+          ]
+            .filter((n): n is string => !!n)
+            .map((n) => (
+              <Row key={n} style={{ gap: 4 }}>
+                <Text style={font.label}>{n}</Text>
+                <PremiumTick size={15} />
+              </Row>
+            ))}
           <Muted>{user.email}</Muted>
           <Muted>
             {user.countryCode} {user.phone}
