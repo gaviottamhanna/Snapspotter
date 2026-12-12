@@ -19,7 +19,10 @@ jest.mock('@maplibre/maplibre-react-native', () => {
       {children}
     </V>
   );
-  return { __esModule: true, Map, Camera, Marker };
+  // The invisible tap area on each pin (PinTapLayer): not drawn in tests.
+  const GeoJSONSource = ({ children }: { children?: React.ReactNode }) => <V>{children}</V>;
+  const Layer = () => null;
+  return { __esModule: true, Map, Camera, Marker, GeoJSONSource, Layer };
 });
 // The free map's style, as downloaded: one point-of-interest layer and one label layer.
 const mockStyle = {
