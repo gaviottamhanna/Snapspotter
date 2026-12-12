@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import { router, useScrollToTop } from 'expo-router';
+import React, { useMemo, useRef, useState } from 'react';
 import { FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlaceFeedCard } from '../../src/components/cards';
@@ -26,6 +26,9 @@ export default function Explore() {
   const [region, setRegion] = useState<Region | null>(null);
   const [picker, setPicker] = useState(false);
   const [feed, setFeed] = useState<Feed>('For you');
+  // Owner (12 Dec 2026): tapping the Explore tab while on it goes back to the top.
+  const listRef = useRef<FlatList<Place>>(null);
+  useScrollToTop(listRef);
 
   const data = useMemo(() => {
     let list = places.filter((p) => regionMatches(region, p.region));
@@ -81,6 +84,7 @@ export default function Explore() {
       </View>
 
       <FlatList
+        ref={listRef}
         data={data}
         keyExtractor={(p) => p.id}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}
