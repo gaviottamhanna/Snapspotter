@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -11,7 +11,9 @@ import {
   GEAR_CATEGORIES,
   GEAR_CONDITIONS,
   GEAR_MAX_PHOTOS,
+  gearDeal,
   gearErrorKey,
+  gearPrice,
   listMyGear,
   postGear,
   type GearCategory,
@@ -22,8 +24,11 @@ import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Region } from '../../src/types';
 
-/** List an item of equipment for sale, and see your own items. */
+/** List an item of equipment for sale or for rent, and see your own items. */
 export default function NewGear() {
+  const deal = gearDeal(useLocalSearchParams<{ deal?: string }>().deal);
+  const rent = deal === 'rent';
+  const k = (key: string) => (rent ? `gear_rent.${key}` : `gear.${key}`);
   const store = useStore();
   const qc = useQueryClient();
   const myPhone = store.user?.phone ? phoneE164(store.user.countryCode, store.user.phone) : null;
@@ -37,6 +42,7 @@ export default function NewGear() {
   const [whatsapp, setWhatsapp] = useState(myPhone ?? '');
   const [busy, setBusy] = useState(false);
   const mine = useQuery({ queryKey: ['my-gear'], queryFn: listMyGear });
+  const myItems = (mine.data ?? []).filter((g) => g.deal === deal);
 
   const addPhotos = async () => {
     const uris = await pickImages(true);
@@ -48,7 +54,7 @@ export default function NewGear() {
     const number = phoneE164('+961', whatsapp);
     const missing =
       photos.length === 0 ? t('gear.need_photo')
-      : title.trim().length < 2 ? t('gear.need_title')
+      : title.trim().length < 2 ? t(k('need_title'))
       : !category ? t('gear.need_category')
       : !condition ? t('gear.need_condition')
       : amount != null && !(amount > 0 && amount <= 100000) ? t('sales.price_hint')
@@ -57,14 +63,14 @@ export default function NewGear() {
     if (missing) return Alert.alert(t('gear.check'), missing);
     setBusy(true);
     try {
-      await postGear({ title, category: category!, condition: condition!, priceUsd: amount, details, region: region ?? '', whatsapp: number!, photoUris: photos });
+      await postGear({ title, category: category!, condition: condition!, priceUsd: amount, details, region: region ?? '', whatsapp: number!, photoUris: photos, deal });
       setPhotos([]);
       setTitle('');
       setPrice('');
       setDetails('');
       void qc.invalidateQueries({ queryKey: ['gear'] });
       void mine.refetch();
-      Alert.alert(t('gear.listed'), t('gear.listed_text'));
+      Alert.alert(t(k('listed')), t(k('listed_text')));
     } catch (e) {
       Alert.alert(t('gear.failed'), t(gearErrorKey(e)));
     } finally {
@@ -74,7 +80,8 @@ export default function NewGear() {
 
   return (
     <Screen>
-      <Muted style={{ marginBottom: spacing.md }}>{t('gear.seller_intro')}</Muted>
+      {rent ? <Stack.Screen options={{ title: t('_layout.gear_rent_new') }} /> : null}
+      <Muted style={{ marginBottom: spacing.md }}>{t(k('seller_intro'))}</Muted>
 
       <Text style={[font.label, { marginBottom: 6 }]}>{t('gear.photos', { max: GEAR_MAX_PHOTOS })}</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, marginBottom: spacing.md }}>
@@ -98,31 +105,31 @@ export default function NewGear() {
         ) : null}
       </ScrollView>
 
-      <Field label={t('gear.title')} value={title} onChangeText={setTitle} maxLength={100} placeholder={t('gear.title_hint')} />
+      <Field label={t(k('title'))} value={title} onChangeText={setTitle} maxLength={100} placeholder={t('gear.title_hint')} />
       <Text style={[font.label, { marginBottom: 6 }]}>{t('gear.category')}</Text>
       <ChipSelect options={GEAR_CATEGORIES} value={category} onChange={setCategory} labelOf={(c) => t(`gear.cat_${c}`)} />
       <Text style={[font.label, { marginTop: spacing.md, marginBottom: 6 }]}>{t('gear.condition')}</Text>
       <ChipSelect options={GEAR_CONDITIONS} value={condition} onChange={setCondition} labelOf={(c) => t(`gear.cond_${c}`)} />
-      <Field label={t('sales.price')} value={price} onChangeText={setPrice} maxLength={8} keyboardType="decimal-pad" placeholder="500" style={{ marginTop: spacing.md }} />
+      <Field label={rent ? t('gear_rent.price') : t('sales.price')} value={price} onChangeText={setPrice} maxLength={8} keyboardType="decimal-pad" placeholder={rent ? '30' : '500'} style={{ marginTop: spacing.md }} />
       <Text style={[font.label, { marginBottom: 6 }]}>{t('jobs.region')}</Text>
       <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
       <Field label={t('gear.details')} value={details} onChangeText={setDetails} maxLength={1000} multiline placeholder={t('gear.details_hint')} style={{ marginTop: spacing.md }} />
       <Field label={t('gear.whatsapp')} value={whatsapp} onChangeText={setWhatsapp} keyboardType="phone-pad" placeholder="+961 70 123 456" />
-      <Muted style={{ marginTop: -spacing.sm, marginBottom: spacing.md }}>{t('gear.whatsapp_note')}</Muted>
-      <Button title={t('gear.post')} icon="pricetag-outline" loading={busy} disabled={busy} onPress={submit} />
+      <Muted style={{ marginTop: -spacing.sm, marginBottom: spacing.md }}>{t(k('whatsapp_note'))}</Muted>
+      <Button title={t(k('post'))} icon={rent ? 'time-outline' : 'pricetag-outline'} loading={busy} disabled={busy} onPress={submit} />
 
       <Text style={[font.h3, { marginTop: spacing.xl, marginBottom: spacing.sm }]}>{t('gear.my_items')}</Text>
-      {!mine.data?.length ? (
-        <Muted>{t('gear.none_yet')}</Muted>
+      {!myItems.length ? (
+        <Muted>{t(k('none_yet'))}</Muted>
       ) : (
         <View style={{ gap: spacing.sm }}>
-          {mine.data.map((g) => (
+          {myItems.map((g) => (
             <Pressable key={g.id} onPress={() => router.push(`/gear/${g.id}`)} accessibilityRole="button">
               <Row style={{ gap: spacing.md }}>
                 <Photo uri={g.thumbUrl ?? g.photos[0]} style={{ width: 56, height: 56, borderRadius: radius.sm, backgroundColor: colors.surface }} />
                 <View style={{ flex: 1 }}>
                   <Text style={font.label} numberOfLines={1}>{g.title}</Text>
-                  <Muted>{g.priceUsd != null ? `$${g.priceUsd}` : t('sales.ask_price')}</Muted>
+                  <Muted>{gearPrice(g)}</Muted>
                 </View>
                 <Badge label={t(`sales.status_${g.status}`)} color={g.status === 'listed' ? colors.success : colors.text} />
               </Row>

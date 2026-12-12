@@ -7,10 +7,12 @@ import { IconName, Muted, Title } from '../../src/components/ui';
 import { dirIcon, t } from '../../src/i18n';
 import { colors, font, radius, spacing } from '../../src/theme';
 
-/** Sales tab (owner, 11 Dec 2026): two choices, one under the other; each opens its own page. */
-const CHOICES: { icon: IconName; title: string; text: string; href: '/sales' | '/gear' }[] = [
+/** Sales tab (owner, 11-12 Dec 2026): three choices, one under the other; each opens its own page. */
+const CHOICES: { icon: IconName; title: string; text: string; href: '/sales' | '/gear' | '/gear?deal=rent' }[] = [
   { icon: 'images-outline', title: 'shop.photos', text: 'shop.photos_text', href: '/sales' },
   { icon: 'camera-outline', title: 'shop.gear', text: 'shop.gear_text', href: '/gear' },
+  // Owner (12 Dec 2026): a third choice under the two.
+  { icon: 'time-outline', title: 'shop.rent', text: 'shop.rent_text', href: '/gear?deal=rent' },
 ];
 
 export default function SalesTab() {

@@ -1,18 +1,20 @@
-import { router } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Photo } from '../../src/components/Photo';
 import { Badge, Button, ChipSelect, Empty, Muted } from '../../src/components/ui';
 import { t } from '../../src/i18n';
-import { GEAR_CATEGORIES, listGear, type GearCategory } from '../../src/lib/gear';
+import { GEAR_CATEGORIES, gearDeal, gearPrice, listGear, type GearCategory } from '../../src/lib/gear';
 import { colors, font, radius, spacing } from '../../src/theme';
 
-/** Equipment for sale (owner, 11 Dec 2026): anyone lists; buying is agreed on WhatsApp. */
+/** Equipment for sale (owner, 11 Dec 2026) or for rent (12 Dec 2026): anyone lists; the deal is agreed on WhatsApp. */
 export default function Gear() {
   const { width } = useWindowDimensions();
+  const deal = gearDeal(useLocalSearchParams<{ deal?: string }>().deal);
+  const rent = deal === 'rent';
   const [cat, setCat] = useState<GearCategory | null>(null);
-  const list = useQuery({ queryKey: ['gear'], queryFn: listGear });
+  const list = useQuery({ queryKey: ['gear', deal], queryFn: () => listGear(deal) });
   const items = (list.data ?? []).filter((g) => !cat || g.category === cat);
   const tile = (width - spacing.lg * 2 - spacing.sm) / 2;
 
@@ -22,14 +24,19 @@ export default function Gear() {
       contentContainerStyle={{ padding: spacing.lg }}
       refreshControl={<RefreshControl refreshing={list.isFetching} onRefresh={() => void list.refetch()} />}
     >
-      <Muted style={{ marginBottom: spacing.md }}>{t('gear.intro')}</Muted>
-      <Button title={t('gear.sell_yours')} variant="secondary" icon="pricetag-outline" onPress={() => router.push('/gear/new')} style={{ marginBottom: spacing.md }} />
+      {rent ? <Stack.Screen options={{ title: t('_layout.gear_rent') }} /> : null}
+      <Muted style={{ marginBottom: spacing.md }}>{t(rent ? 'gear_rent.intro' : 'gear.intro')}</Muted>
+      <Button
+        title={t(rent ? 'gear_rent.rent_yours' : 'gear.sell_yours')}
+        variant="secondary"
+        icon={rent ? 'time-outline' : 'pricetag-outline'}
+        onPress={() => router.push(rent ? '/gear/new?deal=rent' : '/gear/new')} style={{ marginBottom: spacing.md }} />
       <ChipSelect options={GEAR_CATEGORIES} value={cat} onChange={setCat} labelOf={(c) => t(`gear.cat_${c}`)} />
       <View style={{ height: spacing.md }} />
       {list.isError ? (
         <Empty icon="cloud-offline-outline" title={t('jobs.not_loaded')} action={<Button title={t('jobs.try_again')} small onPress={() => void list.refetch()} />} />
       ) : items.length === 0 && !list.isLoading ? (
-        <Empty icon="camera-outline" title={t('gear.none')} text={t('gear.none_text')} />
+        <Empty icon="camera-outline" title={t(rent ? 'gear_rent.none' : 'gear.none')} text={t(rent ? 'gear_rent.none_text' : 'gear.none_text')} />
       ) : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {items.map((g) => (
@@ -42,7 +49,7 @@ export default function Gear() {
               ) : null}
               <Text style={[font.label, { marginTop: 4 }]} numberOfLines={1}>{g.title}</Text>
               <Muted numberOfLines={1}>
-                {(g.priceUsd != null ? `$${g.priceUsd}` : t('sales.ask_price')) + ' · ' + t(`gear.cond_${g.condition}`)}
+                {gearPrice(g) + ' · ' + t(`gear.cond_${g.condition}`)}
               </Muted>
             </Pressable>
           ))}
