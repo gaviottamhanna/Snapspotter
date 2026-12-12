@@ -948,7 +948,10 @@
     "Studio profile": "صفحة الستوديو",
     "Collaboration inquiry": "استفسار تعاون",
     "All": "الكل",
-    "Open 24h": "مفتوح 24 ساعة"
+    "Open 24h": "مفتوح 24 ساعة",
+    "Villas": "الفلل",
+    "Apartments": "الشقق",
+    "Yachts": "اليخوت"
   },
   "whatsapp": {
     "photographer": "مرحباً {{name}}، وجدتك على SnapSpotter وأرغب بحجز جلسة تصوير.",

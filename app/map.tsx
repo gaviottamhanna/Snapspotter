@@ -10,7 +10,7 @@ import { Chip, IconButton, Muted, PickerSheet, formatPrice, withLbp } from '../s
 import { REGION_CENTERS } from '../src/data/mock';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
-import { REGIONS, isGovernorate, type Coords, type Region } from '../src/types';
+import { REGIONS, isGovernorate, type Coords, type PlaceType, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
 import { PinTapLayer, usePinTap } from '../src/components/PinTapLayer';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
@@ -22,7 +22,18 @@ import { directionsUrl } from '../src/lib/photoMap';
 
 const LEBANON_CENTER: [number, number] = [35.86, 33.87];
 
-type Layer = 'Places' | 'Photographers' | 'Studios';
+/** Owner (12 Dec 2026): villas, apartments and yachts get their own buttons beside Studios. */
+type Layer = 'Places' | 'Photographers' | 'Studios' | 'Villas' | 'Apartments' | 'Yachts';
+const LAYERS: Layer[] = ['Places', 'Photographers', 'Studios', 'Villas', 'Apartments', 'Yachts'];
+const TYPE_OF: Partial<Record<Layer, PlaceType>> = { Villas: 'Villa', Apartments: 'Apartment', Yachts: 'Yacht' };
+const LAYER_ICON: Record<Layer, React.ComponentProps<typeof Ionicons>['name']> = {
+  Places: 'image-outline',
+  Photographers: 'camera-outline',
+  Studios: 'business-outline',
+  Villas: 'home-outline',
+  Apartments: 'bed-outline',
+  Yachts: 'boat-outline',
+};
 type Pin = {
   key: string;
   layer: Layer;
@@ -47,6 +58,9 @@ const PIN_COLORS: Record<Layer, string> = {
   Places: colors.green,
   Photographers: colors.gold,
   Studios: colors.accent,
+  Villas: colors.green,
+  Apartments: colors.green,
+  Yachts: colors.green,
 };
 
 export default function MapScreen() {
@@ -87,8 +101,8 @@ export default function MapScreen() {
   };
 
   const pins: Pin[] = useMemo(() => {
-    if (layer === 'Places')
-      return places.map((p) => ({
+    if (layer === 'Places' || TYPE_OF[layer])
+      return places.filter((p) => !TYPE_OF[layer] || p.type === TYPE_OF[layer]).map((p) => ({
         key: p.id,
         layer,
         coords: p.exactLocationVisible ? p.coords : blur(p.coords),
@@ -178,11 +192,11 @@ export default function MapScreen() {
           <IconButton icon="aperture-outline" label={t('photo_map.open')} bg={colors.white} onPress={() => router.push('/photo-map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm }}>
-          {(['Places', 'Photographers', 'Studios'] as Layer[]).map((l) => (
+          {LAYERS.map((l) => (
             <Chip
               key={l}
               label={l}
-              icon={l === 'Places' ? 'image-outline' : l === 'Photographers' ? 'camera-outline' : 'business-outline'}
+              icon={LAYER_ICON[l]}
               selected={layer === l}
               onPress={() => {
                 setLayer(l);

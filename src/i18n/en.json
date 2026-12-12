@@ -912,7 +912,10 @@
     "Studio profile": "Studio profile",
     "Collaboration inquiry": "Collaboration inquiry",
     "All": "All",
-    "Open 24h": "Open 24h"
+    "Open 24h": "Open 24h",
+    "Villas": "Villas",
+    "Apartments": "Apartments",
+    "Yachts": "Yachts"
   },
   "whatsapp": {
     "photographer": "Hi {{name}}, I found you on SnapSpotter and I'd like to book a photoshoot.",
