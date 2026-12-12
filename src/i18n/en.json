@@ -2082,5 +2082,11 @@
   "photo_viewer": {
     "open": "Open photo full screen",
     "close": "Close"
+  },
+  "already_listed": {
+    "title": "Is your place already on SnapSpotter?",
+    "text": "We may have listed it already. If one of these is yours, claim it: it becomes your page and you can change its name, photos, price and details. No need to add it again.",
+    "claim": "It's mine – claim it",
+    "owned": "Someone already owns this page. If it is yours, contact us from Account → Help and we will check."
   }
 }

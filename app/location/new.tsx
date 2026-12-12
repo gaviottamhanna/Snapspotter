@@ -11,7 +11,7 @@ import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
-import { t } from '../../src/i18n';
+import { t, tOpt } from '../../src/i18n';
 import { WarningPresets } from '../../src/components/WarningPresets';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PayOutside } from '../../src/components/PayOutside';
@@ -20,6 +20,7 @@ import { LISTING_PRICE, productId } from '../../src/lib/plans';
 import * as IAP from '../../src/lib/purchases';
 import * as remote from '../../src/lib/remote';
 import { backendEnabled } from '../../src/lib/supabase';
+import { samePlaces } from '../../src/lib/samePlace';
 
 const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
@@ -145,6 +146,7 @@ export default function ListLocation() {
   return (
     <Screen edges={[]}>
       <Field label={t('location_new.name_of_the_place')} value={name} onChangeText={setName} placeholder={t('location_new.e_g_sunny_loft_in')} />
+      {!existing ? <AlreadyListed name={name} pin={pin} /> : null}
       <Text style={[font.label, { marginBottom: 6 }]}>{t('location_new.type')}</Text>
       <ChipSelect options={RENTAL_TYPES} value={type} onChange={setType} />
       <View style={{ height: spacing.lg }} />
@@ -281,5 +283,42 @@ export default function ListLocation() {
         <Text style={[font.small, { color: colors.textMuted }]}> </Text>
       </View>
     </Screen>
+  );
+}
+
+/**
+ * Owner (12 Dec 2026): the place may already be on SnapSpotter (we listed it). Then the owner claims
+ * that listing, so it becomes theirs, instead of adding a second copy.
+ */
+function AlreadyListed({ name, pin }: { name: string; pin: Coords | null }) {
+  const store = useStore();
+  const [busy, setBusy] = useState<string | null>(null);
+  const matches = name.trim().length >= 3 || pin ? samePlaces(name, pin, store.places) : [];
+  if (!matches.length) return null;
+  const claim = async (id: string) => {
+    setBusy(id);
+    try {
+      const code = await remote.claimCodeForPage('place', id);
+      router.push(`/claim/${code}`);
+    } catch (e) {
+      Alert.alert(t('already_listed.title'), /NOT_CLAIMABLE/.test(String((e as Error)?.message)) ? t('already_listed.owned') : (e as Error)?.message);
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <View style={{ borderWidth: 1, borderColor: colors.gold, borderRadius: radius.md, padding: spacing.md, gap: spacing.sm, marginBottom: spacing.md }}>
+      <Text style={font.h3}>{t('already_listed.title')}</Text>
+      <Muted>{t('already_listed.text')}</Muted>
+      {matches.map((p) => (
+        <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+          <Pressable style={{ flex: 1 }} onPress={() => router.push(`/place/${p.id}`)} accessibilityRole="link">
+            <Text style={[font.body, { fontWeight: '600' }]}>{p.name}</Text>
+            <Muted>{tOpt(p.region)}</Muted>
+          </Pressable>
+          <Button small variant="secondary" icon="key-outline" title={t('already_listed.claim')} loading={busy === p.id} onPress={() => claim(p.id)} />
+        </View>
+      ))}
+    </View>
   );
 }

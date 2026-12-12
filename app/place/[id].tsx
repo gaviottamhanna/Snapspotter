@@ -158,7 +158,7 @@ export default function PlaceDetails() {
             onPress={() => router.push({ pathname: '/place-info', params: { id: place.id } })}
           />
         ) : null}
-        {place.unclaimed ? <ClaimThisPage kind="place" id={place.id} /> : null}
+        {place.unclaimed && place.isRental ? <ClaimThisPage kind="place" id={place.id} /> : null}
         <ReviewsSection kind="place" id={place.id} name={placeName(place)} isOwner={myLocations.some((l) => l.id === place.id)} />
         {!myLocations.some((l) => l.id === place.id) ? (
           <SafetyActions
