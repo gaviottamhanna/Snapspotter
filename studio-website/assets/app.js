@@ -223,17 +223,17 @@ contact(param) {
 }
 };
 
-/* ---------- the camera film ---------- */
-const SCENE = 4400, SNAP = 1500;
+/* ---------- the photo film ---------- */
+const SCENE = 4400;
 FILM.forEach(f => { const im = new Image(); im.src = "photos/" + f[0] + ".webp"; });
 function mountFilm(slot) {
   slot.replaceWith(document.importNode($("#tplCam").content, true));
   const cam = $("#view .cam");
   cam.setAttribute("aria-label", t("film"));
-  const shot = $(".camShot", cam), flash = $(".flash", cam), scrim = $(".scrim", cam), capBox = $(".camCap", cam);
-  const rig = $(".rig", cam), btn = $(".shutter", cam), bars = $$(".bars b", cam), playBtn = $(".camPlay", cam);
+  const shot = $(".camShot", cam), bars = $$(".bars b", cam), playBtn = $(".camPlay", cam);
+  const FADE = 450;
   let filmT = 0, last = 0, playing = !reduce, inView = true, shown = -1, alive = true, c3 = null;
-  if (!playing) filmT = SNAP + 10;
+  const flash = $(".flash", cam), SNAP = 1500;
   const text = () => {
     const i = Math.floor(filmT / SCENE) % FILM.length;
     $(".camNo", cam).textContent = (i + 1) + " / " + FILM.length;
@@ -243,16 +243,16 @@ function mountFilm(slot) {
     $(".camIcon", cam).setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
   };
   const draw = () => {
-    const i = Math.floor(filmT / SCENE) % FILM.length, tt = filmT % SCENE, isPhoto = tt >= SNAP;
-    rig.style.transform = `rotate(${(Math.sin(filmT / 700) * 1.4).toFixed(3)}deg)`;
-    btn.style.transform = tt > SNAP - 260 && tt < SNAP + 120 ? "translateY(3px)" : "";
-    flash.style.opacity = tt >= SNAP && tt < SNAP + 420 ? (1 - (tt - SNAP) / 420).toFixed(3) : 0;
+    const i = Math.floor(filmT / SCENE) % FILM.length, tt = filmT % SCENE;
     if (i !== shown) { shown = i; shot.src = "photos/" + FILM[i][0] + ".webp"; text(); }
-    shot.hidden = scrim.hidden = capBox.hidden = !isPhoto;
-    cam.classList.toggle("photo", isPhoto);
-    if (isPhoto) shot.style.transform = `scale(${(1 + 0.06 * (tt - SNAP) / (SCENE - SNAP)).toFixed(4)})`;
+    shot.style.opacity = reduce ? 1 : Math.min(1, tt / FADE, (SCENE - tt) / FADE).toFixed(3);
+    shot.style.transform = reduce ? "" : `scale(${(1 + 0.06 * tt / SCENE).toFixed(4)})`;
     bars.forEach((b, j) => { b.style.width = j < i ? "100%" : j > i ? "0" : (tt / SCENE * 100).toFixed(1) + "%"; });
-    if (c3) c3.draw(i, tt, filmT);
+    if (c3) {
+      cam.classList.toggle("photo", tt >= SNAP);
+      flash.style.opacity = tt >= SNAP && tt < SNAP + 420 ? (0.7 * (1 - (tt - SNAP) / 420)).toFixed(3) : 0;
+      c3.draw(i, tt, filmT);
+    }
   };
   const tick = now => {
     cam._running = alive && playing && inView;
@@ -265,14 +265,14 @@ function mountFilm(slot) {
   const io = new IntersectionObserver(es => { inView = es[0].isIntersecting; go(); });
   io.observe(cam);
   draw(); text(); go();
-  // The real 3D camera (three.js) replaces the drawing once it has loaded. If it can't load
-  // (old phone, no WebGL, opened as a file), the drawn camera simply stays.
+  // The real 3D camera (three.js) takes over once it has loaded. If it can't load
+  // (old phone, no WebGL, "reduce motion", or opened as a file), the photo film simply stays.
   if (!reduce && window.WebGLRenderingContext && location.protocol !== "file:") {
     import(new URL("assets/cam3d.js", document.baseURI).href).then(m => {
       if (!alive) return;
       c3 = m.create(cam, FILM.map(f => "photos/" + f[0] + ".webp"));
       cam.classList.add("is3d"); draw();
-    }).catch(() => { c3 = null; cam.classList.remove("is3d"); });
+    }).catch(() => { c3 = null; cam.classList.remove("is3d", "photo"); });
   }
   return () => { alive = false; io.disconnect(); if (c3) { c3.dispose(); c3 = null; } };
 }
