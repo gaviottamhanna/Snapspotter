@@ -956,20 +956,6 @@
         "Chnaniir reserve",
         "محمية شننعير"
       ]
-    },
-    {
-      "id": "o-sursock-palace",
-      "name": "Sursock Palace",
-      "name_ar": "قصر سرسق",
-      "region": "Beirut",
-      "type": "Heritage",
-      "lat": 33.8931,
-      "lng": 35.5157,
-      "desc": "A grand 19th-century palace on Rue Sursock in Achrafieh, with marble halls, painted ceilings and a large garden. Badly damaged in the 2020 port explosion and carefully restored. It is a private family home: visits and photo shoots are by arrangement only.",
-      "desc_ar": "قصر فخم من القرن التاسع عشر في شارع سرسق في الأشرفية، فيه قاعات من الرخام وسقوف مرسومة وحديقة كبيرة. تضرّر كثيراً في انفجار المرفأ عام 2020 ورُمّم بعناية. هو منزل عائلي خاص: الزيارات وجلسات التصوير بموعد مسبق فقط.",
-      "entry_status": "check",
-      "entry_fee": "Private home: visits and photo shoots only by arrangement with the palace.",
-      "entry_fee_ar": "منزل خاص: الزيارات وجلسات التصوير بالاتفاق مع القصر فقط."
     }
   ],
   "rentals": [

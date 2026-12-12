@@ -923,21 +923,5 @@
       "_logo",
       "flag"
     ]
-  },
-  {
-    "placeId": "o-sursock-palace",
-    "searchTerms": [
-      "Sursock Palace in Beirut",
-      "Sursock Palace in Achrafieh"
-    ],
-    "excludeIfNameHas": [
-      "explosion",
-      "jaffa",
-      "pikiwiki",
-      "museum",
-      "gentileschi",
-      "villa",
-      "alexandre"
-    ]
   }
 ]

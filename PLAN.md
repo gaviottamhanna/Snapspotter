@@ -829,3 +829,7 @@ Can we do the studio website 3d?
 
 > https://www.instagram.com/explore/locations/101157871518272/sursock-palace?jplx=NmYzNmlybG14ZWI2 
 > Add this play esmo sursock palace
+
+### Owner request (12 Dec 2026)
+
+> Remove it i put the wrong pictures so remove it  (about Sursock Palace)

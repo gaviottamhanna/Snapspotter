@@ -275,4 +275,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ✅ Account (12 Dec): under the person's name, each Premium page's name (photographer/studio) with the blue tick. Influencer pages have no plans, so no tick there.
 - ✅ Blue tick (12 Dec): also beside Premium page names in Explore Featured, Saved photographers, and the studio link on a photographer page.
 - ✅ Explore (12 Dec): tapping the Explore tab while on it scrolls back to the top.
-- ✅ Place (12 Dec): Sursock Palace (o-sursock-palace, Beirut, Heritage) added live, with 2 CC BY-SA photos from Wikimedia Commons (James Bradbury, Edeyrn87). Entry: private home, by arrangement.
+- ✅ Sursock Palace (12 Dec): added, then removed at the owner's request (wrong photos). Place row, photo rows and storage files deleted.
