@@ -843,3 +843,5 @@ Can we do the studio website 3d?
 > كلود حاسة إنه فتحة الابليكيشن الصور اللي محطوطين هودي اللي بالأول وتحت حاسة منن بروفيشنال، يعني منن حلوين. بدي صور برو ينحطوا أول ما ينفتح الاب كتير برو هيك يقول واو الشخص عم يشوفه.
 
 > Please focus and check every place that this is in lebanon
+
+> Hot hay sora ll rawshi awal whde w eno ana msawrta
