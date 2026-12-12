@@ -865,3 +865,5 @@ Can we do the studio website 3d?
 > Habyttt fehaaa 2 can u check meen fe photographerss lebanon the best 50 names
 
 > Just photographers
+
+> Add them with their locations on the application and then when we publish it we send them invitations
