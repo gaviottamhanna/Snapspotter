@@ -66,7 +66,8 @@ export default function Subscription() {
   const buy = async (id: string, onDemo: () => void) => {
     if (!backendEnabled) return onDemo();
     const offer = offers[id];
-    if (!offer) return Alert.alert(t('pro_subscription.not_available'), t('pro_subscription.the_subscription_could_not_be'));
+    // Store price not loaded (no Play install, offline...): ask SnapSpotter instead of a dead end.
+    if (!offer) return canAsk ? ask(t('plans.what_plan', { kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page') })) : Alert.alert(t('pro_subscription.not_available'), t('pro_subscription.the_subscription_could_not_be'));
     setBusy(id);
     const res = await IAP.buy(offer);
     setBusy(null);
