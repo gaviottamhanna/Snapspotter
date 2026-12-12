@@ -833,3 +833,7 @@ Can we do the studio website 3d?
 ### Owner request (12 Dec 2026)
 
 > Remove it i put the wrong pictures so remove it  (about Sursock Palace)
+
+### Owner report (12 Dec 2026), Add package
+
+> ليك بس عم بجي لك بس أضيف باقة، يعني هي مثل add subscription or add plus or ما عم تكبس عليها، فانتبه، ما بعرف إذا هي عم تكبس بالعادة.

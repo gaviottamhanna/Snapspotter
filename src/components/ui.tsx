@@ -193,7 +193,11 @@ export function IconButton({
 
 /** Emails, phone numbers and links are typed left to right, even in Arabic. */
 const LTR_KEYBOARDS = new Set(['email-address', 'phone-pad', 'url']);
+const NUMBER_KEYBOARDS = new Set(['number-pad', 'decimal-pad', 'numeric', 'phone-pad']);
 export const ltrInput = { textAlign: 'left', writingDirection: 'ltr' } as const;
+
+export { latinDigits } from '../lib/digits';
+import { latinDigits } from '../lib/digits';
 
 export function Field({
   label,
@@ -201,12 +205,16 @@ export function Field({
   error,
   ...props
 }: TextInputProps & { label?: string; hint?: string; error?: string }) {
+  // Number and phone fields: Arabic digits are turned into 0-9 as they are typed (owner, 12 Dec 2026).
+  const numeric = !!props.keyboardType && NUMBER_KEYBOARDS.has(props.keyboardType);
+  const onChangeText = numeric && props.onChangeText ? (v: string) => props.onChangeText!(latinDigits(v)) : props.onChangeText;
   return (
     <View style={{ marginBottom: spacing.lg }}>
       {label ? <Text style={[font.label, { color: colors.text, marginBottom: 6 }]}>{label}</Text> : null}
       <TextInput
         placeholderTextColor={colors.textMuted}
         {...props}
+        onChangeText={onChangeText}
         style={[
           styles.input,
           props.multiline && { minHeight: 96, textAlignVertical: 'top' },

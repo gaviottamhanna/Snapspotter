@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
-import { Body, Button, Card, Empty, Field, Muted, PickerSheet, Row, Screen, styles as ui } from '../../src/components/ui';
+import { Body, Button, Card, Empty, Field, Muted, PickerSheet, Row, Screen, styles as ui, latinDigits } from '../../src/components/ui';
 import * as remote from '../../src/lib/remote';
 import { DEMO_CODE, backendEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -51,7 +51,7 @@ function PhoneStep({ done, onDone }: { done: boolean; onDone: () => void }) {
         <>
           <TextInput
             value={code}
-            onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 6))}
+            onChangeText={(v) => setCode(latinDigits(v).replace(/\D/g, '').slice(0, 6))}
             keyboardType="number-pad"
             autoComplete="one-time-code"
             textContentType="oneTimeCode"

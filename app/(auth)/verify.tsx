@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
-import { Body, Button, Field, Muted, Screen, Title, styles as ui } from '../../src/components/ui';
+import { Body, Button, Field, Muted, Screen, Title, styles as ui, latinDigits } from '../../src/components/ui';
 import { DEMO_CODE, backendEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
@@ -61,7 +61,7 @@ export default function Verify() {
           <TextInput
             value={code}
             onChangeText={(t) => {
-              setCode(t.replace(/\D/g, '').slice(0, 6));
+              setCode(latinDigits(t).replace(/\D/g, '').slice(0, 6));
               setError(undefined);
             }}
             keyboardType="number-pad"

@@ -513,7 +513,8 @@
     "submitted": "تم الإرسال",
     "we_will_review_your_page": "سنراجع صفحتك ونبلغك عند نشرها.",
     "save_changes": "حفظ التغييرات",
-    "to_submit_add": "للإرسال، أضف:"
+    "to_submit_add": "للإرسال، أضف:",
+    "package_needs": "اكتب اسم الباقة وسعرها أولاً، ثم اضغط أضف باقة."
   },
   "pro_portfolio": {
     "create_your_page_first": "أنشئ صفحتك أولاً",

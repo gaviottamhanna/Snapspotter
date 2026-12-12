@@ -104,8 +104,12 @@ export default function CreatePhotographerProfile() {
             title={t('pro_photographer.add_package')}
             variant="secondary"
             icon="add"
-            disabled={!pkg.name || !Number(pkg.price)}
             onPress={() => {
+              // Owner (12 Dec 2026): the button looked dead; say what is missing instead.
+              if (!pkg.name.trim() || !(Number(pkg.price) > 0)) {
+                Alert.alert(t('pro_photographer.add_package'), t('pro_photographer.package_needs'));
+                return;
+              }
               setPackages([...packages, { ...pkg, price: Number(pkg.price) }]);
               setPkg({ name: '', price: '', duration: '', includes: '' });
             }}

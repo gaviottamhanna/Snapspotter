@@ -1,3 +1,4 @@
+import { latinDigits } from '../digits';
 /// <reference types="node" />
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -33,4 +34,11 @@ test('phone numbers for sign-in codes', () => {
   assert.equal(phoneE164('+961', '+33 6 12 34 56 78'), '+33612345678');
   assert.equal(phoneE164('+44', '0044 7700 900123'), '+447700900123');
   assert.equal(phoneE164('+961', '12'), null);
+});
+
+test('Arabic digits typed on an Arabic keyboard are read as numbers', () => {
+  assert.equal(latinDigits('٧٠١٢٣٤٥٦'), '70123456');
+  assert.equal(latinDigits('۵۰'), '50');
+  assert.equal(phoneE164('+961', '٠٣ ١٢٣ ٤٥٦'), '+9613123456');
+  assert.equal(normalizeWhatsApp('٧٠ ١٢٣ ٤٥٦'), normalizeWhatsApp('70 123 456'));
 });

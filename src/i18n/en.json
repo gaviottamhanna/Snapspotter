@@ -497,7 +497,8 @@
     "submitted": "Submitted",
     "we_will_review_your_page": "We will review your page and notify you when it is live.",
     "save_changes": "Save changes",
-    "to_submit_add": "To submit, add:"
+    "to_submit_add": "To submit, add:",
+    "package_needs": "Write the package name and its price first, then tap Add package."
   },
   "pro_portfolio": {
     "create_your_page_first": "Create your page first",

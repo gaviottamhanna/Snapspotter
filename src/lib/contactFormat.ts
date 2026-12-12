@@ -1,4 +1,5 @@
 /** Phone and username helpers with no React Native imports (unit-tested with node --test). */
+import { latinDigits } from './digits';
 
 /* -------------------------------- WhatsApp -------------------------------- */
 
@@ -11,7 +12,7 @@ const LB_MOBILE = /^(3\d{6}|(70|71|76|78|79|81)\d{6})$/;
  * Lebanese mobile number (WhatsApp needs a mobile).
  */
 export function normalizeWhatsApp(input: string): string | null {
-  let d = input.replace(/[^\d+]/g, '');
+  let d = latinDigits(input).replace(/[^\d+]/g, '');
   if (d.startsWith('+')) d = d.slice(1);
   if (d.startsWith('00')) d = d.slice(2);
   if (d.startsWith('961')) d = d.slice(3);
@@ -49,7 +50,7 @@ export function normalizeInstagram(input: string): string | null {
  * A number typed with its own + or 00 prefix keeps it.
  */
 export function phoneE164(countryCode: string, phone: string): string | null {
-  const raw = phone.trim();
+  const raw = latinDigits(phone).trim();
   let digits: string;
   if (/^(\+|00)/.test(raw)) digits = raw.replace(/^00/, '').replace(/\D/g, '');
   else digits = countryCode.replace(/\D/g, '') + raw.replace(/\D/g, '').replace(/^0+/, '');
