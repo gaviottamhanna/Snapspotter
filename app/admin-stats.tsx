@@ -72,7 +72,7 @@ export default function AdminStats() {
       {a ? (
         <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-            <Tile label={t('admin_stats.users')} value={a.users} />
+            <Tile label={t('admin_stats.users')} value={a.users} onPress={() => router.push('/admin-users')} />
             <Tile label={t('admin_stats.inquiries')} value={a.inquiries} />
             <Tile label={t('admin_stats.whatsapp')} value={a.whatsappTaps} />
             <Tile label={t('admin_stats.reports')} value={a.reports} />

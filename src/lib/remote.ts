@@ -1582,3 +1582,35 @@ export async function adminGetPlace(id: string): Promise<AdminPlaceEdit> {
 export async function adminUpdatePlace(id: string, patch: Partial<AdminPlaceEdit>): Promise<void> {
   check(await sb().from('places').update(patch).eq('id', id));
 }
+
+/** Admin → Users: every account with its details (owner, 12 Dec 2026). */
+export type AdminUser = {
+  id: string;
+  fullName: string;
+  email: string | null;
+  phone: string | null;
+  roles: string[];
+  language: string | null;
+  createdAt: string;
+  lastSignInAt: string | null;
+  accountStatus: string | null;
+  idVerified: boolean;
+  pages: { kind: string; id: string; name: string; plan: string | null; tier: string | null }[];
+};
+
+export async function adminUsers(): Promise<AdminUser[]> {
+  const rows = (check(await sb().rpc('admin_users')) ?? []) as any[];
+  return rows.map((r) => ({
+    id: r.id,
+    fullName: r.full_name ?? '',
+    email: r.email ?? null,
+    phone: r.phone ?? null,
+    roles: r.roles ?? [],
+    language: r.language ?? null,
+    createdAt: r.created_at,
+    lastSignInAt: r.last_sign_in_at ?? null,
+    accountStatus: r.account_status ?? null,
+    idVerified: !!r.id_verified,
+    pages: r.pages ?? [],
+  }));
+}

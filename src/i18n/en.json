@@ -2099,5 +2099,27 @@
     "text": "We may have listed it already. If one of these is yours, claim it: it becomes your page and you can change its name, photos, price and details. No need to add it again.",
     "claim": "It's mine – claim it",
     "owned": "Someone already owns this page. If it is yours, contact us from Account → Help and we will check."
+  },
+  "admin_users": {
+    "search": "Search by name, email, phone or page",
+    "count_one": "{{count}} account",
+    "count_other": "{{count}} accounts",
+    "none": "No accounts match",
+    "no_name": "(no name)",
+    "id_verified": "ID verified",
+    "joined": "Joined {{date}}",
+    "last_seen": "last seen {{date}}",
+    "never_signed_in": "never signed in",
+    "trial": "Free trial",
+    "free": "Free",
+    "page_photographer": "Photographer page",
+    "page_studio": "Studio page",
+    "page_place": "Place",
+    "role_explorer": "Explorer",
+    "role_photographer": "Photographer",
+    "role_studio": "Studio",
+    "role_creator": "Influencer",
+    "role_location_owner": "Location owner",
+    "title": "Users"
   }
 }

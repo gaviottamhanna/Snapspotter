@@ -222,6 +222,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Book a Shoot: big Photographers | Studios switch; Region, Type of shoot, Price (and Service for studios) are now closed buttons that open a list (FilterButton + PickerSheet allLabel/labelOf in ui.tsx).
 
+- ✅ (12 Dec) Admin → Statistics → tap "Users": new admin-only Users list (app/admin-users.tsx, RPC admin_users in migration 20261212000700, applied live). Shows name, roles, email (tap to email), phone (tap for WhatsApp), joined, last sign-in, ID verified, and their pages with plan. Search and role filter.
+
 ## Suggestions
 - (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.
