@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { REVIEW_EMAIL, isReviewEmail } from '../lib/review';
 import { BASIC_PHOTO_LIMIT, LISTING_PRICE, limitsOf, type Tier } from '../lib/plans';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, AppState } from 'react-native';
@@ -715,6 +716,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     pendingAuth.current = p;
     if (!supabase) return { ok: true };
     const options = { shouldCreateUser: p.signup, data: p.meta };
+    // Store review account: no email is sent; the reviewer types its password in the code box.
+    if (p.channel === 'email' && isReviewEmail(p.to)) return { ok: true };
     const { error } =
       p.channel === 'email' ? await supabase.auth.signInWithOtp({ email: p.to, options }) : await supabase.auth.signInWithOtp({ phone: p.to, options: { ...options, channel: p.channel } });
     if (error) {
@@ -926,9 +929,11 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         }
         const p = pendingAuth.current ?? (s.user?.email ? { channel: 'email' as const, to: s.user.email, signup: false } : null);
         if (!p) return false;
-        // SMS and WhatsApp codes are both checked as phone codes.
+        // SMS and WhatsApp codes are both checked as phone codes. The store review account uses a password.
         const { data, error } =
-          p.channel === 'email' ? await supabase.auth.verifyOtp({ email: p.to, token, type: 'email' }) : await supabase.auth.verifyOtp({ phone: p.to, token, type: 'sms' });
+          p.channel === 'email' && isReviewEmail(p.to)
+            ? await supabase.auth.signInWithPassword({ email: REVIEW_EMAIL, password: token })
+            : p.channel === 'email' ? await supabase.auth.verifyOtp({ email: p.to, token, type: 'email' }) : await supabase.auth.verifyOtp({ phone: p.to, token, type: 'sms' });
         if (error || !data.user) return false;
         pendingAuth.current = null;
         const authUid = data.user.id;

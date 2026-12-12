@@ -234,6 +234,10 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Accounts "Wilbur Simmons" and "Katrina Flores" look like Google Play reviewers (made-up names, every role ticked, no activity). Keep them until Google is done; delete test accounts before launch. Database rule added: a published photographer/studio or live place must have a name (migration 20261212000900, applied live); drafts may stay unnamed. Admin Users list shows "(no name)" for unnamed pages.
 
+- ✅ (12 Dec) Store review check. Fixed: (1) the app no longer tells people to pay for plans by Whish/OMT/cash/WhatsApp (PayOutside now shows "Paying in the app opens soon"; useAskSnapSpotter off) – both stores reject that for digital plans; admins still switch plans on in Admin → Plans. (2) Store reviewer sign-in: review@snapspotter.app signs in with an 8-digit password typed in the code box, no email sent (src/lib/review.ts). Account created (explorer). Password only in data/review_login.txt (gitignored) – owner pastes it in App Store Connect → App Review Information and Play Console → App content → App access.
+- ⚠️ Before the iOS submission: REVENUECAT_IOS_KEY + the plan products in App Store Connect, or iOS shows "Paying in the app opens soon" for every plan.
+- ⚠️ Before review/launch: the privacy policy must be at a public URL, and the "Draft — being reviewed by a lawyer" notice (LEGAL_DRAFT) should go; hide the unclaimed invite pages (real people's names without their consent can be seen as impersonation); photo sales paid on WhatsApp may be questioned by Apple (digital content) – keep it described as a deal between people, delivered outside the app.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

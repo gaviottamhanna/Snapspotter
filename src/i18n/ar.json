@@ -1821,7 +1821,8 @@
     "switch_to": "غيّر إلى {{plan}}",
     "what_tier": "خطة {{plan}} (${{price}} بالشهر) لـ{{kind}} \"{{name}}\"",
     "sell_up_to": "بيع لحد {{count}} صور بنفس الوقت",
-    "sell_unlimited": "بيع صور بلا حد"
+    "sell_unlimited": "بيع صور بلا حد",
+    "store_soon": "سيتوفّر الدفع داخل التطبيق قريباً."
   },
   "reels": {
     "title": "ريلز",

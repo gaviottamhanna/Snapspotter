@@ -1734,7 +1734,8 @@
     "switch_to": "Switch to {{plan}}",
     "what_tier": "the {{plan}} plan (${{price}}/month) for my {{kind}} \"{{name}}\"",
     "sell_up_to": "Sell up to {{count}} photos at once",
-    "sell_unlimited": "Sell unlimited photos"
+    "sell_unlimited": "Sell unlimited photos",
+    "store_soon": "Paying in the app opens soon."
   },
   "reels": {
     "title": "Reels",

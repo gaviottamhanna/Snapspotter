@@ -59,3 +59,4 @@ __pycache__/
 
 # Firebase config (comes from the EAS file variable GOOGLE_SERVICES_JSON)
 google-services.json
+data/review_login.txt

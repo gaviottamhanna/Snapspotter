@@ -5,12 +5,14 @@ import { Body, Button, Field, Muted, Screen, Title, styles as ui, latinDigits } 
 import { DEMO_CODE, backendEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
+import { REVIEW_CODE_LENGTH, isReviewEmail } from '../../src/lib/review';
 
 export default function Verify() {
   const { user, verify, changeEmail, resendCode, codeSentTo } = useStore();
   const sent = codeSentTo();
   const byPhone = !!sent && sent.channel !== 'email';
   const to = sent?.to ?? user?.email ?? '';
+  const codeLength = !byPhone && isReviewEmail(to) ? REVIEW_CODE_LENGTH : 6;
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string>();
@@ -61,7 +63,7 @@ export default function Verify() {
           <TextInput
             value={code}
             onChangeText={(t) => {
-              setCode(latinDigits(t).replace(/\D/g, '').slice(0, 6));
+              setCode(latinDigits(t).replace(/\D/g, '').slice(0, codeLength));
               setError(undefined);
             }}
             keyboardType="number-pad"
@@ -73,7 +75,7 @@ export default function Verify() {
           {error ? <Text style={[font.small, { color: colors.danger, marginTop: 6 }]}>{error}</Text> : null}
           {!backendEnabled ? <Muted style={{ marginTop: 6 }}>{t('auth_verify.demo_code')}{' '}{DEMO_CODE}</Muted> : null}
 
-          <Button title={busy ? t('auth_verify.checking') : t('auth_verify.verify')} disabled={code.length !== 6 || busy} onPress={submit} style={{ marginTop: spacing.xl }} />
+          <Button title={busy ? t('auth_verify.checking') : t('auth_verify.verify')} disabled={code.length !== codeLength || busy} onPress={submit} style={{ marginTop: spacing.xl }} />
           <View style={{ alignItems: 'center', marginTop: spacing.lg }}>
             <Pressable
               disabled={cooldown > 0}
