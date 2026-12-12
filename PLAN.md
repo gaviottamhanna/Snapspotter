@@ -837,3 +837,9 @@ Can we do the studio website 3d?
 ### Owner report (12 Dec 2026), Add package
 
 > ليك بس عم بجي لك بس أضيف باقة، يعني هي مثل add subscription or add plus or ما عم تكبس عليها، فانتبه، ما بعرف إذا هي عم تكبس بالعادة.
+
+### Owner request (12 Dec 2026), pro photos first
+
+> كلود حاسة إنه فتحة الابليكيشن الصور اللي محطوطين هودي اللي بالأول وتحت حاسة منن بروفيشنال، يعني منن حلوين. بدي صور برو ينحطوا أول ما ينفتح الاب كتير برو هيك يقول واو الشخص عم يشوفه.
+
+> Please focus and check every place that this is in lebanon

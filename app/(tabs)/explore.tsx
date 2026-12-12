@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { HERO_GEMS, heroFirst } from '../../src/lib/heroPlaces';
 import { router, useScrollToTop } from 'expo-router';
 import React, { useMemo, useRef, useState } from 'react';
 import { FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
@@ -35,7 +36,7 @@ export default function Explore() {
     if (feed === 'New') list = list.filter((p) => p.isNew);
     if (feed === 'Free') list = list.filter((p) => p.price.kind === 'free');
     if (feed === 'For rent') list = list.filter((p) => p.isRental);
-    return feed === 'For you' ? proFirst(list) : list; // featured places first
+    return feed === 'For you' ? proFirst(heroFirst(list)) : list; // featured places first, then the best photos
   }, [places, region, feed]);
 
   // Featured: Pro pages that keep their spot, and places featured now; a new order every day.
@@ -49,7 +50,7 @@ export default function Explore() {
     return dailyPick(items, beirutDay(new Date()), 8);
   }, [photographers, studios, places]);
 
-  const gems = places.filter((p) => p.hiddenGem);
+  const gems = heroFirst(places.filter((p) => p.hiddenGem), HERO_GEMS);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
