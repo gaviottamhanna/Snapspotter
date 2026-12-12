@@ -38,6 +38,9 @@ export default function Saved() {
               key={p!.id}
               image={p!.portfolio[0]}
               title={p!.name}
+              premium={p!.premium}
+              pro={p!.pro}
+              verified={p!.verified}
               subtitle={t('tabs_saved.text_2', { join: tJoin(p!.regions, ', '), join2: tJoin(p!.specialties, ', ') })}
               meta={photographerPrice(p!)}
               onPress={() => router.push(`/photographer/${p!.id}`)}

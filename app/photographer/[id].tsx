@@ -119,7 +119,7 @@ export default function PhotographerProfile() {
             <Photo uri={studio.images[0]} thumb style={{ width: 52, height: 52, borderRadius: radius.sm }} />
             <View style={{ flex: 1 }}>
               <Muted>{t('photographer_id.works_at')}</Muted>
-              <Text style={font.h3}>{studio.name}</Text>
+              <NameLine name={studio.name} premium={studio.premium} style={font.h3} />
             </View>
             <Text style={[font.label, { color: colors.primary }]}>{t('photographer_id.view_studio')}</Text>
           </Card>

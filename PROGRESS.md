@@ -273,3 +273,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ✅ Blue tick (12 Dec): removed from the person's own name on Account; it shows only beside page names (photographer/studio pages, cards, search, dashboard).
 - ✅ Rent equipment (12 Dec): third choice in the Shop tab. gear_items.deal ('sale'|'rent', migration 20261212000500 applied live); rent price is per day; /gear?deal=rent and /gear/new?deal=rent; owner can mark an item "Not available now" and list it again. Texts in en + ar.
 - ✅ Account (12 Dec): under the person's name, each Premium page's name (photographer/studio) with the blue tick. Influencer pages have no plans, so no tick there.
+- ✅ Blue tick (12 Dec): also beside Premium page names in Explore Featured, Saved photographers, and the studio link on a photographer page.

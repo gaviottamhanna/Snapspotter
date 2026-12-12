@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlaceFeedCard } from '../../src/components/cards';
-import { Chip, IconButton, Muted, PickerSheet } from '../../src/components/ui';
+import { Chip, IconButton, Muted, PickerSheet, PremiumTick } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, isGovernorate, type Place, type Region, regionMatches } from '../../src/types';
@@ -39,8 +39,8 @@ export default function Explore() {
   const featured = useMemo(() => {
     const now = Date.now();
     const items: FeaturedItem[] = [
-      ...photographers.filter((p) => p.pro && p.featured).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, image: p.portfolio[0] ?? p.avatar, sub: t('featured.photographer') })),
-      ...studios.filter((x) => x.pro && x.featured).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, image: x.images[0], sub: t('featured.studio') })),
+      ...photographers.filter((p) => p.pro && p.featured).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, premium: p.premium, image: p.portfolio[0] ?? p.avatar, sub: t('featured.photographer') })),
+      ...studios.filter((x) => x.pro && x.featured).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, premium: x.premium, image: x.images[0], sub: t('featured.studio') })),
       ...places.filter((p) => (p.featuredUntil ?? 0) > now).map((p) => ({ id: `pl:${p.id}`, href: `/place/${p.id}`, name: placeName(p), image: placeThumb(p.images[0]), sub: tOpt(p.region) })),
     ];
     return dailyPick(items, beirutDay(new Date()), 8);
@@ -103,7 +103,7 @@ export default function Explore() {
   );
 }
 
-type FeaturedItem = { id: string; href: string; name: string; image?: string; sub: string };
+type FeaturedItem = { id: string; href: string; name: string; premium?: boolean; image?: string; sub: string };
 
 function Featured({ items }: { items: FeaturedItem[] }) {
   return (
@@ -121,9 +121,12 @@ function Featured({ items }: { items: FeaturedItem[] }) {
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(item.href as never)} style={{ width: 150 }} accessibilityLabel={`${item.name}, ${t('featured.title')}`}>
             <Photo uri={item.image} thumb style={{ width: 150, height: 150, borderRadius: radius.md, backgroundColor: colors.surface }} />
-            <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>
-              {item.name}
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 }}>
+              <Text style={[font.label, { flexShrink: 1 }]} numberOfLines={1}>
+                {item.name}
+              </Text>
+              {item.premium ? <PremiumTick size={14} /> : null}
+            </View>
             <Muted numberOfLines={1}>{item.sub}</Muted>
           </Pressable>
         )}
