@@ -123,6 +123,9 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 .readout span:first-child{display:flex;align-items:center;gap:7px}
 .readout b{width:9px;height:9px;border-radius:50%;background:#ff5a4a}
 .cam.photo .readout{display:none}
+.c3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.cam.is3d>svg,.cam.is3d .camShot{display:none!important}
+.cam.is3d .scrim{height:32%}
 .where{display:flex;align-items:center;gap:8px;margin-top:20px;color:var(--soft);font-size:15px}
 
 /* two doors */
@@ -272,6 +275,11 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 .lbBar span{flex:1;text-align:center;font-size:14px}
 .lbBar button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
+/* 3D tilt (set by app.js on computers) */
+.door,.card,.frame,.make article,.aboutPics .ph,.split>.ph,.cHero>.ph{transition:transform .35s ease-out;transform-style:preserve-3d;will-change:transform}
+.tilt{transition-duration:.08s;position:relative}
+.tilt .ph::after,.ph.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 55%)}
+.ph{position:relative}
 @media (max-width:1060px){.nav{gap:4px 16px}.hBook{display:none}}
 @media (max-width:900px){
   .nav,.hBook{display:none}.menuBtn{display:grid}

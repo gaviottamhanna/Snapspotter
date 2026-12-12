@@ -232,7 +232,7 @@ function mountFilm(slot) {
   cam.setAttribute("aria-label", t("film"));
   const shot = $(".camShot", cam), flash = $(".flash", cam), scrim = $(".scrim", cam), capBox = $(".camCap", cam);
   const rig = $(".rig", cam), btn = $(".shutter", cam), bars = $$(".bars b", cam), playBtn = $(".camPlay", cam);
-  let filmT = 0, last = 0, playing = !reduce, inView = true, shown = -1, alive = true;
+  let filmT = 0, last = 0, playing = !reduce, inView = true, shown = -1, alive = true, c3 = null;
   if (!playing) filmT = SNAP + 10;
   const text = () => {
     const i = Math.floor(filmT / SCENE) % FILM.length;
@@ -252,9 +252,11 @@ function mountFilm(slot) {
     cam.classList.toggle("photo", isPhoto);
     if (isPhoto) shot.style.transform = `scale(${(1 + 0.06 * (tt - SNAP) / (SCENE - SNAP)).toFixed(4)})`;
     bars.forEach((b, j) => { b.style.width = j < i ? "100%" : j > i ? "0" : (tt / SCENE * 100).toFixed(1) + "%"; });
+    if (c3) c3.draw(i, tt, filmT);
   };
   const tick = now => {
-    if (!alive || !playing || !inView) { last = 0; return; }
+    cam._running = alive && playing && inView;
+    if (!cam._running) { last = 0; return; }
     if (last) filmT = (filmT + Math.min(now - last, 100)) % (SCENE * FILM.length);
     last = now; draw(); requestAnimationFrame(tick);
   };
@@ -263,7 +265,16 @@ function mountFilm(slot) {
   const io = new IntersectionObserver(es => { inView = es[0].isIntersecting; go(); });
   io.observe(cam);
   draw(); text(); go();
-  return () => { alive = false; io.disconnect(); };
+  // The real 3D camera (three.js) replaces the drawing once it has loaded. If it can't load
+  // (old phone, no WebGL, opened as a file), the drawn camera simply stays.
+  if (!reduce && window.WebGLRenderingContext && location.protocol !== "file:") {
+    import(new URL("assets/cam3d.js", document.baseURI).href).then(m => {
+      if (!alive) return;
+      c3 = m.create(cam, FILM.map(f => "photos/" + f[0] + ".webp"));
+      cam.classList.add("is3d"); draw();
+    }).catch(() => { c3 = null; cam.classList.remove("is3d"); });
+  }
+  return () => { alive = false; io.disconnect(); if (c3) { c3.dispose(); c3 = null; } };
 }
 
 /* ---------- swapping a grid with a short fade ---------- */
@@ -272,6 +283,23 @@ function swap(box, html) {
   if (reduce || !g) { box.innerHTML = html; fadeIn(box); return; }
   g.classList.add("swap");
   setTimeout(() => { box.innerHTML = html; const n = $(".grid", box); n.classList.add("swap"); fadeIn(box); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove("swap"))); }, 180);
+}
+
+/* ---------- 3D tilt: cards lean toward the mouse (computers only) ---------- */
+if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const SEL = ".door, .card, .frame, .make article, .aboutPics .ph, .split > .ph, .cHero > .ph";
+  let cur = null;
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest(SEL);
+    if (cur && cur !== el) { cur.style.transform = ""; cur.classList.remove("tilt"); cur = null; }
+    if (!el) return;
+    cur = el; el.classList.add("tilt");
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    const max = r.width > 500 ? 4 : 8;
+    el.style.transform = `perspective(1000px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateZ(0)`;
+    el.style.setProperty("--gx", (x + 0.5) * 100 + "%"); el.style.setProperty("--gy", (y + 0.5) * 100 + "%");
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { if (cur) { cur.style.transform = ""; cur.classList.remove("tilt"); cur = null; } });
 }
 
 /* ---------- photos fade in when loaded ---------- */

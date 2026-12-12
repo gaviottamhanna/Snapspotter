@@ -808,3 +808,7 @@ W bs equipments btftah alone kamen page la hal"
 > عمل انه بالسبسكريبشنز $15 بس بيطالوا ينزل 3 صور يبيع. بال30 يا رب بالسبسكريبشن التانية بده بيطالوا 10 صور يبيع انه ينزلوا هيك. بالكبيرة unlimited.
 
 (Asked: studios? She answered "Yes" (same 3 / 10 / unlimited). The free months with the $10 unlock: she skipped the question, so I set 3 and it can be changed.)
+
+## Owner's request (12 Dec 2026)
+
+Can we do the studio website 3d?
