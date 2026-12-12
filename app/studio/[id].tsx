@@ -46,6 +46,7 @@ export default function StudioProfile() {
       sessionPrice: me.sessionPrice ? Number(me.sessionPrice) : null,
       coords: me.pin ?? REGION_CENTERS[me.region ?? 'Beirut'],
       pinSet: !!me.pin,
+      premium: me.subscription.plan === 'paid' && (me.subscription.tier === 'premium' || me.subscription.tier === 'house'),
       mapsUrl: me.mapsUrl,
     };
   }
@@ -74,7 +75,7 @@ export default function StudioProfile() {
         {isPreview ? <Badge label={t('studio_id.preview_not_published_yet')} color={colors.goldText} /> : null}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>
           <View style={{ flex: 1 }}>
-            <NameLine name={studio.name} verified={studio.verified} pro={studio.pro} style={font.h1} withLabel />
+            <NameLine name={studio.name} verified={studio.verified} pro={studio.pro} premium={studio.premium} style={font.h1} withLabel />
             <Muted>
               {studio.address} · {tOpt(studio.region)}
             </Muted>

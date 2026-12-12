@@ -452,12 +452,23 @@ export function ProBadge() {
 }
 
 /** A name followed by the verified shield (when verified) and the Pro badge (when Pro). */
-export function NameLine({ name, verified, pro, style, withLabel }: { name: string; verified?: boolean; pro?: boolean; style: object; withLabel?: boolean }) {
+/** Owner (12 Dec 2026): pages on the Premium plan get a blue tick beside their name. */
+export function PremiumTick({ size = 17 }: { size?: number }) {
+  return (
+    <View accessible accessibilityLabel={t('premium_tick.label')}>
+      <Ionicons name="checkmark-circle" size={size} color={PREMIUM_BLUE} />
+    </View>
+  );
+}
+const PREMIUM_BLUE = '#1D9BF0';
+
+export function NameLine({ name, verified, pro, premium, style, withLabel }: { name: string; verified?: boolean; pro?: boolean; premium?: boolean; style: object; withLabel?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, flexWrap: 'wrap' }}>
       <Text style={[style, { flexShrink: 1 }]} numberOfLines={2}>
         {name}
       </Text>
+      {premium ? <PremiumTick /> : null}
       {verified ? <VerifiedBadge withLabel={withLabel} /> : null}
       {pro ? <ProBadge /> : null}
     </View>

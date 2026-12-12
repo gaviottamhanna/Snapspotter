@@ -251,5 +251,5 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ⏳ Build ee320845 (versionCode 4, Firebase push): give the owner the AAB link for Internal testing.
 - ✅ Exact location for photographers too: a shared "Exact location on Google Maps" box (`src/components/MapLocation.tsx`) is on the studio and photographer forms. The photographer page shows "Open in Google Maps" only when a link or pin is set. Database `20261212000200_photographer_maps_link.sql` is applied live. On the map, a studio without a pin shows as an approximate area.
 - ✅ Studios: the photo session price comes first (cards, map, form, page). New studios start with "Photography sessions" on.
-- 🔄 Premium blue tick: database `20261212000300_premium_tick.sql` is applied live (pro_pages.premium). The app part is next: a blue tick beside the name.
+- ✅ Premium blue tick: pages on a paid Premium plan (and SnapSpotter's own pages) show a blue tick beside their name on cards, search and their page. The Premium plan card lists it. Database `20261212000300_premium_tick.sql` (pro_pages.premium) is applied live.
 - ⚠️ tests/photoMap.test.tsx: 2 failures, about the Photo map screen, which this work did not touch. Still checking.

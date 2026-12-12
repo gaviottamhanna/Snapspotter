@@ -187,6 +187,8 @@ export type Photographer = {
   rating?: Rating;
   /** On the free trial or a paid plan: Pro badge, ranks higher. */
   pro?: boolean;
+  /** Paid Premium plan: blue tick beside the name. */
+  premium?: boolean;
   /** Top of search (photographer $40 plan). */
   top?: boolean;
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */
@@ -227,6 +229,8 @@ export type Studio = {
   rating?: Rating;
   /** On the free trial or a paid plan: Pro badge, ranks higher. */
   pro?: boolean;
+  /** Paid Premium plan: blue tick beside the name. */
+  premium?: boolean;
   /** Top of search (photographer $40 plan). */
   top?: boolean;
   /** A Pro page that keeps its (optional) Featured spot on the home feed. */

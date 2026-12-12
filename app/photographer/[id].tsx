@@ -45,6 +45,7 @@ export default function PhotographerProfile() {
       packages: me.packages,
       coords: me.pin ?? REGION_CENTERS[me.regions[0] ?? 'Beirut'],
       pinSet: !!me.pin,
+      premium: me.subscription.plan === 'paid' && (me.subscription.tier === 'premium' || me.subscription.tier === 'house'),
       mapsUrl: me.mapsUrl,
     };
   }
@@ -77,7 +78,7 @@ export default function PhotographerProfile() {
       <Row style={{ alignItems: 'flex-start' }}>
         <Avatar uri={p.avatar} name={p.name} size={80} />
         <View style={{ flex: 1 }}>
-          <NameLine name={p.name} verified={p.verified} pro={p.pro} style={font.h2} withLabel />
+          <NameLine name={p.name} verified={p.verified} pro={p.pro} premium={p.premium} style={font.h2} withLabel />
           <Muted>{tJoin(p.regions, ' · ')}</Muted>
           <Text style={[font.label, { marginTop: 4 }]}>{photographerPrice(p)}</Text>
         </View>

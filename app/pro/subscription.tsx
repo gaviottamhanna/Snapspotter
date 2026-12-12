@@ -173,6 +173,7 @@ export default function Subscription() {
                 <Feature on text={t('plans.selling_included')} />
                 {kind === 'photographer' ? <Feature on={lim.top} text={t('plans.top_of_search')} /> : null}
                 <Feature on text={t('plans.full_stats_badge')} />
+                {tier === 'premium' ? <Feature on text={t('plans.blue_tick')} /> : null}
               </View>
               {current ? (
                 <Badge label={t('plans.your_plan')} color={colors.success} />

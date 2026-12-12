@@ -1705,7 +1705,8 @@
     "tier_house": "SnapSpotter page",
     "house_text": "SnapSpotter's own page: everything is on, with no limit and no end date.",
     "house_photos_one": "1 photo · no limit",
-    "house_photos_other": "{{count}} photos · no limit"
+    "house_photos_other": "{{count}} photos · no limit",
+    "blue_tick": "Blue tick beside your name"
   },
   "reels": {
     "title": "Reels",
@@ -1993,5 +1994,8 @@
     "allow_location": "Allow location access, or paste your Google Maps link instead.",
     "pin_saved": "Exact spot saved on the map.",
     "remove_pin": "Remove"
+  },
+  "premium_tick": {
+    "label": "Premium"
   }
 }

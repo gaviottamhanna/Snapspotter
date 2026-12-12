@@ -1792,7 +1792,8 @@
     "house_photos_two": "صورتان · بلا حد",
     "house_photos_few": "{{count}} صور · بلا حد",
     "house_photos_many": "{{count}} صورة · بلا حد",
-    "house_photos_other": "{{count}} صورة · بلا حد"
+    "house_photos_other": "{{count}} صورة · بلا حد",
+    "blue_tick": "علامة زرقاء بجانب اسمك"
   },
   "reels": {
     "title": "ريلز",
@@ -2116,5 +2117,8 @@
     "allow_location": "اسمح بالوصول للموقع، أو الصق رابط Google Maps بدلاً من ذلك.",
     "pin_saved": "تم حفظ المكان بالضبط على الخريطة.",
     "remove_pin": "إزالة"
+  },
+  "premium_tick": {
+    "label": "بريميوم"
   }
 }

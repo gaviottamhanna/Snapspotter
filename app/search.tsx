@@ -165,6 +165,7 @@ export default function Search() {
             title={p.name}
             verified={p.verified}
             pro={p.pro}
+            premium={p.premium}
             rating={p.rating}
             subtitle={t('search.text_2', { join: tJoin(p.regions, ', '), join2: tJoin(p.specialties, ', ') })}
             meta={photographerPrice(p)}

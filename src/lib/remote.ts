@@ -222,13 +222,14 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
     // Unclaimed pages made by admins (claim button). Optional too.
     c.from('claimable_pages').select('page_kind,page_id').then((r) => (r.error ? [] : r.data)),
   ]);
-  const proRowsTyped = (proRows ?? []) as { page_kind: string; page_id: string; featured: boolean; top?: boolean }[];
+  const proRowsTyped = (proRows ?? []) as { page_kind: string; page_id: string; featured: boolean; top?: boolean; premium?: boolean }[];
   const proMap = new Map(proRowsTyped.map((r) => [`${r.page_kind}:${r.page_id}`, r.featured]));
   const topSet = new Set(proRowsTyped.filter((r) => r.top).map((r) => `${r.page_kind}:${r.page_id}`));
+  const premiumSet = new Set(proRowsTyped.filter((r) => r.premium).map((r) => `${r.page_kind}:${r.page_id}`));
   const claimable = new Set(((claimableRows ?? []) as { page_kind: string; page_id: string }[]).map((r) => `${r.page_kind}:${r.page_id}`));
   const unclaimed = (kind: string, id: string) => (claimable.has(`${kind}:${id}`) ? { unclaimed: true } : {});
   const proOf = (kind: string, id: string) =>
-    proMap.has(`${kind}:${id}`) ? { pro: true, featured: proMap.get(`${kind}:${id}`), ...(topSet.has(`${kind}:${id}`) ? { top: true } : {}) } : {};
+    proMap.has(`${kind}:${id}`) ? { pro: true, featured: proMap.get(`${kind}:${id}`), ...(topSet.has(`${kind}:${id}`) ? { top: true } : {}), ...(premiumSet.has(`${kind}:${id}`) ? { premium: true } : {}) } : {};
   const featuredUntil = new Map(((featuredRows ?? []) as { place_id: string; featured_until: string }[]).map((r) => [r.place_id, new Date(r.featured_until).getTime()]));
   const verifiedSet = new Set(((verifiedRows ?? []) as { user_id: string }[]).map((v) => v.user_id));
   const verified = (r: { owner_id: string | null }) => !!r.owner_id && verifiedSet.has(r.owner_id);

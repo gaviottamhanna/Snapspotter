@@ -100,11 +100,13 @@ export function CompactCard({
   saveId,
   verified,
   pro,
+  premium,
   rating,
 }: {
   image?: string;
   verified?: boolean;
   pro?: boolean;
+  premium?: boolean;
   rating?: Rating;
   title: string;
   subtitle: string;
@@ -127,7 +129,7 @@ export function CompactCard({
     >
       <Photo uri={image} thumb style={{ width: 84, height: 84, borderRadius: radius.md, backgroundColor: colors.surface }} />
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        <NameLine name={title} verified={verified} pro={pro} style={font.h3} />
+        <NameLine name={title} verified={verified} pro={pro} premium={premium} style={font.h3} />
         <Muted>{subtitle}</Muted>
         <RatingLine rating={rating} />
         {meta ? <Text style={[font.label, { marginTop: 4 }]}>{meta}</Text> : null}
@@ -150,7 +152,7 @@ export function PhotographerCard({ p }: { p: Photographer }) {
         <Row>
           <Avatar uri={p.avatar} name={p.name} size={40} />
           <View style={{ flex: 1 }}>
-            <NameLine name={p.name} verified={p.verified} pro={p.pro} style={font.h3} />
+            <NameLine name={p.name} verified={p.verified} pro={p.pro} premium={p.premium} style={font.h3} />
             <Muted>{tJoin(p.regions, ' · ')}</Muted>
             <RatingLine rating={p.rating} />
           </View>
@@ -190,6 +192,7 @@ export function StudioCompact({ s }: { s: Studio }) {
       title={s.name}
       verified={s.verified}
       pro={s.pro}
+      premium={s.premium}
       rating={s.rating}
       subtitle={t('c_cards.text', { region: tOpt(s.region), services: services })}
       meta={price}
