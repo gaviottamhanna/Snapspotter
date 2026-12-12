@@ -91,27 +91,12 @@ export default function StudioProfile() {
         </View>
 
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
-          {studio.offersRental ? <Badge label={t('studio_id.space_rental')} color={colors.accent} /> : null}
           {studio.offersSessions ? <Badge label={t('studio_id.photography_sessions')} color={colors.accent} /> : null}
+          {studio.offersRental ? <Badge label={t('studio_id.space_rental')} color={colors.accent} /> : null}
         </Row>
 
         <Section title={t('studio_id.services')}>
           <View style={{ gap: spacing.sm }}>
-            {studio.offersRental ? (
-              <Card>
-                <Text style={font.h3}>{t('studio_id.studio_rental')}</Text>
-                <Muted>{t('studio_id.rent_the_space_with_lights')}</Muted>
-                <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
-                  {studio.rentalPricePerHour ? withLbp(t('price.per_hour', { amount: studio.rentalPricePerHour }), studio.rentalPricePerHour) : t('studio_id.ask_for_price')}
-                </Text>
-                <Button
-                  title={t('studio_id.ask_about_studio_rental')}
-                  variant={pageHasWhatsApp({ ...studio, kind: 'studio' }) ? 'secondary' : 'primary'}
-                  disabled={isPreview}
-                  onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_rental', id: studio.id } })}
-                />
-              </Card>
-            ) : null}
             {studio.offersSessions ? (
               <Card>
                 <Text style={font.h3}>{t('studio_id.photoshoot_at_the_studio')}</Text>
@@ -124,6 +109,21 @@ export default function StudioProfile() {
                   variant={pageHasWhatsApp({ ...studio, kind: 'studio' }) ? 'secondary' : 'primary'}
                   disabled={isPreview}
                   onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_session', id: studio.id } })}
+                />
+              </Card>
+            ) : null}
+            {studio.offersRental ? (
+              <Card>
+                <Text style={font.h3}>{t('studio_id.studio_rental')}</Text>
+                <Muted>{t('studio_id.rent_the_space_with_lights')}</Muted>
+                <Text style={[font.h3, { color: colors.primary, marginVertical: spacing.sm }]}>
+                  {studio.rentalPricePerHour ? withLbp(t('price.per_hour', { amount: studio.rentalPricePerHour }), studio.rentalPricePerHour) : t('studio_id.ask_for_price')}
+                </Text>
+                <Button
+                  title={t('studio_id.ask_about_studio_rental')}
+                  variant={pageHasWhatsApp({ ...studio, kind: 'studio' }) ? 'secondary' : 'primary'}
+                  disabled={isPreview}
+                  onPress={() => router.push({ pathname: '/request/new', params: { kind: 'studio_rental', id: studio.id } })}
                 />
               </Card>
             ) : null}

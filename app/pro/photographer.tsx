@@ -10,6 +10,7 @@ import { BASIC_PHOTO_LIMIT, MY_PHOTOGRAPHER_ID, photoLimit, publishedCount, useS
 import { colors, font, spacing } from '../../src/theme';
 import { REGIONS, SPECIALTIES, type Package, type Region, type Specialty } from '../../src/types';
 import { t } from '../../src/i18n';
+import { MapLocationEditor, mapsLinkError, type MapLocationValue } from '../../src/components/MapLocation';
 
 export default function CreatePhotographerProfile() {
   const store = useStore();
@@ -24,8 +25,10 @@ export default function CreatePhotographerProfile() {
   const [pkg, setPkg] = useState({ name: '', price: '', duration: '', includes: '' });
   const [contact, setContact] = useState({ whatsapp: whatsappInput(p?.whatsapp), instagram: p?.instagram ?? '' });
   const checked = checkContact(contact);
+  const [loc, setLoc] = useState<MapLocationValue>({ mapsUrl: p?.mapsUrl ?? '', pin: p?.pin ?? null });
+  const mapsError = mapsLinkError(loc);
 
-  const save = () => store.savePhotographer({ displayName, avatar, bio, regions, specialties, startingPrice, packages, whatsapp: checked.whatsapp, instagram: checked.instagram });
+  const save = () => store.savePhotographer({ displayName, avatar, bio, regions, specialties, startingPrice, packages, whatsapp: checked.whatsapp, instagram: checked.instagram, mapsUrl: mapsError ? p?.mapsUrl : loc.mapsUrl.trim() || undefined, pin: loc.pin });
 
   const missing = [
     !displayName.trim() && 'professional name',
@@ -55,6 +58,8 @@ export default function CreatePhotographerProfile() {
       <Field label={t('pro_photographer.about_you')} value={bio} onChangeText={setBio} multiline placeholder={t('pro_photographer.your_style_experience_and_what')} />
 
       <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
+      {/* Owner (12 Dec 2026): a photographer with a studio, office or place shows its exact spot on Google Maps (optional). */}
+      <MapLocationEditor value={loc} onChange={setLoc} intro={t('map_location.photographer_intro')} atPlace={t('map_location.at_place')} />
 
       <Text style={[font.label, { marginBottom: 6 }]}>{t('pro_photographer.regions_you_cover')}</Text>
       <ChipSelect options={REGIONS} value={regions} onChange={setRegions} multi />

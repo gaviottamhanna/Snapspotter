@@ -249,3 +249,7 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ✅ Subscriptions question answered: people can already pick a plan in the first month (the free months allow 5 photos and 1 reel). Paying inside the app is still off (SUBSCRIPTIONS_ENABLED is not set). Until it is on, people pay by Whish, OMT or cash and the owner switches the plan on in Admin → Plans and payments.
 - 🔄 In progress: the admin "Edit places" screen (search a place → edit name, description, type, region, hours, entry price, photos). Plan: add admin functions in `src/lib/remote.ts`, plus `app/admin-places.tsx` and `app/admin-place-edit.tsx`.
 - ⏳ Build ee320845 (versionCode 4, Firebase push): give the owner the AAB link for Internal testing.
+- ✅ Exact location for photographers too: a shared "Exact location on Google Maps" box (`src/components/MapLocation.tsx`) is on the studio and photographer forms. The photographer page shows "Open in Google Maps" only when a link or pin is set. Database `20261212000200_photographer_maps_link.sql` is applied live. On the map, a studio without a pin shows as an approximate area.
+- ✅ Studios: the photo session price comes first (cards, map, form, page). New studios start with "Photography sessions" on.
+- 🔄 Premium blue tick: database `20261212000300_premium_tick.sql` is applied live (pro_pages.premium). The app part is next: a blue tick beside the name.
+- ⚠️ tests/photoMap.test.tsx: 2 failures, about the Photo map screen, which this work did not touch. Still checking.

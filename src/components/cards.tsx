@@ -177,11 +177,12 @@ export function PhotographerCard({ p }: { p: Photographer }) {
 }
 
 export function StudioCompact({ s }: { s: Studio }) {
-  const services = [s.offersRental && t('c_cards.space_rental'), s.offersSessions && t('c_cards.photo_sessions')].filter(Boolean).join(' · ');
-  const price = s.rentalPricePerHour
-    ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
-    : s.sessionPrice
-      ? withLbp(t('c_cards.sessions_from', { amount: s.sessionPrice }), s.sessionPrice)
+  const services = [s.offersSessions && t('c_cards.photo_sessions'), s.offersRental && t('c_cards.space_rental')].filter(Boolean).join(' · ');
+  // Owner (12 Dec 2026): a studio shows its photo session price first, the rental price only without one.
+  const price = s.offersSessions && s.sessionPrice
+    ? withLbp(t('c_cards.sessions_from', { amount: s.sessionPrice }), s.sessionPrice)
+    : s.offersRental && s.rentalPricePerHour
+      ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
       : t('price.ask');
   return (
     <CompactCard

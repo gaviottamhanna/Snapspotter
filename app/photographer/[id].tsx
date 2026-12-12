@@ -1,8 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Linking, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
+import { googleMapsUrl } from '../../src/lib/mapsLink';
 import { SaveButton, photographerPrice } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Card, Empty, Muted, Row, Screen, Section, NameLine } from '../../src/components/ui';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
@@ -42,7 +43,9 @@ export default function PhotographerProfile() {
       portfolio: [...pub.filter((x) => x.id === me.coverId), ...pub.filter((x) => x.id !== me.coverId)].map((x) => x.uri),
       startingPrice: me.startingPrice ? Number(me.startingPrice) : null,
       packages: me.packages,
-      coords: REGION_CENTERS[me.regions[0] ?? 'Beirut'],
+      coords: me.pin ?? REGION_CENTERS[me.regions[0] ?? 'Beirut'],
+      pinSet: !!me.pin,
+      mapsUrl: me.mapsUrl,
     };
   }
   useEffect(() => {
@@ -102,6 +105,10 @@ export default function PhotographerProfile() {
           />
         </Row>
         <InstagramButton page={{ ...p, kind: 'photographer' }} />
+        {/* Owner (12 Dec 2026): only when the photographer set a place (a link or an exact pin). */}
+        {p.mapsUrl || p.pinSet ? (
+          <Button title={t('studio_id.open_in_google_maps')} icon="navigate-outline" variant="secondary" style={{ marginTop: spacing.sm }} onPress={() => void Linking.openURL(googleMapsUrl({ ...p, name: p.name }))} />
+        ) : null}
         {!isPreview ? <ShareShoot kind="photographer" id={p.id} slug={p.slug} name={p.name} /> : null}
       </View>
 

@@ -261,6 +261,8 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         ...proOf('photographer', r.id),
         ...flagsOf(flags, 'photographer', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.regions[0] as Region) ?? 'Beirut'],
+        mapsUrl: r.maps_url ?? undefined,
+        pinSet: !!r.pin_set,
       }),
     ),
     studios: (sts as any[]).filter(notMine).map(
@@ -389,6 +391,8 @@ export async function fetchMine(uid: string): Promise<Mine> {
     featured: phr.featured ?? true,
     watermark: phr.watermark ?? 'off',
     slug: phr.slug ?? undefined,
+    mapsUrl: phr.maps_url ?? undefined,
+    pin: phr.pin_set && phr.lat != null ? { latitude: phr.lat, longitude: phr.lng } : null,
     ...contactOf('photographer', phr.id),
   };
   const studio: MyStudioProfile | null = str && {
@@ -568,8 +572,10 @@ export async function upsertPhotographer(uid: string, p: MyPhotographerProfile, 
         starting_price: num(p.startingPrice),
         packages: p.packages,
         studio_id: linkedStudio ? pageId('studio', uid) : null,
-        lat: REGION_CENTERS[r].latitude,
-        lng: REGION_CENTERS[r].longitude,
+        lat: p.pin?.latitude ?? REGION_CENTERS[r].latitude,
+        lng: p.pin?.longitude ?? REGION_CENTERS[r].longitude,
+        pin_set: !!p.pin,
+        maps_url: p.mapsUrl?.trim() || null,
         cover_photo_id: p.coverId ?? null,
       }),
   );

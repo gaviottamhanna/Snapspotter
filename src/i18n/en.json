@@ -567,16 +567,7 @@
     "submitted": "Submitted",
     "we_will_review_your_studio": "We will review your studio page and notify you when it is live.",
     "save_changes": "Save changes",
-    "to_submit_add": "To submit, add:",
-    "location_on_map": "Location on the map",
-    "location_on_map_text": "So clients can find your studio on Google Maps. Paste your Google Maps link, or stand inside the studio and use your current location.",
-    "google_maps_link": "Google Maps link (optional)",
-    "google_maps_link_hint": "In Google Maps: open your studio, tap Share, then Copy link, and paste it here.",
-    "maps_link_invalid": "Paste a link from Google Maps (it starts with https://maps.app.goo.gl/ or https://www.google.com/maps).",
-    "use_location_at_studio": "I am at the studio: use my location",
-    "allow_location_at_studio": "Allow location access, or paste your Google Maps link instead.",
-    "pin_saved": "Studio spot saved on the map.",
-    "remove_pin": "Remove"
+    "to_submit_add": "To submit, add:"
   },
   "pro_subscription": {
     "no_professional_page_yet": "No professional page yet",
@@ -1989,5 +1980,18 @@
     "listed_text": "Your item now shows in Equipment for sale.",
     "my_items": "Your items",
     "none_yet": "You have nothing for sale yet."
+  },
+  "map_location": {
+    "title": "Exact location on Google Maps",
+    "studio_intro": "So clients can find your studio on Google Maps. Paste your Google Maps link, or stand inside the studio and use your current location.",
+    "photographer_intro": "Optional: if you have a studio, office or place where clients meet you, add it so they can find it on Google Maps.",
+    "link": "Google Maps link",
+    "link_hint": "In Google Maps: open the place, tap Share, then Copy link, and paste it here.",
+    "link_invalid": "Paste a link from Google Maps (it starts with https://maps.app.goo.gl/ or https://www.google.com/maps).",
+    "at_studio": "I am at the studio: use my location",
+    "at_place": "I am at the place: use my location",
+    "allow_location": "Allow location access, or paste your Google Maps link instead.",
+    "pin_saved": "Exact spot saved on the map.",
+    "remove_pin": "Remove"
   }
 }

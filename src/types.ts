@@ -172,6 +172,10 @@ export type Photographer = {
   packages: Package[];
   studioId?: string;
   coords: Coords;
+  /** Google Maps link set by the photographer (optional). */
+  mapsUrl?: string;
+  /** coords is a real spot set by the photographer, not a region centre. */
+  pinSet?: boolean;
   hasWhatsapp?: boolean;
   hasInstagram?: boolean;
   /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
@@ -369,6 +373,10 @@ export type MyPhotographerProfile = ProPage & {
   packages: Package[];
   whatsapp?: string;
   instagram?: string;
+  /** Optional Google Maps link of the photographer's studio / office / place. */
+  mapsUrl?: string;
+  /** Exact spot; null = only the first region. */
+  pin?: Coords | null;
 };
 
 export type MyStudioProfile = ProPage & {

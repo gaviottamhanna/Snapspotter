@@ -113,13 +113,14 @@ export default function MapScreen() {
       key: s.id,
       layer,
       coords: s.coords,
-      approximate: false,
+      // Only the region's centre until the studio sets its exact spot.
+      approximate: !s.pinSet,
       title: s.name,
       subtitle: t('map.text_2', { region: tOpt(s.region), address: s.address }),
-      price: s.rentalPricePerHour
-        ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
-        : s.sessionPrice
-          ? withLbp(t('price.from', { amount: s.sessionPrice }), s.sessionPrice)
+      price: s.offersSessions && s.sessionPrice
+        ? withLbp(t('price.from', { amount: s.sessionPrice }), s.sessionPrice)
+        : s.offersRental && s.rentalPricePerHour
+          ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
           : t('price.ask'),
       image: s.images[0],
       href: `/studio/${s.id}`,

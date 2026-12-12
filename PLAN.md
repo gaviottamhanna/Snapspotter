@@ -784,3 +784,13 @@ W bs equipments btftah alone kamen page la hal"
 ### Owner question (12 Dec 2026), subscriptions
 
 > Okay can i see subscribtions like people they can subscribe from the first month laan ana mani fetha kel shi free
+
+### Owner messages (12 Dec 2026), exact location, studio price, premium tick
+
+> إن كان for photographers أو for studios أو عنده مطرح، مفروض يبين في خانة إنه وين اللوكيشن بالضبط exact on Google Map.
+
+> Baaden msh rental price be studio mafroud eno photosession price
+
+> I want to as for premium that they can get blue tick besides their names
+
+> still بعد ما بين عندي بماي ستوديو بيج انه انا بقدر زيد لوكيشن تاعولتي، اما باد allocation موجودة تحت address privacy map append use my current location، بدي اياهم يبينوا بماي photographer page وماي studio page.

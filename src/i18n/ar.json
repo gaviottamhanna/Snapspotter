@@ -591,16 +591,7 @@
     "submitted": "تم الإرسال",
     "we_will_review_your_studio": "سنراجع صفحة الستوديو ونبلغك عند نشرها.",
     "save_changes": "حفظ التغييرات",
-    "to_submit_add": "للإرسال، أضف:",
-    "location_on_map": "الموقع على الخريطة",
-    "location_on_map_text": "حتى يلاقي الزبائن الستوديو على Google Maps. الصق رابط Google Maps تبعك، أو كون جوّا الستوديو واستعمل موقعك الحالي.",
-    "google_maps_link": "رابط Google Maps (اختياري)",
-    "google_maps_link_hint": "بـ Google Maps: افتح الستوديو، اضغط مشاركة (Share)، بعدين نسخ الرابط (Copy link)، والصقه هون.",
-    "maps_link_invalid": "الصق رابط من Google Maps (بيبلّش بـ https://maps.app.goo.gl/ أو https://www.google.com/maps).",
-    "use_location_at_studio": "أنا بالستوديو: استعمل موقعي",
-    "allow_location_at_studio": "اسمح بالوصول للموقع، أو الصق رابط Google Maps بدلاً من ذلك.",
-    "pin_saved": "تم حفظ مكان الستوديو على الخريطة.",
-    "remove_pin": "إزالة"
+    "to_submit_add": "للإرسال، أضف:"
   },
   "pro_subscription": {
     "no_professional_page_yet": "لا توجد صفحة احترافية بعد",
@@ -2112,5 +2103,18 @@
     "listed_text": "تظهر قطعتك الآن في قسم المعدّات للبيع.",
     "my_items": "قطعك",
     "none_yet": "لا تعرض شيئاً للبيع بعد."
+  },
+  "map_location": {
+    "title": "الموقع بالضبط على Google Maps",
+    "studio_intro": "حتى يلاقي الزبائن الستوديو على Google Maps. الصق رابط Google Maps تبعك، أو كون جوّا الستوديو واستعمل موقعك الحالي.",
+    "photographer_intro": "اختياري: إذا عندك ستوديو أو مكتب أو مطرح بتستقبل فيه الزبائن، زيده حتى يلاقوه على Google Maps.",
+    "link": "رابط Google Maps",
+    "link_hint": "بـ Google Maps: افتح المطرح، اضغط مشاركة (Share)، بعدين نسخ الرابط (Copy link)، والصقه هون.",
+    "link_invalid": "الصق رابط من Google Maps (بيبلّش بـ https://maps.app.goo.gl/ أو https://www.google.com/maps).",
+    "at_studio": "أنا بالستوديو: استعمل موقعي",
+    "at_place": "أنا بالمطرح: استعمل موقعي",
+    "allow_location": "اسمح بالوصول للموقع، أو الصق رابط Google Maps بدلاً من ذلك.",
+    "pin_saved": "تم حفظ المكان بالضبط على الخريطة.",
+    "remove_pin": "إزالة"
   }
 }
