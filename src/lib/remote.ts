@@ -1552,3 +1552,33 @@ export async function adminAddListingCredits(userId: string, count: number): Pro
   if (error) throw error;
   return data as number;
 }
+
+// ---------- Admin: edit places ----------
+
+export type AdminPlaceRow = {
+  id: string; name: string; region: string | null; type: string | null; status: string; hidden: boolean | null;
+};
+export type AdminPlaceEdit = {
+  name: string; name_ar: string | null; description: string | null; description_ar: string | null;
+  region: string | null; type: string | null; hours: string | null; best_time: string | null; best_time_ar: string | null;
+  warning: string | null; warning_ar: string | null; entry_status: 'free' | 'paid' | 'check' | null;
+  entry_fee: string | null; entry_fee_ar: string | null; hidden_gem: boolean | null; hidden: boolean | null;
+};
+const ADMIN_PLACE_FIELDS =
+  'name,name_ar,description,description_ar,region,type,hours,best_time,best_time_ar,warning,warning_ar,entry_status,entry_fee,entry_fee_ar,hidden_gem,hidden';
+
+/** Admin: places whose name (English or Arabic) contains the text; the latest first when empty. */
+export async function adminSearchPlaces(text: string): Promise<AdminPlaceRow[]> {
+  let q = sb().from('places').select('id,name,region,type,status,hidden').order('updated_at', { ascending: false }).limit(50);
+  const s = text.trim().replace(/[%,()]/g, ' ');
+  if (s) q = q.or(`name.ilike.%${s}%,name_ar.ilike.%${s}%`);
+  return check(await q) as AdminPlaceRow[];
+}
+
+export async function adminGetPlace(id: string): Promise<AdminPlaceEdit> {
+  return check(await sb().from('places').select(ADMIN_PLACE_FIELDS).eq('id', id).single()) as unknown as AdminPlaceEdit;
+}
+
+export async function adminUpdatePlace(id: string, patch: Partial<AdminPlaceEdit>): Promise<void> {
+  check(await sb().from('places').update(patch).eq('id', id));
+}
