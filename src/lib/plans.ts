@@ -40,6 +40,20 @@ export function planLimits(kind: ProKind, plan: Subscription['plan'], tier?: Tie
 
 export const limitsOf = (kind: ProKind, s: Subscription) => planLimits(kind, s.plan, s.tier);
 
+/**
+ * Owner (12 Dec 2026): photos for sale at once. Starter 3, Plus 10, Premium unlimited (null);
+ * free months with the $10 unlock 3. Same numbers as public.sale_limit in the database.
+ */
+export function saleLimit(s: Subscription): number | null {
+  if (s.plan === 'paid') {
+    const t = s.tier ?? 'starter';
+    return t === 'premium' || t === 'house' ? null : t === 'plus' ? 10 : 3;
+  }
+  if (s.plan === 'trial' && s.sellingUnlocked) return 3;
+  return 0;
+}
+export const tierSaleLimit = (tier: Tier): number | null => (tier === 'premium' ? null : tier === 'plus' ? 10 : 3);
+
 /** Can this page sell photos now? (Admins always can: the server checks is_admin too.) */
 export function canSellNow(s: Subscription, now = Date.now()) {
   if (s.plan === 'paid') return !s.periodEnd || s.periodEnd > now;

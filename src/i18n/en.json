@@ -1652,7 +1652,11 @@
     "status_processing": "Being prepared",
     "status_listed": "For sale",
     "status_hidden": "Hidden",
-    "status_sold": "Sold"
+    "status_sold": "Sold",
+    "count_of": "{{used}} of {{limit}} photos for sale on your plan",
+    "count_unlimited": "{{used}} photos for sale (no limit on your plan)",
+    "limit_reached": "Your plan allows {{count}} photos for sale at once. Hide or remove one, or choose a bigger plan.",
+    "more_with_plan": "Sell more photos: see plans"
   },
   "plans": {
     "reel_limit": "Your plan shows up to {{count}} reels. Choose a bigger plan to show more.",
@@ -1677,7 +1681,7 @@
     "no_plan_text": "Your page stays online with 5 photos. Choose a plan to show more photos, add reels and sell photos.",
     "sell_in_free_months": "Sell photos now (${{price}})",
     "selling_unlocked": "Selling photos is on for your free months",
-    "sell_unlock_text": "Selling photos is not part of the free months. Pay ${{price}} once to sell during them. After them, every plan includes selling.",
+    "sell_unlock_text": "Selling photos is not part of the free months. Pay ${{price}} once to sell up to 3 photos at a time during them. After them, every plan includes selling.",
     "unlock_selling": "Unlock selling · {{price}}",
     "what_unlock": "to sell photos during my free months (${{price}})",
     "choose_plan": "Plans",
@@ -1713,7 +1717,9 @@
     "need_studio_page": "These are the studio plans. To use one, create a studio page too.",
     "create_studio_page": "Create a studio page",
     "switch_to": "Switch to {{plan}}",
-    "what_tier": "the {{plan}} plan (${{price}}/month) for my {{kind}} \"{{name}}\""
+    "what_tier": "the {{plan}} plan (${{price}}/month) for my {{kind}} \"{{name}}\"",
+    "sell_up_to": "Sell up to {{count}} photos at once",
+    "sell_unlimited": "Sell unlimited photos"
   },
   "reels": {
     "title": "Reels",

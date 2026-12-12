@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canSellNow, planLimits, productId, reelPlatform, REEL_URL } from '../plans';
+import { canSellNow, planLimits, productId, reelPlatform, REEL_URL, saleLimit, tierSaleLimit } from '../plans';
 
 test('plan limits follow the owner\'s rules (9 Dec 2026)', () => {
   assert.deepEqual(planLimits('photographer', 'paid', 'starter'), { photos: 15, reels: 0, top: false });
@@ -35,4 +35,15 @@ test('reels are links to Instagram, TikTok or YouTube only', () => {
   assert.ok(!REEL_URL.test('http://www.instagram.com/reel/abc'));
   assert.ok(!REEL_URL.test('https://evil.com/instagram.com/reel'));
   assert.equal(reelPlatform('https://vm.tiktok.com/x'), 'tiktok');
+});
+
+test('photos for sale follow the owner\'s limits (12 Dec 2026)', () => {
+  assert.equal(saleLimit({ plan: 'paid', tier: 'starter' } as any), 3);
+  assert.equal(saleLimit({ plan: 'paid', tier: 'plus' } as any), 10);
+  assert.equal(saleLimit({ plan: 'paid', tier: 'premium' } as any), null);
+  assert.equal(saleLimit({ plan: 'paid', tier: 'house' } as any), null);
+  assert.equal(saleLimit({ plan: 'trial', trialUsed: true, sellingUnlocked: true }), 3);
+  assert.equal(saleLimit({ plan: 'trial', trialUsed: true }), 0);
+  assert.equal(saleLimit({ plan: 'basic', trialUsed: true }), 0);
+  assert.deepEqual([tierSaleLimit('starter'), tierSaleLimit('plus'), tierSaleLimit('premium')], [3, 10, null]);
 });

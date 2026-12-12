@@ -6,7 +6,7 @@ import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { PayOutside, useAskSnapSpotter } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { config } from '../../src/lib/config';
-import { PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, type Tier } from '../../src/lib/plans';
+import { PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
 import * as IAP from '../../src/lib/purchases';
 import { ProKind, backendEnabled, purchasesEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
@@ -204,7 +204,7 @@ export default function Subscription() {
               <View style={{ marginTop: spacing.sm }}>
                 <Feature on text={t('plans.photos', { count: lim.photos })} />
                 <Feature on={lim.reels > 0} text={lim.reels > 0 ? t('plans.reels', { count: lim.reels }) : t('plans.no_reels')} />
-                <Feature on text={t('plans.selling_included')} />
+                <Feature on text={tierSaleLimit(tier) == null ? t('plans.sell_unlimited') : t('plans.sell_up_to', { count: tierSaleLimit(tier)! })} />
                 {planKind === 'photographer' ? <Feature on={lim.top} text={t('plans.top_of_search')} /> : null}
                 <Feature on text={t('plans.full_stats_badge')} />
                 {tier === 'premium' ? <Feature on text={t('plans.blue_tick')} /> : null}

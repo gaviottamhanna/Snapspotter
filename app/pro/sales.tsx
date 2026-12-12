@@ -8,6 +8,7 @@ import { formatDate } from '../../src/components/ui';
 import { t } from '../../src/i18n';
 import { addSalePhoto, canSell, deleteSalePhoto, listMySalePhotos, setSaleStatus, webSearchUrl, type SalePhoto } from '../../src/lib/market';
 import { pickImages } from '../../src/pickImages';
+import { saleLimit } from '../../src/lib/plans';
 import { useStore, type ProKind } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 
@@ -29,6 +30,13 @@ export default function ProSales() {
   };
 
   if (!kind) return <Screen><Empty icon="pricetag-outline" title={t('sales.need_page')} /></Screen>;
+  // Owner (12 Dec 2026): Starter 3, Plus 10, Premium unlimited photos for sale (the server checks too).
+  const page = kind === 'photographer' ? store.photographer : store.studio;
+  const limit = store.isAdmin || !page ? null : saleLimit(page.subscription);
+  const used = (mine.data ?? []).filter((p) => p.pageKind === kind && (p.status === 'listed' || p.status === 'processing')).length;
+  const full = limit != null && used >= limit;
+  const saleError = (msg: string) =>
+    msg.includes('SALE_LIMIT') ? t('sales.limit_reached', { count: limit ?? 0 }) : msg.includes('RATE_LIMIT') ? t('store.rate_limit') : msg.includes('row-level security') ? t('sales.needs_plan_text') : msg;
   if (allowed.data === false)
     return (
       <Screen>
@@ -55,7 +63,7 @@ export default function ProSales() {
       Alert.alert(t('sales.listed'), t('sales.listed_text'));
     } catch (e) {
       const msg = String((e as Error).message);
-      Alert.alert(t('sales.not_listed'), msg.includes('RATE_LIMIT') ? t('store.rate_limit') : msg.includes('row-level security') ? t('sales.needs_plan_text') : msg);
+      Alert.alert(t('sales.not_listed'), saleError(msg));
       reload();
     } finally {
       setBusy(false);
@@ -67,7 +75,7 @@ export default function ProSales() {
       { text: t('safety.cancel'), style: 'cancel' },
       p.status === 'listed'
         ? { text: t('sales.mark_sold'), onPress: () => void setSaleStatus(p.id, 'sold').then(reload) }
-        : { text: t('sales.list_again'), onPress: () => void setSaleStatus(p.id, 'listed').then(reload, (e) => Alert.alert(t('sales.not_listed'), String(e.message))) },
+        : { text: t('sales.list_again'), onPress: () => void setSaleStatus(p.id, 'listed').then(reload, (e) => Alert.alert(t('sales.not_listed'), saleError(String(e.message)))) },
       ...(p.status === 'listed' ? [{ text: t('sales.hide'), onPress: () => void setSaleStatus(p.id, 'hidden').then(reload) }] : []),
       {
         text: t('sales.delete'),
@@ -85,7 +93,19 @@ export default function ProSales() {
       ) : null}
       <Field label={t('sales.title')} value={title} onChangeText={setTitle} maxLength={100} placeholder={t('sales.title_hint')} style={{ marginTop: spacing.md }} />
       <Field label={t('sales.price')} value={price} onChangeText={setPrice} maxLength={8} keyboardType="decimal-pad" placeholder="50" />
-      <Button title={t('sales.upload')} icon="cloud-upload-outline" loading={busy} disabled={busy || allowed.isLoading} onPress={upload} />
+      <Muted style={{ marginBottom: spacing.sm }}>
+        {limit == null ? t('sales.count_unlimited', { used }) : t('sales.count_of', { used, limit })}
+      </Muted>
+      <Button title={t('sales.upload')} icon="cloud-upload-outline" loading={busy} disabled={busy || allowed.isLoading || full} onPress={upload} />
+      {full ? (
+        <Button
+          title={t('sales.more_with_plan')}
+          small
+          variant="secondary"
+          style={{ marginTop: spacing.sm }}
+          onPress={() => router.push({ pathname: '/pro/subscription', params: { kind } })}
+        />
+      ) : null}
       <Muted style={{ marginTop: spacing.sm }}>{t('sales.how_protected')}</Muted>
 
       <Text style={[font.h3, { marginTop: spacing.xl, marginBottom: spacing.sm }]}>{t('sales.my_photos')}</Text>
