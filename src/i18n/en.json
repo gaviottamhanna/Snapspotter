@@ -152,7 +152,12 @@
     "service": "Service",
     "no_studios_match": "No studios match",
     "try_another_region_or_service": "Try another region or service.",
-    "any": "Any"
+    "any": "Any",
+    "creators": "Influencers",
+    "find_an_influencer": "Find an Influencer",
+    "content": "Content",
+    "no_influencers_match": "No influencers match",
+    "try_another_region_or_content": "Try another region or content type."
   },
   "tabs_saved": {
     "text": "{{region}} · {{type}}",
@@ -776,7 +781,8 @@
     "space_rental": "Space rental",
     "photo_sessions": "Photo sessions",
     "sessions_from": "Sessions from ${{amount}}",
-    "view_studio": "View studio"
+    "view_studio": "View studio",
+    "view_profile": "View profile"
   },
   "c_contact": {
     "text": "{{title}}, {{number}}",

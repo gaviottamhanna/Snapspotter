@@ -2,11 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { PhotographerCard, StudioCard } from '../../src/components/cards';
+import { CreatorCard, PhotographerCard, StudioCard } from '../../src/components/cards';
 import { Chip, Empty, FilterButton, PickerSheet, Title } from '../../src/components/ui';
-import { useStore } from '../../src/store/AppStore';
+import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { REGIONS, SPECIALTIES, isGovernorate, type Region, type Specialty, regionMatches } from '../../src/types';
+import { CONTENT_TYPES, type ContentType, REGIONS, SPECIALTIES, isGovernorate, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t, tOpt } from '../../src/i18n';
 import { proFirst, sortByRating } from '../../src/lib/rating';
@@ -18,11 +18,12 @@ const SERVICES = ['sessions', 'rental'] as const;
 type Service = (typeof SERVICES)[number];
 
 export default function BookAPhotographer() {
-  const { photographers, studios, track } = useStore();
+  const { photographers, studios, creators, track } = useStore();
   // Owner (12 Dec 2026): this tab also lists studios ("Book a studio").
-  const [mode, setMode] = useState<'photographers' | 'studios'>('photographers');
+  const [mode, setMode] = useState<'photographers' | 'studios' | 'creators'>('photographers');
+  const [content, setContent] = useState<ContentType | null>(null);
   const [service, setService] = useState<Service | null>(null);
-  const [open, setOpen] = useState<'region' | 'type' | 'price' | 'service' | null>(null);
+  const [open, setOpen] = useState<'region' | 'type' | 'price' | 'service' | 'content' | null>(null);
   const serviceLabel = (o: Service) => t(o === 'sessions' ? 'c_cards.photo_sessions' : 'c_cards.space_rental');
   useViewSource('photographers', () => track({ kind: 'feature', source: 'photographers' }));
   const [region, setRegion] = useState<Region | null>(null);
@@ -62,20 +63,33 @@ export default function BookAPhotographer() {
       })),
     [studios, region, service, verifiedOnly, fourUp, topRated],
   );
+  const creatorData = useMemo(
+    () =>
+      sortByRating(topRated, creators.filter((c) => {
+        if (c.id === MY_CREATOR_ID) return false;
+        if (region && !regionMatches(region, c.region)) return false;
+        if (content && !c.contentTypes.includes(content)) return false;
+        if (verifiedOnly && !c.verified) return false;
+        if (fourUp && !((c.rating?.average ?? 0) >= 4)) return false;
+        return true;
+      })),
+    [creators, region, content, verifiedOnly, fourUp, topRated],
+  );
   const isStudios = mode === 'studios';
+  const isCreators = mode === 'creators';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
       <FlatList<any>
-        data={isStudios ? studioData : data}
+        data={isCreators ? creatorData : isStudios ? studioData : data}
         keyExtractor={(p) => p.id}
         contentContainerStyle={{ padding: spacing.lg }}
         ListHeaderComponent={
           <View style={{ gap: spacing.sm, marginBottom: spacing.lg }}>
-            <Title sub={t('tabs_photographers.compare_work_then_send_a')}>{t(isStudios ? 'tabs_photographers.book_a_studio' : 'tabs_photographers.book_a_photographer')}</Title>
+            <Title sub={t('tabs_photographers.compare_work_then_send_a')}>{t(isCreators ? 'tabs_photographers.find_an_influencer' : isStudios ? 'tabs_photographers.book_a_studio' : 'tabs_photographers.book_a_photographer')}</Title>
             {/* Owner (12 Dec 2026): a big Photographers | Studios switch, and closed filters that open on tap. */}
             <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderRadius: radius.lg, padding: 4, marginVertical: spacing.sm }}>
-              {(['photographers', 'studios'] as const).map((m) => {
+              {(['photographers', 'studios', 'creators'] as const).map((m) => {
                 const on = mode === m;
                 return (
                   <Pressable
@@ -83,17 +97,19 @@ export default function BookAPhotographer() {
                     onPress={() => setMode(m)}
                     accessibilityRole="tab"
                     accessibilityState={{ selected: on }}
-                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: radius.md, backgroundColor: on ? colors.text : 'transparent' }}
+                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 14, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: on ? colors.text : 'transparent' }}
                   >
-                    <Ionicons name={m === 'photographers' ? 'camera-outline' : 'business-outline'} size={22} color={on ? colors.background : colors.text} />
-                    <Text style={[font.h3, { color: on ? colors.background : colors.text }]}>{t(`tabs_photographers.${m}`)}</Text>
+                    <Ionicons name={m === 'photographers' ? 'camera-outline' : m === 'studios' ? 'business-outline' : 'sparkles-outline'} size={20} color={on ? colors.background : colors.text} />
+                    <Text style={[font.label, { fontSize: 15, color: on ? colors.background : colors.text }]} numberOfLines={1} adjustsFontSizeToFit>{t(`tabs_photographers.${m}`)}</Text>
                   </Pressable>
                 );
               })}
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               <FilterButton label={t('tabs_photographers.region')} value={region && tOpt(region)} onPress={() => setOpen('region')} />
-              {isStudios ? (
+              {isCreators ? (
+                <FilterButton label={t('tabs_photographers.content')} value={content && tOpt(content)} onPress={() => setOpen('content')} />
+              ) : isStudios ? (
                 <FilterButton label={t('tabs_photographers.service')} value={service && serviceLabel(service)} onPress={() => setOpen('service')} />
               ) : (
                 <>
@@ -109,11 +125,13 @@ export default function BookAPhotographer() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (isStudios ? <StudioCard s={item} /> : <PhotographerCard p={item} />)}
+        renderItem={({ item }) => (isCreators ? <CreatorCard c={item} /> : isStudios ? <StudioCard s={item} /> : <PhotographerCard p={item} />)}
         ListEmptyComponent={
           <CatalogEmpty
             empty={
-              isStudios ? (
+              isCreators ? (
+                <Empty icon="sparkles-outline" title={t('tabs_photographers.no_influencers_match')} text={t('tabs_photographers.try_another_region_or_content')} />
+              ) : isStudios ? (
                 <Empty icon="business-outline" title={t('tabs_photographers.no_studios_match')} text={t('tabs_photographers.try_another_region_or_service')} />
               ) : (
                 <Empty icon="camera-outline" title={t('tabs_photographers.no_photographers_match')} text={t('tabs_photographers.try_another_region_or_type')} />
@@ -125,6 +143,7 @@ export default function BookAPhotographer() {
       <PickerSheet visible={open === 'region'} title={t('tabs_photographers.region')} options={REGIONS} isGroup={isGovernorate} onPick={setRegion} onClose={() => setOpen(null)} />
       <PickerSheet visible={open === 'type'} title={t('tabs_photographers.type_of_shoot')} allLabel={t('tabs_photographers.any')} options={SPECIALTIES} onPick={setType} onClose={() => setOpen(null)} />
       <PickerSheet visible={open === 'price'} title={t('tabs_photographers.price')} allLabel={t('tabs_photographers.any')} options={PRICE} onPick={setPrice} onClose={() => setOpen(null)} />
+      <PickerSheet visible={open === 'content'} title={t('tabs_photographers.content')} allLabel={t('tabs_photographers.any')} options={CONTENT_TYPES} onPick={setContent} onClose={() => setOpen(null)} />
       <PickerSheet visible={open === 'service'} title={t('tabs_photographers.service')} allLabel={t('tabs_photographers.any')} options={SERVICES} labelOf={serviceLabel} onPick={setService} onClose={() => setOpen(null)} />
     </SafeAreaView>
   );

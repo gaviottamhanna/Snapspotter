@@ -164,7 +164,12 @@
     "service": "الخدمة",
     "no_studios_match": "لا توجد استوديوهات مطابقة",
     "try_another_region_or_service": "جرّب منطقة أو خدمة أخرى.",
-    "any": "الكل"
+    "any": "الكل",
+    "creators": "المؤثّرون",
+    "find_an_influencer": "ابحث عن مؤثّر",
+    "content": "المحتوى",
+    "no_influencers_match": "لا يوجد مؤثّرون مطابقون",
+    "try_another_region_or_content": "جرّب منطقة أو نوع محتوى آخر."
   },
   "tabs_saved": {
     "text": "{{region}} · {{type}}",
@@ -812,7 +817,8 @@
     "space_rental": "استئجار المساحة",
     "photo_sessions": "جلسات تصوير",
     "sessions_from": "جلسات ابتداءً من {{amount}}$",
-    "view_studio": "عرض الاستوديو"
+    "view_studio": "عرض الاستوديو",
+    "view_profile": "عرض الملف"
   },
   "c_contact": {
     "text": "{{title}}، {{number}}",

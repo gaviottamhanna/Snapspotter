@@ -238,6 +238,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ⚠️ Before the iOS submission: REVENUECAT_IOS_KEY + the plan products in App Store Connect, or iOS shows "Paying in the app opens soon" for every plan.
 - ⚠️ Before review/launch: the privacy policy must be at a public URL, and the "Draft — being reviewed by a lawyer" notice (LEGAL_DRAFT) should go; hide the unclaimed invite pages (real people's names without their consent can be seen as impersonation); photo sales paid on WhatsApp may be questioned by Apple (digital content) – keep it described as a deal between people, delivered outside the app.
 
+- ✅ (12 Dec) Book a Shoot: third option "Influencers" next to Photographers | Studios, with Region and Content filters and a big CreatorCard; "Invite to collaborate" only for photographers and studios (same rule as the influencer page). No influencer pages exist yet (0), so the list is empty for now.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

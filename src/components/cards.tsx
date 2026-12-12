@@ -243,6 +243,44 @@ export function StudioCompact({ s }: { s: Studio }) {
   );
 }
 
+/** Big card for the Influencers list in Book a Shoot (owner, 12 Dec 2026). */
+export function CreatorCard({ c }: { c: Creator }) {
+  const { user } = useStore();
+  const open = () => router.push(`/creator/${c.id}`);
+  // Same rule as the creator's page: photographers and studios invite influencers to collaborate.
+  const canInvite = c.openToCollab && !!user && (user.roles.includes('photographer') || user.roles.includes('studio'));
+  return (
+    <View style={{ marginBottom: spacing.xl, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' }}>
+      <Pressable onPress={open}>
+        <Carousel images={(c.samples.length ? c.samples : c.avatar ? [c.avatar] : []).slice(0, 5)} height={240} rounded={false} />
+      </Pressable>
+      <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+        <Row>
+          <Avatar uri={c.avatar} name={c.name} size={40} />
+          <View style={{ flex: 1 }}>
+            <NameLine name={c.name} verified={c.verified} style={font.h3} />
+            <Muted>{tOpt(c.region)}</Muted>
+            <RatingLine rating={c.rating} />
+          </View>
+          <SaveButton kind="creator" id={c.id} />
+        </Row>
+        <Row style={{ flexWrap: 'wrap' }}>
+          {c.contentTypes.map((x) => (
+            <Badge key={x} label={tOpt(x)} color={colors.accent} />
+          ))}
+        </Row>
+        {c.openToCollab ? <Text style={font.label}>{t('c_cards.open_to_collaborations')}</Text> : null}
+        <Row>
+          <Button title={t('c_cards.view_profile')} variant="secondary" style={{ flex: 1 }} small onPress={open} />
+          {canInvite ? (
+            <Button title={t('creator_id.invite_to_collaborate')} style={{ flex: 1 }} small onPress={() => router.push({ pathname: '/request/new', params: { kind: 'collaboration', id: c.id } })} />
+          ) : null}
+        </Row>
+      </View>
+    </View>
+  );
+}
+
 export function CreatorCompact({ c }: { c: Creator }) {
   return (
     <CompactCard
