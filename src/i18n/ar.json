@@ -163,7 +163,8 @@
     "studios": "الاستوديوهات",
     "service": "الخدمة",
     "no_studios_match": "لا توجد استوديوهات مطابقة",
-    "try_another_region_or_service": "جرّب منطقة أو خدمة أخرى."
+    "try_another_region_or_service": "جرّب منطقة أو خدمة أخرى.",
+    "any": "الكل"
   },
   "tabs_saved": {
     "text": "{{region}} · {{type}}",

@@ -316,12 +316,18 @@ export function PickerSheet<T extends string>({
   onPick,
   onClose,
   isGroup,
+  allLabel,
+  labelOf,
 }: {
   visible: boolean;
   title: string;
   options: readonly T[];
   onPick: (v: T | null) => void;
   onClose: () => void;
+  /** Text of the first "everything" row; "All of Lebanon" by default. */
+  allLabel?: string;
+  /** Custom label; by default the option is translated with tOpt. */
+  labelOf?: (o: T) => string;
   /** Group headings (e.g. governorates) are bold; the items under them are indented. */
   isGroup?: (v: T) => boolean;
 }) {
@@ -348,13 +354,41 @@ export function PickerSheet<T extends string>({
                   isGroup && item !== 'All' && isGroup(item as T) ? { fontSize: 15 } : null,
                 ]}
               >
-                {item === 'All' ? t('c_ui.all_of_lebanon') : tOpt(item)}
+                {item === 'All' ? (allLabel ?? t('c_ui.all_of_lebanon')) : labelOf ? labelOf(item as T) : tOpt(item)}
               </Text>
             </Pressable>
           )}
         />
       </View>
     </Modal>
+  );
+}
+
+/** A closed filter: "Region: Beirut ▾". Tapping it opens a PickerSheet (owner, 12 Dec 2026). */
+export function FilterButton({ label, value, onPress }: { label: string; value?: string | null; onPress: () => void }) {
+  const on = !!value;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={value ? `${label}: ${value}` : label}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        paddingVertical: 10,
+        paddingHorizontal: spacing.md,
+        borderRadius: radius.pill,
+        borderWidth: 1,
+        borderColor: on ? colors.text : colors.border,
+        backgroundColor: on ? colors.text : colors.background,
+      }}
+    >
+      <Text style={[font.label, { color: on ? colors.background : colors.text }]} numberOfLines={1}>
+        {value ? `${label}: ${value}` : label}
+      </Text>
+      <Ionicons name="chevron-down" size={16} color={on ? colors.background : colors.text} />
+    </Pressable>
   );
 }
 

@@ -151,7 +151,8 @@
     "studios": "Studios",
     "service": "Service",
     "no_studios_match": "No studios match",
-    "try_another_region_or_service": "Try another region or service."
+    "try_another_region_or_service": "Try another region or service.",
+    "any": "Any"
   },
   "tabs_saved": {
     "text": "{{region}} · {{type}}",

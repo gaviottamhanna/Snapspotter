@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Pressable, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PhotographerCard, StudioCard } from '../../src/components/cards';
-import { Chip, ChipSelect, Empty, Muted, Title } from '../../src/components/ui';
+import { Chip, Empty, FilterButton, PickerSheet, Title } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
-import { colors, spacing } from '../../src/theme';
-import { REGIONS, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
+import { colors, font, radius, spacing } from '../../src/theme';
+import { REGIONS, SPECIALTIES, isGovernorate, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
-import { t } from '../../src/i18n';
+import { t, tOpt } from '../../src/i18n';
 import { proFirst, sortByRating } from '../../src/lib/rating';
 import { useViewSource } from '../../src/lib/viewSource';
 
@@ -21,6 +22,8 @@ export default function BookAPhotographer() {
   // Owner (12 Dec 2026): this tab also lists studios ("Book a studio").
   const [mode, setMode] = useState<'photographers' | 'studios'>('photographers');
   const [service, setService] = useState<Service | null>(null);
+  const [open, setOpen] = useState<'region' | 'type' | 'price' | 'service' | null>(null);
+  const serviceLabel = (o: Service) => t(o === 'sessions' ? 'c_cards.photo_sessions' : 'c_cards.space_rental');
   useViewSource('photographers', () => track({ kind: 'feature', source: 'photographers' }));
   const [region, setRegion] = useState<Region | null>(null);
   const [type, setType] = useState<Specialty | null>(null);
@@ -70,25 +73,35 @@ export default function BookAPhotographer() {
         ListHeaderComponent={
           <View style={{ gap: spacing.sm, marginBottom: spacing.lg }}>
             <Title sub={t('tabs_photographers.compare_work_then_send_a')}>{t(isStudios ? 'tabs_photographers.book_a_studio' : 'tabs_photographers.book_a_photographer')}</Title>
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <Chip icon="camera-outline" label={t('tabs_photographers.photographers')} selected={!isStudios} onPress={() => setMode('photographers')} />
-              <Chip icon="business-outline" label={t('tabs_photographers.studios')} selected={isStudios} onPress={() => setMode('studios')} />
+            {/* Owner (12 Dec 2026): a big Photographers | Studios switch, and closed filters that open on tap. */}
+            <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderRadius: radius.lg, padding: 4, marginVertical: spacing.sm }}>
+              {(['photographers', 'studios'] as const).map((m) => {
+                const on = mode === m;
+                return (
+                  <Pressable
+                    key={m}
+                    onPress={() => setMode(m)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: on }}
+                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: radius.md, backgroundColor: on ? colors.text : 'transparent' }}
+                  >
+                    <Ionicons name={m === 'photographers' ? 'camera-outline' : 'business-outline'} size={22} color={on ? colors.background : colors.text} />
+                    <Text style={[font.h3, { color: on ? colors.background : colors.text }]}>{t(`tabs_photographers.${m}`)}</Text>
+                  </Pressable>
+                );
+              })}
             </View>
-            <Muted>{t('tabs_photographers.region')}</Muted>
-            <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
-            {isStudios ? (
-              <>
-                <Muted>{t('tabs_photographers.service')}</Muted>
-                <ChipSelect options={SERVICES} value={service} onChange={setService} labelOf={(o) => t(o === 'sessions' ? 'c_cards.photo_sessions' : 'c_cards.space_rental')} />
-              </>
-            ) : (
-              <>
-                <Muted>{t('tabs_photographers.type_of_shoot')}</Muted>
-                <ChipSelect options={SPECIALTIES} value={type} onChange={setType} />
-                <Muted>{t('tabs_photographers.price')}</Muted>
-                <ChipSelect options={PRICE} value={price} onChange={setPrice} />
-              </>
-            )}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              <FilterButton label={t('tabs_photographers.region')} value={region && tOpt(region)} onPress={() => setOpen('region')} />
+              {isStudios ? (
+                <FilterButton label={t('tabs_photographers.service')} value={service && serviceLabel(service)} onPress={() => setOpen('service')} />
+              ) : (
+                <>
+                  <FilterButton label={t('tabs_photographers.type_of_shoot')} value={type && tOpt(type)} onPress={() => setOpen('type')} />
+                  <FilterButton label={t('tabs_photographers.price')} value={price && tOpt(price)} onPress={() => setOpen('price')} />
+                </>
+              )}
+            </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               <Chip icon="shield-checkmark-outline" label={t('verified.only')} selected={verifiedOnly} onPress={() => setVerifiedOnly(!verifiedOnly)} />
               <Chip icon="star-outline" label={t('reviews.four_up')} selected={fourUp} onPress={() => setFourUp(!fourUp)} />
@@ -109,6 +122,10 @@ export default function BookAPhotographer() {
           />
         }
       />
+      <PickerSheet visible={open === 'region'} title={t('tabs_photographers.region')} options={REGIONS} isGroup={isGovernorate} onPick={setRegion} onClose={() => setOpen(null)} />
+      <PickerSheet visible={open === 'type'} title={t('tabs_photographers.type_of_shoot')} allLabel={t('tabs_photographers.any')} options={SPECIALTIES} onPick={setType} onClose={() => setOpen(null)} />
+      <PickerSheet visible={open === 'price'} title={t('tabs_photographers.price')} allLabel={t('tabs_photographers.any')} options={PRICE} onPick={setPrice} onClose={() => setOpen(null)} />
+      <PickerSheet visible={open === 'service'} title={t('tabs_photographers.service')} allLabel={t('tabs_photographers.any')} options={SERVICES} labelOf={serviceLabel} onPick={setService} onClose={() => setOpen(null)} />
     </SafeAreaView>
   );
 }

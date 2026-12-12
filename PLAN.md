@@ -881,3 +881,4 @@ Can we do the studio website 3d?
 "Logo berjewe" (screenshot of the Berjewe Productions logo)
 "Book a shoot" (new name for the bottom tab, instead of "Book a Photographer")
 "Bady elak shi bs yser more that 10 features i want u enak tsyr tharkon eno like a video eno ysero ytl3o w ytharako edem nes la ydal lkel le defe3 features ybaynn"
+"Bady kelmt studio w photographers mbayne akbar w khale region eno bs ykbso 3leha btft7 w be na2o / W type of shoot the same / W price kamen. Ma t5lihon hek maftohen" (screenshot of Book a Shoot filters)
