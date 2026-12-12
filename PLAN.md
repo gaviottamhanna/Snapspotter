@@ -879,3 +879,4 @@ Can we do the studio website 3d?
 "Bekaa chtoura"
 "Hon msh lzm kamen nsawy safha eno book a studio?" (screenshot of the Book a Photographer tab)
 "Logo berjewe" (screenshot of the Berjewe Productions logo)
+"Book a shoot" (new name for the bottom tab, instead of "Book a Photographer")
