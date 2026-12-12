@@ -1706,7 +1706,14 @@
     "house_text": "SnapSpotter's own page: everything is on, with no limit and no end date.",
     "house_photos_one": "1 photo · no limit",
     "house_photos_other": "{{count}} photos · no limit",
-    "blue_tick": "Blue tick beside your name"
+    "blue_tick": "Blue tick beside your name",
+    "photographer_plans": "Photographer plans",
+    "studio_plans": "Studio plans",
+    "need_photographer_page": "These are the photographer plans. To use one, create a photographer page too.",
+    "need_studio_page": "These are the studio plans. To use one, create a studio page too.",
+    "create_studio_page": "Create a studio page",
+    "switch_to": "Switch to {{plan}}",
+    "what_tier": "the {{plan}} plan (${{price}}/month) for my {{kind}} \"{{name}}\""
   },
   "reels": {
     "title": "Reels",

@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
-import { PayOutside } from '../../src/components/PayOutside';
+import { PayOutside, useAskSnapSpotter } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { config } from '../../src/lib/config';
 import { PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, type Tier } from '../../src/lib/plans';
@@ -35,6 +35,9 @@ export default function Subscription() {
   const [offers, setOffers] = useState<Record<string, IAP.Offer>>({});
   const [loadError, setLoadError] = useState<string>();
   const [busy, setBusy] = useState<string | null>(null);
+  // Owner (12 Dec 2026): a studio can also look at the photographer plans (and the other way round).
+  const [lookKind, setLookKind] = useState<ProKind | null>(null);
+  const { ask, canAsk } = useAskSnapSpotter();
 
   const loadProducts = () => {
     if (!storeSelling) return;
@@ -91,6 +94,8 @@ export default function Subscription() {
   };
 
   const planName = (tier?: Tier | 'house' | null) => t(`plans.tier_${tier ?? 'starter'}`);
+  const planKind: ProKind = lookKind ?? kind;
+  const looking = planKind !== kind;
   const sellId = productId.sellUnlock(kind);
 
   return (
@@ -154,42 +159,89 @@ export default function Subscription() {
       ) : null}
 
       <Section title={t('plans.choose_plan')}>
-        <Muted style={{ marginBottom: spacing.md }}>{sub.plan === 'trial' ? t('plans.choose_after_free') : t('plans.choose_text')}</Muted>
+        <Row style={{ marginBottom: spacing.sm }}>
+          {(['photographer', 'studio'] as const).map((k) => (
+            <Chip
+              key={k}
+              label={k === 'photographer' ? t('plans.photographer_plans') : t('plans.studio_plans')}
+              selected={k === planKind}
+              onPress={() => {
+                if (available.includes(k)) {
+                  setKind(k);
+                  setLookKind(null);
+                } else setLookKind(k === kind ? null : k);
+              }}
+            />
+          ))}
+        </Row>
+        {looking ? (
+          <Card style={{ marginBottom: spacing.md, backgroundColor: colors.surface, borderWidth: 0 }}>
+            <Muted>{planKind === 'photographer' ? t('plans.need_photographer_page') : t('plans.need_studio_page')}</Muted>
+            <Button
+              title={planKind === 'photographer' ? t('pro_subscription.become_a_photographer') : t('plans.create_studio_page')}
+              small
+              variant="secondary"
+              style={{ marginTop: spacing.sm }}
+              onPress={() => router.push(planKind === 'photographer' ? '/pro/photographer' : '/pro/studio')}
+            />
+          </Card>
+        ) : (
+          <Muted style={{ marginBottom: spacing.md }}>{sub.plan === 'trial' ? t('plans.choose_after_free') : t('plans.choose_text')}</Muted>
+        )}
         {TIERS.map((tier) => {
-          const lim = planLimits(kind, 'paid', tier);
-          const id = productId.plan(kind, tier);
-          const current = sub.plan === 'paid' && (sub.tier ?? 'starter') === tier;
+          const lim = planLimits(planKind, 'paid', tier);
+          const id = productId.plan(planKind, tier);
+          const current = !looking && sub.plan === 'paid' && (sub.tier ?? 'starter') === tier;
+          const onPaidPlan = !looking && sub.plan === 'paid' && sub.tier !== 'house';
           return (
             <Card key={tier} style={{ marginBottom: spacing.md, borderColor: current ? colors.primary : colors.border, borderWidth: current ? 2 : 1 }}>
               <Row style={{ justifyContent: 'space-between' }}>
                 <Text style={font.h3}>{planName(tier)}</Text>
                 <Text style={[font.h3, { color: colors.primary }]}>
-                  {t('plans.per_month', { price: priceOf(id, PLAN_PRICES[kind][tier]) })}
+                  {t('plans.per_month', { price: priceOf(id, PLAN_PRICES[planKind][tier]) })}
                 </Text>
               </Row>
               <View style={{ marginTop: spacing.sm }}>
                 <Feature on text={t('plans.photos', { count: lim.photos })} />
                 <Feature on={lim.reels > 0} text={lim.reels > 0 ? t('plans.reels', { count: lim.reels }) : t('plans.no_reels')} />
                 <Feature on text={t('plans.selling_included')} />
-                {kind === 'photographer' ? <Feature on={lim.top} text={t('plans.top_of_search')} /> : null}
+                {planKind === 'photographer' ? <Feature on={lim.top} text={t('plans.top_of_search')} /> : null}
                 <Feature on text={t('plans.full_stats_badge')} />
                 {tier === 'premium' ? <Feature on text={t('plans.blue_tick')} /> : null}
               </View>
               {current ? (
                 <Badge label={t('plans.your_plan')} color={colors.success} />
-              ) : storeSelling || !backendEnabled ? (
+              ) : looking ? null : storeSelling || !backendEnabled ? (
                 <Button
-                  title={busy === id ? t('pro_subscription.opening_store') : t('plans.choose_this', { plan: planName(tier) })}
+                  title={busy === id ? t('pro_subscription.opening_store') : onPaidPlan ? t('plans.switch_to', { plan: planName(tier) }) : t('plans.choose_this', { plan: planName(tier) })}
                   small
                   style={{ marginTop: spacing.sm }}
                   disabled={!!busy}
                   onPress={() => void buy(id, () => store.subscribe(kind, tier))}
                 />
+              ) : canAsk ? (
+                // Store payments off: tapping a plan asks SnapSpotter on WhatsApp to switch it on.
+                <Button
+                  title={onPaidPlan ? t('plans.switch_to', { plan: planName(tier) }) : t('plans.choose_this', { plan: planName(tier) })}
+                  icon="logo-whatsapp"
+                  small
+                  style={{ marginTop: spacing.sm }}
+                  onPress={() =>
+                    ask(
+                      t('plans.what_tier', {
+                        plan: planName(tier),
+                        price: PLAN_PRICES[kind][tier],
+                        kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page'),
+                        name: kind === 'photographer' ? store.photographer?.displayName ?? '' : store.studio?.name ?? '',
+                      }),
+                    )
+                  }
+                />
               ) : null}
             </Card>
           );
         })}
-        {!storeSelling && backendEnabled ? <PayOutside what={t('plans.what_plan', { kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page') })} /> : null}
+        {!storeSelling && backendEnabled && !looking ? <PayOutside what={t('plans.what_plan', { kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page') })} /> : null}
       </Section>
 
       <Muted style={{ marginTop: spacing.md }}>{t('plans.basic_note', { count: planLimits(kind, 'basic').photos })}</Muted>

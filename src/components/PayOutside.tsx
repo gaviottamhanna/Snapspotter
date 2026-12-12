@@ -16,6 +16,18 @@ import { Button, Card, Muted } from './ui';
  * Never shown once store payments are on: the stores do not allow pointing to other payment
  * methods for digital plans.
  */
+/** Opens a message to SnapSpotter asking for `what` (WhatsApp, else email). Owner (12 Dec 2026): tap a plan to switch. */
+export function useAskSnapSpotter() {
+  const { data } = useQuery({ queryKey: ['settings'], queryFn: remote.fetchSettings, enabled: backendEnabled, staleTime: 6 * 60 * 60_000 });
+  const { email, whatsapp } = supportContacts(data?.support);
+  const ask = (what: string) => {
+    const text = t('plans.request_message', { what });
+    if (whatsapp) return void openWhatsApp(whatsapp, text);
+    if (email) return void Linking.openURL(`mailto:${email}?subject=${encodeURIComponent('SnapSpotter')}&body=${encodeURIComponent(text)}`);
+  };
+  return { ask, canAsk: !!(whatsapp || email) };
+}
+
 export function PayOutside({ what }: { what: string }) {
   const { data } = useQuery({ queryKey: ['settings'], queryFn: remote.fetchSettings, enabled: backendEnabled, staleTime: 6 * 60 * 60_000 });
   const { email, whatsapp } = supportContacts(data?.support);

@@ -794,3 +794,7 @@ W bs equipments btftah alone kamen page la hal"
 > I want to as for premium that they can get blue tick besides their names
 
 > still بعد ما بين عندي بماي ستوديو بيج انه انا بقدر زيد لوكيشن تاعولتي، اما باد allocation موجودة تحت address privacy map append use my current location، بدي اياهم يبينوا بماي photographer page وماي studio page.
+
+### Owner message (12 Dec 2026), switching plans and seeing all plans
+
+> بعد شي إذا أنا عاملة subscription مثلا أي آخر وحدة، فأنا إذا بدي غير لل 35 فيه اكبس ويغير. ما عم بتبين هيدي الخبرية كمان. شو كمان بدي أقولك إنه كمان بدي بالسبسكريبشنز حتى لو أنا مثلا I'm a studio بدي بين subscriptions الفوتوغرافي كيف

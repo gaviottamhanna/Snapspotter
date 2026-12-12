@@ -253,3 +253,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ✅ Studios: the photo session price comes first (cards, map, form, page). New studios start with "Photography sessions" on.
 - ✅ Premium blue tick: pages on a paid Premium plan (and SnapSpotter's own pages) show a blue tick beside their name on cards, search and their page. The Premium plan card lists it. Database `20261212000300_premium_tick.sql` (pro_pages.premium) is applied live.
 - ⚠️ tests/photoMap.test.tsx: 2 failures, about the Photo map screen, which this work did not touch. Still checking.
+- ✅ Plans screen: every plan card has a button. People on a plan see "Switch to …". Until store payments are on, the button opens WhatsApp to SnapSpotter with the plan, price and page name; the owner then switches it on in Admin → Plans and payments. New chips "Photographer plans / Studio plans": a studio can look at the photographer plans (and the other way round), with a "create that page" button.

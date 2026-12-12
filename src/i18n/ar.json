@@ -1793,7 +1793,14 @@
     "house_photos_few": "{{count}} صور · بلا حد",
     "house_photos_many": "{{count}} صورة · بلا حد",
     "house_photos_other": "{{count}} صورة · بلا حد",
-    "blue_tick": "علامة زرقاء بجانب اسمك"
+    "blue_tick": "علامة زرقاء بجانب اسمك",
+    "photographer_plans": "خطط المصوّرين",
+    "studio_plans": "خطط الستوديوهات",
+    "need_photographer_page": "هيدي خطط المصوّرين. لتستعمل وحدة منها، اعمل صفحة مصوّر كمان.",
+    "need_studio_page": "هيدي خطط الستوديوهات. لتستعمل وحدة منها، اعمل صفحة ستوديو كمان.",
+    "create_studio_page": "اعمل صفحة ستوديو",
+    "switch_to": "غيّر إلى {{plan}}",
+    "what_tier": "خطة {{plan}} (${{price}} بالشهر) لـ{{kind}} \"{{name}}\""
   },
   "reels": {
     "title": "ريلز",
