@@ -871,3 +871,5 @@ Can we do the studio website 3d?
 > Now check studios
 
 > Ana ma bbayno 3ndi a map photographers?
+
+> Khalehon msh hidden bs to check kif badon ybayno baaden mnshelon bs yser ynzlo nes mnaamela hidden
