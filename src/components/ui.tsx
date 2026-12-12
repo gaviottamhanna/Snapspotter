@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, font, radius, spacing } from '../theme';
 import type { Price } from '../types';
 import { Photo, ProtectedPhoto } from './Photo';
+import { PhotoViewer } from './PhotoViewer';
 import { approxLbp, priceDisplay } from '../lib/price';
 import { dirIcon, isRTL, locale, t, tOpt } from '../i18n';
 
@@ -390,9 +391,12 @@ export function Carousel({
   rounded = true,
   onIndexChange,
   watermark,
+  viewer,
 }: {
   images: string[];
   height: number;
+  /** Tapping a photo opens it full screen, to swipe through the photos. */
+  viewer?: boolean;
   rounded?: boolean;
   onIndexChange?: (index: number) => void;
   /** A pro's photos: protected, with their watermark (if any). */
@@ -401,6 +405,7 @@ export function Carousel({
   const { width: winW } = useWindowDimensions();
   const [w, setW] = useState(winW);
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
   if (!images.length) {
     return (
       <View style={{ height, borderRadius: rounded ? radius.lg : 0, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
@@ -421,14 +426,23 @@ export function Carousel({
           setIndex(i);
           onIndexChange?.(i);
         }}
-        renderItem={({ item }) =>
-          watermark !== undefined ? (
-            <ProtectedPhoto uri={item} watermark={watermark} style={{ width: w, height, backgroundColor: colors.surface }} />
+        renderItem={({ item, index: i }) => {
+          const photo =
+            watermark !== undefined ? (
+              <ProtectedPhoto uri={item} watermark={watermark} style={{ width: w, height, backgroundColor: colors.surface }} />
+            ) : (
+              <Photo uri={item} style={{ width: w, height, backgroundColor: colors.surface }} />
+            );
+          return viewer ? (
+            <Pressable onPress={() => setOpen(i)} accessibilityRole="imagebutton" accessibilityLabel={t('photo_viewer.open')}>
+              {photo}
+            </Pressable>
           ) : (
-            <Photo uri={item} style={{ width: w, height, backgroundColor: colors.surface }} />
-          )
-        }
+            photo
+          );
+        }}
       />
+      {viewer && open !== null ? <PhotoViewer images={images} start={open} watermark={watermark} onClose={() => setOpen(null)} /> : null}
       {images.length > 1 ? (
         <View style={styles.dots}>
           {images.map((_, i) => (

@@ -71,7 +71,7 @@ export default function PlaceDetails() {
 
   return (
     <Screen padded={false} edges={[]}>
-      <Carousel images={place.images.map((i) => i.url)} height={460} rounded={false} onIndexChange={setPhotoIndex} />
+      <Carousel images={place.images.map((i) => i.url)} height={460} rounded={false} onIndexChange={setPhotoIndex} viewer />
       <PhotoCredit photo={place.images[photoIndex]} />
       <View style={{ padding: spacing.lg }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>

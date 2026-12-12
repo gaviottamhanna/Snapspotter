@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
@@ -21,12 +21,14 @@ import { t, tJoin, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { ShareShoot } from '../../src/components/ShareShoot';
 import { ClaimThisPage } from '../../src/components/ClaimThisPage';
+import { PhotoViewer } from '../../src/components/PhotoViewer';
 
 export default function PhotographerProfile() {
   const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
   const store = useStore();
   useViewSource('photographer');
   const { width } = useWindowDimensions();
+  const [viewing, setViewing] = useState<number | null>(null);
 
   let p: Photographer | undefined = store.photographers.find((x) => x.id === id);
   // Preview my own draft page exactly as clients will see it.
@@ -147,9 +149,12 @@ export default function PhotographerProfile() {
         <Section title={t('photographer_id.portfolio')}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
             {p.portfolio.map((uri, i) => (
-              <ProtectedPhoto key={uri + i} uri={uri} thumb watermark={watermarkText(p.watermark, p.name)} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+              <Pressable key={uri + i} onPress={() => setViewing(i)} accessibilityRole="imagebutton" accessibilityLabel={t('photo_viewer.open')}>
+                <ProtectedPhoto uri={uri} thumb watermark={watermarkText(p.watermark, p.name)} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+              </Pressable>
             ))}
           </View>
+          {viewing !== null ? <PhotoViewer images={p.portfolio} start={viewing} watermark={watermarkText(p.watermark, p.name)} onClose={() => setViewing(null)} /> : null}
         </Section>
       ) : id === MY_PHOTOGRAPHER_ID ? (
         <AddPhotosPrompt onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'photographer' } })} />

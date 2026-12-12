@@ -17,8 +17,11 @@ export function Photo({
   style,
   accessibilityLabel,
   blur,
+  fit = 'cover',
 }: {
   uri: string | undefined | null;
+  /** 'contain' shows the whole photo (full-screen viewer). */
+  fit?: 'cover' | 'contain';
   thumb?: boolean;
   /** Blur radius, e.g. for photos flagged by the automatic check. */
   blur?: number;
@@ -31,7 +34,7 @@ export function Photo({
     <Image
       source={src ? { uri: src } : undefined}
       style={[{ backgroundColor: colors.surface }, style]}
-      contentFit="cover"
+      contentFit={fit}
       cachePolicy="memory-disk"
       transition={150}
       recyclingKey={src}

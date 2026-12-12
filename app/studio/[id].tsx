@@ -65,7 +65,7 @@ export default function StudioProfile() {
   return (
     <Screen padded={false} edges={[]}>
       {studio.images.length ? (
-        <Carousel images={studio.images} height={380} rounded={false} watermark={watermarkText(studio.watermark, studio.name)} />
+        <Carousel images={studio.images} height={380} rounded={false} watermark={watermarkText(studio.watermark, studio.name)} viewer />
       ) : id === MY_STUDIO_ID ? (
         <AddPhotosPrompt style={{ margin: spacing.lg, marginTop: 100 }} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'studio' } })} />
       ) : (

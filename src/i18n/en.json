@@ -2078,5 +2078,9 @@
     "safety_tip": "Agree on the dates, the deposit and who pays for damage before you take the item. Check it together at handover and when you return it.",
     "pause": "Not available now",
     "paused": "Not available"
+  },
+  "photo_viewer": {
+    "open": "Open photo full screen",
+    "close": "Close"
   }
 }
