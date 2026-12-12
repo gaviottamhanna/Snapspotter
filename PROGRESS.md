@@ -276,3 +276,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ✅ Blue tick (12 Dec): also beside Premium page names in Explore Featured, Saved photographers, and the studio link on a photographer page.
 - ✅ Explore (12 Dec): tapping the Explore tab while on it scrolls back to the top.
 - ✅ Sursock Palace (12 Dec): added, then removed at the owner's request (wrong photos). Place row, photo rows and storage files deleted.
+- ✅ Place photos (12 Dec): 27 owner-approved Wikimedia Commons photos added live for 10 places (National Museum, Sursock Museum, Jeita, Moussa Castle, Jabal Moussa, Tebnine, Fnaydeq, Soap Museum, Berdawni, Qana). Record: scripts/place_photos_2026-12-12.json. Still no good legal photos for 12 public places (AUB Museum, Bsous, Minjez, Deir el Harf, Jaj, Chnaniir, Sfireh, Khan al Saboun, Palm Islands, Souk al-Khan, Hasbaya citadel, Abbasiyeh) — need owner or photographer photos.
