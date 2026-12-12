@@ -885,3 +885,4 @@ Can we do the studio website 3d?
 "Zabtli eno bs ekbos anaa a users yftahli kel details meen users w names w hek" (screenshot of Admin → Statistics)
 "Adeh security 2awy b app? Fe hada mmkn y5tr2o??"
 "Yala" (yes to: password 8 characters and captcha)
+"Haw baaden mnzbton" (pages without photos last, Stories: later)

@@ -228,6 +228,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Auth settings (Supabase, live): password_min_length 8 (the app logs in with codes, so no one types a password; this is only a safety net); rate_limit_otp 30 → 10 code requests per 5 min per device/IP, against fake sign-ups.
 
+- ⏳ (12 Dec, owner: later) Pages without photos go last in lists; finish the Stories section in Explore.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
