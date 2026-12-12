@@ -851,3 +851,5 @@ Can we do the studio website 3d?
 > Please we should make sure when someone add a place eno they enter and they want to put a location and it's already on the app we give them the right to put it and we remove our
 
 > Put here had studio a janab villa aapartment yacht
+
+> Baadak ma zabatli blue tick
