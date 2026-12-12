@@ -824,3 +824,8 @@ Can we do the studio website 3d?
 ### Owner request (12 Dec 2026), Explore tab back to top
 
 > كلود، بدي بس الشخص يكون عم يعمل سيرش وينزل بأول صفحة بالإكسبلور، بدي بس يكبس على الإكسبلور يرجع لعنده على الأول لفوق.
+
+### Owner request (12 Dec 2026), add a place
+
+> https://www.instagram.com/explore/locations/101157871518272/sursock-palace?jplx=NmYzNmlybG14ZWI2 
+> Add this play esmo sursock palace
