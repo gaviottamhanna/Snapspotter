@@ -212,6 +212,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Pinterest**: not used. Pins are mostly other people's photos without a reuse licence. Use only photos you own or have written permission for.
 - **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
 
+- ✅ (12 Dec) Added studio "Berjewe Productions" (st-u-20ef888ceb, Zahle / Chtoura) as an unclaimed published page with a manual Premium subscription (blue tick) until 2028-12-12. Invite link in Admin → Pages and invites.
+
 ## Suggestions
 - (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.

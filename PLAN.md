@@ -873,3 +873,7 @@ Can we do the studio website 3d?
 > Ana ma bbayno 3ndi a map photographers?
 
 > Khalehon msh hidden bs to check kif badon ybayno baaden mnshelon bs yser ynzlo nes mnaamela hidden
+
+### Owner message (12 Dec 2026)
+"Bady tzidli berjewe production He's a studio in bekaa also and make him premium"
+"Bekaa chtoura"
