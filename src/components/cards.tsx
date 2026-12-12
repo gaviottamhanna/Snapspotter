@@ -178,14 +178,54 @@ export function PhotographerCard({ p }: { p: Photographer }) {
   );
 }
 
-export function StudioCompact({ s }: { s: Studio }) {
-  const services = [s.offersSessions && t('c_cards.photo_sessions'), s.offersRental && t('c_cards.space_rental')].filter(Boolean).join(' · ');
-  // Owner (12 Dec 2026): a studio shows its photo session price first, the rental price only without one.
-  const price = s.offersSessions && s.sessionPrice
+export const studioPrice = (s: Studio) =>
+  s.offersSessions && s.sessionPrice
     ? withLbp(t('c_cards.sessions_from', { amount: s.sessionPrice }), s.sessionPrice)
     : s.offersRental && s.rentalPricePerHour
       ? withLbp(t('price.from_hour', { amount: s.rentalPricePerHour }), s.rentalPricePerHour)
       : t('price.ask');
+
+/** Big card for the "Book a studio" list (owner, 12 Dec 2026). */
+export function StudioCard({ s }: { s: Studio }) {
+  const open = () => router.push(`/studio/${s.id}`);
+  return (
+    <View style={{ marginBottom: spacing.xl, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' }}>
+      <Pressable onPress={open}>
+        <Carousel images={s.images.slice(0, 5)} height={240} rounded={false} />
+      </Pressable>
+      <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+        <Row>
+          <Avatar uri={s.images[0]} name={s.name} size={40} />
+          <View style={{ flex: 1 }}>
+            <NameLine name={s.name} verified={s.verified} pro={s.pro} premium={s.premium} style={font.h3} />
+            <Muted>{tOpt(s.region)}</Muted>
+            <RatingLine rating={s.rating} />
+          </View>
+          <SaveButton kind="studio" id={s.id} />
+        </Row>
+        <Row style={{ flexWrap: 'wrap' }}>
+          {s.offersSessions ? <Badge label={t('c_cards.photo_sessions')} color={colors.accent} /> : null}
+          {s.offersRental ? <Badge label={t('c_cards.space_rental')} color={colors.accent} /> : null}
+        </Row>
+        <Text style={font.label}>{studioPrice(s)}</Text>
+        <Row>
+          <Button title={t('c_cards.view_studio')} variant="secondary" style={{ flex: 1 }} small onPress={open} />
+          <Button
+            title={t('c_cards.send_inquiry')}
+            style={{ flex: 1 }}
+            small
+            onPress={() => router.push({ pathname: '/request/new', params: { kind: s.offersSessions || !s.offersRental ? 'studio_session' : 'studio_rental', id: s.id } })}
+          />
+        </Row>
+      </View>
+    </View>
+  );
+}
+
+export function StudioCompact({ s }: { s: Studio }) {
+  const services = [s.offersSessions && t('c_cards.photo_sessions'), s.offersRental && t('c_cards.space_rental')].filter(Boolean).join(' · ');
+  // Owner (12 Dec 2026): a studio shows its photo session price first, the rental price only without one.
+  const price = studioPrice(s);
   return (
     <CompactCard
       image={s.images[0]}

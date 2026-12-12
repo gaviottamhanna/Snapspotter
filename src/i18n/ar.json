@@ -157,7 +157,13 @@
     "type_of_shoot": "نوع التصوير",
     "price": "السعر",
     "no_photographers_match": "لا يوجد مصوّرون مطابقون",
-    "try_another_region_or_type": "جرّب منطقة أو نوع تصوير آخر."
+    "try_another_region_or_type": "جرّب منطقة أو نوع تصوير آخر.",
+    "book_a_studio": "احجز استوديو",
+    "photographers": "المصوّرون",
+    "studios": "الاستوديوهات",
+    "service": "الخدمة",
+    "no_studios_match": "لا توجد استوديوهات مطابقة",
+    "try_another_region_or_service": "جرّب منطقة أو خدمة أخرى."
   },
   "tabs_saved": {
     "text": "{{region}} · {{type}}",
@@ -804,7 +810,8 @@
     "open_to_collaborations": "متاح للتعاون",
     "space_rental": "استئجار المساحة",
     "photo_sessions": "جلسات تصوير",
-    "sessions_from": "جلسات ابتداءً من {{amount}}$"
+    "sessions_from": "جلسات ابتداءً من {{amount}}$",
+    "view_studio": "عرض الاستوديو"
   },
   "c_contact": {
     "text": "{{title}}، {{number}}",

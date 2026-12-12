@@ -214,6 +214,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Added studio "Berjewe Productions" (st-u-20ef888ceb, Zahle / Chtoura) as an unclaimed published page with a manual Premium subscription (blue tick) until 2028-12-12. Invite link in Admin → Pages and invites.
 
+- ✅ (12 Dec) "Book a Studio": the Book a Photographer tab now has a Photographers | Studios switch. Studios list with region, service (photo sessions / space rental), verified, 4★ and top rated filters; new StudioCard (cards.tsx). Berjewe Productions logo added as its first photo.
+
 ## Suggestions
 - (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.

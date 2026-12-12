@@ -145,7 +145,13 @@
     "type_of_shoot": "Type of shoot",
     "price": "Price",
     "no_photographers_match": "No photographers match",
-    "try_another_region_or_type": "Try another region or type of shoot."
+    "try_another_region_or_type": "Try another region or type of shoot.",
+    "book_a_studio": "Book a Studio",
+    "photographers": "Photographers",
+    "studios": "Studios",
+    "service": "Service",
+    "no_studios_match": "No studios match",
+    "try_another_region_or_service": "Try another region or service."
   },
   "tabs_saved": {
     "text": "{{region}} · {{type}}",
@@ -768,7 +774,8 @@
     "open_to_collaborations": "Open to collaborations",
     "space_rental": "Space rental",
     "photo_sessions": "Photo sessions",
-    "sessions_from": "Sessions from ${{amount}}"
+    "sessions_from": "Sessions from ${{amount}}",
+    "view_studio": "View studio"
   },
   "c_contact": {
     "text": "{{title}}, {{number}}",
