@@ -887,3 +887,4 @@ Can we do the studio website 3d?
 "Yala" (yes to: password 8 characters and captcha)
 "Haw baaden mnzbton" (pages without photos last, Stories: later)
 "Baadne bs am ekbos a mslan 14 users ma fye fout 3leha" (screenshot of Admin dashboard)
+"Meen wilbur simmons? Nhna zydeno?" / "Eh bheso google" / "Akiddd sahh eno ma hada fe yaamel bala esm"

@@ -97,7 +97,7 @@ export default function AdminUsers() {
           {u.pages.map((p) => (
             <Pressable key={`${p.kind}:${p.id}`} onPress={() => router.push(`/${p.kind}/${p.id}` as never)}>
               <Text style={[font.label, { color: colors.primaryDark }]} numberOfLines={1}>
-                {t(`admin_users.page_${p.kind}`)}: {p.name} · {PLAN_LABEL(p.plan, p.tier)}
+                {t(`admin_users.page_${p.kind}`)}: {p.name || t('admin_users.no_name')} · {PLAN_LABEL(p.plan, p.tier)}
               </Text>
             </Pressable>
           ))}
