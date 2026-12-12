@@ -209,6 +209,10 @@ export type Studio = {
   sessionPrice: number | null;
   photographerId?: string;
   coords: Coords;
+  /** Google Maps link set by the studio. */
+  mapsUrl?: string;
+  /** coords is the studio's real spot, not just its region's centre. */
+  pinSet?: boolean;
   hasWhatsapp?: boolean;
   hasInstagram?: boolean;
   /** WhatsApp number as 961XXXXXXXX (see src/lib/contactFormat.ts). */
@@ -381,6 +385,10 @@ export type MyStudioProfile = ProPage & {
   linkPhotographer: boolean;
   whatsapp?: string;
   instagram?: string;
+  /** The studio's own Google Maps link (optional). */
+  mapsUrl?: string;
+  /** The studio's exact spot ("Use my current location" or read from the link); null = only its region. */
+  pin?: Coords | null;
 };
 
 export type MyCreatorProfile = {

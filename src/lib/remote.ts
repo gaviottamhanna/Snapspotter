@@ -286,6 +286,8 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         ...unclaimed('studio', r.id),
         ...proOf('studio', r.id),
         coords: r.lat != null ? { latitude: r.lat, longitude: r.lng } : REGION_CENTERS[(r.region as Region) ?? 'Beirut'],
+        mapsUrl: r.maps_url ?? undefined,
+        pinSet: !!r.pin_set,
       }),
     ),
     creators: (crs as any[]).filter(notMine).map(
@@ -410,6 +412,8 @@ export async function fetchMine(uid: string): Promise<Mine> {
     rentalPricePerHour: str.rental_price_per_hour != null ? String(str.rental_price_per_hour) : '',
     sessionPrice: str.session_price != null ? String(str.session_price) : '',
     linkPhotographer: !!str.photographer_id,
+    mapsUrl: str.maps_url ?? undefined,
+    pin: str.pin_set && str.lat != null ? { latitude: str.lat, longitude: str.lng } : null,
     ...contactOf('studio', str.id),
   };
   const creator: MyCreatorProfile | null = crr && {
@@ -591,8 +595,10 @@ export async function upsertStudio(uid: string, s: MyStudioProfile) {
         rental_price_per_hour: num(s.rentalPricePerHour),
         session_price: num(s.sessionPrice),
         photographer_id: s.linkPhotographer ? pageId('photographer', uid) : null,
-        lat: REGION_CENTERS[r].latitude,
-        lng: REGION_CENTERS[r].longitude,
+        lat: s.pin?.latitude ?? REGION_CENTERS[r].latitude,
+        lng: s.pin?.longitude ?? REGION_CENTERS[r].longitude,
+        pin_set: !!s.pin,
+        maps_url: s.mapsUrl?.trim() || null,
         cover_photo_id: s.coverId ?? null,
       }),
   );

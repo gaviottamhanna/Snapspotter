@@ -567,7 +567,16 @@
     "submitted": "Submitted",
     "we_will_review_your_studio": "We will review your studio page and notify you when it is live.",
     "save_changes": "Save changes",
-    "to_submit_add": "To submit, add:"
+    "to_submit_add": "To submit, add:",
+    "location_on_map": "Location on the map",
+    "location_on_map_text": "So clients can find your studio on Google Maps. Paste your Google Maps link, or stand inside the studio and use your current location.",
+    "google_maps_link": "Google Maps link (optional)",
+    "google_maps_link_hint": "In Google Maps: open your studio, tap Share, then Copy link, and paste it here.",
+    "maps_link_invalid": "Paste a link from Google Maps (it starts with https://maps.app.goo.gl/ or https://www.google.com/maps).",
+    "use_location_at_studio": "I am at the studio: use my location",
+    "allow_location_at_studio": "Allow location access, or paste your Google Maps link instead.",
+    "pin_saved": "Studio spot saved on the map.",
+    "remove_pin": "Remove"
   },
   "pro_subscription": {
     "no_professional_page_yet": "No professional page yet",
@@ -739,7 +748,8 @@
     "backdrops": "Backdrops",
     "photographer": "Photographer",
     "view_s_portfolio": "View {{name}}'s portfolio",
-    "message_studio": "Message studio"
+    "message_studio": "Message studio",
+    "open_in_google_maps": "Open in Google Maps"
   },
   "c_ProStatusBanner": {
     "draft": "Draft",

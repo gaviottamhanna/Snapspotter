@@ -1,9 +1,10 @@
 import { watermarkText } from '../../src/components/Photo';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
+import { googleMapsUrl } from '../../src/lib/mapsLink';
 import { SaveButton } from '../../src/components/cards';
 import { Badge, Button, Card, Carousel, Empty, InfoRow, Muted, Row, Screen, Section, withLbp, NameLine } from '../../src/components/ui';
 import { REGION_CENTERS } from '../../src/data/mock';
@@ -43,7 +44,9 @@ export default function StudioProfile() {
       offersSessions: me.offersSessions,
       rentalPricePerHour: me.rentalPricePerHour ? Number(me.rentalPricePerHour) : null,
       sessionPrice: me.sessionPrice ? Number(me.sessionPrice) : null,
-      coords: REGION_CENTERS[me.region ?? 'Beirut'],
+      coords: me.pin ?? REGION_CENTERS[me.region ?? 'Beirut'],
+      pinSet: !!me.pin,
+      mapsUrl: me.mapsUrl,
     };
   }
   useEffect(() => {
@@ -82,6 +85,8 @@ export default function StudioProfile() {
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
           {!isPreview ? <WhatsAppButton page={{ ...studio, kind: 'studio' }} message={whatsappMessage.studio(studio.name)} /> : null}
           <InstagramButton page={{ ...studio, kind: 'studio' }} />
+          {/* Owner (12 Dec 2026): every studio opens in Google Maps (its link, its pin, or a search for its address). */}
+          <Button title={t('studio_id.open_in_google_maps')} icon="navigate-outline" variant="secondary" onPress={() => void Linking.openURL(googleMapsUrl(studio))} />
           {!isPreview ? <ShareShoot kind="studio" id={studio.id} slug={studio.slug} name={studio.name} defaultPlace={studio.name} /> : null}
         </View>
 

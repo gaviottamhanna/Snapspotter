@@ -591,7 +591,16 @@
     "submitted": "تم الإرسال",
     "we_will_review_your_studio": "سنراجع صفحة الستوديو ونبلغك عند نشرها.",
     "save_changes": "حفظ التغييرات",
-    "to_submit_add": "للإرسال، أضف:"
+    "to_submit_add": "للإرسال، أضف:",
+    "location_on_map": "الموقع على الخريطة",
+    "location_on_map_text": "حتى يلاقي الزبائن الستوديو على Google Maps. الصق رابط Google Maps تبعك، أو كون جوّا الستوديو واستعمل موقعك الحالي.",
+    "google_maps_link": "رابط Google Maps (اختياري)",
+    "google_maps_link_hint": "بـ Google Maps: افتح الستوديو، اضغط مشاركة (Share)، بعدين نسخ الرابط (Copy link)، والصقه هون.",
+    "maps_link_invalid": "الصق رابط من Google Maps (بيبلّش بـ https://maps.app.goo.gl/ أو https://www.google.com/maps).",
+    "use_location_at_studio": "أنا بالستوديو: استعمل موقعي",
+    "allow_location_at_studio": "اسمح بالوصول للموقع، أو الصق رابط Google Maps بدلاً من ذلك.",
+    "pin_saved": "تم حفظ مكان الستوديو على الخريطة.",
+    "remove_pin": "إزالة"
   },
   "pro_subscription": {
     "no_professional_page_yet": "لا توجد صفحة احترافية بعد",
@@ -775,7 +784,8 @@
     "backdrops": "الخلفيات",
     "photographer": "المصوّر",
     "view_s_portfolio": "عرض معرض أعمال {{name}}",
-    "message_studio": "راسل الستوديو"
+    "message_studio": "راسل الستوديو",
+    "open_in_google_maps": "افتح بـ Google Maps"
   },
   "c_ProStatusBanner": {
     "draft": "مسودة",

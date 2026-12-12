@@ -776,3 +776,11 @@ W bs equipments btftah alone kamen page la hal"
 
 ### Owner request (11 Dec 2026)
 "Rent out a boat or yacht hyee same add a location fa enta hota add a boat" / "Or you can remove it because it's already in add a location"
+
+### Owner request (12 Dec 2026), studio location
+
+> بدي أقولك شي كمان. يعني أنا بس عم بفتح مثلا لحط my account يعني أنا فتحت جافيوتا ستوديوز، ما في بليس حط فيه اللوكيشن، لازم نحط له لينك انه ينحط اللوكيشن مشان يبين على جوجل ماب.
+
+### Owner question (12 Dec 2026), subscriptions
+
+> Okay can i see subscribtions like people they can subscribe from the first month laan ana mani fetha kel shi free
