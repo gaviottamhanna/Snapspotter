@@ -4,7 +4,7 @@ import { Share, Text, View } from 'react-native';
 import { profileLink } from '../../src/lib/shootDetails';
 import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { RequestRow } from '../../src/components/RequestRow';
-import { Badge, Button, Card, Chip, Empty, ListItem, Muted, Row, Screen, Section, Toggle, formatDate } from '../../src/components/ui';
+import { Badge, Button, PremiumTick, Card, Chip, Empty, ListItem, Muted, Row, Screen, Section, Toggle, formatDate } from '../../src/components/ui';
 import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, ProKind, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { t } from '../../src/i18n';
@@ -54,7 +54,10 @@ export default function ProDashboard() {
 
       <BillingIssueBanner visible={store.billingIssue[kind]} />
       <Row style={{ justifyContent: 'space-between' }}>
-        <Text style={font.h2}>{name || t('pro_dashboard.untitled_page')}</Text>
+        <Row style={{ gap: 6, flexShrink: 1 }}>
+          <Text style={font.h2}>{name || t('pro_dashboard.untitled_page')}</Text>
+          {sub.plan === 'paid' && (sub.tier === 'premium' || sub.tier === 'house') ? <PremiumTick /> : null}
+        </Row>
         <Badge label={page.status.replace('_', ' ')} color={page.status === 'published' ? colors.success : colors.warning} />
       </Row>
 

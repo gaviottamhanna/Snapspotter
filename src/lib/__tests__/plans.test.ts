@@ -26,7 +26,7 @@ test('selling: not free in the free months unless the $10 is paid; included in e
 
 test('store product ids', () => {
   assert.equal(productId.plan('studio', 'premium'), 'snapspotter_studio_premium');
-  assert.equal(productId.listing, 'snapspotter_listing_post');
+  assert.equal(productId.listing, 'snapspotter_listing_post_once');
 });
 
 test('reels are links to Instagram, TikTok or YouTube only', () => {

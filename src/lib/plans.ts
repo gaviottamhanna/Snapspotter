@@ -64,8 +64,11 @@ export function canSellNow(s: Subscription, now = Date.now()) {
 /** Store product ids. Create them in Google Play Console / App Store Connect with these names. */
 export const productId = {
   plan: (kind: ProKind, tier: Tier) => `snapspotter_${kind}_${tier}`,
-  sellUnlock: (kind: ProKind) => `snapspotter_${kind}_sell_unlock`,
-  listing: 'snapspotter_listing_post',
+  // One-time products. "_once": the first ids (…_sell_unlock, …_listing_post) were made as subscriptions
+  // by mistake in Play Console (12 Dec 2026) and Google never lets an id be used again.
+  // The ids keep "sell_unlock" / "listing": the webhook and public.apply_store_purchase match on those.
+  sellUnlock: (kind: ProKind) => `snapspotter_${kind}_sell_unlock_once`,
+  listing: 'snapspotter_listing_post_once',
 };
 
 /** Links people may add as reels. Same rule as the database check on page_reels.url. */

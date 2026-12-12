@@ -1,6 +1,6 @@
 // RevenueCat → Supabase. Keeps public.subscriptions in step with the App Store / Google Play.
 // Subscription product ids name the plan level (snapspotter_<kind>_starter|plus|premium);
-// one-time products: snapspotter_<kind>_sell_unlock ($10) and snapspotter_listing_post ($5).
+// one-time products: snapspotter_<kind>_sell_unlock_once ($10) and snapspotter_listing_post_once ($5).
 //
 // Deploy:  supabase functions deploy revenuecat-webhook --no-verify-jwt
 // Secrets: supabase secrets set REVENUECAT_WEBHOOK_AUTH=<long random string>
@@ -65,6 +65,10 @@ Deno.serve(async (req) => {
     if (error) return new Response(error.message, { status: 500 });
     return Response.json({ result: data });
   }
+
+  // The $10 unlock and the $5 listing are never plans, even if one was set up as a store subscription
+  // by mistake: don't let them switch a plan on.
+  if (/sell_unlock|listing/.test(`${e.product_id ?? ''} ${e.new_product_id ?? ''}`)) return Response.json({ result: 'ignored' });
 
   const kind = kindOf(e);
   // Anonymous RevenueCat ids, TEST events and unknown products: acknowledge so RevenueCat stops retrying.
