@@ -213,6 +213,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - **Gaviotta photos**: upload your real profile photo, portfolio and studio photos in the app (Pro → Portfolio).
 
 ## Suggestions
+- (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.
 - Watermark: right now it is drawn on top of the photo in the app, so the stored photo file itself is clean. If you want the mark inside the file too (so a screenshot-free copy of the link also carries it), I can add a server step that stamps it when the photo is uploaded.
 - Section 10.B: the subscription screen also holds the free-trial button, so with `SUBSCRIPTIONS_ENABLED=false` it stays reachable but shows only Basic and the free trial (no prices or buy buttons), instead of being hidden completely.

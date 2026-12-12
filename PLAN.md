@@ -853,3 +853,11 @@ Can we do the studio website 3d?
 > Put here had studio a janab villa aapartment yacht
 
 > Baadak ma zabatli blue tick
+
+### Owner idea (12 Dec 2026), selling limits — decided: keep as it is for now
+
+> Kamen i don't want in the 2 months free trial people can sell just 1 or 2 products if he wants to sell more he needs to subscribe and also if he want to post as renting
+> And if normal user he wants to sell or rent he needs to subscribe for 10$
+> Every month
+> Or u prefer i keep it like that?
+> Khls khale hek
