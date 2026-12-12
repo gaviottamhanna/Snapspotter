@@ -812,3 +812,11 @@ W bs equipments btftah alone kamen page la hal"
 ## Owner's request (12 Dec 2026)
 
 Can we do the studio website 3d?
+
+### Owner request (12 Dec 2026), rent equipment
+
+> طيب بعد عندي شيء انه بالفوتوشوب في سيل فوتوز وفي سيل equipments. بدي كمان وحدة تالتة تحتن rend equipments.
+
+### Owner request (12 Dec 2026), where the blue tick shows
+
+> بعد شغلة، أنا البلوتك ما بدي إياها حد اسمي جافيوتا مهنا، أنا قصدي البلوتك بس تطلع للزباين هي حد مثلا جافيوتا ستوديوز، يعني تطلع عند الناس اللي بتبين، يعني مثلا هن فاتحين فوتوغرافي اكاونت تبين حد اسمهم انه this is a blue tech، يعني هن مشتريينه.

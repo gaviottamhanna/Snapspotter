@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Switch, Text, View } from 'react-native';
-import { Avatar, Badge, PremiumTick, Button, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
+import { Avatar, Badge, Button, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { t } from '../../src/i18n';
@@ -16,8 +16,6 @@ export default function Account() {
   if (!user) return null;
 
   const has = (r: string) => user.roles.includes(r as never);
-  const isPremium = (sub?: { plan: string; tier?: string | null }) => sub?.plan === 'paid' && (sub.tier === 'premium' || sub.tier === 'house');
-  const premium = isPremium(photographer?.subscription) || isPremium(studio?.subscription);
   const sentInquiries = requests.filter((r) => r.direction === 'sent').length;
 
   return (
@@ -25,10 +23,8 @@ export default function Account() {
       <Row style={{ marginBottom: spacing.lg }}>
         <Avatar size={64} uri={photographer?.avatar ?? creator?.avatar} name={user.fullName} />
         <View style={{ flex: 1 }}>
-          <Row style={{ gap: 6 }}>
-            <Text style={font.h2}>{user.fullName}</Text>
-            {premium ? <PremiumTick /> : null}
-          </Row>
+          {/* Owner (12 Dec 2026): no blue tick on the person's own name; it shows beside the page name only. */}
+          <Text style={font.h2}>{user.fullName}</Text>
           <Muted>{user.email}</Muted>
           <Muted>
             {user.countryCode} {user.phone}
