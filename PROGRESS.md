@@ -226,8 +226,11 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Security check. FIXED a real hole: the 7 public views (places_public, contact_flags, claimable_pages, featured_places, verified_users, pro_pages, review_stats) were writable by anyone with the public key and skipped Row Level Security (tested: anon could update places through places_public, or delete WhatsApp rows through contact_flags). Now read-only (migration 20261212000800, applied live; reads still work). Checked: RLS on every table, admin functions check is_admin, ID documents and sale originals private, storage writes only to own folder, 1 admin.
 
+- ✅ (12 Dec) Auth settings (Supabase, live): password_min_length 8 (the app logs in with codes, so no one types a password; this is only a safety net); rate_limit_otp 30 → 10 code requests per 5 min per device/IP, against fake sign-ups.
+
 ## Suggestions
-- (12 Dec, security) Raise the minimum password length from 6 to 8, and turn on leaked-password protection (needs the Supabase Pro plan). Add a captcha on sign-up before a big launch.
+- (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
+- ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
 - (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.
 - Watermark: right now it is drawn on top of the photo in the app, so the stored photo file itself is clean. If you want the mark inside the file too (so a screenshot-free copy of the link also carries it), I can add a server step that stamps it when the photo is uploaded.
