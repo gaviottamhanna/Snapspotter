@@ -74,3 +74,46 @@ Few names from Tripoli, Zahle, Saida and Tyre came up online. Ask photographers 
 Fearless Photographers (Lebanon list and top 10), PROWED Award, WPJA, Arabia Weddings (Beirut),
 BridaLeb, OreBlanc, Twine, Mille World (Arab fashion photographers), Savoir Flair, Wikipedia, and the
 photographers' own websites and Facebook pages, found by web search on 12 Dec 2026.
+
+# Studios in Lebanon to invite (29)
+
+Owner (12 Dec 2026): "Now check studios". Created as hidden studio pages (st-u-…) like the photographers.
+Directory entries, unranked: check each one before inviting.
+
+| # | Studio | Region | Note |
+|---|---|---|---|
+| 1 | FraMe Rental Studio | Beirut (Ashrafieh) | Rental, white cyclorama |
+| 2 | GetKnown Studio | Metn | Large cyclorama, 12 rooms |
+| 3 | StudioLebanon | Keserwan (Zouk Mosbeh) | Rental studio |
+| 4 | Dazl Production | Beirut | Wedding photo + video |
+| 5 | Creation 9 | Beirut | Weddings |
+| 6 | Pro Studio | Byblos | Photo studio |
+| 7 | Photo Nour | Saida | Photo studio |
+| 8 | ParAzar Productions | Beirut | Photo + video |
+| 9 | Bardawil Production | Beirut | Photo + video |
+| 10 | Candid Image | Beirut | Weddings |
+| 11 | Chalhoub Visuals | Byblos | Weddings |
+| 12 | MMNT Productions | Beirut | Food, product, beauty |
+| 13 | Spice Photography | Beirut | Food, fashion, product |
+| 14 | Bellies and Blooms | Beirut | Portraits |
+| 15 | Smile Baby & Family Photography | Beirut | Babies, families |
+| 16 | Baby in a Box Photography | Beirut | Babies |
+| 17 | Mini Models | Beirut | Maternity, newborn, kids |
+| 18 | Arbane Studio | Jounieh | Photo studio |
+| 19 | Nicolas Studio | Jounieh | Photo studio |
+| 20 | Chocolat Fine Art Photography | Jounieh | Fine art |
+| 21 | Studio Al-Nojoum | Saida | Photo studio |
+| 22 | Studio Steven Haddad | Metn (Baouchrieh) | Photo studio |
+| 23 | Spotlight Production | Metn (Ain Saadeh) | Events, clips, fashion |
+| 24 | Mido Photography | Beirut | Photo studio |
+| 25 | Sami Production | Beirut (Ashrafieh) | Photo studio |
+| 26 | Vatche Studio | Beirut | Photo studio |
+| 27 | Adonis Studio | Beirut (Ashrafieh) | Photo studio |
+| 28 | Saliba Studio | Zahle | Photo studio |
+| 29 | Studio H&M Photography | West Bekaa (Ghazze) | Photo studio |
+
+Not added twice: Little Thea (Hala Tamim), Blends Visuals (Jose Daou) and Soudain (Thery Meez) are already
+photographer pages.
+
+Sources: FraMe Rental Studio site, StudioLebanon, Kompass Lebanon, WhereLeb (Beirut, Jounieh, Lebanon),
+Arabia Weddings, BridaLeb, OreBlanc, MMNT, Spice Photography, beirut.com, web search on 12 Dec 2026.
