@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { HERO_GEMS, heroFirst } from '../../src/lib/heroPlaces';
 import { router, useScrollToTop } from 'expo-router';
-import React, { useMemo, useRef, useState } from 'react';
-import { FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlaceFeedCard } from '../../src/components/cards';
 import { Chip, IconButton, Muted, PickerSheet, PremiumTick } from '../../src/components/ui';
@@ -47,7 +47,8 @@ export default function Explore() {
       ...studios.filter((x) => x.pro && x.featured).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, premium: x.premium, image: x.images[0], sub: t('featured.studio') })),
       ...places.filter((p) => (p.featuredUntil ?? 0) > now).map((p) => ({ id: `pl:${p.id}`, href: `/place/${p.id}`, name: placeName(p), image: placeThumb(p.images[0]), sub: tOpt(p.region) })),
     ];
-    return dailyPick(items, beirutDay(new Date()), 8);
+    // Owner (12 Dec 2026): show every featured page (a new order every day); more than 10 scroll by themselves.
+    return dailyPick(items, beirutDay(new Date()), items.length);
   }, [photographers, studios, places]);
 
   const gems = heroFirst(places.filter((p) => p.hiddenGem), HERO_GEMS);
@@ -110,7 +111,43 @@ export default function Explore() {
 
 type FeaturedItem = { id: string; href: string; name: string; premium?: boolean; image?: string; sub: string };
 
+/** More featured pages than this: the row moves by itself, like a video (owner, 12 Dec 2026). */
+const AUTO_SCROLL_OVER = 10;
+const CARD_W = 150;
+
 function Featured({ items }: { items: FeaturedItem[] }) {
+  const moving = items.length > AUTO_SCROLL_OVER;
+  const listRef = useRef<FlatList<FeaturedItem>>(null);
+  const offset = useRef(0);
+  const pausedUntil = useRef(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion).catch(() => {});
+  }, []);
+  // Two copies one after the other, so the row loops without a jump.
+  const data = useMemo(() => (moving ? [...items, ...items.map((x) => ({ ...x, id: `${x.id}#2` }))] : items), [items, moving]);
+  const loopWidth = items.length * (CARD_W + spacing.md);
+
+  useEffect(() => {
+    if (!moving || reduceMotion) return;
+    const timer = setInterval(() => {
+      if (Date.now() < pausedUntil.current) return;
+      let next = offset.current + 1;
+      if (next >= loopWidth) next -= loopWidth;
+      offset.current = next;
+      listRef.current?.scrollToOffset({ offset: next, animated: false });
+    }, 30);
+    return () => clearInterval(timer);
+  }, [moving, reduceMotion, loopWidth]);
+
+  // A finger on the row stops it; it starts again 4 seconds after letting go.
+  const hold = () => {
+    pausedUntil.current = Number.MAX_SAFE_INTEGER;
+  };
+  const release = () => {
+    pausedUntil.current = Date.now() + 4000;
+  };
+
   return (
     <View style={{ marginBottom: spacing.xl }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: spacing.sm }}>
@@ -118,14 +155,31 @@ function Featured({ items }: { items: FeaturedItem[] }) {
         <Text style={font.h3}>{t('featured.title')}</Text>
       </View>
       <FlatList
+        ref={listRef}
         horizontal
-        data={items}
+        data={data}
         keyExtractor={(x) => x.id}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: spacing.md }}
+        scrollEventThrottle={16}
+        onScroll={(e) => {
+          offset.current = e.nativeEvent.contentOffset.x;
+        }}
+        onScrollBeginDrag={hold}
+        onScrollEndDrag={release}
+        onMomentumScrollEnd={(e) => {
+          // After a swipe past the first copy, jump back to the same card in the first copy.
+          const x = e.nativeEvent.contentOffset.x;
+          if (moving && x >= loopWidth) {
+            offset.current = x - loopWidth;
+            listRef.current?.scrollToOffset({ offset: offset.current, animated: false });
+          }
+          release();
+        }}
+        getItemLayout={(_, index) => ({ length: CARD_W + spacing.md, offset: index * (CARD_W + spacing.md), index })}
         renderItem={({ item }) => (
-          <Pressable onPress={() => router.push(item.href as never)} style={{ width: 150 }} accessibilityLabel={`${item.name}, ${t('featured.title')}`}>
-            <Photo uri={item.image} thumb style={{ width: 150, height: 150, borderRadius: radius.md, backgroundColor: colors.surface }} />
+          <Pressable onPress={() => router.push(item.href as never)} onPressIn={hold} onPressOut={release} style={{ width: CARD_W }} accessibilityLabel={`${item.name}, ${t('featured.title')}`}>
+            <Photo uri={item.image} thumb style={{ width: CARD_W, height: CARD_W, borderRadius: radius.md, backgroundColor: colors.surface }} />
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 }}>
               <Text style={[font.label, { flexShrink: 1 }]} numberOfLines={1}>
                 {item.name}

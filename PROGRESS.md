@@ -218,6 +218,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Bottom tab renamed "Book a Shoot" / "احجز جلسة تصوير" (page title still says Book a Photographer / Book a Studio).
 
+- ✅ (12 Dec) Explore "Featured" row: shows every featured page (new order daily, no more 8 limit). With more than 10 it scrolls by itself in a loop, like a video; a finger stops it, it restarts 4 s later; stays still if the phone has "reduce motion" on.
+
 ## Suggestions
 - (12 Dec 2026, owner agreed to wait) Later, when the Shop has 50–100 items: first 2 equipment listings (sale or rent) free, more at $10/month for normal users; free-trial pros 1–2 items. For now equipment stays free (confirmed account, 20 listed at once, 10 a day) and photo sales in the free months stay $10 one-time for 3 photos.
 - 11 Dec: SnapSpotter website (home, privacy, terms, delete account; EN/AR) on a free host, then a domain + official email. Owner said: later. Note: Google needs a privacy policy URL before the first test release.
