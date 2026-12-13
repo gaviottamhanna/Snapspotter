@@ -916,3 +916,8 @@ Answers (13 Dec): blue tick = $10 every month after 3 months free; Film making p
 ### Owner message (13 Dec 2026, afternoon)
 "Bady zed shi be aleb app eno nes le bada tshtry frames ykon ela matrah m5asas"
 "W bady b sell your photos bady nhot enooo mslan n2smon 2 categories old photo or new photos mslan"
+Answers (13 Dec): frames are sold by frame shops + photographers, admin approves each; old/new = archive photos / new photos.
+
+### Owner message (13 Dec 2026, evening): agencies
+"Claude, مفكر بدنا نزيد شي على الصفحة للناس الايجنسي يعني اللي بتستلم مثلا صفحات وهالقصص يعني بتعمل advertisement. هودي نحن منا زايدينهم على الابليكيشن. فأنا برأيي إنه نفتح لهم مطرح إنه they are agency بيعملوا advertisement، بيعملوا الناس فيها تختار الباكج اللي بدها إياها مثلا، ونفتح لهم مع وين السيتنج، وين add location وهالقصص، يعني وين be a photographer or a studio. بدنا نحط هونيك إنه agency، يعني بس يعملوا log in كمان they can log in as an agency."
+(Plan: an "Agency" role at sign-up and in Account next to Become a photographer / List a studio; an agency page with services and packages (name, price, what's included); people choose a package and contact the agency on WhatsApp; an Agencies section in Book a Shoot; an admin approves each new agency.)
