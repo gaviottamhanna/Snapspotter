@@ -2270,5 +2270,15 @@
     "video_links_hint": "One link per line: YouTube, Instagram, Vimeo or TikTok.",
     "video_links_error": "Each link must start with https:// (up to 6 links).",
     "role_title": "Photographer or film maker"
+  },
+  "blue_tick": {
+    "title": "Blue tick",
+    "why": "Influencers with the blue tick show at the top of the Influencers list. Free for your first 3 months, then $10 a month.",
+    "active_free": "Free until {{date}}",
+    "active_paid": "Active, renews every month (next: {{date}})",
+    "ended": "Your free months have ended. Get the blue tick to stay at the top.",
+    "buy": "Keep the blue tick – $10/month",
+    "buy_price": "Keep the blue tick – {{price}}/month",
+    "thanks": "Thank you! Your blue tick will show in a moment."
   }
 }

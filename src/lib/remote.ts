@@ -309,6 +309,7 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
         samples: r.samples,
         bio: r.bio,
         openToCollab: r.open_to_collab,
+        tick: !!r.tick_until && new Date(r.tick_until).getTime() > Date.now(),
       }),
     ),
   };
@@ -435,6 +436,8 @@ export async function fetchMine(uid: string): Promise<Mine> {
     bio: crr.bio,
     samples: crr.samples,
     openToCollab: crr.open_to_collab,
+    tickUntil: crr.tick_until ? new Date(crr.tick_until).getTime() : undefined,
+    tickSource: crr.tick_source ?? undefined,
   };
 
   // Inquiries received while the trial was running (shown on the dashboard).

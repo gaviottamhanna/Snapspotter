@@ -263,6 +263,8 @@ export type Creator = {
   openToCollab: boolean;
   verified?: boolean;
   rating?: Rating;
+  /** Owner (13 Dec 2026): blue tick (3 free months, then $10/month); ticked influencers are listed first. */
+  tick?: boolean;
 };
 
 export type RequestKind = 'photographer' | 'studio_rental' | 'studio_session' | 'location' | 'collaboration';
@@ -420,6 +422,9 @@ export type MyCreatorProfile = {
   bio: string;
   samples: string[];
   openToCollab: boolean;
+  /** Blue tick shows until then (ms). */
+  tickUntil?: number;
+  tickSource?: 'trial' | 'paid' | 'admin';
 };
 
 export type SavedKind = 'place' | 'photographer' | 'studio' | 'creator';

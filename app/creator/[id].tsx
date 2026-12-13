@@ -33,7 +33,7 @@ export default function CreatorProfile() {
       <Row style={{ alignItems: 'flex-start' }}>
         <Avatar uri={c.avatar} name={c.name} size={80} />
         <View style={{ flex: 1, gap: 4 }}>
-          <NameLine name={c.name} verified={c.verified} style={font.h2} withLabel />
+          <NameLine name={c.name} verified={c.verified} premium={c.tick} style={font.h2} withLabel />
           <Muted>{tOpt(c.region)}</Muted>
           {c.openToCollab ? <Badge label={t('creator_id.open_to_collaborations')} color={colors.success} /> : null}
         </View>

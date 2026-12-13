@@ -70,6 +70,18 @@ Deno.serve(async (req) => {
   // by mistake: don't let them switch a plan on.
   if (/sell_unlock|listing/.test(`${e.product_id ?? ''} ${e.new_product_id ?? ''}`)) return Response.json({ result: 'ignored' });
 
+  // Owner (13 Dec 2026): the influencer blue tick, $10 a month (product snapspotter_creator_tick).
+  if (/creator/i.test([...(e.entitlement_ids ?? []), e.new_product_id ?? '', e.product_id ?? ''].join(' '))) {
+    if (!uid) return Response.json({ result: 'ignored' });
+    const { data, error } = await db.rpc('apply_creator_tick', {
+      p_uid: uid,
+      p_type: e.type,
+      p_expires_at: e.expiration_at_ms ? new Date(e.expiration_at_ms).toISOString() : null,
+    });
+    if (error) return new Response(error.message, { status: 500 });
+    return Response.json({ result: data });
+  }
+
   const kind = kindOf(e);
   // Anonymous RevenueCat ids, TEST events and unknown products: acknowledge so RevenueCat stops retrying.
   if (!uid || !kind) return Response.json({ result: 'ignored' });

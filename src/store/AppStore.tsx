@@ -841,6 +841,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         bio: c.bio,
         openToCollab: true,
         verified: s.verification.status === 'verified',
+        tick: (c.tickUntil ?? 0) > Date.now(),
       });
     }
 

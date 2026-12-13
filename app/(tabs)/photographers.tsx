@@ -9,7 +9,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import { CONTENT_TYPES, type ContentType, REGIONS, SPECIALTIES, isGovernorate, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t, tOpt } from '../../src/i18n';
-import { photosLast, proFirst, sortByRating } from '../../src/lib/rating';
+import { photosLast, proFirst, sortByRating, tickFirst } from '../../src/lib/rating';
 import { useViewSource } from '../../src/lib/viewSource';
 
 const PRICE = ['Under $150', '$150 – $500', '$500+', 'Ask for quote'] as const;
@@ -67,14 +67,14 @@ export default function BookAPhotographer() {
   );
   const creatorData = useMemo(
     () =>
-      photosLast(sortByRating(topRated, creators.filter((c) => {
+      tickFirst(photosLast(sortByRating(topRated, creators.filter((c) => {
         if (c.id === MY_CREATOR_ID) return false;
         if (region && !regionMatches(region, c.region)) return false;
         if (content && !c.contentTypes.includes(content)) return false;
         if (verifiedOnly && !c.verified) return false;
         if (fourUp && !((c.rating?.average ?? 0) >= 4)) return false;
         return true;
-      })), (c) => c.samples.length > 0 || !!c.avatar),
+      })), (c) => c.samples.length > 0 || !!c.avatar)),
     [creators, region, content, verifiedOnly, fourUp, topRated],
   );
   const isStudios = mode === 'studios';

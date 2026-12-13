@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dailyPick, photosLast, proFirst, rankScore, sortByRating } from '../rating';
+import { dailyPick, photosLast, proFirst, rankScore, sortByRating, tickFirst } from '../rating';
 
 test('pages without reviews go last, original order kept otherwise', () => {
   const xs = [{ id: 'none' }, { id: 'good', rating: { average: 4.5, count: 10 } }, { id: 'ok', rating: { average: 4, count: 10 } }];
@@ -31,4 +31,9 @@ test('the daily Featured pick rotates by day and is the same all day', () => {
 test('photosLast keeps order and moves photo-less pages to the end', () => {
   const xs = [{ id: 'a', n: 0 }, { id: 'b', n: 2 }, { id: 'c', n: 0 }, { id: 'd', n: 1 }];
   assert.deepEqual(photosLast(xs, (x) => x.n > 0).map((x) => x.id), ['b', 'd', 'a', 'c']);
+});
+
+test('tickFirst puts blue-tick influencers first, keeping order', () => {
+  const xs = [{ id: 'a' }, { id: 'b', tick: true }, { id: 'c' }, { id: 'd', tick: true }];
+  assert.deepEqual(tickFirst(xs).map((x) => x.id), ['b', 'd', 'a', 'c']);
 });

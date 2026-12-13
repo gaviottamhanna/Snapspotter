@@ -258,7 +258,7 @@ export function CreatorCard({ c }: { c: Creator }) {
         <Row>
           <Avatar uri={c.avatar} name={c.name} size={40} />
           <View style={{ flex: 1 }}>
-            <NameLine name={c.name} verified={c.verified} style={font.h3} />
+            <NameLine name={c.name} verified={c.verified} premium={c.tick} style={font.h3} />
             <Muted>{tOpt(c.region)}</Muted>
             <RatingLine rating={c.rating} />
           </View>

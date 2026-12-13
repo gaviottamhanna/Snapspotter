@@ -8,6 +8,7 @@ import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { CONTENT_TYPES, REGIONS, type ContentType, type Region } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
+import { BlueTickCard } from '../../src/components/BlueTick';
 import { t } from '../../src/i18n';
 
 export default function CreatorSetup() {
@@ -31,6 +32,7 @@ export default function CreatorSetup() {
     <Screen edges={[]}>
       <Muted style={{ marginBottom: spacing.lg }}>
         {t('pro_creator.your_creator_page_is_free')}</Muted>
+      {store.creator ? <BlueTickCard /> : null}
       <Pressable
         onPress={async () => {
           const [uri] = await pickImages(false);

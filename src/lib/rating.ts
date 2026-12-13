@@ -40,6 +40,11 @@ export function photosLast<T>(xs: T[], hasPhoto: (x: T) => boolean): T[] {
   return [...xs.filter(hasPhoto), ...xs.filter((x) => !hasPhoto(x))];
 }
 
+/** Owner (13 Dec 2026): influencers with the blue tick come first in the Influencers list. */
+export function tickFirst<T extends { tick?: boolean }>(xs: T[]): T[] {
+  return [...xs.filter((x) => x.tick), ...xs.filter((x) => !x.tick)];
+}
+
 /** A small stable hash (FNV-1a) of a string. */
 function hash(s: string) {
   let h = 2166136261;
