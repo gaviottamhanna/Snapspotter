@@ -778,6 +778,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         bio: p.bio,
         regions: p.regions,
         specialties: p.specialties,
+        category: p.category ?? 'photography',
+        videoLinks: p.videoLinks ?? [],
         portfolio: cover(p).map((x) => x.uri),
         startingPrice: p.startingPrice ? Number(p.startingPrice) : null,
         packages: p.packages,

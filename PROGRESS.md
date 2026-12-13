@@ -74,6 +74,9 @@ Done:
 
 - ✅ 13 Dec: SnapSpotter social ad video (`marketing/snapspotter-ad/`, 1080×1920, ~20 s, original music). Owner didn't want photos of the people she photographed: the video now shows only app features (Explore, Arabizi search, Light and weather, Book on WhatsApp, Hidden Gems points, Photo Shop, Jobs) and the logo. End card says "Coming soon on iPhone & Android" until the store launch.
 
+## 🔔 Remind the owner (her request, 13 Dec)
+- "Guess and win": guess where a place is from its photo, quiz questions about photography and cameras; correct answers earn Hidden Gems points that turn into discounts. Remind her after the current work (Film making, blue tick) is done.
+
 ## 🔄 In progress
 - 11 Dec: sign-in codes now come from the app's own Gmail, snapspotter.app@gmail.com (owner made it and its app password, and set Supabase SMTP herself; checked: user and sender are the new address). Still Gmail: before launch move to a domain + Resend. Owner also paid Apple Developer (name on the order was wrong, case 103040527087 open with Apple) and paid Google Play (personal account on snapspotter.app@gmail.com, developer name SnapSpotter, 11 Dec). Next: Google identity + device verification, then create the app, closed test with 12 testers for 14 days.
 - 11 Dec: Google Play developer page images made: store/google-play/developer-icon-512.png and developer-header-4096x2304.png (owner uploads them in Play Console > Developer page).

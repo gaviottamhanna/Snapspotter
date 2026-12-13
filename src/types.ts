@@ -61,7 +61,6 @@ export const SPECIALTIES = [
   'Events',
   'Food',
   'Real estate',
-  'Film making',
 ] as const;
 export type Specialty = (typeof SPECIALTIES)[number];
 
@@ -161,6 +160,8 @@ export type Package = { name: string; price: number; duration: string; includes:
 /** Average stars and number of visible reviews. */
 export type Rating = { average: number; count: number };
 
+export type PhotographerCategory = 'photography' | 'filmmaking';
+
 export type Photographer = {
   id: string;
   name: string;
@@ -172,6 +173,9 @@ export type Photographer = {
   startingPrice: number | null;
   packages: Package[];
   studioId?: string;
+  /** Owner (13 Dec 2026): film makers have their own section; their page also lists video links. */
+  category?: PhotographerCategory;
+  videoLinks?: string[];
   coords: Coords;
   /** Google Maps link set by the photographer (optional). */
   mapsUrl?: string;
@@ -370,6 +374,8 @@ export type Watermark = (typeof WATERMARKS)[number];
 
 export type MyPhotographerProfile = ProPage & {
   displayName: string;
+  category?: PhotographerCategory;
+  videoLinks?: string[];
   avatar?: string;
   bio: string;
   regions: Region[];

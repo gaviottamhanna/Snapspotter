@@ -8,7 +8,7 @@ import { Avatar, Button, Card, ChipSelect, Field, Muted, Row, Screen, Section } 
 import { pickImages } from '../../src/pickImages';
 import { BASIC_PHOTO_LIMIT, MY_PHOTOGRAPHER_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
-import { REGIONS, SPECIALTIES, type Package, type Region, type Specialty } from '../../src/types';
+import { REGIONS, SPECIALTIES, type Package, type PhotographerCategory, type Region, type Specialty } from '../../src/types';
 import { t } from '../../src/i18n';
 import { MapLocationEditor, mapsLinkError, type MapLocationValue } from '../../src/components/MapLocation';
 
@@ -18,6 +18,10 @@ export default function CreatePhotographerProfile() {
   const [displayName, setDisplayName] = useState(p?.displayName ?? store.user?.fullName ?? '');
   const [avatar, setAvatar] = useState(p?.avatar);
   const [bio, setBio] = useState(p?.bio ?? '');
+  const [category, setCategory] = useState<PhotographerCategory>(p?.category ?? 'photography');
+  const [videos, setVideos] = useState((p?.videoLinks ?? []).join('\n'));
+  const videoLinks = videos.split(/\s+/).map((v) => v.trim()).filter(Boolean);
+  const badVideo = videoLinks.some((v) => !/^https:\/\/\S+$/.test(v)) || videoLinks.length > 6;
   const [regions, setRegions] = useState<Region[]>(p?.regions ?? []);
   const [specialties, setSpecialties] = useState<Specialty[]>(p?.specialties ?? []);
   const [startingPrice, setStartingPrice] = useState(p?.startingPrice ?? '');
@@ -28,7 +32,7 @@ export default function CreatePhotographerProfile() {
   const [loc, setLoc] = useState<MapLocationValue>({ mapsUrl: p?.mapsUrl ?? '', pin: p?.pin ?? null });
   const mapsError = mapsLinkError(loc);
 
-  const save = () => store.savePhotographer({ displayName, avatar, bio, regions, specialties, startingPrice, packages, whatsapp: checked.whatsapp, instagram: checked.instagram, mapsUrl: mapsError ? p?.mapsUrl : loc.mapsUrl.trim() || undefined, pin: loc.pin });
+  const save = () => store.savePhotographer({ displayName, avatar, bio, category, videoLinks: category === 'filmmaking' && !badVideo ? videoLinks : category === 'filmmaking' ? p?.videoLinks ?? [] : [], regions, specialties, startingPrice, packages, whatsapp: checked.whatsapp, instagram: checked.instagram, mapsUrl: mapsError ? p?.mapsUrl : loc.mapsUrl.trim() || undefined, pin: loc.pin });
 
   const missing = [
     !displayName.trim() && 'professional name',
@@ -54,8 +58,28 @@ export default function CreatePhotographerProfile() {
         <Text style={[font.label, { color: colors.primary, marginTop: spacing.sm }]}>{avatar ? t('pro_photographer.change_photo') : t('pro_photographer.add_profile_photo')}</Text>
       </Pressable>
 
+      {/* Owner (13 Dec 2026): film makers have their own section in Book a Shoot. */}
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('filmmaking.what_you_do')}</Text>
+      <ChipSelect options={['photography', 'filmmaking'] as PhotographerCategory[]} value={category} onChange={(v) => v && setCategory(v as PhotographerCategory)} allowNone={false} labelOf={(k) => t(`filmmaking.cat_${k}`)} />
+      <View style={{ height: spacing.lg }} />
+
       <Field label={t('pro_photographer.professional_name')} value={displayName} onChangeText={setDisplayName} placeholder={t('pro_photographer.e_g_gaviotta')} />
       <Field label={t('pro_photographer.about_you')} value={bio} onChangeText={setBio} multiline placeholder={t('pro_photographer.your_style_experience_and_what')} />
+
+      {category === 'filmmaking' ? (
+        <Field
+          label={t('filmmaking.video_links')}
+          hint={t('filmmaking.video_links_hint')}
+          error={badVideo ? t('filmmaking.video_links_error') : undefined}
+          value={videos}
+          onChangeText={setVideos}
+          multiline
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="url"
+          placeholder="https://youtube.com/…"
+        />
+      ) : null}
 
       <ContactFields value={contact} onChange={setContact} errors={checked.errors} />
       {/* Owner (12 Dec 2026): a photographer with a studio, office or place shows its exact spot on Google Maps (optional). */}

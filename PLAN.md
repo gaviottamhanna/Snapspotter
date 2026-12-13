@@ -908,3 +908,5 @@ Can we do the studio website 3d?
 "بعد شي نحنا فينا بدل ما نحط لينكس للإنستغرام إنه الفيديوز إنه اليوزر فيه يدخل فيديوز ولا ما فينا؟" / "Enta shu btnsa7?"
 Decision (owner asked for my advice): video links (YouTube / Instagram / Vimeo) now; short video uploads (up to 60 s, up to 3 per page, admin approves) in the next native build.
 Answers (13 Dec): blue tick = $10 every month after 3 months free; Film making page = like the photographer page + videos.
+"كلود سيف هالفكرة عندك لبعدين، بس رجع ذكرني فيها، يعني إنه بعدين بنصير نعمل مثل guess and win، يعني مثلا حزر هالمنطقة وين وربح معنا points، يعني فبيربحوا points وبيطلعوا discounts. مثلا بنسأل أسئلة عن التصوير، أسئلة عن الكاميرات، هيك شي."
+(LATER — remind the owner: "Guess and win" quiz: guess the place from a photo, questions about photography and cameras; correct answers earn Hidden Gems points → discount codes.)
