@@ -242,6 +242,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (13 Dec) Influencers keep their phone number private: no WhatsApp button on the influencer page, no WhatsApp field in the influencer form (note: people message you in the app; share your number or Instagram in the chat), and reveal_contact never returns an influencer's number to others (migration 20261213000100, applied live). Instagram stays public. Photographers and studios reach influencers with "Invite to collaborate" (in-app chat).
 
+- ✅ (13 Dec) New type of shoot "Film making" / "صناعة الأفلام" (movies and films), in the photographer form and the Book a Shoot filter.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

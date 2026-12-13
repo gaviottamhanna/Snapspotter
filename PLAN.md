@@ -891,3 +891,5 @@ Can we do the studio website 3d?
 "Check if anything mmkn ywa2fo 3nda play store or Apple Store"
 "We should add had studio the influencerss" (screenshot of Book a Shoot with Photographers | Studios)
 "خطر عبالي بعد شي انه الانفلونسرز ما بحس انه they will be interested انه يحطوا their phone number visible for the people, so I wanted to make it private. هن بس يحكوا معهم بنص الاب يا بيعطون رقمهم يا بيحكون باي انستغرام هيك."
+"ليه كنت عم فكر انه مش حلو نزيد كمان فيلم ميكينج."
+"لا ما تحط فيديوغرافي هي نفس استوديو صراحة. حطها فيلم ميكينج، يعني هيدا بيكون بصور موفيز، افلام هيك."

@@ -61,6 +61,7 @@ export const SPECIALTIES = [
   'Events',
   'Food',
   'Real estate',
+  'Film making',
 ] as const;
 export type Specialty = (typeof SPECIALTIES)[number];
 
