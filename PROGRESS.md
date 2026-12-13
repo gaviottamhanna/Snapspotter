@@ -230,7 +230,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (12 Dec) Auth settings (Supabase, live): password_min_length 8 (the app logs in with codes, so no one types a password; this is only a safety net); rate_limit_otp 30 → 10 code requests per 5 min per device/IP, against fake sign-ups.
 
-- ⏳ (12 Dec, owner: later) Pages without photos go last in lists; finish the Stories section in Explore.
+- ✅ (12 Dec, owner: later) Pages without photos go last in lists; finish the Stories section in Explore (done 13 Dec, see below).
 
 - ✅ (12 Dec) Admin dashboard numbers are tappable: Published pages → Pages and invites, Free trials / Paid → Plans and payments, Users → Users list, Live places → Places, Requests → Statistics.
 
@@ -250,6 +250,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ (13 Dec) Mini sessions — migration 20261213000300 (live, RLS tested): pros add short fixed-date sessions (title, place, date up to 6 months, time, length, spots, price or "ask", notes; max 10 upcoming per page). App: Account → Mini sessions (app/pro/mini-sessions.tsx) to add/edit/delete and mark spots taken; photographer and studio pages show upcoming sessions with "Book this session on WhatsApp"; Explore shows "Mini sessions coming up" under Featured (only sessions with spots left). Texts mini.* in EN/AR. OTA with Invite a friend + Mini sessions published to production and preview.
 - ✅ (13 Dec) Stories: on my own story the viewer shows a ••• button (instead of Report) to delete it; the story disappears right away.
 - ✅ (13 Dec) Pages without photos go last: Book a Shoot (photographers, studios, influencers), Search results and the Explore Featured row (photosLast in src/lib/rating.ts, with a test).
+- ✅ (13 Dec) Photo guide (the "Stories" info section in Explore): six first articles written in EN + formal Arabic and saved as DRAFTS (supabase/seed/guide_drafts_2026-12-13.sql): golden hour, what to wear, choosing a photographer, phone photos, being a good guest at old sites, mini sessions. No cover photos (icon instead). ⚠️ Owner: read them in Admin → Photo guide and publish; the section appears in Explore as soon as one is published.
 
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
