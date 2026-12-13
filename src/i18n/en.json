@@ -2280,5 +2280,10 @@
     "buy": "Keep the blue tick – $10/month",
     "buy_price": "Keep the blue tick – {{price}}/month",
     "thanks": "Thank you! Your blue tick will show in a moment."
+  },
+  "app_update": {
+    "version": "Version {{v}} · tap to check for updates",
+    "latest": "You have the latest version.",
+    "error": "Could not check for updates. Check your internet and try again."
   }
 }

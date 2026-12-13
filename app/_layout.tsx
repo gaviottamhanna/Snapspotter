@@ -11,6 +11,7 @@ import { handleNotificationTaps } from '../src/lib/push';
 import { persistOptions, queryClient } from '../src/lib/query';
 import { AppStoreProvider, useStore } from '../src/store/AppStore';
 import { UpdateGate } from '../src/components/UpdateGate';
+import { useOtaUpdates } from '../src/lib/otaUpdate';
 import { colors } from '../src/theme';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { I18nextProvider } from 'react-i18next';
@@ -21,6 +22,7 @@ const PENDING_CLAIM = 'snapspotter-pending-claim';
 
 function Gate() {
   const { ready, user } = useStore();
+  useOtaUpdates();
   const segments = useSegments() as string[];
   const params = useGlobalSearchParams<{ code?: string }>();
 

@@ -1,11 +1,13 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Switch, Text, View } from 'react-native';
+import { Alert, Pressable, Switch, Text, View } from 'react-native';
 import { Avatar, Badge, Button, PremiumTick, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { t } from '../../src/i18n';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
+import * as Application from 'expo-application';
+import { applyUpdateNow, versionLabel } from '../../src/lib/otaUpdate';
 
 export default function Account() {
   const store = useStore();
@@ -213,6 +215,9 @@ export default function Account() {
         style={{ marginTop: spacing.xl }}
         onPress={() => Alert.alert(t('tabs_account.log_out_2'), '', [{ text: t('tabs_account.cancel'), style: 'cancel' }, { text: t('tabs_account.log_out'), style: 'destructive', onPress: store.logOut }])}
       />
+      <Pressable onPress={async () => { const r = await applyUpdateNow(true); if (r === 'latest') Alert.alert(t('app_update.latest')); else if (r === 'error') Alert.alert(t('app_update.error')); }} accessibilityRole="button" style={{ alignItems: 'center', paddingVertical: spacing.md }}>
+        <Muted>{t('app_update.version', { v: versionLabel(Application.nativeApplicationVersion) })}</Muted>
+      </Pressable>
     </Screen>
   );
 }
