@@ -1,16 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Easing, Image, Pressable, StatusBar, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Easing, Image, Pressable, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WhatsAppButton } from '../../src/components/contact';
 import { ReportSheet } from '../../src/components/Safety';
 import { isRTL, t } from '../../src/i18n';
 import { whatsappMessage } from '../../src/lib/contact';
-import { markSeen, pageHref, pageStories, seeStory, storyQueue, storyViewers, type Story } from '../../src/lib/proStories';
+import { deleteStory, markSeen, pageHref, pageStories, seeStory, storyQueue, storyViewers, type Story } from '../../src/lib/proStories';
 import { pageId } from '../../src/lib/remote';
 import { StoryViewersSheet } from '../../src/components/StoryViewers';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useStore, type SafetyTarget } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 
@@ -20,6 +20,7 @@ const SHOW_MS = 6000;
 export default function StoryViewer() {
   const { i = '0' } = useLocalSearchParams<{ i: string }>();
   const store = useStore();
+  const qc = useQueryClient();
   const pages = useMemo(() => storyQueue(), []);
   const [pageIx, setPageIx] = useState(Number(i) || 0);
   const [stories, setStories] = useState<Story[] | null>(null);
@@ -73,6 +74,29 @@ export default function StoryViewer() {
   if (!page) return null;
   const list = page.kind === 'photographer' ? store.photographers : page.kind === 'studio' ? store.studios : store.creators;
   const entry = (list as { id: string; whatsapp?: string; hasWhatsapp?: boolean }[]).find((p) => p.id === page.id);
+  // Owner (13 Dec 2026): a menu (•••) on my own story to delete it.
+  const openMenu = (s: Story) => {
+    setPaused(true);
+    const resume = () => setPaused(false);
+    Alert.alert(t('pro_stories.delete_q'), undefined, [
+      { text: t('gems.cancel'), style: 'cancel', onPress: resume },
+      {
+        text: t('pro_stories.delete'), style: 'destructive', onPress: async () => {
+          try {
+            await deleteStory(s.id);
+          } catch {
+            resume();
+            return Alert.alert(t('pro_stories.failed'));
+          }
+          void qc.invalidateQueries({ queryKey: ['story-pages'] });
+          const left = (stories ?? []).filter((x) => x.id !== s.id);
+          setIx((n) => Math.min(n, Math.max(0, left.length - 1)));
+          setStories(left);
+          resume();
+        },
+      },
+    ], { cancelable: true, onDismiss: resume });
+  };
   const openPage = () => router.replace(pageHref(page.kind, page.id, store.authUid) as never);
 
   return (
@@ -103,7 +127,12 @@ export default function StoryViewer() {
               {story ? <Text style={[font.small, { color: 'rgba(255,255,255,0.8)' }]}>{ago(story.createdAt)}</Text> : null}
             </View>
           </Pressable>
-          {story ? (
+          {story && mine ? (
+            <Pressable onPress={() => openMenu(story)} hitSlop={10} accessibilityLabel={t('pro_stories.more')}>
+              <Ionicons name="ellipsis-horizontal" size={24} color={colors.white} />
+            </Pressable>
+          ) : null}
+          {story && !mine ? (
             <Pressable onPress={() => setReport({ kind: 'story', id: story.id, name: page.name })} hitSlop={10} accessibilityLabel={t('pro_stories.report')}>
               <Ionicons name="flag-outline" size={22} color={colors.white} />
             </Pressable>

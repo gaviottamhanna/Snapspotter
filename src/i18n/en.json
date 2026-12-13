@@ -1896,7 +1896,8 @@
     "limit_reached": "You posted a lot of stories today. Try again later.",
     "seen_by_one": "Seen by {{count}}",
     "seen_by_other": "Seen by {{count}}",
-    "no_views": "Nobody has seen this story yet."
+    "no_views": "Nobody has seen this story yet.",
+    "more": "More options"
   },
   "guide": {
     "title": "Photo guide",
