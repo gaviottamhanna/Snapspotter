@@ -890,3 +890,4 @@ Can we do the studio website 3d?
 "Meen wilbur simmons? Nhna zydeno?" / "Eh bheso google" / "Akiddd sahh eno ma hada fe yaamel bala esm"
 "Check if anything mmkn ywa2fo 3nda play store or Apple Store"
 "We should add had studio the influencerss" (screenshot of Book a Shoot with Photographers | Studios)
+"خطر عبالي بعد شي انه الانفلونسرز ما بحس انه they will be interested انه يحطوا their phone number visible for the people, so I wanted to make it private. هن بس يحكوا معهم بنص الاب يا بيعطون رقمهم يا بيحكون باي انستغرام هيك."

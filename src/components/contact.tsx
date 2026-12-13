@@ -156,9 +156,22 @@ export function checkContact(v: ContactValues): { whatsapp?: string; instagram?:
 }
 
 /** WhatsApp (+961) and Instagram fields for profile and listing forms. */
-export function ContactFields({ value, onChange, errors }: { value: ContactValues; onChange: (v: ContactValues) => void; errors: Partial<ContactValues> }) {
+export function ContactFields({
+  value,
+  onChange,
+  errors,
+  hideWhatsapp,
+}: {
+  value: ContactValues;
+  onChange: (v: ContactValues) => void;
+  errors: Partial<ContactValues>;
+  /** Influencers keep their number private (owner, 13 Dec 2026). */
+  hideWhatsapp?: boolean;
+}) {
   return (
     <View>
+      {hideWhatsapp ? null : (
+      <>
       <Text style={[font.label, { marginBottom: 6 }]}>{t('c_contact.whatsapp_number_optional')}</Text>
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         <View style={{ height: 50, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface }}>
@@ -175,6 +188,8 @@ export function ContactFields({ value, onChange, errors }: { value: ContactValue
           />
         </View>
       </View>
+      </>
+      )}
       <Field
         label={t('c_contact.instagram_optional')}
         value={value.instagram}

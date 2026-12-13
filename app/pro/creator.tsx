@@ -56,7 +56,9 @@ export default function CreatorSetup() {
           setInstagram(v.instagram);
         }}
         errors={checked.errors}
+        hideWhatsapp
       />
+      <Muted style={{ marginTop: -spacing.sm, marginBottom: spacing.lg }}>{t('pro_creator.number_private')}</Muted>
       <Field label={t('pro_creator.tiktok')} value={tiktok} onChangeText={setTiktok} autoCapitalize="none" placeholder="@yourhandle" />
       <Field label={t('pro_creator.about_you')} value={bio} onChangeText={setBio} multiline placeholder={t('pro_creator.audience_style_brands_you_ve')} />
 

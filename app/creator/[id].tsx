@@ -3,8 +3,7 @@ import { takeViewSource } from '../../src/lib/viewSource';
 import React, { useEffect } from 'react';
 import { Linking, Text, View, useWindowDimensions } from 'react-native';
 import { Photo } from '../../src/components/Photo';
-import { InstagramButton, WhatsAppButton } from '../../src/components/contact';
-import { whatsappMessage } from '../../src/lib/contact';
+import { InstagramButton } from '../../src/components/contact';
 import { SaveButton } from '../../src/components/cards';
 import { Avatar, Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section, NameLine } from '../../src/components/ui';
 import { AddPhotosPrompt } from '../../src/components/AddPhotosPrompt';
@@ -48,7 +47,7 @@ export default function CreatorProfile() {
       <Body style={{ marginTop: spacing.md }}>{c.bio}</Body>
 
       <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
-        {!isMe ? <WhatsAppButton page={{ ...c, kind: 'creator' }} title={t('creator_id.chat_on_whatsapp')} message={whatsappMessage.creator(c.name)} /> : null}
+        {/* Owner (13 Dec 2026): an influencer's number stays private; people talk to them in the app. */}
         <InstagramButton page={{ ...c, kind: 'creator', instagram: c.instagram ? handle(c.instagram) : undefined }} />
       </View>
 
