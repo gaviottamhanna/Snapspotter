@@ -912,3 +912,7 @@ Answers (13 Dec): blue tick = $10 every month after 3 months free; Film making p
 (LATER — remind the owner: "Guess and win" quiz: guess the place from a photo, questions about photography and cameras; correct answers earn Hidden Gems points → discount codes.)
 "Create for me photo guide" (13 Dec) → the six draft articles were published.
 "I don't want photo guide to be on the main page w sakera y3ne hota as a bs nkbsa nyfta7o haw osas bs wen bdna nhota?" (13 Dec) → a book button at the top of Explore (next to the map) and an item in Account.
+
+### Owner message (13 Dec 2026, afternoon)
+"Bady zed shi be aleb app eno nes le bada tshtry frames ykon ela matrah m5asas"
+"W bady b sell your photos bady nhot enooo mslan n2smon 2 categories old photo or new photos mslan"
