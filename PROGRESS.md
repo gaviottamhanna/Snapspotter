@@ -72,6 +72,8 @@ Done:
 
 - 2026-12-09 SMS removed from the sign-in choices (owner's request after Twilio could not verify her Lebanese number): Email and WhatsApp remain (`src/components/CodeChannel.tsx`). WhatsApp codes through Meta's WhatsApp Business API: function `send-whatsapp-code` (Supabase Send SMS hook) written and deployed; owner to do SETUP_KEYS.md 2c (Meta app, number, template, token, hook, secrets).
 
+- ✅ 13 Dec: SnapSpotter social ad video (`marketing/snapspotter-ad/`, 1080×1920, ~20 s, original music). Owner didn't want photos of the people she photographed: the video now shows only app features (Explore, Arabizi search, Light and weather, Book on WhatsApp, Hidden Gems points, Photo Shop, Jobs) and the logo. End card says "Coming soon on iPhone & Android" until the store launch.
+
 ## 🔄 In progress
 - 11 Dec: sign-in codes now come from the app's own Gmail, snapspotter.app@gmail.com (owner made it and its app password, and set Supabase SMTP herself; checked: user and sender are the new address). Still Gmail: before launch move to a domain + Resend. Owner also paid Apple Developer (name on the order was wrong, case 103040527087 open with Apple) and paid Google Play (personal account on snapspotter.app@gmail.com, developer name SnapSpotter, 11 Dec). Next: Google identity + device verification, then create the app, closed test with 12 testers for 14 days.
 - 11 Dec: Google Play developer page images made: store/google-play/developer-icon-512.png and developer-header-4096x2304.png (owner uploads them in Play Console > Developer page).

@@ -897,3 +897,7 @@ Can we do the studio website 3d?
 ### Owner message (13 Dec 2026)
 "Ad 1 and 3 and fena nhot eno invite a friend photographer or studio and get a discount y3ne kamen be jam3o points"
 (1 = Mini sessions, 3 = Instagram bio link.) Reward choice: points buy a Featured spot ("ظهور ببـ Featured").
+
+### Owner message (13 Dec 2026, about the SnapSpotter social ad video)
+"ما حبيت، زي حطيت صور الناس اللي انا مصورتهم، انه حتى فيوتشرز موجودة بنص الابليكيشن."
+(Meaning: don't use photos of the people she photographed; show the features inside the app instead.)
