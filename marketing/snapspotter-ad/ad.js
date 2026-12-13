@@ -79,7 +79,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#17
 .dots i.on{background:#fff;width:46px;border-radius:999px}
 #tap{position:absolute;width:120px;height:120px;border-radius:50%;border:8px solid #fff;z-index:5;opacity:0;left:-60px;top:-60px}
 .white{background:#fff;text-align:center;opacity:0}
-.logo{position:absolute;left:50%;width:400px;margin-left:-200px;will-change:transform}
+.logo{position:absolute;left:50%;width:320px;margin-left:-160px;will-change:transform}
 .brand{position:absolute;left:0;right:0;font:800 132px "Inter Display";letter-spacing:-.035em}
 .brand i{font-style:normal;color:#2F7F33}
 .line{position:absolute;left:80px;right:80px;font:600 54px/1.25 "Inter";color:#4a4a55}
