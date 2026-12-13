@@ -6,7 +6,10 @@ import { AccessibilityInfo, FlatList, Image, Pressable, ScrollView, Text, View }
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlaceFeedCard } from '../../src/components/cards';
 import { Chip, IconButton, Muted, PickerSheet, PremiumTick } from '../../src/components/ui';
-import { useStore } from '../../src/store/AppStore';
+import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, backendEnabled, useStore } from '../../src/store/AppStore';
+import { useQuery } from '@tanstack/react-query';
+import { boostedPages } from '../../src/lib/inviteFriends';
+import { pageId } from '../../src/lib/remote';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, isGovernorate, type Place, type Region, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
@@ -22,7 +25,7 @@ import { GuideStrip, StoryCircles } from '../../src/components/StoriesBar';
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
 export default function Explore() {
-  const { places, photographers, studios, track } = useStore();
+  const { places, photographers, studios, track, authUid } = useStore();
   useViewSource('explore', () => track({ kind: 'feature', source: 'explore' }));
   const [region, setRegion] = useState<Region | null>(null);
   const [picker, setPicker] = useState(false);
@@ -39,17 +42,32 @@ export default function Explore() {
     return feed === 'For you' ? proFirst(heroFirst(list)) : list; // featured places first, then the best photos
   }, [places, region, feed]);
 
+  // Owner (13 Dec 2026): pages Featured with invite points come first.
+  const boosts = useQuery({ queryKey: ['boosted-pages'], queryFn: boostedPages, enabled: backendEnabled, staleTime: 10 * 60_000 });
+  const boosted = useMemo(() => {
+    const mine = (kind: string) => (authUid ? pageId(kind as 'photographer' | 'studio', authUid) : '');
+    const ids = new Set<string>();
+    for (const b of boosts.data ?? []) {
+      if (b.until <= Date.now()) continue;
+      ids.add(`${b.kind}:${b.id}`);
+      if (b.id === mine(b.kind)) ids.add(`${b.kind}:${b.kind === 'photographer' ? MY_PHOTOGRAPHER_ID : MY_STUDIO_ID}`);
+    }
+    return ids;
+  }, [boosts.data, authUid]);
+
   // Featured: Pro pages that keep their spot, and places featured now; a new order every day.
   const featured = useMemo(() => {
     const now = Date.now();
+    const isBoosted = (kind: string, id: string) => boosted.has(`${kind}:${id}`);
     const items: FeaturedItem[] = [
-      ...photographers.filter((p) => p.pro && p.featured).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, premium: p.premium, image: p.portfolio[0] ?? p.avatar, sub: t('featured.photographer') })),
-      ...studios.filter((x) => x.pro && x.featured).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, premium: x.premium, image: x.images[0], sub: t('featured.studio') })),
+      ...photographers.filter((p) => (p.pro && p.featured) || isBoosted('photographer', p.id)).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, premium: p.premium, image: p.portfolio[0] ?? p.avatar, sub: t('featured.photographer'), boosted: isBoosted('photographer', p.id) })),
+      ...studios.filter((x) => (x.pro && x.featured) || isBoosted('studio', x.id)).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, premium: x.premium, image: x.images[0], sub: t('featured.studio'), boosted: isBoosted('studio', x.id) })),
       ...places.filter((p) => (p.featuredUntil ?? 0) > now).map((p) => ({ id: `pl:${p.id}`, href: `/place/${p.id}`, name: placeName(p), image: placeThumb(p.images[0]), sub: tOpt(p.region) })),
     ];
     // Owner (12 Dec 2026): show every featured page (a new order every day); more than 10 scroll by themselves.
-    return dailyPick(items, beirutDay(new Date()), items.length);
-  }, [photographers, studios, places]);
+    const day = dailyPick(items, beirutDay(new Date()), items.length);
+    return [...day.filter((x) => x.boosted), ...day.filter((x) => !x.boosted)];
+  }, [photographers, studios, places, boosted]);
 
   const gems = heroFirst(places.filter((p) => p.hiddenGem), HERO_GEMS);
 
@@ -109,7 +127,7 @@ export default function Explore() {
   );
 }
 
-type FeaturedItem = { id: string; href: string; name: string; premium?: boolean; image?: string; sub: string };
+type FeaturedItem = { id: string; href: string; name: string; premium?: boolean; image?: string; sub: string; boosted?: boolean };
 
 /** More featured pages than this: the row moves by itself, like a video (owner, 12 Dec 2026). */
 const AUTO_SCROLL_OVER = 10;
