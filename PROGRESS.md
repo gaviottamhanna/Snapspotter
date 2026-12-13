@@ -289,7 +289,7 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Suggestion: the AAB still lists RECORD_AUDIO (from the image picker) and SYSTEM_ALERT_WINDOW; block them in a later build if Play asks.
 
 ### Update (11 Dec 2026, evening)
-- Closed testing (Alpha) release 3 (1.0.0) submitted: **In review**.
+- Closed testing (Alpha) release 3 (1.0.0) submitted: **In review** → ✅ **Published** (owner screenshot, 13 Dec; submitted 11 Dec 11 PM). Next: 12+ testers opted in for 14 days in a row, then Apply for production.
 - Internal testing release 3 (1.0.0) **live now** (no review needed), email list "Friends". Testers' Gmail addresses still to be added; then share the "Join on the web" link from Internal testing → Testers.
 - The "crawlerrobo@gmail.com" bounce emails are Google's automatic test robot trying the sign-in code: harmless.
 - 🔄 Android push (Firebase), 11 Dec night: owner created Firebase project "Snapspotter" and registered Android app com.gaviotta.snapspotter. Code: app.config.ts reads `GOOGLE_SERVICES_JSON` (EAS File variable) into `android.googleServicesFile`; google-services.json is in .gitignore. Next (owner): upload google-services.json on expo.dev as File variable GOOGLE_SERVICES_JSON, and the FCM V1 service account key under Credentials → Android. Both uploaded by owner (11 Dec). Build ee320845 (versionCode 4) started with Firebase push.
