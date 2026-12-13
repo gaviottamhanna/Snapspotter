@@ -11,7 +11,7 @@ import { colors, font, spacing } from '../src/theme';
 
 const PERIODS = ['7', '30', '90'] as const;
 type Period = (typeof PERIODS)[number];
-const ROLES = ['explorer', 'photographer', 'studio', 'creator', 'location_owner'];
+const ROLES = ['explorer', 'photographer', 'studio', 'creator', 'location_owner', 'agency'];
 
 function Tile({ label, value, onPress, alert }: { label: string; value: number; onPress?: () => void; alert?: boolean }) {
   return (

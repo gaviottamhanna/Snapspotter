@@ -74,6 +74,8 @@ Done:
 
 - ✅ 13 Dec: SnapSpotter social ad video (`marketing/snapspotter-ad/`, 1080×1920, ~20 s, original music). Owner didn't want photos of the people she photographed: the video now shows only app features (Explore, Arabizi search, Light and weather, Book on WhatsApp, Hidden Gems points, Photo Shop, Jobs) and the logo. End card says "Coming soon on iPhone & Android" until the store launch.
 
+- ✅ 13 Dec: Agencies (owner request). Migration `20261213000900_agencies.sql` (live): table `agencies` (one page per account; name, logo, about, services, region, Instagram, website, up to 6 work photos, up to 8 packages {name, price, per month / one time, what's included}); WhatsApp number readable only through `agency_contact()` (sign-in, daily limit); new pages wait for an admin (`review_agency()`, notifies the owner); a declined page goes back to waiting when edited; role 'agency' allowed; reports can target an agency. App: "Agency" at sign-up / role screen, "Create an agency page" in Account, `app/pro/agency.tsx` editor, `app/agency/[id].tsx` page (each package has "Choose this package" → WhatsApp with the package name), 5th section "Agencies" in Book a Shoot (filters: region, service), Admin → Agencies to approve. Tested in the database (owner can't approve own page, anon sees only approved, number hidden, bad packages refused).
+
 ## 🔔 Remind the owner (her request, 13 Dec)
 - "Guess and win": guess where a place is from its photo, quiz questions about photography and cameras; correct answers earn Hidden Gems points that turn into discounts. Remind her after the current work (Film making, blue tick) is done.
 

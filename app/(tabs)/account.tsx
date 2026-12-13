@@ -88,6 +88,13 @@ export default function Account() {
             icon="home-outline"
             onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }}
           />
+          {/* Owner (13 Dec 2026): agencies (ads, social media pages) get their own page. */}
+          <Button
+            title={has('agency') ? t('agency.my_page') : t('agency.become')}
+            variant="secondary"
+            icon="megaphone-outline"
+            onPress={() => { store.addRole('agency'); router.push('/pro/agency'); }}
+          />
           {/* Owner (11 Dec 2026): no separate boat button; boats/yachts are a type inside "Add a Location". */}
           <Button
             title={has('creator') ? t('tabs_account.my_creator_page') : t('tabs_account.create_a_creator_page')}

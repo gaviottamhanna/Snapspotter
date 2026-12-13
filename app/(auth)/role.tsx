@@ -15,6 +15,7 @@ export const ROLE_OPTIONS: { role: Role; title: string; text: string; icon: Icon
   { role: 'photographer', title: t('filmmaking.role_title'), text: t('auth_role.build_a_portfolio_and_receive'), icon: 'camera-outline', setup: '/pro/photographer' },
   { role: 'studio', title: t('auth_role.studio'), text: t('auth_role.show_your_studio_equipment_prices'), icon: 'business-outline', setup: '/pro/studio' },
   { role: 'creator', title: t('auth_role.influencer_creator'), text: t('auth_role.use_the_app_for_free'), icon: 'sparkles-outline', setup: '/pro/creator' },
+  { role: 'agency', title: t('agency.role_title'), text: t('agency.role_text'), icon: 'megaphone-outline', setup: '/pro/agency' },
   { role: 'location_owner', title: t('auth_role.location_owner'), text: t('auth_role.list_a_house_apartment_yacht'), icon: 'home-outline', setup: '/location/new' },
 ];
 
