@@ -893,3 +893,7 @@ Can we do the studio website 3d?
 "خطر عبالي بعد شي انه الانفلونسرز ما بحس انه they will be interested انه يحطوا their phone number visible for the people, so I wanted to make it private. هن بس يحكوا معهم بنص الاب يا بيعطون رقمهم يا بيحكون باي انستغرام هيك."
 "ليه كنت عم فكر انه مش حلو نزيد كمان فيلم ميكينج."
 "لا ما تحط فيديوغرافي هي نفس استوديو صراحة. حطها فيلم ميكينج، يعني هيدا بيكون بصور موفيز، افلام هيك."
+
+### Owner message (13 Dec 2026)
+"Ad 1 and 3 and fena nhot eno invite a friend photographer or studio and get a discount y3ne kamen be jam3o points"
+(1 = Mini sessions, 3 = Instagram bio link.) Reward choice: points buy a Featured spot ("ظهور ببـ Featured").
