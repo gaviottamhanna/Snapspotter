@@ -9,7 +9,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import { CONTENT_TYPES, type ContentType, REGIONS, SPECIALTIES, isGovernorate, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t, tOpt } from '../../src/i18n';
-import { proFirst, sortByRating } from '../../src/lib/rating';
+import { photosLast, proFirst, sortByRating } from '../../src/lib/rating';
 import { useViewSource } from '../../src/lib/viewSource';
 
 const PRICE = ['Under $150', '$150 – $500', '$500+', 'Ask for quote'] as const;
@@ -36,7 +36,7 @@ export default function BookAPhotographer() {
   const data = useMemo(
     () =>
       // Pro pages first by default (Section 9); "Top rated" orders by stars only.
-      (topRated ? (xs: typeof photographers) => sortByRating(true, xs) : (xs: typeof photographers) => proFirst(xs))(photographers.filter((p) => {
+      photosLast((topRated ? (xs: typeof photographers) => sortByRating(true, xs) : (xs: typeof photographers) => proFirst(xs))(photographers.filter((p) => {
         if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
         if (verifiedOnly && !p.verified) return false;
@@ -47,32 +47,32 @@ export default function BookAPhotographer() {
         if (price === '$150 – $500' && !(sp != null && sp >= 150 && sp <= 500)) return false;
         if (price === '$500+' && !(sp != null && sp > 500)) return false;
         return true;
-      })),
+      })), (p) => p.portfolio.length > 0),
     [photographers, region, type, price, verifiedOnly, fourUp, topRated],
   );
 
   const studioData = useMemo(
     () =>
-      (topRated ? (xs: typeof studios) => sortByRating(true, xs) : (xs: typeof studios) => proFirst(xs))(studios.filter((s) => {
+      photosLast((topRated ? (xs: typeof studios) => sortByRating(true, xs) : (xs: typeof studios) => proFirst(xs))(studios.filter((s) => {
         if (region && !regionMatches(region, s.region)) return false;
         if (service === 'sessions' && !s.offersSessions) return false;
         if (service === 'rental' && !s.offersRental) return false;
         if (verifiedOnly && !s.verified) return false;
         if (fourUp && !((s.rating?.average ?? 0) >= 4)) return false;
         return true;
-      })),
+      })), (s) => s.images.length > 0),
     [studios, region, service, verifiedOnly, fourUp, topRated],
   );
   const creatorData = useMemo(
     () =>
-      sortByRating(topRated, creators.filter((c) => {
+      photosLast(sortByRating(topRated, creators.filter((c) => {
         if (c.id === MY_CREATOR_ID) return false;
         if (region && !regionMatches(region, c.region)) return false;
         if (content && !c.contentTypes.includes(content)) return false;
         if (verifiedOnly && !c.verified) return false;
         if (fourUp && !((c.rating?.average ?? 0) >= 4)) return false;
         return true;
-      })),
+      })), (c) => c.samples.length > 0 || !!c.avatar),
     [creators, region, content, verifiedOnly, fourUp, topRated],
   );
   const isStudios = mode === 'studios';

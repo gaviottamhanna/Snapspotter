@@ -18,7 +18,7 @@ import { t, tOpt } from '../../src/i18n';
 import { placeThumb } from '../../src/lib/images';
 import { placeName } from '../../src/lib/localized';
 import { useViewSource } from '../../src/lib/viewSource';
-import { dailyPick, proFirst } from '../../src/lib/rating';
+import { dailyPick, photosLast, proFirst } from '../../src/lib/rating';
 import { beirutDay } from '../../src/lib/sun';
 import { GuideStrip, StoryCircles } from '../../src/components/StoriesBar';
 import { ExploreMiniSessions } from '@/components/MiniSessions';
@@ -67,7 +67,7 @@ export default function Explore() {
     ];
     // Owner (12 Dec 2026): show every featured page (a new order every day); more than 10 scroll by themselves.
     const day = dailyPick(items, beirutDay(new Date()), items.length);
-    return [...day.filter((x) => x.boosted), ...day.filter((x) => !x.boosted)];
+    return photosLast([...day.filter((x) => x.boosted), ...day.filter((x) => !x.boosted)], (x) => !!x.image);
   }, [photographers, studios, places, boosted]);
 
   const gems = heroFirst(places.filter((p) => p.hiddenGem), HERO_GEMS);

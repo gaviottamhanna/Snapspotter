@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { proFirst, sortByRating } from '../src/lib/rating';
+import { photosLast, proFirst, sortByRating } from '../src/lib/rating';
 import type { Rating } from '../src/types';
 import { TextInput, View } from 'react-native';
 import { CompactCard, StudioCompact, photographerPrice } from '../src/components/cards';
@@ -67,7 +67,11 @@ export default function Search() {
   const serverHits = useMemo(() => new Set(debounced === q.trim() ? fuzzy.data ?? [] : []), [fuzzy.data, debounced, q]);
 
   // Default order: Pro pages first (Section 9); "Top rated" orders by stars only.
-  const results = useMemo(() => (topRated ? sortByRating<{ rating?: Rating }>(true, unsorted()) : proFirst<{ pro?: boolean; featuredUntil?: number }>(unsorted())), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios, serverHits, searchAliases]);
+  const results = useMemo(() => photosLast<unknown>(
+    topRated ? sortByRating<{ rating?: Rating }>(true, unsorted()) : proFirst<{ pro?: boolean; featuredUntil?: number }>(unsorted()),
+    // Owner (12 Dec 2026): pages without photos last (places keep their order).
+    (x) => { const o = x as { portfolio?: unknown[]; images?: unknown[] }; return tab === 'Places' || !!(o.portfolio?.length || o.images?.length); },
+  ), [tab, q, region, kind, price, verifiedOnly, fourUp, topRated, places, photographers, studios, serverHits, searchAliases]);
   function unsorted() {
     if (tab === 'Places')
       return places.filter(

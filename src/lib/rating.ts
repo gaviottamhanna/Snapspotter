@@ -32,6 +32,14 @@ export function proFirst<T extends { pro?: boolean; top?: boolean; featuredUntil
     .map((e) => e.x);
 }
 
+/**
+ * Owner (12 Dec 2026): pages without any photo go to the end of a list, keeping the order of the
+ * rest (and of the photo-less ones among themselves).
+ */
+export function photosLast<T>(xs: T[], hasPhoto: (x: T) => boolean): T[] {
+  return [...xs.filter(hasPhoto), ...xs.filter((x) => !hasPhoto(x))];
+}
+
 /** A small stable hash (FNV-1a) of a string. */
 function hash(s: string) {
   let h = 2166136261;
