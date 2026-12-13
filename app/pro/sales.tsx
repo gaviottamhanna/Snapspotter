@@ -6,7 +6,7 @@ import { Photo } from '../../src/components/Photo';
 import { Badge, Button, ChipSelect, Empty, Field, Muted, Row, Screen } from '../../src/components/ui';
 import { formatDate } from '../../src/components/ui';
 import { t } from '../../src/i18n';
-import { addSalePhoto, canSell, deleteSalePhoto, listMySalePhotos, setSaleStatus, webSearchUrl, type SalePhoto } from '../../src/lib/market';
+import { addSalePhoto, canSell, deleteSalePhoto, listMySalePhotos, setSaleStatus, webSearchUrl, SALE_ERAS, type SaleEra, type SalePhoto } from '../../src/lib/market';
 import { pickImages } from '../../src/pickImages';
 import { saleLimit } from '../../src/lib/plans';
 import { useStore, type ProKind } from '../../src/store/AppStore';
@@ -21,6 +21,7 @@ export default function ProSales() {
   const [kind, setKind] = useState<ProKind | null>(kinds[0] ?? null);
   const [title, setTitle] = useState('');
   const [price, setPrice] = useState('');
+  const [era, setEra] = useState<SaleEra>('new');
   const [busy, setBusy] = useState(false);
   const allowed = useQuery({ queryKey: ['can-sell', kind], queryFn: () => canSell(kind!), enabled: !!kind });
   const mine = useQuery({ queryKey: ['my-sale-photos'], queryFn: listMySalePhotos });
@@ -56,7 +57,7 @@ export default function ProSales() {
     if (!uri) return;
     setBusy(true);
     try {
-      await addSalePhoto(kind, uri, title, amount);
+      await addSalePhoto(kind, uri, title, amount, era);
       setTitle('');
       setPrice('');
       reload();
@@ -91,6 +92,8 @@ export default function ProSales() {
       {kinds.length > 1 ? (
         <ChipSelect options={kinds} value={kind} allowNone={false} onChange={(k: ProKind | null) => k && setKind(k)} labelOf={(k) => t(`jobs.as_${k}`)} />
       ) : null}
+      <Text style={[font.label, { marginTop: spacing.md, marginBottom: 6 }]}>{t('sales.era')}</Text>
+      <ChipSelect options={SALE_ERAS} value={era} allowNone={false} onChange={(v: SaleEra | null) => v && setEra(v)} labelOf={(k) => t(`sales.era_${k}`)} />
       <Field label={t('sales.title')} value={title} onChangeText={setTitle} maxLength={100} placeholder={t('sales.title_hint')} style={{ marginTop: spacing.md }} />
       <Field label={t('sales.price')} value={price} onChangeText={setPrice} maxLength={8} keyboardType="decimal-pad" placeholder="50" />
       <Muted style={{ marginBottom: spacing.sm }}>

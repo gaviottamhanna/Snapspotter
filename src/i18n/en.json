@@ -1679,7 +1679,12 @@
     "count_of": "{{used}} of {{limit}} photos for sale on your plan",
     "count_unlimited": "{{used}} photos for sale (no limit on your plan)",
     "limit_reached": "Your plan allows {{count}} photos for sale at once. Hide or remove one, or choose a bigger plan.",
-    "more_with_plan": "Sell more photos: see plans"
+    "more_with_plan": "Sell more photos: see plans",
+    "era": "Category",
+    "era_new": "New photo",
+    "era_old": "Old photo (archive)",
+    "era_new_list": "New photos",
+    "era_old_list": "Old photos"
   },
   "plans": {
     "reel_limit": "Your plan shows up to {{count}} reels. Choose a bigger plan to show more.",

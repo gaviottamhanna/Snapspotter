@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Photo } from '../../src/components/Photo';
-import { Badge, Button, Empty, Muted } from '../../src/components/ui';
+import { Badge, Button, Chip, Empty, Muted } from '../../src/components/ui';
 import { t } from '../../src/i18n';
-import { listSalePhotos } from '../../src/lib/market';
+import { SALE_ERAS, listSalePhotos, type SaleEra } from '../../src/lib/market';
 import { useProtectedScreen } from '../../src/lib/protect';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -15,7 +15,9 @@ export default function Sales() {
   const store = useStore();
   const { width } = useWindowDimensions();
   const list = useQuery({ queryKey: ['sale-photos'], queryFn: listSalePhotos });
-  const photos = list.data ?? [];
+  // Owner (13 Dec 2026): two categories, new photos and old photos.
+  const [era, setEra] = useState<SaleEra>('new');
+  const photos = (list.data ?? []).filter((p) => p.era === era);
   useProtectedScreen(photos.map((p) => p.id));
   const tile = (width - spacing.lg * 2 - spacing.sm) / 2;
   const nameOf = (kind: string, id: string) =>
@@ -31,6 +33,11 @@ export default function Sales() {
       {store.photographer || store.studio ? (
         <Button title={t('sales.sell_your_photos')} variant="secondary" icon="pricetag-outline" onPress={() => router.push('/pro/sales')} style={{ marginBottom: spacing.lg }} />
       ) : null}
+      <View style={{ flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.lg }}>
+        {SALE_ERAS.map((k) => (
+          <Chip key={k} icon={k === 'old' ? 'hourglass-outline' : 'sparkles-outline'} label={t(`sales.era_${k}_list`)} selected={era === k} onPress={() => setEra(k)} />
+        ))}
+      </View>
       {list.isError ? (
         <Empty icon="cloud-offline-outline" title={t('jobs.not_loaded')} action={<Button title={t('jobs.try_again')} small onPress={() => void list.refetch()} />} />
       ) : photos.length === 0 && !list.isLoading ? (

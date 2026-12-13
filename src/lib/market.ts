@@ -35,8 +35,12 @@ export type SalePhoto = {
   previewUrl: string | null;
   sha256: string | null;
   status: 'processing' | 'listed' | 'hidden' | 'sold';
+  /** Owner (13 Dec 2026): old photos (archive) or new photos. */
+  era: SaleEra;
   createdAt: number;
 };
+export type SaleEra = 'old' | 'new';
+export const SALE_ERAS: SaleEra[] = ['new', 'old'];
 
 type JobRow = {
   id: string; owner_id: string; page_kind: ProKind; page_id: string; role: JobRole; title: string; details: string | null;
@@ -44,7 +48,7 @@ type JobRow = {
 };
 type SaleRow = {
   id: string; owner_id: string; page_kind: ProKind; page_id: string; title: string | null; price_usd: number | string | null;
-  preview_url: string | null; original_sha256: string | null; status: SalePhoto['status']; created_at: string;
+  preview_url: string | null; original_sha256: string | null; status: SalePhoto['status']; era?: SaleEra | null; created_at: string;
 };
 
 const toJob = (r: JobRow): Job => ({
@@ -55,7 +59,7 @@ const toJob = (r: JobRow): Job => ({
 const toSale = (r: SaleRow): SalePhoto => ({
   id: r.id, ownerId: r.owner_id, pageKind: r.page_kind, pageId: r.page_id, title: r.title ?? '',
   priceUsd: r.price_usd == null ? null : Number(r.price_usd), previewUrl: r.preview_url, sha256: r.original_sha256,
-  status: r.status, createdAt: new Date(r.created_at).getTime(),
+  status: r.status, era: r.era === 'old' ? 'old' : 'new', createdAt: new Date(r.created_at).getTime(),
 });
 
 function check<T>(res: { data: T; error: { message: string } | null }): T {
@@ -133,7 +137,7 @@ export async function canSell(kind: ProKind): Promise<boolean> {
  * Upload a photo for sale: the full photo and a smaller copy go to the private bucket,
  * then the server makes the marked preview and the fingerprint (make-sale-preview).
  */
-export async function addSalePhoto(kind: ProKind, localUri: string, title: string, priceUsd: number | null): Promise<void> {
+export async function addSalePhoto(kind: ProKind, localUri: string, title: string, priceUsd: number | null, era: SaleEra = 'new'): Promise<void> {
   const uid = await myUid();
   const id = newId(); // a real UUID: the table's id column refuses anything else
   const original = `${uid}/${id}.jpg`;
@@ -146,7 +150,7 @@ export async function addSalePhoto(kind: ProKind, localUri: string, title: strin
   if (b.error) throw new Error(b.error.message);
   check(
     await sb().from('sale_photos').insert({
-      id, owner_id: uid, page_kind: kind, page_id: pageId(kind, uid), title: title.trim() || null, price_usd: priceUsd,
+      id, owner_id: uid, page_kind: kind, page_id: pageId(kind, uid), title: title.trim() || null, price_usd: priceUsd, era,
       original_path: original, source_path: source,
     }),
   );
