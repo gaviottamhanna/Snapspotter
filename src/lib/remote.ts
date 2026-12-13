@@ -70,7 +70,7 @@ type PlacePhotoRow = {
   license?: string | null;
   source_url?: string | null;
   license_url?: string | null;
-  source?: 'wikimedia' | 'unsplash' | 'pexels' | null;
+  source?: 'wikimedia' | 'unsplash' | 'pexels' | 'community' | null;
 };
 type PortfolioRow = {
   id: string; page_kind: ProKind; page_id: string; url: string; thumb_url: string | null;

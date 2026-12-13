@@ -2219,5 +2219,42 @@
     "book_whatsapp": "Book this session on WhatsApp",
     "whatsapp_message": "Hi {{name}}, I found you on SnapSpotter. I'd like a spot in your mini session \"{{title}}\" on {{date}} at {{location}}.",
     "explore_title": "Mini sessions coming up"
+  },
+  "place_photos": {
+    "title": "Add a photo",
+    "add_button": "Add your photo of this place",
+    "intro": "Share your own photo of {{place}}. We check every photo; once it is accepted it shows on this page with your name.",
+    "sign_in": "Sign in to add your photos of this place.",
+    "sign_in_button": "Sign in",
+    "permission": "Allow access to your photos to choose one.",
+    "choose": "Choose a photo",
+    "take": "Take a photo",
+    "credit": "Name shown under the photo",
+    "credit_hint": "Your name or your photography name.",
+    "note": "Note (optional)",
+    "note_ph": "e.g. taken at sunset from the north tower",
+    "rights": "I took this photo myself, there are no strangers' faces in it, and SnapSpotter may show it with my name.",
+    "send": "Send for review",
+    "sent_title": "Thank you!",
+    "sent_text": "We will check your photo soon. Once accepted, it will show on the place page with your name.",
+    "credit_line": "Photo: {{author}} · shared on SnapSpotter",
+    "err_too_many": "You can send up to 10 photos a day.",
+    "err_suspended": "Your account is suspended.",
+    "err_offline": "No internet connection. Try again.",
+    "err_failed": "The photo was not sent. Try again."
+  },
+  "admin_place_photos": {
+    "title": "Place photos from users",
+    "menu_text": "Accept or decline photos people sent of places",
+    "intro": "Accepted photos are added to the place with the name the sender chose.",
+    "pending": "Waiting",
+    "approved": "Accepted",
+    "declined": "Declined",
+    "none": "Nothing here.",
+    "credit": "Name under the photo: {{name}}",
+    "sent_by": "Sent by {{name}} · {{date}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "failed": "Not done"
   }
 }

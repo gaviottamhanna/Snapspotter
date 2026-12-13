@@ -5,7 +5,7 @@ import { SafetyActions } from '../../src/components/Safety';
 import { SunWeather } from '../../src/components/SunWeather';
 import { ReviewsSection } from '../../src/components/Reviews';
 import React, { useEffect, useState } from 'react';
-import { Alert, Linking, Platform, Share, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, Share, Text, View } from 'react-native';
 import { InstagramButton, WhatsAppButton, pageHasWhatsApp } from '../../src/components/contact';
 import { whatsappMessage } from '../../src/lib/contact';
 import { SaveButton } from '../../src/components/cards';
@@ -73,6 +73,14 @@ export default function PlaceDetails() {
     <Screen padded={false} edges={[]}>
       <Carousel images={place.images.map((i) => i.url)} height={460} rounded={false} onIndexChange={setPhotoIndex} viewer />
       <PhotoCredit photo={place.images[photoIndex]} />
+      {/* Owner (13 Dec 2026): anyone can add a photo; an admin accepts it and it shows with their name. */}
+      {places.some((p) => p.id === place.id) ? (
+        <Pressable onPress={() => router.push({ pathname: '/place/add-photo', params: { id: place.id } })} accessibilityRole="button"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: spacing.lg, paddingTop: spacing.sm }}>
+          <Ionicons name="camera-outline" size={18} color={colors.primary} />
+          <Text style={[font.label, { color: colors.primary }]}>{t('place_photos.add_button')}</Text>
+        </Pressable>
+      ) : null}
       <View style={{ padding: spacing.lg }}>
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <View style={{ flex: 1 }}>

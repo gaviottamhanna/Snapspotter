@@ -93,7 +93,7 @@ export type PlaceImage = {
   license?: string;
   licenseUrl?: string;
   sourceUrl?: string;
-  source?: 'wikimedia' | 'unsplash' | 'pexels';
+  source?: 'wikimedia' | 'unsplash' | 'pexels' | 'community';
 };
 
 export type Place = {

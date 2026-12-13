@@ -905,3 +905,6 @@ Can we do the studio website 3d?
 ### Owner message (13 Dec 2026, later)
 "كلود بدي تحطلي بكل مطرح نحنا منكون عم نفوت نتفرج عليه مثل قلعة أو شي، مسموح لأي شخص إنه هو يزيد صور يمكن هو مصورة، إنه يفوت على اللوكيشن يقدر يزيد صور، ونحنا يا بنعمل accept يا بنعمل decline للصورة وبتنزل باسمه."
 "كمان بتزيد للإنفلونسرز البلو تيك، بس أول 2 أو 3 أشهر فور فري، من بعد البلو تيك بتصير $10 يعني. هيك بصير اسمه يبين انه بالتوب، اذا بس نفوت على مطرح الانفلونسرز انه بتبين بالتوب. وخبرية الفيلم ميكينج اللي انت حطيتها بنص الفوتوغرافي او بنص الاستوديو ما بدي اياها هونيك، انا بدي اياها يعني احنا حاطين فوتوغرافرز حدا استوديو حدا انفلونسرز، فانا بدي اياها فوتوغرافرز استوديو فيلم ميكينج انفلونسرز."
+"بعد شي نحنا فينا بدل ما نحط لينكس للإنستغرام إنه الفيديوز إنه اليوزر فيه يدخل فيديوز ولا ما فينا؟" / "Enta shu btnsa7?"
+Decision (owner asked for my advice): video links (YouTube / Instagram / Vimeo) now; short video uploads (up to 60 s, up to 3 per page, admin approves) in the next native build.
+Answers (13 Dec): blue tick = $10 every month after 3 months free; Film making page = like the photographer page + videos.

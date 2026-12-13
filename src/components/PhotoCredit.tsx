@@ -17,6 +17,10 @@ export function PhotoCredit({ photo }: { photo?: PlaceImage | null }) {
   const credit = { ...photo, author: photo.author, license: photo.license };
   const style = [font.small, { color: colors.textMuted, paddingHorizontal: spacing.lg, paddingTop: spacing.xs }];
   const link = { color: colors.primary };
+  // Shared by a SnapSpotter user and accepted by an admin (owner, 13 Dec 2026).
+  if (credit.source === 'community') {
+    return <Text style={style} numberOfLines={2}>{t('place_photos.credit_line', { author: credit.author })}</Text>;
+  }
   if (credit.source === 'unsplash' && credit.sourceUrl) {
     const [before, after] = t('place_id.photo_unsplash', { author: '\u0000' }).split('\u0000');
     return (
