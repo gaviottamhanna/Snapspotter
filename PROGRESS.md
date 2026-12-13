@@ -244,6 +244,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ (13 Dec) New type of shoot "Film making" / "صناعة الأفلام" (movies and films), in the photographer form and the Book a Shoot filter.
 
+- 🔄 (13 Dec) Invite a friend — database done and live (migration 20261213000200, tested in rolled-back transactions): invite codes (SNAP-XXXXX), use_referral_code (once, within 30 days, before a live page), +100 points to the inviter and +50 to the new pro when the new page goes live, push kind "referral"; Featured with points: redeem_boost 200 = 7 days, 500 = 30 days (adds up), public read-only view boosted_pages. Push text added in send-push (deploy waits for the owner's OK). Next: app screens, then Mini sessions.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

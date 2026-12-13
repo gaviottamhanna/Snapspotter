@@ -10,7 +10,7 @@ begin
   if not public.is_admin() then raise exception 'Admins only' using errcode = '42501'; end if;
   return query
   select p.id, p.full_name, coalesce(p.email, u.email)::text,
-         nullif(concat_ws(' ', p.country_code, p.phone), '')::text,
+         case when coalesce(btrim(p.phone), '') = '' then null else concat_ws(' ', p.country_code, p.phone) end::text,
          p.roles::text[], p.language, p.created_at, u.last_sign_in_at, p.account_status,
          exists (select 1 from public.verified_users v where v.user_id = p.id),
          coalesce((

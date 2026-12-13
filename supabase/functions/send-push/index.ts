@@ -79,6 +79,10 @@ const TEXT: Record<string, Record<Lang, (d: Record<string, string>) => [string, 
     en: (d) => ['Discount code used', `Your ${d.percent}% code ${d.code} was used for a booking.`],
     ar: (d) => ['تم استخدام رمز الخصم', `استُخدم رمز الخصم ${d.code} (${d.percent}٪) في حجز.`],
   },
+  referral: {
+    en: (d) => ['Your friend is live', `${d.name} joined SnapSpotter with your code: +${d.points} points.`],
+    ar: (d) => ['صديقك أصبح على التطبيق', `انضمّ ${d.name} إلى SnapSpotter برمزك: +${d.points} نقطة.`],
+  },
   admin: {
     en: (d) => [d.title || 'SnapSpotter admin', d.body || 'Something needs your attention.'],
     ar: (d) => [d.title || 'إدارة SnapSpotter', d.body || 'هناك ما يحتاج انتباهك.'],
