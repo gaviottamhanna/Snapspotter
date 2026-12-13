@@ -22,6 +22,7 @@ import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { ShareShoot } from '../../src/components/ShareShoot';
 import { ClaimThisPage } from '../../src/components/ClaimThisPage';
 import { PhotoViewer } from '../../src/components/PhotoViewer';
+import { PageMiniSessions } from '@/components/MiniSessions';
 
 export default function PhotographerProfile() {
   const { id, preview } = useLocalSearchParams<{ id: string; preview?: string }>();
@@ -97,6 +98,7 @@ export default function PhotographerProfile() {
 
       <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
         {!isPreview ? <WhatsAppButton page={{ ...p, kind: 'photographer' }} message={whatsappMessage.photographer(p.name)} /> : null}
+        {!isPreview ? <PageMiniSessions kind="photographer" page={{ ...p, kind: 'photographer' }} name={p.name} /> : null}
         <Row>
           <Button title={t('photographer_id.message')} icon="chatbubble-outline" variant="secondary" style={{ flex: 1 }} onPress={message} disabled={isPreview} />
           <Button

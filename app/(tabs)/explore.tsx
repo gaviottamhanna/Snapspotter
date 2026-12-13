@@ -21,6 +21,7 @@ import { useViewSource } from '../../src/lib/viewSource';
 import { dailyPick, proFirst } from '../../src/lib/rating';
 import { beirutDay } from '../../src/lib/sun';
 import { GuideStrip, StoryCircles } from '../../src/components/StoriesBar';
+import { ExploreMiniSessions } from '@/components/MiniSessions';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
@@ -113,6 +114,7 @@ export default function Explore() {
             <>
               <StoryCircles />
               {featured.length ? <Featured items={featured} /> : null}
+              <ExploreMiniSessions />
               <GuideStrip />
               <HiddenGems gems={gems} />
             </>

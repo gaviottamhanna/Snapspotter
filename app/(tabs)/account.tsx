@@ -140,6 +140,7 @@ export default function Account() {
               {studio && <ListItem icon="images-outline" title={t('tabs_account.studio_photos')} onPress={() => router.push({ pathname: '/pro/portfolio', params: { kind: 'studio' } })} />}
             </>
           )}
+          <ListItem icon="calendar-outline" title={t('mini.title')} subtitle={t('mini.menu_sub')} onPress={() => router.push('/pro/mini-sessions')} />
           <ListItem icon="add-circle-outline" title={t('pro_stories.post_story')} subtitle={t('pro_stories.post_story_sub')} onPress={() => router.push('/story/new')} />
           <ListItem icon="star-outline" title={t('tabs_account.subscription_free_trial')} onPress={() => router.push('/pro/subscription')} />
           <ListItem icon="people-outline" title={t('tabs_account.find_creators')} onPress={() => router.push('/pro/creators')} />

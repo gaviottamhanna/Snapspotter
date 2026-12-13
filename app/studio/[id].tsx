@@ -21,6 +21,7 @@ import { t, tOpt } from '../../src/i18n';
 import { takeViewSource, useViewSource } from '../../src/lib/viewSource';
 import { ShareShoot } from '../../src/components/ShareShoot';
 import { ClaimThisPage } from '../../src/components/ClaimThisPage';
+import { PageMiniSessions } from '@/components/MiniSessions';
 
 export default function StudioProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -85,6 +86,7 @@ export default function StudioProfile() {
 
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
           {!isPreview ? <WhatsAppButton page={{ ...studio, kind: 'studio' }} message={whatsappMessage.studio(studio.name)} /> : null}
+          {!isPreview ? <PageMiniSessions kind="studio" page={{ ...studio, kind: 'studio' }} name={studio.name} /> : null}
           <InstagramButton page={{ ...studio, kind: 'studio' }} />
           {/* Owner (12 Dec 2026): every studio opens in Google Maps (its link, its pin, or a search for its address). */}
           <Button title={t('studio_id.open_in_google_maps')} icon="navigate-outline" variant="secondary" onPress={() => void Linking.openURL(googleMapsUrl(studio))} />
