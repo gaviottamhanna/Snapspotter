@@ -910,3 +910,4 @@ Decision (owner asked for my advice): video links (YouTube / Instagram / Vimeo) 
 Answers (13 Dec): blue tick = $10 every month after 3 months free; Film making page = like the photographer page + videos.
 "كلود سيف هالفكرة عندك لبعدين، بس رجع ذكرني فيها، يعني إنه بعدين بنصير نعمل مثل guess and win، يعني مثلا حزر هالمنطقة وين وربح معنا points، يعني فبيربحوا points وبيطلعوا discounts. مثلا بنسأل أسئلة عن التصوير، أسئلة عن الكاميرات، هيك شي."
 (LATER — remind the owner: "Guess and win" quiz: guess the place from a photo, questions about photography and cameras; correct answers earn Hidden Gems points → discount codes.)
+"Create for me photo guide" (13 Dec) → the six draft articles were published.
