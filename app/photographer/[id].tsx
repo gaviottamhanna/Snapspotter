@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, Text, View, useWindowDimensions } from 'react-native';
@@ -89,12 +90,28 @@ export default function PhotographerProfile() {
       </Row>
 
       <Row style={{ flexWrap: 'wrap', marginTop: spacing.md }}>
+        {p.category === 'filmmaking' ? <Badge label={t('filmmaking.badge')} color={colors.primary} /> : null}
         {p.specialties.map((s) => (
           <Badge key={s} label={tOpt(s)} color={colors.accent} />
         ))}
       </Row>
 
       {p.bio ? <Body style={{ marginTop: spacing.md }}>{p.bio}</Body> : null}
+
+      {/* Owner (13 Dec 2026): a film maker's page lists their videos (links for now). */}
+      {p.category === 'filmmaking' && p.videoLinks?.length ? (
+        <View style={{ marginTop: spacing.lg }}>
+          <Text style={[font.h3, { marginBottom: spacing.xs }]}>{t('filmmaking.videos')}</Text>
+          {p.videoLinks.map((url) => (
+            <Pressable key={url} onPress={() => void Linking.openURL(url)} accessibilityRole="link"
+              style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+              <Ionicons name={videoIcon(url)} size={22} color={colors.primary} />
+              <Text style={[font.body, { flex: 1 }]} numberOfLines={1}>{url.replace(/^https:\/\/(www\.)?/, '')}</Text>
+              <Ionicons name="open-outline" size={18} color={colors.textMuted} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
 
       <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
         {!isPreview ? <WhatsAppButton page={{ ...p, kind: 'photographer' }} message={whatsappMessage.photographer(p.name)} /> : null}
@@ -170,4 +187,12 @@ export default function PhotographerProfile() {
       ) : null}
     </Screen>
   );
+}
+
+function videoIcon(url: string): React.ComponentProps<typeof Ionicons>['name'] {
+  if (/youtu\.?be/i.test(url)) return 'logo-youtube';
+  if (/instagram\.com/i.test(url)) return 'logo-instagram';
+  if (/tiktok\.com/i.test(url)) return 'logo-tiktok';
+  if (/vimeo\.com/i.test(url)) return 'logo-vimeo';
+  return 'play-circle-outline';
 }

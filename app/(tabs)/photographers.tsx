@@ -20,7 +20,7 @@ type Service = (typeof SERVICES)[number];
 export default function BookAPhotographer() {
   const { photographers, studios, creators, track } = useStore();
   // Owner (12 Dec 2026): this tab also lists studios ("Book a studio").
-  const [mode, setMode] = useState<'photographers' | 'studios' | 'creators'>('photographers');
+  const [mode, setMode] = useState<'photographers' | 'studios' | 'filmmakers' | 'creators'>('photographers');
   const [content, setContent] = useState<ContentType | null>(null);
   const [service, setService] = useState<Service | null>(null);
   const [open, setOpen] = useState<'region' | 'type' | 'price' | 'service' | 'content' | null>(null);
@@ -37,6 +37,8 @@ export default function BookAPhotographer() {
     () =>
       // Pro pages first by default (Section 9); "Top rated" orders by stars only.
       photosLast((topRated ? (xs: typeof photographers) => sortByRating(true, xs) : (xs: typeof photographers) => proFirst(xs))(photographers.filter((p) => {
+        // Owner (13 Dec 2026): film makers have their own section.
+        if ((p.category === 'filmmaking') !== (mode === 'filmmakers')) return false;
         if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
         if (verifiedOnly && !p.verified) return false;
@@ -48,7 +50,7 @@ export default function BookAPhotographer() {
         if (price === '$500+' && !(sp != null && sp > 500)) return false;
         return true;
       })), (p) => p.portfolio.length > 0),
-    [photographers, region, type, price, verifiedOnly, fourUp, topRated],
+    [photographers, mode, region, type, price, verifiedOnly, fourUp, topRated],
   );
 
   const studioData = useMemo(
@@ -77,6 +79,7 @@ export default function BookAPhotographer() {
   );
   const isStudios = mode === 'studios';
   const isCreators = mode === 'creators';
+  const isFilm = mode === 'filmmakers';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
@@ -86,10 +89,10 @@ export default function BookAPhotographer() {
         contentContainerStyle={{ padding: spacing.lg }}
         ListHeaderComponent={
           <View style={{ gap: spacing.sm, marginBottom: spacing.lg }}>
-            <Title sub={t('tabs_photographers.compare_work_then_send_a')}>{t(isCreators ? 'tabs_photographers.find_an_influencer' : isStudios ? 'tabs_photographers.book_a_studio' : 'tabs_photographers.book_a_photographer')}</Title>
+            <Title sub={t('tabs_photographers.compare_work_then_send_a')}>{t(isCreators ? 'tabs_photographers.find_an_influencer' : isStudios ? 'tabs_photographers.book_a_studio' : isFilm ? 'filmmaking.book_title' : 'tabs_photographers.book_a_photographer')}</Title>
             {/* Owner (12 Dec 2026): a big Photographers | Studios switch, and closed filters that open on tap. */}
             <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderRadius: radius.lg, padding: 4, marginVertical: spacing.sm }}>
-              {(['photographers', 'studios', 'creators'] as const).map((m) => {
+              {(['photographers', 'studios', 'filmmakers', 'creators'] as const).map((m) => {
                 const on = mode === m;
                 return (
                   <Pressable
@@ -97,10 +100,10 @@ export default function BookAPhotographer() {
                     onPress={() => setMode(m)}
                     accessibilityRole="tab"
                     accessibilityState={{ selected: on }}
-                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 14, paddingHorizontal: 4, borderRadius: radius.md, backgroundColor: on ? colors.text : 'transparent' }}
+                    style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 10, paddingHorizontal: 2, borderRadius: radius.md, backgroundColor: on ? colors.text : 'transparent' }}
                   >
-                    <Ionicons name={m === 'photographers' ? 'camera-outline' : m === 'studios' ? 'business-outline' : 'sparkles-outline'} size={20} color={on ? colors.background : colors.text} />
-                    <Text style={[font.label, { fontSize: 15, color: on ? colors.background : colors.text }]} numberOfLines={1} adjustsFontSizeToFit>{t(`tabs_photographers.${m}`)}</Text>
+                    <Ionicons name={m === 'photographers' ? 'camera-outline' : m === 'studios' ? 'business-outline' : m === 'filmmakers' ? 'film-outline' : 'sparkles-outline'} size={22} color={on ? colors.background : colors.text} />
+                    <Text style={[font.label, { fontSize: 13, color: on ? colors.background : colors.text }]} numberOfLines={1} adjustsFontSizeToFit>{m === 'filmmakers' ? t('filmmaking.tab') : t(`tabs_photographers.${m}`)}</Text>
                   </Pressable>
                 );
               })}
@@ -133,6 +136,8 @@ export default function BookAPhotographer() {
                 <Empty icon="sparkles-outline" title={t('tabs_photographers.no_influencers_match')} text={t('tabs_photographers.try_another_region_or_content')} />
               ) : isStudios ? (
                 <Empty icon="business-outline" title={t('tabs_photographers.no_studios_match')} text={t('tabs_photographers.try_another_region_or_service')} />
+              ) : isFilm ? (
+                <Empty icon="film-outline" title={t('filmmaking.none_match')} text={t('tabs_photographers.try_another_region_or_type')} />
               ) : (
                 <Empty icon="camera-outline" title={t('tabs_photographers.no_photographers_match')} text={t('tabs_photographers.try_another_region_or_type')} />
               )

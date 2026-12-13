@@ -2256,5 +2256,19 @@
     "accept": "Accept",
     "decline": "Decline",
     "failed": "Not done"
+  },
+  "filmmaking": {
+    "tab": "Film making",
+    "book_title": "Book a film maker",
+    "none_match": "No film makers match",
+    "badge": "Film maker",
+    "videos": "Videos",
+    "what_you_do": "What do you do?",
+    "cat_photography": "Photography",
+    "cat_filmmaking": "Film making",
+    "video_links": "Video links (up to 6)",
+    "video_links_hint": "One link per line: YouTube, Instagram, Vimeo or TikTok.",
+    "video_links_error": "Each link must start with https:// (up to 6 links).",
+    "role_title": "Photographer or film maker"
   }
 }

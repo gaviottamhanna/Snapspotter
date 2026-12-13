@@ -2391,5 +2391,19 @@
     "accept": "قبول",
     "decline": "رفض",
     "failed": "لم يتم"
+  },
+  "filmmaking": {
+    "tab": "صناعة الأفلام",
+    "book_title": "احجز صانع أفلام",
+    "none_match": "لا يوجد صنّاع أفلام مطابقون",
+    "badge": "صانع أفلام",
+    "videos": "الفيديوهات",
+    "what_you_do": "ما الذي تقدّمه؟",
+    "cat_photography": "التصوير الفوتوغرافي",
+    "cat_filmmaking": "صناعة الأفلام",
+    "video_links": "روابط الفيديو (حتى 6)",
+    "video_links_hint": "رابط واحد في كل سطر: YouTube أو Instagram أو Vimeo أو TikTok.",
+    "video_links_error": "يجب أن يبدأ كل رابط بـ https:// (حتى 6 روابط).",
+    "role_title": "مصوّر أو صانع أفلام"
   }
 }

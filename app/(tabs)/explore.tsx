@@ -61,7 +61,7 @@ export default function Explore() {
     const now = Date.now();
     const isBoosted = (kind: string, id: string) => boosted.has(`${kind}:${id}`);
     const items: FeaturedItem[] = [
-      ...photographers.filter((p) => (p.pro && p.featured) || isBoosted('photographer', p.id)).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, premium: p.premium, image: p.portfolio[0] ?? p.avatar, sub: t('featured.photographer'), boosted: isBoosted('photographer', p.id) })),
+      ...photographers.filter((p) => (p.pro && p.featured) || isBoosted('photographer', p.id)).map((p) => ({ id: `ph:${p.id}`, href: `/photographer/${p.id}`, name: p.name, premium: p.premium, image: p.portfolio[0] ?? p.avatar, sub: p.category === 'filmmaking' ? t('filmmaking.badge') : t('featured.photographer'), boosted: isBoosted('photographer', p.id) })),
       ...studios.filter((x) => (x.pro && x.featured) || isBoosted('studio', x.id)).map((x) => ({ id: `st:${x.id}`, href: `/studio/${x.id}`, name: x.name, premium: x.premium, image: x.images[0], sub: t('featured.studio'), boosted: isBoosted('studio', x.id) })),
       ...places.filter((p) => (p.featuredUntil ?? 0) > now).map((p) => ({ id: `pl:${p.id}`, href: `/place/${p.id}`, name: placeName(p), image: placeThumb(p.images[0]), sub: tOpt(p.region) })),
     ];
