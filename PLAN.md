@@ -911,3 +911,4 @@ Answers (13 Dec): blue tick = $10 every month after 3 months free; Film making p
 "كلود سيف هالفكرة عندك لبعدين، بس رجع ذكرني فيها، يعني إنه بعدين بنصير نعمل مثل guess and win، يعني مثلا حزر هالمنطقة وين وربح معنا points، يعني فبيربحوا points وبيطلعوا discounts. مثلا بنسأل أسئلة عن التصوير، أسئلة عن الكاميرات، هيك شي."
 (LATER — remind the owner: "Guess and win" quiz: guess the place from a photo, questions about photography and cameras; correct answers earn Hidden Gems points → discount codes.)
 "Create for me photo guide" (13 Dec) → the six draft articles were published.
+"I don't want photo guide to be on the main page w sakera y3ne hota as a bs nkbsa nyfta7o haw osas bs wen bdna nhota?" (13 Dec) → a book button at the top of Explore (next to the map) and an item in Account.

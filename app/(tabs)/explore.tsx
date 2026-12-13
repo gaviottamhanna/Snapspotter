@@ -20,7 +20,7 @@ import { placeName } from '../../src/lib/localized';
 import { useViewSource } from '../../src/lib/viewSource';
 import { dailyPick, photosLast, proFirst } from '../../src/lib/rating';
 import { beirutDay } from '../../src/lib/sun';
-import { GuideStrip, StoryCircles } from '../../src/components/StoriesBar';
+import { StoryCircles } from '../../src/components/StoriesBar';
 import { ExploreMiniSessions } from '@/components/MiniSessions';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
@@ -94,6 +94,8 @@ export default function Explore() {
             <Ionicons name="search" size={18} color={colors.textMuted} />
             <Text style={[font.body, { color: colors.textMuted }]}>{t('tabs_explore.search_places')}</Text>
           </Pressable>
+          {/* Owner (13 Dec 2026): the Photo guide opens from a button, not as a row on the main page. */}
+          <IconButton icon="book-outline" label={t('guide.title')} bg={colors.surface} color={colors.primary} onPress={() => router.push('/guide')} />
           <IconButton icon="map" label={t('tabs_explore.map')} bg={colors.primary} color={colors.white} onPress={() => router.push('/map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
@@ -115,7 +117,6 @@ export default function Explore() {
               <StoryCircles />
               {featured.length ? <Featured items={featured} /> : null}
               <ExploreMiniSessions />
-              <GuideStrip />
               <HiddenGems gems={gems} />
             </>
           ) : undefined

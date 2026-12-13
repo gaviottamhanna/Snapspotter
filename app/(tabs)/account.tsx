@@ -203,6 +203,7 @@ export default function Account() {
       </Section>
 
       <Section title={t('legal.about')}>
+        <ListItem icon="book-outline" title={t('guide.title')} onPress={() => router.push('/guide')} />
         <ListItem icon="help-buoy-outline" title={t('tabs_account.help')} onPress={() => router.push('/help')} />
         <ListItem icon="bug-outline" title={t('feedback.menu')} onPress={() => router.push('/feedback')} />
         <ListItem icon="shield-checkmark-outline" title={t('legal.privacy')} onPress={() => router.push('/legal/privacy')} />
