@@ -260,6 +260,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ (13 Dec) Updates arrive in one open: the app checks for an update when it opens and when it comes back to the screen, downloads it and restarts into it (src/lib/otaUpdate.ts). Account → bottom: "Version 1.0.0 · <date of the update in use>", tap to check now. (Owner said updates were not arriving; the web build runs fine, so it was the two-opens rule.)
 - ✅ (13 Dec) Photo guide no longer a row on Explore: a book button at the top of Explore (next to the map) opens it, and Account → About has "Photo guide".
 - ✅ (13 Dec) Photos for sale in two categories — migration 20261213000700 (live): sale_photos.era 'new' | 'old' (default new). Sell your photos: "Category: New photo / Old photo (archive)". Photos for sale list: "New photos | Old photos" switch.
+- ✅ (13 Dec) Frames — migration 20261213000800 (live, tested: a new frame is 'pending' and the seller can't list it themselves). Shop tab: 4th choice "Frames" (frame shops and photographers). Frames use the equipment board (deal 'frame'): photos, name, size, style (wood, metal, classic, modern, printed and framed, other), price, region, WhatsApp. Admin → Frames to approve (app/admin-frames.tsx); on the frame's page an admin sees Approve / Decline. Buying is on WhatsApp.
 
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).

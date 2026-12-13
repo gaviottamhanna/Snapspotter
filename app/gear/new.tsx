@@ -8,6 +8,7 @@ import { Badge, Button, ChipSelect, Field, Muted, Row, Screen } from '../../src/
 import { t } from '../../src/i18n';
 import { phoneE164 } from '../../src/lib/contactFormat';
 import {
+  FRAME_CATEGORIES,
   GEAR_CATEGORIES,
   GEAR_CONDITIONS,
   GEAR_MAX_PHOTOS,
@@ -28,14 +29,16 @@ import { REGIONS, type Region } from '../../src/types';
 export default function NewGear() {
   const deal = gearDeal(useLocalSearchParams<{ deal?: string }>().deal);
   const rent = deal === 'rent';
-  const k = (key: string) => (rent ? `gear_rent.${key}` : `gear.${key}`);
+  const frame = deal === 'frame';
+  const k = (key: string) => (frame ? `frames.${key}` : rent ? `gear_rent.${key}` : `gear.${key}`);
+  const [size, setSize] = useState('');
   const store = useStore();
   const qc = useQueryClient();
   const myPhone = store.user?.phone ? phoneE164(store.user.countryCode, store.user.phone) : null;
   const [photos, setPhotos] = useState<string[]>([]);
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<GearCategory | null>(null);
-  const [condition, setCondition] = useState<GearCondition | null>(null);
+  const [condition, setCondition] = useState<GearCondition | null>(deal === 'frame' ? 'new' : null);
   const [price, setPrice] = useState('');
   const [region, setRegion] = useState<Region | null>(null);
   const [details, setDetails] = useState('');
@@ -57,13 +60,15 @@ export default function NewGear() {
       : title.trim().length < 2 ? t(k('need_title'))
       : !category ? t('gear.need_category')
       : !condition ? t('gear.need_condition')
+      : frame && !size.trim() ? t('frames.need_size')
       : amount != null && !(amount > 0 && amount <= 100000) ? t('sales.price_hint')
       : !number ? t('gear.need_whatsapp')
       : null;
     if (missing) return Alert.alert(t('gear.check'), missing);
     setBusy(true);
     try {
-      await postGear({ title, category: category!, condition: condition!, priceUsd: amount, details, region: region ?? '', whatsapp: number!, photoUris: photos, deal });
+      await postGear({ title, category: category!, condition: condition!, priceUsd: amount, details, region: region ?? '', whatsapp: number!, photoUris: photos, deal, sizeText: frame ? size : undefined });
+      setSize('');
       setPhotos([]);
       setTitle('');
       setPrice('');
@@ -80,7 +85,7 @@ export default function NewGear() {
 
   return (
     <Screen>
-      {rent ? <Stack.Screen options={{ title: t('_layout.gear_rent_new') }} /> : null}
+      {rent || frame ? <Stack.Screen options={{ title: t(frame ? 'frames.new_title' : '_layout.gear_rent_new') }} /> : null}
       <Muted style={{ marginBottom: spacing.md }}>{t(k('seller_intro'))}</Muted>
 
       <Text style={[font.label, { marginBottom: 6 }]}>{t('gear.photos', { max: GEAR_MAX_PHOTOS })}</Text>
@@ -105,18 +110,23 @@ export default function NewGear() {
         ) : null}
       </ScrollView>
 
-      <Field label={t(k('title'))} value={title} onChangeText={setTitle} maxLength={100} placeholder={t('gear.title_hint')} />
+      <Field label={t(frame ? 'frames.field_title' : k('title'))} value={title} onChangeText={setTitle} maxLength={100} placeholder={t(frame ? 'frames.title_hint' : 'gear.title_hint')} />
+      {frame ? <Field label={t('frames.size')} value={size} onChangeText={setSize} maxLength={40} placeholder={t('frames.size_hint')} /> : null}
       <Text style={[font.label, { marginBottom: 6 }]}>{t('gear.category')}</Text>
-      <ChipSelect options={GEAR_CATEGORIES} value={category} onChange={setCategory} labelOf={(c) => t(`gear.cat_${c}`)} />
-      <Text style={[font.label, { marginTop: spacing.md, marginBottom: 6 }]}>{t('gear.condition')}</Text>
-      <ChipSelect options={GEAR_CONDITIONS} value={condition} onChange={setCondition} labelOf={(c) => t(`gear.cond_${c}`)} />
+      <ChipSelect<GearCategory> options={frame ? [...FRAME_CATEGORIES] : [...GEAR_CATEGORIES]} value={category} onChange={setCategory} labelOf={(c) => t(`gear.cat_${c}`)} />
+      {frame ? null : (
+        <>
+          <Text style={[font.label, { marginTop: spacing.md, marginBottom: 6 }]}>{t('gear.condition')}</Text>
+          <ChipSelect options={GEAR_CONDITIONS} value={condition} onChange={setCondition} labelOf={(c) => t(`gear.cond_${c}`)} />
+        </>
+      )}
       <Field label={rent ? t('gear_rent.price') : t('sales.price')} value={price} onChangeText={setPrice} maxLength={8} keyboardType="decimal-pad" placeholder={rent ? '30' : '500'} style={{ marginTop: spacing.md }} />
       <Text style={[font.label, { marginBottom: 6 }]}>{t('jobs.region')}</Text>
       <ChipSelect options={REGIONS} value={region} onChange={setRegion} />
       <Field label={t('gear.details')} value={details} onChangeText={setDetails} maxLength={1000} multiline placeholder={t('gear.details_hint')} style={{ marginTop: spacing.md }} />
       <Field label={t('gear.whatsapp')} value={whatsapp} onChangeText={setWhatsapp} keyboardType="phone-pad" placeholder="+961 70 123 456" />
       <Muted style={{ marginTop: -spacing.sm, marginBottom: spacing.md }}>{t(k('whatsapp_note'))}</Muted>
-      <Button title={t(k('post'))} icon={rent ? 'time-outline' : 'pricetag-outline'} loading={busy} disabled={busy} onPress={submit} />
+      <Button title={t(k('post'))} icon={frame ? 'easel-outline' : rent ? 'time-outline' : 'pricetag-outline'} loading={busy} disabled={busy} onPress={submit} />
 
       <Text style={[font.h3, { marginTop: spacing.xl, marginBottom: spacing.sm }]}>{t('gear.my_items')}</Text>
       {!myItems.length ? (
@@ -131,7 +141,7 @@ export default function NewGear() {
                   <Text style={font.label} numberOfLines={1}>{g.title}</Text>
                   <Muted>{gearPrice(g)}</Muted>
                 </View>
-                <Badge label={t(`sales.status_${g.status}`)} color={g.status === 'listed' ? colors.success : colors.text} />
+                <Badge label={t(`sales.status_${g.status}`)} color={g.status === 'listed' ? colors.success : g.status === 'pending' ? colors.warning : colors.text} />
               </Row>
             </Pressable>
           ))}

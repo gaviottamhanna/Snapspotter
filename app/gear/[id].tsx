@@ -23,6 +23,8 @@ export default function GearDetail() {
 
   const own = g.ownerId === store.authUid;
   const rent = g.deal === 'rent';
+  const frame = g.deal === 'frame';
+  const pending = g.status === 'pending';
   const side = width - spacing.lg * 2;
   const reload = () => {
     void qc.invalidateQueries({ queryKey: ['gear'] });
@@ -33,11 +35,11 @@ export default function GearDetail() {
   const manage = () =>
     Alert.alert(g.title, undefined, [
       { text: t('safety.cancel'), style: 'cancel' },
-      g.status === 'listed'
+      ...(pending ? [] : [g.status === 'listed'
         ? rent
           ? { text: t('gear_rent.pause'), onPress: () => void setGearStatus(g.id, 'hidden').then(reload, fail) }
           : { text: t('sales.mark_sold'), onPress: () => void setGearStatus(g.id, 'sold').then(reload, fail) }
-        : { text: t('sales.list_again'), onPress: () => void setGearStatus(g.id, 'listed').then(reload, fail) },
+        : { text: t('sales.list_again'), onPress: () => void setGearStatus(g.id, 'listed').then(reload, fail) }]),
       {
         text: t('sales.delete'),
         style: 'destructive' as const,
@@ -51,7 +53,7 @@ export default function GearDetail() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.sm }}>
-      {rent ? <Stack.Screen options={{ title: t('_layout.gear_rent_item') }} /> : null}
+      {rent || frame ? <Stack.Screen options={{ title: t(frame ? 'frames.item_title' : '_layout.gear_rent_item') }} /> : null}
       <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ width: side, borderRadius: radius.md }}>
         {g.photos.map((u) => (
           <Photo key={u} uri={u} style={{ width: side, height: side, backgroundColor: colors.surface }} />
@@ -65,11 +67,20 @@ export default function GearDetail() {
       <Text style={font.h3}>{g.title}</Text>
       <Row style={{ gap: spacing.sm, flexWrap: 'wrap' }}>
         <Badge label={t(`gear.cat_${g.category}`)} color={colors.primary} />
-        <Badge label={t(`gear.cond_${g.condition}`)} color={colors.info} />
+        {frame ? (g.sizeText ? <Badge label={g.sizeText} color={colors.info} /> : null) : <Badge label={t(`gear.cond_${g.condition}`)} color={colors.info} />}
         {g.region ? <Badge label={tOpt(g.region)} color={colors.textMuted} /> : null}
       </Row>
       {g.details ? <Text style={font.body}>{g.details}</Text> : null}
       <Muted>{t(rent ? 'gear_rent.owner' : 'gear.seller', { name: g.sellerName || t('gear.a_seller'), date: formatDate(g.createdAt) })}</Muted>
+      {/* Owner (13 Dec 2026): an admin approves each frame before it shows. */}
+      {pending && store.isAdmin ? (
+        <Row style={{ gap: spacing.sm }}>
+          <Button title={t('frames.approve')} icon="checkmark" style={{ flex: 1 }} onPress={() => void setGearStatus(g.id, 'listed').then(reload, fail)} />
+          <Button title={t('frames.decline')} icon="close" variant="secondary" style={{ flex: 1 }} onPress={() => void setGearStatus(g.id, 'hidden').then(reload, fail)} />
+        </Row>
+      ) : pending && own ? (
+        <Muted>{t('frames.pending_note')}</Muted>
+      ) : null}
       {own ? (
         <Button title={t('sales.manage')} variant="secondary" onPress={manage} />
       ) : g.status === 'listed' ? (

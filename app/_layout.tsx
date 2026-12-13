@@ -126,6 +126,7 @@ function Gate() {
       <Stack.Screen name="admin-stats" options={{ title: t('_layout.admin_stats') }} />
       <Stack.Screen name="invite" options={{ title: t('invite_friend.title') }} />
       <Stack.Screen name="place/add-photo" options={{ title: t('place_photos.title') }} />
+      <Stack.Screen name="admin-frames" options={{ title: t('frames.admin_title') }} />
       <Stack.Screen name="admin-place-photos" options={{ title: t('admin_place_photos.title') }} />
       <Stack.Screen name="pro/mini-sessions" options={{ title: t('mini.title') }} />
       <Stack.Screen name="admin-users" options={{ title: t('admin_users.title') }} />

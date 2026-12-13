@@ -8,16 +8,18 @@ import { t } from '../i18n';
 import { sb } from './supabase';
 
 export const GEAR_CATEGORIES = ['camera', 'lens', 'lighting', 'drone', 'tripod', 'audio', 'bag', 'accessory', 'other'] as const;
-export type GearCategory = (typeof GEAR_CATEGORIES)[number];
+export type GearCategory = (typeof GEAR_CATEGORIES)[number] | 'frame_wood' | 'frame_metal' | 'frame_classic' | 'frame_modern' | 'frame_printed' | 'frame_other';
 export const GEAR_CONDITIONS = ['new', 'like_new', 'good', 'fair'] as const;
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
 export const GEAR_MAX_PHOTOS = 4;
 /** Owner (12 Dec 2026): an item is for sale or for rent (rent price is per day). */
-export type GearDeal = 'sale' | 'rent';
+export type GearDeal = 'sale' | 'rent' | 'frame';
+/** Owner (13 Dec 2026): frames (frame shops and photographers; an admin approves each one). */
+export const FRAME_CATEGORIES = ['frame_wood', 'frame_metal', 'frame_classic', 'frame_modern', 'frame_printed', 'frame_other'] as const;
 /** "$500", "$20/day" for rent, or "Ask for the price". */
 export const gearPrice = (g: { priceUsd: number | null; deal: GearDeal }) =>
   g.priceUsd == null ? t('sales.ask_price') : g.deal === 'rent' ? t('gear_rent.per_day', { price: g.priceUsd }) : `$${g.priceUsd}`;
-export const gearDeal = (v: unknown): GearDeal => (v === 'rent' ? 'rent' : 'sale');
+export const gearDeal = (v: unknown): GearDeal => (v === 'rent' ? 'rent' : v === 'frame' ? 'frame' : 'sale');
 
 export type GearItem = {
   id: string;
@@ -31,22 +33,24 @@ export type GearItem = {
   region: string;
   photos: string[];
   thumbUrl: string | null;
-  status: 'listed' | 'sold' | 'hidden';
+  status: 'pending' | 'listed' | 'sold' | 'hidden';
   deal: GearDeal;
+  /** Frames: e.g. "30 × 40 cm". */
+  sizeText: string;
   createdAt: number;
 };
 
 // Every column but the WhatsApp number (not readable directly).
-const COLS = 'id,owner_id,seller_name,title,category,condition,price_usd,details,region,photos,thumb_url,status,deal,created_at';
+const COLS = 'id,owner_id,seller_name,title,category,condition,price_usd,details,region,photos,thumb_url,status,deal,size_text,created_at';
 type Row = {
   id: string; owner_id: string; seller_name: string; title: string; category: GearCategory; condition: GearCondition;
   price_usd: number | string | null; details: string | null; region: string | null; photos: string[]; thumb_url: string | null;
-  status: GearItem['status']; deal: GearDeal | null; created_at: string;
+  status: GearItem['status']; deal: GearDeal | null; size_text?: string | null; created_at: string;
 };
 const toItem = (r: Row): GearItem => ({
   id: r.id, ownerId: r.owner_id, sellerName: r.seller_name, title: r.title, category: r.category, condition: r.condition,
   priceUsd: r.price_usd == null ? null : Number(r.price_usd), details: r.details ?? '', region: r.region ?? '',
-  photos: r.photos ?? [], thumbUrl: r.thumb_url, status: r.status, deal: gearDeal(r.deal), createdAt: new Date(r.created_at).getTime(),
+  photos: r.photos ?? [], thumbUrl: r.thumb_url, status: r.status, deal: gearDeal(r.deal), sizeText: r.size_text ?? '', createdAt: new Date(r.created_at).getTime(),
 });
 
 function check<T>(res: { data: T; error: { message: string } | null }): T {
@@ -85,7 +89,7 @@ export async function gearContact(id: string): Promise<string> {
 
 export type NewGear = {
   title: string; category: GearCategory; condition: GearCondition; priceUsd: number | null;
-  details: string; region: string; whatsapp: string; photoUris: string[]; deal: GearDeal;
+  details: string; region: string; whatsapp: string; photoUris: string[]; deal: GearDeal; sizeText?: string;
 };
 
 export async function postGear(g: NewGear): Promise<void> {
@@ -96,11 +100,17 @@ export async function postGear(g: NewGear): Promise<void> {
   );
   check(
     await sb().from('gear_items').insert({
-      deal: g.deal, title: g.title.trim(), category: g.category, condition: g.condition, price_usd: g.priceUsd,
+      deal: g.deal, size_text: g.sizeText?.trim() || null, title: g.title.trim(), category: g.category, condition: g.condition, price_usd: g.priceUsd,
       details: g.details.trim() || null, region: g.region || null, whatsapp: g.whatsapp,
       photos: ups.map((u) => u.url), thumb_url: ups[0]?.thumbUrl ?? null,
     }),
   );
+}
+
+/** Admin: frames waiting for approval, oldest first. */
+export async function pendingFrames(): Promise<GearItem[]> {
+  const rows = check(await sb().from('gear_items').select(COLS).eq('deal', 'frame').eq('status', 'pending').order('created_at').limit(200));
+  return (rows as unknown as Row[]).map(toItem);
 }
 
 export async function setGearStatus(id: string, status: 'listed' | 'sold' | 'hidden') {

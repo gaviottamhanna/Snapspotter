@@ -1684,7 +1684,8 @@
     "era_new": "New photo",
     "era_old": "Old photo (archive)",
     "era_new_list": "New photos",
-    "era_old_list": "Old photos"
+    "era_old_list": "Old photos",
+    "status_pending": "Waiting for approval"
   },
   "plans": {
     "reel_limit": "Your plan shows up to {{count}} reels. Choose a bigger plan to show more.",
@@ -2025,7 +2026,13 @@
     "listed": "It’s for sale",
     "listed_text": "Your item now shows in Equipment for sale.",
     "my_items": "Your items",
-    "none_yet": "You have nothing for sale yet."
+    "none_yet": "You have nothing for sale yet.",
+    "cat_frame_wood": "Wood",
+    "cat_frame_metal": "Metal",
+    "cat_frame_classic": "Classic",
+    "cat_frame_modern": "Modern",
+    "cat_frame_printed": "Photo printed and framed",
+    "cat_frame_other": "Other"
   },
   "map_location": {
     "title": "Exact location on Google Maps",
@@ -2290,5 +2297,34 @@
     "version": "Version {{v}} · tap to check for updates",
     "latest": "You have the latest version.",
     "error": "Could not check for updates. Check your internet and try again."
+  },
+  "frames": {
+    "title": "Frames",
+    "shop_text": "Photo frames from frame shops and photographers",
+    "item_title": "Frame",
+    "new_title": "Sell a frame",
+    "intro": "Frames for your photos from frame shops and photographers in Lebanon. Buy on WhatsApp.",
+    "sell_yours": "Sell your frames",
+    "none": "No frames yet",
+    "none_text": "Frame shops and photographers will add theirs soon.",
+    "seller_intro": "Add a frame with photos, size and price. We check every frame before it shows; buyers reach you on WhatsApp.",
+    "title_hint": "e.g. Oak frame with white mat",
+    "size": "Size",
+    "size_hint": "e.g. 30 × 40 cm",
+    "need_size": "Add the frame size.",
+    "need_title": "Add a title.",
+    "whatsapp_note": "Buyers write to you on this number. It is never shown in the list.",
+    "post": "Send for approval",
+    "listed": "Sent for approval",
+    "listed_text": "We will check your frame soon. It shows in Frames once approved.",
+    "none_yet": "You have no frames yet.",
+    "pending_note": "Waiting for approval. It shows to buyers once SnapSpotter approves it.",
+    "approve": "Approve",
+    "decline": "Decline",
+    "admin_title": "Frames to approve",
+    "admin_menu_text": "Frames waiting for your OK",
+    "admin_intro": "Tap a frame to approve or decline it.",
+    "admin_none": "No frames waiting.",
+    "field_title": "Frame name"
   }
 }
