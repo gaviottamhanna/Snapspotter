@@ -15,7 +15,7 @@ export const LEGAL_DRAFT = true;
 /** TODO(owner): your full name or company name and address, as the lawyer advises. */
 export const OPERATOR_EN = 'Gaviotta Mhanna, Rashaya, Lebanon';
 export const OPERATOR_AR = 'كافيوتا مهنا، راشيا، لبنان';
-const UPDATED = '2026-12-11';
+const UPDATED = '2026-12-13';
 
 export const privacy: Record<'en' | 'ar', LegalDoc> = {
   en: {
@@ -24,11 +24,11 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
     sections: [
       {
         heading: 'Who we are',
-        body: `SnapSpotter is an app for finding photo locations, photographers, studios and creators in Lebanon. This policy explains what we collect, why, and the choices you have. We follow Lebanese Law No. 81 of 2018 on electronic transactions and personal data. SnapSpotter is operated by ${OPERATOR_EN}.`,
+        body: `SnapSpotter is an app for finding photo locations, photographers, studios, film makers, influencers and agencies in Lebanon. This policy explains what we collect, why, and the choices you have. We follow Lebanese Law No. 81 of 2018 on electronic transactions and personal data. SnapSpotter is operated by ${OPERATOR_EN}.`,
       },
       {
         heading: 'What we collect',
-        body: '• Account: your name, email address, phone number and language.\n• What you publish: profile pages, photos, prices, regions, WhatsApp number and Instagram username you choose to add, place listings and their map pin.\n• Activity in the app: messages, inquiries, saved items, reviews and reports.\n• Identity verification (photographers and studios, optional for others): photos of your ID and a selfie. They are kept in a private store only our verification team can open, and deleted once a decision is made; we keep only the result, its date and who decided.\n• Your location, only when you tap "Use my current location" or "Near me". We do not track your location in the background.\n• A push notification token for your phone, if you allow notifications.',
+        body: '• Account: your name, email address, phone number and language.\n• What you publish: profile pages (photographer, studio, film maker, influencer, agency), photos, video links, prices and packages, regions, WhatsApp number and Instagram username you choose to add, place listings and their map pin, photos you send for a place (with the name you want credited), items and frames you list, photos for sale, jobs and mini sessions.\n• Activity in the app: messages, inquiries, saved items, reviews, reports, Hidden Gems points and discount codes, and friend invitations.\n• Identity verification (optional, for the Verified badge): photos of your ID and a selfie. They are kept in a private store only our verification team can open, and deleted once a decision is made; we keep only the result, its date and who decided.\n• Your location, only when you tap "Use my current location" or "Near me". We do not track your location in the background.\n• A push notification token for your phone, if you allow notifications.',
       },
       {
         heading: 'How we use it',
@@ -40,11 +40,11 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'What other people see',
-        body: 'Published pages, photos, reviews and places are public inside the app. Private places show only an approximate area (about 1 km) until the owner shares the exact address. WhatsApp and Instagram details are shown only to signed-in users, and never to people you have blocked. Reviews show your name and the date. When you contact someone on WhatsApp, they see your WhatsApp number, as with any WhatsApp message.',
+        body: 'Published pages, photos, reviews and places are public inside the app. Photos you send for a place, once approved by our team, show the name you chose for the credit. Private places show only an approximate area (about 1 km) until the owner shares the exact address. WhatsApp and Instagram details are shown only to signed-in users, and never to people you have blocked. Influencers’ numbers are never shown to others. The WhatsApp numbers of agencies and of people selling items or frames are not shown on the page: they are given to a signed-in user who taps the WhatsApp button. Reviews show your name and the date. When you contact someone on WhatsApp, they see your WhatsApp number, as with any WhatsApp message.',
       },
       {
         heading: 'Services we use',
-        body: 'Supabase (database, sign-in and photo storage), Twilio (sends sign-in codes by SMS or WhatsApp when you choose them), Apple App Store and Google Play with RevenueCat (subscriptions; we never see your card details), Expo (push notifications), Google Maps and Google Places (maps, and the studios / photographers / heritage map), Google Cloud Vision (checks uploaded photos for nudity and violence before they are shown), Open-Meteo (weather), and a crash and analytics service. They process data only to provide their service to us. Bookings, prices and payments between users happen on WhatsApp, which has its own privacy policy.',
+        body: 'Supabase (database, sign-in and photo storage), Google (Gmail sends sign-in codes by email), Meta WhatsApp Business (sends sign-in codes on WhatsApp when you choose it), Apple App Store and Google Play with RevenueCat (subscriptions and purchases; we never see your card details), Expo (app updates and push notifications), OpenFreeMap (maps), Google Places (the studios / photographers / heritage map), Google Cloud Vision (checks uploaded photos for nudity and violence), Open-Meteo (weather), Sentry (crash reports) and PostHog (usage statistics). They process data only to provide their service to us. Bookings, prices and payments between users happen on WhatsApp, which has its own privacy policy.',
       },
       {
         heading: 'How long we keep data',
@@ -74,11 +74,11 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
     sections: [
       {
         heading: 'من نحن',
-        body: `SnapSpotter تطبيق لإيجاد أماكن التصوير والمصوّرين والستوديوهات وصنّاع المحتوى في لبنان. توضح هذه السياسة ما نجمعه ولماذا والخيارات المتاحة لك. نلتزم بالقانون اللبناني رقم 81 لعام 2018 المتعلق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي. يدير SnapSpotter ${OPERATOR_AR}.`,
+        body: `SnapSpotter تطبيق لإيجاد أماكن التصوير والمصوّرين والستوديوهات وصنّاع الأفلام والمؤثرين والوكالات في لبنان. توضح هذه السياسة ما نجمعه ولماذا والخيارات المتاحة لك. نلتزم بالقانون اللبناني رقم 81 لعام 2018 المتعلق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي. يدير SnapSpotter ${OPERATOR_AR}.`,
       },
       {
         heading: 'ما الذي نجمعه',
-        body: '• الحساب: اسمك وبريدك الإلكتروني ورقم هاتفك ولغتك.\n• ما تنشره: الصفحات المهنية والصور والأسعار والمناطق ورقم واتساب واسم إنستغرام إن أضفتهما، وإعلانات الأماكن ودبوسها على الخريطة.\n• نشاطك في التطبيق: الرسائل والاستفسارات والمحفوظات والتقييمات والبلاغات.\n• التحقق من الهوية (إلزامي للمصوّرين والستوديوهات واختياري لغيرهم): صور بطاقة الهوية وصورة سيلفي. تُحفظ في مكان خاص لا يفتحه إلا فريق التحقق، وتُحذف بعد اتخاذ القرار، ونحتفظ فقط بالنتيجة وتاريخها ومن اتخذها.\n• موقعك، فقط عندما تضغط «استخدم موقعي الحالي» أو «بالقرب مني». لا نتتبع موقعك في الخلفية.\n• رمز الإشعارات لهاتفك، إذا سمحت بالإشعارات.',
+        body: '• الحساب: اسمك وبريدك الإلكتروني ورقم هاتفك ولغتك.\n• ما تنشره: الصفحات المهنية (مصوّر، ستوديو، صانع أفلام، مؤثر، وكالة) والصور وروابط الفيديو والأسعار والباقات والمناطق ورقم واتساب واسم إنستغرام إن أضفتهما، وإعلانات الأماكن ودبوسها على الخريطة، والصور التي ترسلها لمكان ما (مع الاسم الذي تختاره لنسبتها إليك)، والأغراض والبراويز التي تعرضها، والصور المعروضة للبيع، والوظائف والجلسات القصيرة.\n• نشاطك في التطبيق: الرسائل والاستفسارات والمحفوظات والتقييمات والبلاغات ونقاط Hidden Gems ورموز الخصم ودعوات الأصدقاء.\n• التحقق من الهوية (اختياري، للحصول على شارة «موثّق»): صور بطاقة الهوية وصورة سيلفي. تُحفظ في مكان خاص لا يفتحه إلا فريق التحقق، وتُحذف بعد اتخاذ القرار، ونحتفظ فقط بالنتيجة وتاريخها ومن اتخذها.\n• موقعك، فقط عندما تضغط «استخدم موقعي الحالي» أو «بالقرب مني». لا نتتبع موقعك في الخلفية.\n• رمز الإشعارات لهاتفك، إذا سمحت بالإشعارات.',
       },
       {
         heading: 'كيف نستخدمه',
@@ -90,11 +90,11 @@ export const privacy: Record<'en' | 'ar', LegalDoc> = {
       },
       {
         heading: 'ما يراه الآخرون',
-        body: 'الصفحات والصور والتقييمات والأماكن المنشورة عامة داخل التطبيق. الأماكن الخاصة تُظهر منطقة تقريبية فقط (حوالي 1 كم) إلى أن يشارك المالك العنوان الدقيق. تظهر معلومات واتساب وإنستغرام للمستخدمين المسجّلين فقط، ولا تظهر أبداً لمن قمت بحظرهم. تُظهر التقييمات اسمك وتاريخها. عندما تتواصل مع أحد عبر واتساب، يرى رقمك على واتساب كما في أي رسالة واتساب.',
+        body: 'الصفحات والصور والتقييمات والأماكن المنشورة عامة داخل التطبيق. الصور التي ترسلها لمكان ما تظهر، بعد موافقة فريقنا، مع الاسم الذي اخترته. الأماكن الخاصة تُظهر منطقة تقريبية فقط (حوالي 1 كم) إلى أن يشارك المالك العنوان الدقيق. تظهر معلومات واتساب وإنستغرام للمستخدمين المسجّلين فقط، ولا تظهر أبداً لمن قمت بحظرهم. لا تظهر أرقام المؤثرين للآخرين أبداً. ولا تظهر أرقام واتساب الوكالات وبائعي الأغراض والبراويز على الصفحة، بل تُعطى للمستخدم المسجّل عندما يضغط زر واتساب. تُظهر التقييمات اسمك وتاريخها. عندما تتواصل مع أحد عبر واتساب، يرى رقمك على واتساب كما في أي رسالة واتساب.',
       },
       {
         heading: 'الخدمات التي نستخدمها',
-        body: 'Supabase (قاعدة البيانات وتسجيل الدخول وتخزين الصور)، وTwilio (يرسل رموز الدخول برسالة نصية أو على واتساب عندما تختار ذلك)، وApp Store وGoogle Play مع RevenueCat (الاشتراكات؛ لا نرى تفاصيل بطاقتك أبداً)، وExpo (الإشعارات)، وخرائط Google وGoogle Places (الخرائط وخريطة الاستوديوهات والمصوّرين والتراث)، وGoogle Cloud Vision (يفحص الصور المرفوعة بحثاً عن العري والعنف قبل عرضها)، وOpen-Meteo (الطقس)، وخدمة للأعطال والإحصاءات. تعالج هذه الجهات البيانات فقط لتقديم خدمتها لنا. الحجوزات والأسعار والدفع بين المستخدمين تتم عبر واتساب، وله سياسة خصوصية خاصة به.',
+        body: 'Supabase (قاعدة البيانات وتسجيل الدخول وتخزين الصور)، وGoogle (يرسل Gmail رموز الدخول بالبريد الإلكتروني)، وMeta WhatsApp Business (يرسل رموز الدخول على واتساب عندما تختار ذلك)، وApp Store وGoogle Play مع RevenueCat (الاشتراكات والمشتريات؛ لا نرى تفاصيل بطاقتك أبداً)، وExpo (تحديثات التطبيق والإشعارات)، وOpenFreeMap (الخرائط)، وGoogle Places (خريطة الاستوديوهات والمصوّرين والتراث)، وGoogle Cloud Vision (يفحص الصور المرفوعة بحثاً عن العري والعنف)، وOpen-Meteo (الطقس)، وSentry (تقارير الأعطال) وPostHog (إحصاءات الاستخدام). تعالج هذه الجهات البيانات فقط لتقديم خدمتها لنا. الحجوزات والأسعار والدفع بين المستخدمين تتم عبر واتساب، وله سياسة خصوصية خاصة به.',
       },
       {
         heading: 'مدة الاحتفاظ بالبيانات',
