@@ -10,8 +10,7 @@ import { CodeChannelPicker } from '../../src/components/CodeChannel';
 import type { CodeChannel } from '../../src/store/AppStore';
 import { phoneE164 } from '../../src/lib/contactFormat';
 import { setSignupRoles } from '../../src/lib/signupRoles';
-import type { Role } from '../../src/types';
-import { ROLE_OPTIONS } from './role';
+import { ROLE_OPTIONS, type RolePick } from './role';
 
 export const COUNTRY_CODES = ['+961', '+1', '+33', '+44', '+49', '+61', '+966', '+971', '+974', '+965', '+20', '+962', '+90'] as const;
 
@@ -27,8 +26,8 @@ export default function SignUp() {
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [channel, setChannel] = useState<CodeChannel>('email');
-  const [roles, setRolesPicked] = useState<Role[]>([]);
-  const toggleRole = (r: Role) => setRolesPicked((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]));
+  const [roles, setRolesPicked] = useState<RolePick[]>([]);
+  const toggleRole = (r: RolePick) => setRolesPicked((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]));
 
   const errors = {
     fullName: fullName.trim().length < 2 ? t('auth_signup.enter_full_name') : undefined,

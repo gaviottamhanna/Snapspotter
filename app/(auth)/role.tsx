@@ -10,9 +10,13 @@ import { t } from '../../src/i18n';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 import { takeSignupRoles } from '../../src/lib/signupRoles';
 
-export const ROLE_OPTIONS: { role: Role; title: string; text: string; icon: IconName; setup?: string }[] = [
+/** A choice on the sign-up / role screens. "filmmaker" is a photographer page in the Film making category. */
+export type RolePick = Role | 'filmmaker';
+export const ROLE_OPTIONS: { role: RolePick; title: string; text: string; icon: IconName; setup?: string }[] = [
   { role: 'explorer', title: t('auth_role.explore_book'), text: t('auth_role.browse_places_save_them_and'), icon: 'compass-outline' },
-  { role: 'photographer', title: t('filmmaking.role_title'), text: t('auth_role.build_a_portfolio_and_receive'), icon: 'camera-outline', setup: '/pro/photographer' },
+  { role: 'photographer', title: t('auth_role.photographer'), text: t('auth_role.build_a_portfolio_and_receive'), icon: 'camera-outline', setup: '/pro/photographer' },
+  // Owner (16 Dec 2026): film making and agencies are their own choices on the first page.
+  { role: 'filmmaker', title: t('filmmaking.role_short'), text: t('filmmaking.role_text'), icon: 'film-outline', setup: '/pro/photographer?category=filmmaking' },
   { role: 'studio', title: t('auth_role.studio'), text: t('auth_role.show_your_studio_equipment_prices'), icon: 'business-outline', setup: '/pro/studio' },
   { role: 'creator', title: t('auth_role.influencer_creator'), text: t('auth_role.use_the_app_for_free'), icon: 'sparkles-outline', setup: '/pro/creator' },
   { role: 'agency', title: t('agency.role_title'), text: t('agency.role_text'), icon: 'megaphone-outline', setup: '/pro/agency' },
@@ -20,24 +24,25 @@ export const ROLE_OPTIONS: { role: Role; title: string; text: string; icon: Icon
 ];
 
 /** Saves the roles, goes to Explore, and opens the setup screen of the first pro role. */
-export function applyRoles(selected: Role[], setRoles: (r: Role[]) => void) {
-  const roles: Role[] = selected.includes('explorer') ? selected : ['explorer', ...selected];
+export function applyRoles(selected: RolePick[], setRoles: (r: Role[]) => void) {
+  const asRoles = [...new Set(selected.map((r): Role => (r === 'filmmaker' ? 'photographer' : r)))];
+  const roles: Role[] = asRoles.includes('explorer') ? asRoles : ['explorer', ...asRoles];
   setRoles(roles);
   router.replace('/explore');
-  const first = ROLE_OPTIONS.find((o) => o.setup && roles.includes(o.role));
+  const first = ROLE_OPTIONS.find((o) => o.setup && selected.includes(o.role));
   if (first?.setup) setTimeout(() => router.push(first.setup as never), 50);
 }
 
 export default function ChooseRole() {
   const { setRoles } = useStore();
-  const [selected, setSelected] = useState<Role[]>(['explorer']);
+  const [selected, setSelected] = useState<RolePick[]>(['explorer']);
   // Chosen already on the sign-up screen: don't ask twice.
   const [fromSignup] = useState(takeSignupRoles);
   useEffect(() => {
     if (fromSignup) applyRoles(fromSignup, setRoles);
   }, [fromSignup, setRoles]);
 
-  const toggle = (r: Role) => setSelected((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]));
+  const toggle = (r: RolePick) => setSelected((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]));
 
   const done = () => applyRoles(selected, setRoles);
   if (fromSignup) return null;

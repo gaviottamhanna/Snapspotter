@@ -31,7 +31,7 @@
     "discover_places_to_shoot_in": "اكتشف أماكن للتصوير في لبنان",
     "create_your_account": "أنشئ حسابك",
     "full_name": "الاسم الكامل",
-    "e_g_lea_haddad": "مثلاً: ليا حداد",
+    "e_g_lea_haddad": "مثلاً: كافيوتا مهنا",
     "email_address": "البريد الإلكتروني",
     "phone_number": "رقم الهاتف",
     "sending_code": "جارٍ إرسال الرمز…",
@@ -2420,7 +2420,9 @@
     "video_links": "روابط الفيديو (حتى 6)",
     "video_links_hint": "رابط واحد في كل سطر: YouTube أو Instagram أو Vimeo أو TikTok.",
     "video_links_error": "يجب أن يبدأ كل رابط بـ https:// (حتى 6 روابط).",
-    "role_title": "مصوّر أو صانع أفلام"
+    "role_title": "مصوّر أو صانع أفلام",
+    "role_short": "صانع أفلام",
+    "role_text": "اعرض فيديوهاتك وأفلامك؛ ويتواصل معك العملاء عبر واتساب."
   },
   "blue_tick": {
     "title": "العلامة الزرقاء",

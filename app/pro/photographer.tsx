@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { CodePartnerEditor } from '../../src/components/CodePartner';
@@ -18,7 +18,8 @@ export default function CreatePhotographerProfile() {
   const [displayName, setDisplayName] = useState(p?.displayName ?? store.user?.fullName ?? '');
   const [avatar, setAvatar] = useState(p?.avatar);
   const [bio, setBio] = useState(p?.bio ?? '');
-  const [category, setCategory] = useState<PhotographerCategory>(p?.category ?? 'photography');
+  const wanted = useLocalSearchParams<{ category?: string }>().category;
+  const [category, setCategory] = useState<PhotographerCategory>(p?.category ?? (wanted === 'filmmaking' ? 'filmmaking' : 'photography'));
   const [videos, setVideos] = useState((p?.videoLinks ?? []).join('\n'));
   const videoLinks = videos.split(/\s+/).map((v) => v.trim()).filter(Boolean);
   const badVideo = videoLinks.some((v) => !/^https:\/\/\S+$/.test(v)) || videoLinks.length > 6;

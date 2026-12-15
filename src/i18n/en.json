@@ -31,7 +31,7 @@
     "discover_places_to_shoot_in": "Discover places to shoot in Lebanon",
     "create_your_account": "Create your account",
     "full_name": "Full name",
-    "e_g_lea_haddad": "e.g. Lea Haddad",
+    "e_g_lea_haddad": "e.g. Gaviotta Mhanna",
     "email_address": "Email address",
     "phone_number": "Phone number",
     "sending_code": "Sending code…",
@@ -2285,7 +2285,9 @@
     "video_links": "Video links (up to 6)",
     "video_links_hint": "One link per line: YouTube, Instagram, Vimeo or TikTok.",
     "video_links_error": "Each link must start with https:// (up to 6 links).",
-    "role_title": "Photographer or film maker"
+    "role_title": "Photographer or film maker",
+    "role_short": "Film maker",
+    "role_text": "Show your videos and films; clients contact you on WhatsApp."
   },
   "blue_tick": {
     "title": "Blue tick",
