@@ -1319,7 +1319,9 @@
     "golden_evening": "Golden hour (evening)",
     "sunset": "Sunset",
     "blue_evening": "Blue hour (evening)",
-    "lebanon_time": "Times are Lebanon time, for this place's location."
+    "lebanon_time": "Times are Lebanon time for this place, calculated live for the chosen day. They are for an open horizon: in valleys or next to mountains the sun disappears earlier than sunset and it gets dark sooner.",
+    "am": "AM",
+    "pm": "PM"
   },
   "weather": {
     "sky_clear": "Clear sky",
@@ -1333,7 +1335,9 @@
     "wind": "Wind {{value}} km/h",
     "unavailable": "Weather forecast unavailable right now. Check your internet.",
     "too_far": "The forecast covers the next 7 days. Sun times work for any date.",
-    "source": "Forecast: Open-Meteo, updated {{time}}"
+    "source": "Live weather: Open-Meteo, updated {{time}}",
+    "now": "Now {{temp}}°",
+    "today_forecast": "Today"
   },
   "pro_stats": {
     "last_days_one": "Last {{count}} day",

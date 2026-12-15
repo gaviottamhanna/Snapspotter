@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { locale, t } from '../i18n';
 import { beirutDay, beirutNoon, beirutTime, nextDays, sunDay, sunNow } from '../lib/sun';
-import { fetchForecast, skyOf, weatherIcon, type DayWeather } from '../lib/weather';
+import { WEATHER_MAX_AGE, fetchForecast, skyOf, weatherIcon, type DayWeather, type NowWeather } from '../lib/weather';
 import type { Coords } from '../types';
 import { colors, font, radius, spacing } from '../theme';
 import { Card, Muted, Row, Section } from './ui';
@@ -49,10 +49,34 @@ function TimeRow({ icon, label, value, color }: { icon: keyof typeof Ionicons.gl
   );
 }
 
-function WeatherCard({ w }: { w: DayWeather }) {
+/** "4:30 PM" in Lebanon time (owner, 15 Dec 2026: easier to read than 16:30). */
+function clock(at: Date | null): string {
+  const s = beirutTime(at);
+  const m = s.match(/^(\d{2}):(\d{2})$/);
+  if (!m) return s;
+  const h = Number(m[1]);
+  return `${h % 12 || 12}:${m[2]} ${t(h < 12 ? 'sun.am' : 'sun.pm')}`;
+}
+
+/** The weather right now (today only). */
+function NowCard({ n }: { n: NowWeather }) {
+  const sky = skyOf(n.cloudCover);
+  return (
+    <Card style={{ marginTop: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+      <Ionicons name={weatherIcon(n.code, n.cloudCover) as never} size={36} color={colors.text} />
+      <View style={{ flex: 1 }}>
+        <Text style={font.h3}>{t('weather.now', { temp: n.temp ?? '—' })}</Text>
+        <Muted>{[sky ? t(`weather.sky_${sky}`) : null, n.wind != null ? t('weather.wind', { value: n.wind }) : null].filter(Boolean).join(' · ')}</Muted>
+      </View>
+    </Card>
+  );
+}
+
+function WeatherCard({ w, title }: { w: DayWeather; title?: string }) {
   const sky = skyOf(w.cloudCover);
   return (
     <Card style={{ marginTop: spacing.md, gap: 6 }}>
+      {title ? <Muted>{title}</Muted> : null}
       <Row style={{ gap: spacing.md }}>
         <Ionicons name={weatherIcon(w.code, w.cloudCover) as never} size={36} color={colors.text} />
         <View style={{ flex: 1 }}>
@@ -85,10 +109,10 @@ export function SunWeather({ coords }: { coords: Coords }) {
   const sun = useMemo(() => sunDay(day, lat, lng), [day, lat, lng]);
   const isToday = day === beirutDay(now);
   const pos = isToday ? sunNow(now, lat, lng) : null;
-  const weather = useQuery({ queryKey: ['weather', lat.toFixed(2), lng.toFixed(2)], queryFn: () => fetchForecast(lat, lng), staleTime: 30 * 60_000, retry: 1 });
+  const weather = useQuery({ queryKey: ['weather', lat.toFixed(2), lng.toFixed(2)], queryFn: () => fetchForecast(lat, lng), staleTime: WEATHER_MAX_AGE, refetchInterval: WEATHER_MAX_AGE, retry: 1 });
   const byDay = new Map((weather.data?.days ?? []).map((w) => [w.day, w]));
   const w = byDay.get(day);
-  const span = (s: [Date | null, Date | null]) => `${beirutTime(s[0])} – ${beirutTime(s[1])}`;
+  const span = (s: [Date | null, Date | null]) => `${clock(s[0])} – ${clock(s[1])}`;
 
   return (
     <Section title={t('sun.title')}>
@@ -136,16 +160,17 @@ export function SunWeather({ coords }: { coords: Coords }) {
 
       <View style={{ marginTop: spacing.md }}>
         <TimeRow icon="moon-outline" label={t('sun.blue_morning')} value={span(sun.blueMorning)} color={colors.info} />
-        <TimeRow icon="sunny-outline" label={t('sun.sunrise')} value={beirutTime(sun.sunrise)} color={SUN} />
+        <TimeRow icon="sunny-outline" label={t('sun.sunrise')} value={clock(sun.sunrise)} color={SUN} />
         <TimeRow icon="partly-sunny-outline" label={t('sun.golden_morning')} value={span(sun.goldenMorning)} color={SUN} />
         <TimeRow icon="partly-sunny" label={t('sun.golden_evening')} value={span(sun.goldenEvening)} color={SUN} />
-        <TimeRow icon="sunny" label={t('sun.sunset')} value={beirutTime(sun.sunset)} color={colors.danger} />
+        <TimeRow icon="sunny" label={t('sun.sunset')} value={clock(sun.sunset)} color={colors.danger} />
         <TimeRow icon="moon" label={t('sun.blue_evening')} value={span(sun.blueEvening)} color={colors.info} />
         <Muted style={{ marginTop: 4 }}>{t('sun.lebanon_time')}</Muted>
       </View>
 
+      {isToday && weather.data?.now ? <NowCard n={weather.data.now} /> : null}
       {w ? (
-        <WeatherCard w={w} />
+        <WeatherCard w={w} title={isToday && weather.data?.now ? t('weather.today_forecast') : undefined} />
       ) : weather.isLoading ? (
         <ActivityIndicator style={{ marginTop: spacing.md }} />
       ) : weather.error && !weather.data ? (
@@ -153,7 +178,7 @@ export function SunWeather({ coords }: { coords: Coords }) {
       ) : weather.data ? (
         <Muted style={{ marginTop: spacing.md }}>{t('weather.too_far')}</Muted>
       ) : null}
-      {weather.data ? <Muted style={{ marginTop: 4 }}>{t('weather.source', { time: beirutTime(new Date(weather.data.fetchedAt)) })}</Muted> : null}
+      {weather.data ? <Muted style={{ marginTop: 4 }}>{t('weather.source', { time: clock(new Date(weather.data.fetchedAt)) })}</Muted> : null}
     </Section>
   );
 }

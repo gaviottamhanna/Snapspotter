@@ -921,3 +921,6 @@ Answers (13 Dec): frames are sold by frame shops + photographers, admin approves
 ### Owner message (13 Dec 2026, evening): agencies
 "Claude, مفكر بدنا نزيد شي على الصفحة للناس الايجنسي يعني اللي بتستلم مثلا صفحات وهالقصص يعني بتعمل advertisement. هودي نحن منا زايدينهم على الابليكيشن. فأنا برأيي إنه نفتح لهم مطرح إنه they are agency بيعملوا advertisement، بيعملوا الناس فيها تختار الباكج اللي بدها إياها مثلا، ونفتح لهم مع وين السيتنج، وين add location وهالقصص، يعني وين be a photographer or a studio. بدنا نحط هونيك إنه agency، يعني بس يعملوا log in كمان they can log in as an agency."
 (Plan: an "Agency" role at sign-up and in Account next to Become a photographer / List a studio; an agency page with services and packages (name, price, what's included); people choose a package and contact the agency on WhatsApp; an Agencies section in Book a Shoot; an admin approves each new agency.)
+
+### Owner message (15 Dec 2026): live sun times and weather
+"كلود بدي تتأكد لي انك انت حاطط السانرايز والسانسيت لايف، لانه ما بحس انه برشية مثلا انه السانرايز سانسيت يا ربي هي 6:30، انا عم تعتم بكير. هو حتى الطقس، حالة الطقس بدي اياهم يكونوا لايف، هولي ما تبهلي إلهم كلهم."

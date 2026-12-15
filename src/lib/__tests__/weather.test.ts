@@ -8,6 +8,7 @@ const SAMPLE = {
   longitude: 35.5,
   timezone: 'Asia/Beirut',
   daily_units: { temperature_2m_max: '°C', cloud_cover_mean: '%' },
+  current: { time: '2026-12-05T14:00', temperature_2m: 15.6, weather_code: 2, cloud_cover: 40, wind_speed_10m: 9.4 },
   daily: {
     time: ['2026-12-05', '2026-12-06'],
     temperature_2m_max: [19.4, 17.1],
@@ -24,6 +25,7 @@ test('builds the Open-Meteo URL for Lebanon time with the daily values we show',
   assert.match(u, /latitude=33\.89&longitude=35\.50/);
   assert.match(u, /timezone=Asia%2FBeirut/);
   assert.match(u, /forecast_days=8/);
+  assert.match(u, /current=temperature_2m,weather_code,cloud_cover,wind_speed_10m/);
   for (const v of ['cloud_cover_mean', 'precipitation_probability_max', 'wind_speed_10m_max']) assert.ok(u.includes(v));
 });
 
@@ -31,6 +33,8 @@ test('parses one row per day', () => {
   const f = parseForecast(SAMPLE, 1);
   assert.equal(f.days.length, 2);
   assert.deepEqual(f.days[1], { day: '2026-12-06', tempMax: 17, tempMin: 12, rainChance: 80, cloudCover: 91, windMax: 32, code: 63 });
+  assert.deepEqual(f.now, { temp: 16, code: 2, cloudCover: 40, wind: 9 });
+  assert.equal(parseForecast({ daily: SAMPLE.daily }).now, undefined);
   assert.throws(() => parseForecast({ error: true }));
 });
 

@@ -76,6 +76,8 @@ Done:
 
 - ✅ 13 Dec: Agencies (owner request). Migration `20261213000900_agencies.sql` (live): table `agencies` (one page per account; name, logo, about, services, region, Instagram, website, up to 6 work photos, up to 8 packages {name, price, per month / one time, what's included}); WhatsApp number readable only through `agency_contact()` (sign-in, daily limit); new pages wait for an admin (`review_agency()`, notifies the owner); a declined page goes back to waiting when edited; role 'agency' allowed; reports can target an agency. App: "Agency" at sign-up / role screen, "Create an agency page" in Account, `app/pro/agency.tsx` editor, `app/agency/[id].tsx` page (each package has "Choose this package" → WhatsApp with the package name), 5th section "Agencies" in Book a Shoot (filters: region, service), Admin → Agencies to approve. Tested in the database (owner can't approve own page, anon sees only approved, number hidden, bad packages refused).
 
+- ✅ 15 Dec: Light and weather checked (owner asked if they are live). Sun times were already calculated live per place and day (Rashaya 15 Dec: sunrise 06:33, sunset 16:30, correct). Now: times shown as "4:30 PM" / "4:30 م"; a note that times are for an open horizon (in valleys the sun goes behind mountains earlier); live "Now" weather card (temperature, sky, wind from Open-Meteo current) on today; weather refreshed every 15 minutes (was 1 hour).
+
 ## 🔔 Remind the owner (her request, 13 Dec)
 - "Guess and win": guess where a place is from its photo, quiz questions about photography and cameras; correct answers earn Hidden Gems points that turn into discounts. Remind her after the current work (Film making, blue tick) is done.
 
