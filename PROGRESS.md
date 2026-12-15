@@ -78,6 +78,8 @@ Done:
 
 - ✅ 15 Dec: Light and weather checked (owner asked if they are live). Sun times were already calculated live per place and day (Rashaya 15 Dec: sunrise 06:33, sunset 16:30, correct). Now: times shown as "4:30 PM" / "4:30 م"; a note that times are for an open horizon (in valleys the sun goes behind mountains earlier); live "Now" weather card (temperature, sky, wind from Open-Meteo current) on today; weather refreshed every 15 minutes (was 1 hour).
 
+- 🔍 15 Dec: "no notifications from the app". Cause: push_tokens is empty: the Closed testing release is build 3 (versionCode 3, no Firebase), so Android phones can't get a push token. Build 4 (ee320845, versionCode 4) has Firebase (checked: google_app_id in the AAB): https://expo.dev/artifacts/eas/MNZYax95ArUe09TBdF5nd3Slv4eR8ooLuZxbfaGTrmE.aab. Next (owner): upload it as a new release on Closed testing (Alpha) and Internal testing; testers update from Play; then open the app and allow notifications.
+
 ## 🔔 Remind the owner (her request, 13 Dec)
 - "Guess and win": guess where a place is from its photo, quiz questions about photography and cameras; correct answers earn Hidden Gems points that turn into discounts. Remind her after the current work (Film making, blue tick) is done.
 
