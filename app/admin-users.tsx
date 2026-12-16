@@ -7,7 +7,7 @@ import { backendEnabled, useStore } from '../src/store/AppStore';
 import { colors, font, spacing } from '../src/theme';
 import { t } from '../src/i18n';
 
-const ROLES = ['explorer', 'photographer', 'studio', 'creator', 'location_owner', 'agency'] as const;
+const ROLES = ['explorer', 'photographer', 'studio', 'creator', 'location_owner', 'agency', 'model'] as const;
 type Role = (typeof ROLES)[number];
 const roleLabel = (r: string) => (ROLES.includes(r as Role) ? t(`admin_users.role_${r}`) : r);
 const PLAN_LABEL = (plan: string | null, tier: string | null) =>

@@ -314,7 +314,7 @@ export type Conversation = {
   messages: Message[];
 };
 
-export type Role = 'explorer' | 'photographer' | 'studio' | 'creator' | 'location_owner' | 'agency';
+export type Role = 'explorer' | 'photographer' | 'studio' | 'creator' | 'location_owner' | 'agency' | 'model';
 
 export type User = {
   fullName: string;
