@@ -106,7 +106,7 @@ export default function MapScreen() {
   };
 
   // Owner (16 Dec 2026): approved Hidden Gems from people show with the places.
-  const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 5 * 60_000 });
+  const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 30_000 });
   const pins: Pin[] = useMemo(() => {
     if (layer === 'Hidden Gems') {
       const gemPins: Pin[] = (sharedGems.data ?? []).flatMap((g) => {

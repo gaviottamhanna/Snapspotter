@@ -21,6 +21,7 @@ export default function AdminGems() {
     try {
       await adminReviewGem(id, approve, reasons[id]);
       await qc.invalidateQueries({ queryKey: ['admin-gems'] });
+      void qc.invalidateQueries({ queryKey: ['public-gems'] });
     } catch (e) {
       Alert.alert(t('admin_featured.failed'), e instanceof Error ? e.message : String(e));
     } finally {

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { HERO_GEMS, heroFirst } from '../../src/lib/heroPlaces';
-import { router, useScrollToTop } from 'expo-router';
+import { router, useFocusEffect, useScrollToTop } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -45,7 +45,9 @@ export default function Explore() {
   }, [places, region, feed]);
 
   // Owner (13 Dec 2026): pages Featured with invite points come first.
-  const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 5 * 60_000 });
+  const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 30_000 });
+  // New approved gems show when the person comes back to Explore.
+  useFocusEffect(React.useCallback(() => { if (backendEnabled) void sharedGems.refetch(); }, [sharedGems.refetch]));
   const boosts = useQuery({ queryKey: ['boosted-pages'], queryFn: boostedPages, enabled: backendEnabled, staleTime: 10 * 60_000 });
   const boosted = useMemo(() => {
     const mine = (kind: string) => (authUid ? pageId(kind as 'photographer' | 'studio', authUid) : '');
