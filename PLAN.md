@@ -941,3 +941,8 @@ Owner answers (16 Dec 2026): Film makers: "نفس الاستوديو" (same pric
 ## Owner message (16 Dec 2026, sign-up name example)
 
 "ليك أول ما بيفتحوا التطبيق ما حبيت إني أنا حطيت اسمي، إنه بحس إنك حط إنه بالإكزامبل إنه اكتب your name، خلص إنه ما تحط اسمي."
+
+
+## Owner message (16 Dec 2026, models section idea)
+
+"كلود ما بعرف، في فكرة المودلز like food model fashion model هول القصص وين بدنا نحطها؟ انه نفتح لهم page انه they can يفوتوا على الاب as a models. هيدي ما حدا عمله."
