@@ -22,9 +22,15 @@ const I = {
   chev: '<path d="m9 18 6-6-6-6"/>',
   wa: '<path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
 };
+const ION = 'data:font/ttf;base64,' + fs.readFileSync(path.join(dir, '../../node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')).toString('base64');
 const FEATURES = 7;
 const html = `<!doctype html><html><head><style>
 *{margin:0;box-sizing:border-box}
+@font-face{font-family:Ion;src:url(${ION})}
+.store{position:absolute;top:1380px;width:400px;height:120px;border-radius:28px;background:#16161D;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;font:700 40px "Inter"}
+.store b{font:400 60px Ion}
+.store span{display:flex;flex-direction:column;line-height:1}
+.store small{font:500 22px "Inter";opacity:.8;margin-bottom:6px}
 body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#173f1b;font-family:"Inter",sans-serif;color:#16161D}
 .full{position:absolute;inset:0}
 #bg{background:radial-gradient(120% 80% at 50% 0%,#3f9a44 0%,#2F7F33 35%,#173f1b 100%)}
@@ -171,8 +177,10 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#17
   <img class="logo" id="elogo" style="top:400px" src="${img('logo.png')}">
   <div class="brand pop" id="ebrand" style="top:930px">Snap<i>Spotter</i></div>
   <div class="line pop" id="eline" style="top:1110px">Find your spot in Lebanon.</div>
-  <div class="pill pop" id="epill" style="top:1260px">Coming soon on iPhone &amp; Android</div>
-  <div class="small pop" id="elang" style="top:1420px">In English and Arabic</div>
+  <div class="pill pop" id="epill" style="top:1240px">Download now, it's free</div>
+  <div class="store pop" id="eios" style="left:120px"><b>&#62424;</b><span><small>Download on the</small>App Store</span></div>
+  <div class="store pop" id="eand" style="left:560px"><b>&#62454;</b><span><small>Get it on</small>Google Play</span></div>
+  <div class="small pop" id="elang" style="top:1580px">In English and Arabic</div>
 </div>
 <div class="full" id="flash"></div>
 <script>
@@ -229,7 +237,7 @@ window.seek=t=>{
   const es=START+7*LEN; $('end').style.opacity=b>=es?1:0;
   $('flash').style.opacity=b>=es-0.15&&b<es+0.5?(b<es?(b-es+0.15)/0.15:1-S((b-es)/0.5)):0;
   const el=back((b-es-0.1)/0.8); $('elogo').style.transform='scale('+Math.max(el,0)+') rotate('+(-8*(1-C((b-es-0.1)/0.8)))+'deg)';
-  up('ebrand',b,es+0.6); up('eline',b,es+1.0); up('epill',b,es+1.4); up('elang',b,es+1.8);
+  up('ebrand',b,es+0.6); up('eline',b,es+1.0); up('epill',b,es+1.4); up('eios',b,es+1.7); up('eand',b,es+1.9); up('elang',b,es+2.2);
 };
 </script></body></html>`;
 (async () => {
