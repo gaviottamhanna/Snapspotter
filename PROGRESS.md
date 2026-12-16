@@ -81,6 +81,8 @@ Done:
 - 🔍 15 Dec: "no notifications from the app". Cause: push_tokens is empty: the Closed testing release is build 3 (versionCode 3, no Firebase), so Android phones can't get a push token. Build 4 (ee320845, versionCode 4) has Firebase (checked: google_app_id in the AAB): https://expo.dev/artifacts/eas/MNZYax95ArUe09TBdF5nd3Slv4eR8ooLuZxbfaGTrmE.aab. Next (owner): upload it as a new release on Closed testing (Alpha) and Internal testing; testers update from Play; then open the app and allow notifications.
 
 - ✅ 16 Dec: sign-up / role screens: "Photographer" and "Film maker" are separate choices (Film maker opens the photographer form with Film making already chosen), "Agency" shown; name example changed from "Lea Haddad" to "Gaviotta Mhanna" (owner's request). Owner's tablet still showed the old screen: it had not loaded the latest update yet.
+- ✅ 16 Dec: Instagram reel for launch: `marketing/instagram/reel-download.mp4` (end card "Download now, it's free" + App Store / Google Play buttons, no "Coming soon").
+- 🔄 16 Dec: email sender off Gmail: owner bought the domain **snapspotter.app** on Cloudflare (snapspotter.app@gmail.com account). Next: Resend account, add the domain (auto-configure with Cloudflare), owner makes an API key and puts it in Supabase SMTP herself (smtp.resend.com, port 465, user "resend", sender no-reply@snapspotter.app, name SnapSpotter), then Claude tests a sign-in code.
 
 ## 🔔 Remind the owner (her request, 13 Dec)
 - "Guess and win": guess where a place is from its photo, quiz questions about photography and cameras; correct answers earn Hidden Gems points that turn into discounts. Remind her after the current work (Film making, blue tick) is done.
