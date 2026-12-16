@@ -1854,7 +1854,11 @@
     "share_card_points": "Earn 50 points",
     "photo_by": "Photo: {{name}}",
     "shared_gem": "Hidden Gem shared by {{name}}",
-    "open_maps": "Search on Google Maps"
+    "open_maps": "Search on Google Maps",
+    "map_intro": "Optional: add the exact spot so the gem shows on the map. Paste a Google Maps link, or tap the button when you are there.",
+    "map_here": "I am there: use my location",
+    "on_map": "Hidden Gem · Photo: {{name}}",
+    "map_approx": "Around this area"
   },
   "admin_gems": {
     "menu": "Hidden Gems",

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Alert, Image, Pressable, Switch, Text, View } from 'react-native';
 import { Button, ChipSelect, Field, Muted, Row, Screen } from '../../src/components/ui';
 import { t } from '../../src/i18n';
+import { MapLocationEditor, type MapLocationValue } from '../../src/components/MapLocation';
 import { GEM_POINTS, gemErrorKey, submitGem } from '../../src/lib/gems';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
@@ -20,6 +21,7 @@ export default function NewGem() {
   const [title, setTitle] = useState('');
   const [region, setRegion] = useState<Region | null>(null);
   const [location, setLocation] = useState('');
+  const [loc, setLoc] = useState<MapLocationValue>({ mapsUrl: '', pin: null });
   const [description, setDescription] = useState('');
   const [own, setOwn] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -37,7 +39,7 @@ export default function NewGem() {
     if (!ready || !store.authUid) return;
     setBusy(true);
     try {
-      await submitGem(store.authUid, { title, region, location, description, photoUri: photo! });
+      await submitGem(store.authUid, { title, region, location, description, photoUri: photo!, pin: loc.pin });
       await qc.invalidateQueries({ queryKey: ['gems-mine'] });
       Alert.alert(t('gems.sent_title'), t('gems.sent_text', { points: GEM_POINTS }));
       router.back();
@@ -76,6 +78,8 @@ export default function NewGem() {
         placeholder={t('gems.where_hint')}
         style={{ marginTop: spacing.md }}
       />
+      {/* Owner (16 Dec 2026): the gem shows on the app's map; the exact spot is optional. */}
+      <MapLocationEditor value={loc} onChange={setLoc} intro={t('gems.map_intro')} atPlace={t('gems.map_here')} />
       <Field label={t('gems.why')} value={description} onChangeText={setDescription} multiline maxLength={2000} placeholder={t('gems.why_hint')} />
       <Row style={{ marginBottom: spacing.lg, alignItems: 'flex-start' }}>
         <Switch value={own} onValueChange={setOwn} />

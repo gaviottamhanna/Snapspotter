@@ -8,7 +8,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { photographerPrice } from '../src/components/cards';
 import { Chip, IconButton, Muted, PickerSheet, formatPrice, withLbp } from '../src/components/ui';
 import { REGION_CENTERS } from '../src/data/mock';
-import { useStore } from '../src/store/AppStore';
+import { backendEnabled, useStore } from '../src/store/AppStore';
+import { useQuery } from '@tanstack/react-query';
+import { publicGems } from '../src/lib/gems';
 import { colors, font, radius, spacing } from '../src/theme';
 import { REGIONS, isGovernorate, type Coords, type PlaceType, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
@@ -100,8 +102,24 @@ export default function MapScreen() {
     });
   };
 
+  // Owner (16 Dec 2026): approved Hidden Gems from people show with the places.
+  const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 5 * 60_000 });
   const pins: Pin[] = useMemo(() => {
-    if (layer === 'Places' || TYPE_OF[layer])
+    if (layer === 'Places') {
+      const gemPins: Pin[] = (sharedGems.data ?? []).flatMap((g) => {
+        const c = g.coords ?? REGION_CENTERS[g.region as Region];
+        return c ? [{
+          key: `gem:${g.id}`, layer, coords: c, approximate: !g.coords,
+          title: g.title, subtitle: t('gems.on_map', { name: g.creditName }), price: '', image: g.photoUrl, href: `/gem/${g.id}`,
+        }] : [];
+      });
+      return [...placePins(), ...gemPins];
+    }
+    if (TYPE_OF[layer]) return placePins();
+    return otherPins();
+  }, [layer, places, photographers, studios, sharedGems.data]);
+
+  function placePins(): Pin[] {
       return places.filter((p) => !TYPE_OF[layer] || p.type === TYPE_OF[layer]).map((p) => ({
         key: p.id,
         layer,
@@ -113,6 +131,9 @@ export default function MapScreen() {
         image: placeThumb(p.images[0]),
         href: `/place/${p.id}`,
       }));
+  }
+
+  function otherPins(): Pin[] {
     if (layer === 'Photographers')
       return photographers.map((p) => ({
         key: p.id,
@@ -143,7 +164,7 @@ export default function MapScreen() {
       image: s.images[0],
       href: `/studio/${s.id}`,
     }));
-  }, [layer, places, photographers, studios]);
+  }
 
   return (
     <View style={{ flex: 1 }}>
@@ -168,7 +189,7 @@ export default function MapScreen() {
           {pins.map((p) => (
             <Marker key={p.key} id={p.key} lngLat={[p.coords.longitude, p.coords.latitude]} anchor="bottom" onPress={(e) => tap.pick(p, e)}>
               <View accessibilityLabel={p.title} style={{ alignItems: 'center' }}>
-                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={PIN_COLORS[p.layer]} />
+                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={p.key.startsWith('gem:') ? colors.gold : PIN_COLORS[p.layer]} />
               </View>
             </Marker>
           ))}
@@ -232,7 +253,7 @@ export default function MapScreen() {
               <Muted>{selected.subtitle}</Muted>
               <Text style={[font.label, { marginTop: 4 }]}>{selected.price}</Text>
               {selected.approximate ? (
-                <Muted>{selected.layer === 'Photographers' ? t('map.service_area') : t('map.approximate_area_exact_address_after')}</Muted>
+                <Muted>{selected.key.startsWith('gem:') ? t('gems.map_approx') : selected.layer === 'Photographers' ? t('map.service_area') : t('map.approximate_area_exact_address_after')}</Muted>
               ) : null}
             </View>
             <Ionicons name={dirIcon('chevron-forward')} size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />

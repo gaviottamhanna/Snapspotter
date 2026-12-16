@@ -12,13 +12,14 @@ import { uploadPhoto } from './upload';
 export const GEM_POINTS = 50;
 
 /** An approved Hidden Gem, shown to everyone in Explore with the sender's name (owner, 16 Dec 2026). */
-export type PublicGem = { id: string; title: string; region: string; location: string; description: string; photoUrl: string; creditName: string };
+export type PublicGem = { id: string; title: string; region: string; location: string; description: string; photoUrl: string; creditName: string; coords: { latitude: number; longitude: number } | null };
 
 export async function publicGems(): Promise<PublicGem[]> {
   const { data, error } = await sb().rpc('public_gems');
   if (error) throw error;
-  return ((data ?? []) as { id: string; title: string; region: string | null; location: string | null; description: string | null; photo_url: string; credit_name: string }[]).map((r) => ({
+  return ((data ?? []) as { id: string; title: string; region: string | null; location: string | null; description: string | null; photo_url: string; credit_name: string; lat: number | null; lng: number | null }[]).map((r) => ({
     id: r.id, title: r.title, region: r.region ?? '', location: r.location ?? '', description: r.description ?? '', photoUrl: r.photo_url, creditName: r.credit_name,
+    coords: r.lat != null && r.lng != null ? { latitude: r.lat, longitude: r.lng } : null,
   }));
 }
 export const REDEEM_TIERS = [
@@ -51,12 +52,13 @@ const gemOf = (r: GemRow): Gem => ({
   photoUrl: r.photo_url, status: r.status, rejectReason: r.reject_reason, createdAt: ms(r.created_at)!,
 });
 
-export async function submitGem(uid: string, g: { title: string; region: string | null; location: string; description: string; photoUri: string }) {
+export async function submitGem(uid: string, g: { title: string; region: string | null; location: string; description: string; photoUri: string; pin?: { latitude: number; longitude: number } | null }) {
   const id = `gem-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
   const up = await uploadPhoto('places', uid, id, g.photoUri);
   check(await sb().from('hidden_gems').insert({
     title: g.title.trim(), region: g.region, location: g.location.trim(), description: g.description.trim(),
     photo_url: up.url, photo_path: up.path, own_photo: true,
+    ...(g.pin ? { lat: g.pin.latitude, lng: g.pin.longitude } : {}),
   }));
 }
 
