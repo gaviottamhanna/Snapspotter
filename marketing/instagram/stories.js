@@ -29,7 +29,7 @@ const S = [
   ['agencies', 'albums-outline', 'Agencies', 'Show your packages', ['Add your packages with prices and what’s included. Clients pick one and message you on WhatsApp.'], 'اعرض باقاتك وأسعارك'],
   ['faq', 'help-circle-outline', 'FAQ', 'Is SnapSpotter free?', ['Yes, browsing and booking are free.', 'Pros start with a free page; paid plans are optional.'], 'هل التطبيق مجاني؟ نعم'],
   ['faq', 'chatbubbles-outline', 'FAQ', 'Do I pay in the app?', ['No. You agree on the price and book directly with the photographer on WhatsApp.'], 'الحجز والدفع مباشرة عبر واتساب'],
-  ['faq', 'phone-portrait-outline', 'FAQ', 'When can I download it?', ['Coming soon on Android & iPhone, in English and Arabic.', 'Follow us to be the first to know.'], 'قريبًا على أندرويد وآيفون'],
+  ['faq', 'language-outline', 'FAQ', 'Arabic or English?', ['Both. The app is in English and Arabic, and search understands Arabizi too: type “3anjar” and find Anjar.'], 'التطبيق بالعربية والإنجليزية'],
 ];
 
 const html = ([, icon, kicker, title, lines, ar, bullets]) => `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -53,7 +53,7 @@ li:before{content:'✓  ';font-weight:800}
 <div class="kicker">${kicker}</div><h1>${title}</h1>
 ${bullets ? `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>` : lines.map((l) => `<p>${l}</p>`).join('')}
 <div class="ar">${ar}</div>
-<div class="foot">@snap_spotter · Coming soon</div>
+<div class="foot">@snap_spotter</div>
 </body></html>`;
 
 (async () => {
