@@ -696,8 +696,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
   const signedInUid = state.user?.verified ? state.authUid : null;
   useEffect(() => {
-    if (signedInUid) registerForPush().catch(() => {});
-  }, [signedInUid]);
+    // Admins see why a phone could not register for notifications (owner, 16 Dec 2026: no notifications arrived).
+    if (signedInUid) registerForPush().catch((e) => { if (state.serverAdmin) Alert.alert(t('push.channel'), String(e?.message ?? e)); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedInUid, state.serverAdmin]);
 
   /* --------------------------------- auth ---------------------------------- */
 

@@ -42,8 +42,14 @@ export async function registerForPush(): Promise<void> {
   if (status !== 'granted') return;
   const id = projectId();
   if (!id) return; // no EAS project yet (see README → EAS builds)
-  const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId: id });
-  await sb().rpc('register_push_token', { p_token: token, p_platform: Platform.OS });
+  let token: string;
+  try {
+    token = (await Notifications.getExpoPushTokenAsync({ projectId: id })).data;
+  } catch (e) {
+    throw new Error(`push token: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  const { error } = await sb().rpc('register_push_token', { p_token: token, p_platform: Platform.OS });
+  if (error) throw new Error(`register_push_token: ${error.message}`);
 }
 
 /** On log-out, stop sending this account's notifications to this phone. */
