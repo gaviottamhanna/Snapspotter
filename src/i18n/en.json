@@ -1851,7 +1851,10 @@
     "marked_used": "The code is marked as used.",
     "partner_after_save": "Save your page first, then switch this on.",
     "share_card": "Share a hidden gem",
-    "share_card_points": "Earn 50 points"
+    "share_card_points": "Earn 50 points",
+    "photo_by": "Photo: {{name}}",
+    "shared_gem": "Hidden Gem shared by {{name}}",
+    "open_maps": "Search on Google Maps"
   },
   "admin_gems": {
     "menu": "Hidden Gems",

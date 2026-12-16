@@ -10,6 +10,17 @@ import { sb } from './supabase';
 import { uploadPhoto } from './upload';
 
 export const GEM_POINTS = 50;
+
+/** An approved Hidden Gem, shown to everyone in Explore with the sender's name (owner, 16 Dec 2026). */
+export type PublicGem = { id: string; title: string; region: string; location: string; description: string; photoUrl: string; creditName: string };
+
+export async function publicGems(): Promise<PublicGem[]> {
+  const { data, error } = await sb().rpc('public_gems');
+  if (error) throw error;
+  return ((data ?? []) as { id: string; title: string; region: string | null; location: string | null; description: string | null; photo_url: string; credit_name: string }[]).map((r) => ({
+    id: r.id, title: r.title, region: r.region ?? '', location: r.location ?? '', description: r.description ?? '', photoUrl: r.photo_url, creditName: r.credit_name,
+  }));
+}
 export const REDEEM_TIERS = [
   { points: 100, percent: 10 },
   { points: 250, percent: 25 },

@@ -9,6 +9,7 @@ import { Chip, IconButton, Muted, PickerSheet, PremiumTick } from '../../src/com
 import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, backendEnabled, useStore } from '../../src/store/AppStore';
 import { useQuery } from '@tanstack/react-query';
 import { boostedPages } from '../../src/lib/inviteFriends';
+import { publicGems, type PublicGem } from '../../src/lib/gems';
 import { pageId } from '../../src/lib/remote';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, isGovernorate, type Place, type Region, regionMatches } from '../../src/types';
@@ -44,6 +45,7 @@ export default function Explore() {
   }, [places, region, feed]);
 
   // Owner (13 Dec 2026): pages Featured with invite points come first.
+  const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 5 * 60_000 });
   const boosts = useQuery({ queryKey: ['boosted-pages'], queryFn: boostedPages, enabled: backendEnabled, staleTime: 10 * 60_000 });
   const boosted = useMemo(() => {
     const mine = (kind: string) => (authUid ? pageId(kind as 'photographer' | 'studio', authUid) : '');
@@ -117,7 +119,7 @@ export default function Explore() {
               <StoryCircles />
               {featured.length ? <Featured items={featured} /> : null}
               <ExploreMiniSessions />
-              <HiddenGems gems={gems} />
+              <HiddenGems gems={gems} shared={sharedGems.data ?? []} />
             </>
           ) : undefined
         }
@@ -215,7 +217,7 @@ function Featured({ items }: { items: FeaturedItem[] }) {
   );
 }
 
-function HiddenGems({ gems }: { gems: Place[] }) {
+function HiddenGems({ gems, shared }: { gems: Place[]; shared: PublicGem[] }) {
   return (
     <View style={{ marginBottom: spacing.xl }}>
       <Text style={[font.h3, { marginBottom: spacing.sm }]}>{t('tabs_explore.hidden_gems_in_lebanon')}</Text>
@@ -225,7 +227,19 @@ function HiddenGems({ gems }: { gems: Place[] }) {
         keyExtractor={(p) => p.id}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: spacing.md }}
-        ListHeaderComponent={<ShareGemCard />}
+        ListHeaderComponent={
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            <ShareGemCard />
+            {/* Owner (16 Dec 2026): approved gems from people show here with "Photo: <name>". */}
+            {shared.map((g) => (
+              <Pressable key={g.id} onPress={() => router.push(`/gem/${g.id}`)} style={{ width: 150 }} accessibilityRole="button">
+                <Photo uri={g.photoUrl} thumb style={{ width: 150, height: 190, borderRadius: radius.md, backgroundColor: colors.surface }} />
+                <Text style={[font.label, { marginTop: 6 }]} numberOfLines={1}>{g.title}</Text>
+                <Muted numberOfLines={1}>{t('gems.photo_by', { name: g.creditName })}</Muted>
+              </Pressable>
+            ))}
+          </View>
+        }
         ListHeaderComponentStyle={{ marginEnd: gems.length ? spacing.md : 0 }}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/place/${item.id}`)} style={{ width: 150 }}>

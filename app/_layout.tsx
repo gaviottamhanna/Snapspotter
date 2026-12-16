@@ -132,6 +132,7 @@ function Gate() {
       <Stack.Screen name="pro/agency" options={{ title: t('agency.my_page') }} />
       <Stack.Screen name="admin-models" options={{ title: t('model.admin_title') }} />
       <Stack.Screen name="model/[id]" options={{ title: '' }} />
+      <Stack.Screen name="gem/[id]" options={{ title: '' }} />
       <Stack.Screen name="pro/model" options={{ title: t('model.my_page') }} />
       <Stack.Screen name="admin-place-photos" options={{ title: t('admin_place_photos.title') }} />
       <Stack.Screen name="pro/mini-sessions" options={{ title: t('mini.title') }} />

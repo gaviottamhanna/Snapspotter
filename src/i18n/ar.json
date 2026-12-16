@@ -1946,7 +1946,10 @@
     "marked_used": "تم تعليم الرمز كمستخدَم.",
     "partner_after_save": "احفظ صفحتك أولاً، ثم فعّل هذا الخيار.",
     "share_card": "شارك مكاناً مخفياً",
-    "share_card_points": "واربح 50 نقطة"
+    "share_card_points": "واربح 50 نقطة",
+    "photo_by": "تصوير: {{name}}",
+    "shared_gem": "جوهرة مخفية شاركها {{name}}",
+    "open_maps": "ابحث على خرائط Google"
   },
   "admin_gems": {
     "menu": "الجواهر المخفية",
