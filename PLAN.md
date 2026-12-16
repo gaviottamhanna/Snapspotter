@@ -950,3 +950,8 @@ Owner answers (16 Dec 2026): Film makers: "نفس الاستوديو" (same pric
 Owner answers (16 Dec 2026): place: new "Models" button next to Photographers / Studios / Film making / Influencers / Agencies. Age: 18+ only (admin approves each page). Price: free for now.
 
 Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
+
+### Owner, 16 Dec 2026: where approved Hidden Gems show
+> اوكي سويت له ابروف. هلا وين بتبين الصورة؟
+
+(Answer to "where should an approved Hidden Gem photo show?": "الاتنين" = both: right away in Explore's Hidden Gems row with "Photo: <name>", and the admin can turn it into a full place with a map pin.)
