@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { REVIEW_EMAIL, isReviewEmail } from '../lib/review';
 import { BASIC_PHOTO_LIMIT, LISTING_PRICE, limitsOf, type Tier } from '../lib/plans';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import * as Application from 'expo-application';
 import { Alert, AppState } from 'react-native';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CREATORS, PHOTOGRAPHERS, PLACES, REGION_CENTERS, STUDIOS } from '../data/mock';
@@ -697,7 +698,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const signedInUid = state.user?.verified ? state.authUid : null;
   useEffect(() => {
     // Admins see why a phone could not register for notifications (owner, 16 Dec 2026: no notifications arrived).
-    if (signedInUid) registerForPush().catch((e) => { if (state.serverAdmin) Alert.alert(t('push.channel'), String(e?.message ?? e)); });
+    if (signedInUid) registerForPush().catch((e) => { if (state.serverAdmin) Alert.alert(t('push.channel'), `build ${Application.nativeBuildVersion ?? '?'} · ${String(e?.message ?? e)}`); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedInUid, state.serverAdmin]);
 
