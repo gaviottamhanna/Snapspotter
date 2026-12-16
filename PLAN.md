@@ -946,3 +946,7 @@ Owner answers (16 Dec 2026): Film makers: "نفس الاستوديو" (same pric
 ## Owner message (16 Dec 2026, models section idea)
 
 "كلود ما بعرف، في فكرة المودلز like food model fashion model هول القصص وين بدنا نحطها؟ انه نفتح لهم page انه they can يفوتوا على الاب as a models. هيدي ما حدا عمله."
+
+Owner answers (16 Dec 2026): place: new "Models" button next to Photographers / Studios / Film making / Influencers / Agencies. Age: 18+ only (admin approves each page). Price: free for now.
+
+Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
