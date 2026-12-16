@@ -698,7 +698,14 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const signedInUid = state.user?.verified ? state.authUid : null;
   useEffect(() => {
     // Admins see why a phone could not register for notifications (owner, 16 Dec 2026: no notifications arrived).
-    if (signedInUid) registerForPush().catch((e) => { if (state.serverAdmin) Alert.alert(t('push.channel'), `build ${Application.nativeBuildVersion ?? '?'} · ${String(e?.message ?? e)}`); });
+    if (signedInUid) registerForPush().catch(async (e) => {
+      if (!state.serverAdmin) return;
+      // Once per app build, so the admin is not asked again on every start.
+      const key = `push-check-${Application.nativeBuildVersion ?? '?'}`;
+      if (await AsyncStorage.getItem(key)) return;
+      await AsyncStorage.setItem(key, '1');
+      Alert.alert(t('push.channel'), `build ${Application.nativeBuildVersion ?? '?'} · ${String(e?.message ?? e)}`);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedInUid, state.serverAdmin]);
 
