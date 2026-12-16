@@ -25,11 +25,13 @@ import { directionsUrl } from '../src/lib/photoMap';
 const LEBANON_CENTER: [number, number] = [35.86, 33.87];
 
 /** Owner (12 Dec 2026): villas, apartments and yachts get their own buttons beside Studios. */
-type Layer = 'Places' | 'Photographers' | 'Studios' | 'Villas' | 'Apartments' | 'Yachts';
-const LAYERS: Layer[] = ['Places', 'Photographers', 'Studios', 'Villas', 'Apartments', 'Yachts'];
+type Layer = 'Places' | 'Hidden Gems' | 'Photographers' | 'Studios' | 'Villas' | 'Apartments' | 'Yachts';
+// Owner (16 Dec 2026): Hidden Gems from people get their own button, so they do not sit on top of places.
+const LAYERS: Layer[] = ['Places', 'Hidden Gems', 'Photographers', 'Studios', 'Villas', 'Apartments', 'Yachts'];
 const TYPE_OF: Partial<Record<Layer, PlaceType>> = { Villas: 'Villa', Apartments: 'Apartment', Yachts: 'Yacht' };
 const LAYER_ICON: Record<Layer, React.ComponentProps<typeof Ionicons>['name']> = {
   Places: 'image-outline',
+  'Hidden Gems': 'diamond-outline',
   Photographers: 'camera-outline',
   Studios: 'business-outline',
   Villas: 'home-outline',
@@ -58,6 +60,7 @@ const blur = (c: Coords): Coords => ({
 
 const PIN_COLORS: Record<Layer, string> = {
   Places: colors.green,
+  'Hidden Gems': colors.gold,
   Photographers: colors.gold,
   Studios: colors.accent,
   Villas: colors.green,
@@ -105,7 +108,7 @@ export default function MapScreen() {
   // Owner (16 Dec 2026): approved Hidden Gems from people show with the places.
   const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 5 * 60_000 });
   const pins: Pin[] = useMemo(() => {
-    if (layer === 'Places') {
+    if (layer === 'Hidden Gems') {
       const gemPins: Pin[] = (sharedGems.data ?? []).flatMap((g) => {
         const c = g.coords ?? REGION_CENTERS[g.region as Region];
         return c ? [{
@@ -113,9 +116,10 @@ export default function MapScreen() {
           title: g.title, subtitle: t('gems.on_map', { name: g.creditName }), price: '', image: g.photoUrl, href: `/gem/${g.id}`,
         }] : [];
       });
-      return [...placePins(), ...gemPins];
+      // Places the admin marked as Hidden Gems show here too.
+      return [...placePins().filter((pin) => places.find((p) => p.id === pin.key)?.hiddenGem), ...gemPins];
     }
-    if (TYPE_OF[layer]) return placePins();
+    if (layer === 'Places' || TYPE_OF[layer]) return placePins();
     return otherPins();
   }, [layer, places, photographers, studios, sharedGems.data]);
 
@@ -189,7 +193,7 @@ export default function MapScreen() {
           {pins.map((p) => (
             <Marker key={p.key} id={p.key} lngLat={[p.coords.longitude, p.coords.latitude]} anchor="bottom" onPress={(e) => tap.pick(p, e)}>
               <View accessibilityLabel={p.title} style={{ alignItems: 'center' }}>
-                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={p.key.startsWith('gem:') ? colors.gold : PIN_COLORS[p.layer]} />
+                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={PIN_COLORS[p.layer]} />
               </View>
             </Marker>
           ))}

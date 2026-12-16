@@ -957,3 +957,4 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 (Answer to "where should an approved Hidden Gem photo show?": "الاتنين" = both: right away in Explore's Hidden Gems row with "Photo: <name>", and the admin can turn it into a full place with a map pin.)
 > كلود الهيدن جيمز ما بتبين على اللوكيشن على جوجل مابس، يعني على المابس هيدي اللي عاملينها فوق.
 > اي عادي حط للناس اللي عم بتحط لوكيشن اد جيمز انه هن فيهم بدهم يحطوا exact location للبليس
+> هيك كتير مبين الهيدن حد اللوكيشن اللي أنا المحطوط يعني. بيتنتبه بهذا الموضوع إنه نفصل، أو فينا نفتح كمان فوق حد ياخد الهيدن بليسز، يعني على البليسز ببينوا، على الهيدن حد هيدن بليسز.
