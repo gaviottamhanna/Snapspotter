@@ -936,3 +936,8 @@ Answers (13 Dec): frames are sold by frame shops + photographers, admin approves
 "Baad bdna nzid ll filmmaker w agencies kamen same studio w photographers"
 
 Owner answers (16 Dec 2026): Film makers: "نفس الاستوديو" (same prices as studio: $25 / $35 / $50). Agencies: "نفس الاستوديو" (Starter $25 / Plus $35 / Premium $50). Agency perks: "متل الاستوديو" (limits like studio, Premium = no limits + blue tick + top of the list, 2 free months like everyone).
+
+
+## Owner message (16 Dec 2026, sign-up name example)
+
+"ليك أول ما بيفتحوا التطبيق ما حبيت إني أنا حطيت اسمي، إنه بحس إنك حط إنه بالإكزامبل إنه اكتب your name، خلص إنه ما تحط اسمي."
