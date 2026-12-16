@@ -63,7 +63,10 @@ export async function submitGem(uid: string, g: { title: string; region: string 
 }
 
 export async function myGems(): Promise<Gem[]> {
-  const rows = check(await sb().from('hidden_gems').select('id,title,region,location,description,photo_url,status,reject_reason,created_at').order('created_at', { ascending: false }));
+  // Only this person's own gems: admins can read everyone's, which must not show here.
+  const uid = (await sb().auth.getSession()).data.session?.user.id;
+  if (!uid) return [];
+  const rows = check(await sb().from('hidden_gems').select('id,title,region,location,description,photo_url,status,reject_reason,created_at').eq('user_id', uid).order('created_at', { ascending: false }));
   return (rows as GemRow[]).map(gemOf);
 }
 
