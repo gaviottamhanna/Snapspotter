@@ -929,3 +929,8 @@ Answers (13 Dec): frames are sold by frame shops + photographers, admin approves
 "Om the first page don't forget to add also filmmaking and agencies"
 "And also can u change the eg name because what if the name is really available so u can put my name better"
 (Done: separate "Film maker" and "Agency" choices on sign-up and role screens; name example is now "e.g. Gaviotta Mhanna".)
+
+
+## Owner message (16 Dec 2026, subscriptions for film makers and agencies)
+
+"Baad bdna nzid ll filmmaker w agencies kamen same studio w photographers"
