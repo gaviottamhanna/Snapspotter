@@ -2512,5 +2512,8 @@
     "loading": "Loading models…",
     "none_match": "No models yet",
     "none_match_text": "Try another region or type, or come back soon."
+  },
+  "follow_us": {
+    "title": "Follow us on Instagram"
   }
 }

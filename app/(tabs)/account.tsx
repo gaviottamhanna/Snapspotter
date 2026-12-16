@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Switch, Text, View } from 'react-native';
+import { SNAPSPOTTER_INSTAGRAM, openInstagram } from '../../src/lib/contact';
 import { Avatar, Badge, Button, PremiumTick, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
@@ -217,6 +218,8 @@ export default function Account() {
       </Section>
 
       <Section title={t('legal.about')}>
+        {/* Owner (16 Dec 2026): people follow SnapSpotter on Instagram from the account screen. */}
+        <ListItem icon="logo-instagram" title={t('follow_us.title')} subtitle={`@${SNAPSPOTTER_INSTAGRAM}`} onPress={() => void openInstagram(SNAPSPOTTER_INSTAGRAM)} />
         <ListItem icon="book-outline" title={t('guide.title')} onPress={() => router.push('/guide')} />
         <ListItem icon="help-buoy-outline" title={t('tabs_account.help')} onPress={() => router.push('/help')} />
         <ListItem icon="bug-outline" title={t('feedback.menu')} onPress={() => router.push('/feedback')} />
