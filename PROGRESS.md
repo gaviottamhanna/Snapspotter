@@ -280,7 +280,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 17 Dec: investor pitch deck (15 slides, English) for launching outside Lebanon: https://claude.ai/artifact/LepNCLuQTuaQGmNFXNgYux. Ends with an estimated build cost ($80K–$120K) and a suggested ask ($150,000 for 2 new countries in 12 months; 50% marketing, 30% product, 20% operations). Both numbers are estimates for the owner to change. Private until the owner shares it (Share button).
 
-- ⚠️ 17 Dec: Play Console inbox: (1) "5 deep links may be failing" — expected: snapspotter.app is not live yet, so the Android app-links verification file (assetlinks.json, served by the public-page function) isn't reachable; fixes itself once the website is hosted. (2) Owner should enroll in the 15% Play service fee (Settings → Pricing and service fees → Enroll, needs an account group); otherwise Google takes 30%.
+- ⚠️ 17 Dec: Play Console inbox: (1) "5 deep links may be failing" — expected: snapspotter.app is not live yet, so the Android app-links verification file (assetlinks.json, served by the public-page function) isn't reachable; fixes itself once the website is hosted. (2) ✅ 17 Dec: enrolled in the 15% Play service fee (account group "Snapspotter", primary account only). Payout bank account NOT added yet: needs a Lebanese USD bank account with IBAN + SWIFT, name exactly as on the account (owner adds it herself; Whish probably has no IBAN).
 
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
