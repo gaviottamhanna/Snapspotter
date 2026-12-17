@@ -958,3 +958,10 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > كلود الهيدن جيمز ما بتبين على اللوكيشن على جوجل مابس، يعني على المابس هيدي اللي عاملينها فوق.
 > اي عادي حط للناس اللي عم بتحط لوكيشن اد جيمز انه هن فيهم بدهم يحطوا exact location للبليس
 > هيك كتير مبين الهيدن حد اللوكيشن اللي أنا المحطوط يعني. بيتنتبه بهذا الموضوع إنه نفصل، أو فينا نفتح كمان فوق حد ياخد الهيدن بليسز، يعني على البليسز ببينوا، على الهيدن حد هيدن بليسز.
+
+### Owner, 17 Dec 2026: pitch deck for an investor (outside Lebanon)
+> Can u create for me a pitch dick for the application
+
+> ليك عم ببعتها لحدا هو ممكن يفوت مستثمر فيها انه يطلق لي اياها برا لبنان. Do the pitch in this way and put a price بالآخر. يعني ما بعرف انت قدرة قد ايه هيدي الابليكيشن بتكلف، put this
+
+(Deck: https://claude.ai/artifact/LepNCLuQTuaQGmNFXNgYux — the price slide is an estimate of what the app would cost to build, plus a suggested investment ask; the owner decides the final numbers.)
