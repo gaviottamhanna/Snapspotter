@@ -278,6 +278,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 - ✅ (13 Dec) Photos for sale in two categories — migration 20261213000700 (live): sale_photos.era 'new' | 'old' (default new). Sell your photos: "Category: New photo / Old photo (archive)". Photos for sale list: "New photos | Old photos" switch.
 - ✅ (13 Dec) Frames — migration 20261213000800 (live, tested: a new frame is 'pending' and the seller can't list it themselves). Shop tab: 4th choice "Frames" (frame shops and photographers). Frames use the equipment board (deal 'frame'): photos, name, size, style (wood, metal, classic, modern, printed and framed, other), price, region, WhatsApp. Admin → Frames to approve (app/admin-frames.tsx); on the frame's page an admin sees Approve / Decline. Buying is on WhatsApp.
 
+- ✅ 17 Dec: investor pitch deck (15 slides, English) for launching outside Lebanon: https://claude.ai/artifact/LepNCLuQTuaQGmNFXNgYux. Ends with an estimated build cost ($80K–$120K) and a suggested ask ($150,000 for 2 new countries in 12 months; 50% marketing, 30% product, 20% operations). Both numbers are estimates for the owner to change. Private until the owner shares it (Share button).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
