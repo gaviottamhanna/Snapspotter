@@ -969,3 +969,8 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 ### Owner, 18 Dec 2026: Hidden Gems as full places, and details required
 > Kif bady hidden ybayno as a places kamen that y3ne metel rauchee w + bady bs ynhattt place nsawy aano reasearsh eno nhotloo metel l place aade mnhtlo details aanoo w mnhot kif ta2s w hek fa bady yntalab mn le am yhot place eno yaatena details aanoo
 > + bady kamen sh5s fe yfout ytfaraj a soraa bs ykbos 3leha
+> Hotelee kel aseme bldenn
+(Screenshot: the "Choose a region" list in Explore — governorates and districts. Owner wants all town/village names there.)
+> Baddy aseme deya3 kelaa tbayenn badna nhot be nos day3a kelon b kel mnt2a blbnen laan ha ynzlo lkelll mn lbnen mslan be aleb rashaya fe kaza day3a
+> Nooo don't put suria and palestine!!!
+(Only villages inside Lebanon.)
