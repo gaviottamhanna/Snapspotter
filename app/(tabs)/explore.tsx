@@ -5,14 +5,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, FlatList, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PlaceFeedCard } from '../../src/components/cards';
-import { Chip, IconButton, Muted, PickerSheet, PremiumTick } from '../../src/components/ui';
+import { Chip, IconButton, Muted, PremiumTick } from '../../src/components/ui';
 import { MY_PHOTOGRAPHER_ID, MY_STUDIO_ID, backendEnabled, useStore } from '../../src/store/AppStore';
 import { useQuery } from '@tanstack/react-query';
 import { boostedPages } from '../../src/lib/inviteFriends';
 import { publicGems, type PublicGem } from '../../src/lib/gems';
 import { pageId } from '../../src/lib/remote';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { REGIONS, isGovernorate, type Place, type Region, regionMatches } from '../../src/types';
+import { type Place, type Region, regionMatches } from '../../src/types';
+import { RegionPicker, townName } from '../../src/components/RegionPicker';
+import { isNearTown, type PickedTown } from '../../src/lib/towns';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
@@ -30,6 +32,8 @@ export default function Explore() {
   const { places, photographers, studios, track, authUid } = useStore();
   useViewSource('explore', () => track({ kind: 'feature', source: 'explore' }));
   const [region, setRegion] = useState<Region | null>(null);
+  // Owner (18 Dec 2026): a town or village can be picked too; places near it show.
+  const [town, setTown] = useState<PickedTown | null>(null);
   const [picker, setPicker] = useState(false);
   const [feed, setFeed] = useState<Feed>('For you');
   // Owner (12 Dec 2026): tapping the Explore tab while on it goes back to the top.
@@ -37,12 +41,12 @@ export default function Explore() {
   useScrollToTop(listRef);
 
   const data = useMemo(() => {
-    let list = places.filter((p) => regionMatches(region, p.region));
+    let list = town ? places.filter((p) => isNearTown(p.coords, town)) : places.filter((p) => regionMatches(region, p.region));
     if (feed === 'New') list = list.filter((p) => p.isNew);
     if (feed === 'Free') list = list.filter((p) => p.price.kind === 'free');
     if (feed === 'For rent') list = list.filter((p) => p.isRental);
     return feed === 'For you' ? proFirst(heroFirst(list)) : list; // featured places first, then the best photos
-  }, [places, region, feed]);
+  }, [places, region, town, feed]);
 
   // Owner (13 Dec 2026): pages Featured with invite points come first.
   const sharedGems = useQuery({ queryKey: ['public-gems'], queryFn: publicGems, enabled: backendEnabled, staleTime: 30_000 });
@@ -103,7 +107,7 @@ export default function Explore() {
           <IconButton icon="map" label={t('tabs_explore.map')} bg={colors.primary} color={colors.white} onPress={() => router.push('/map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
-          <Chip icon="location-outline" label={region ? tOpt(region) : t('tabs_explore.all_of_lebanon')} selected={!!region} onPress={() => setPicker(true)} />
+          <Chip icon="location-outline" label={town ? townName(town) : region ? tOpt(region) : t('tabs_explore.all_of_lebanon')} selected={!!region} onPress={() => setPicker(true)} />
           {(['For you', 'New', 'Free', 'For rent'] as Feed[]).map((f) => (
             <Chip key={f} label={tOpt(f)} selected={feed === f} onPress={() => setFeed(f)} />
           ))}
@@ -129,7 +133,15 @@ export default function Explore() {
         ListEmptyComponent={<CatalogEmpty empty={<Muted style={{ textAlign: 'center', marginTop: 40 }}>{t('tabs_explore.no_places_here_yet')}</Muted>} />}
       />
 
-      <PickerSheet visible={picker} title={t('tabs_explore.choose_a_region')} options={REGIONS} isGroup={isGovernorate} onPick={setRegion} onClose={() => setPicker(false)} />
+      <RegionPicker
+        visible={picker}
+        title={t('tabs_explore.choose_a_region')}
+        onPick={(r, tw) => {
+          setRegion(r);
+          setTown(tw);
+        }}
+        onClose={() => setPicker(false)}
+      />
     </SafeAreaView>
   );
 }

@@ -6,12 +6,12 @@
 export const REGION_GROUPS = {
   Beirut: ['Beirut'],
   'Mount Lebanon': ['Metn', 'Keserwan', 'Jounieh', 'Byblos', 'Chouf', 'Aley', 'Baabda'],
-  North: ['Batroun', 'Tripoli', 'Koura', 'Bcharre', 'Qadisha Valley', 'Ehden / Zgharta', 'Tannourine'],
+  North: ['Batroun', 'Tripoli', 'Koura', 'Bcharre', 'Qadisha Valley', 'Ehden / Zgharta', 'Tannourine', 'Minieh-Danniyeh'],
   Akkar: ['Akkar'],
   Bekaa: ['Zahle', 'Rashaya', 'West Bekaa'],
-  'Baalbek-Hermel': ['Baalbek'],
+  'Baalbek-Hermel': ['Baalbek', 'Hermel'],
   South: ['Saida', 'Jezzine', 'Tyre'],
-  Nabatieh: ['Nabatieh'],
+  Nabatieh: ['Nabatieh', 'Marjayoun', 'Hasbaya', 'Bint Jbeil'],
 } as const;
 export type Governorate = keyof typeof REGION_GROUPS;
 export type District = (typeof REGION_GROUPS)[Governorate][number];

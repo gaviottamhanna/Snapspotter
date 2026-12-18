@@ -6,13 +6,13 @@ import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { Camera, GeoJSONSource, Layer, Map, Marker, NativeUserLocation, type CameraRef } from '@maplibre/maplibre-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { photographerPrice } from '../src/components/cards';
-import { Chip, IconButton, Muted, PickerSheet, formatPrice, withLbp } from '../src/components/ui';
+import { Chip, IconButton, Muted, formatPrice, withLbp } from '../src/components/ui';
 import { REGION_CENTERS } from '../src/data/mock';
 import { backendEnabled, useStore } from '../src/store/AppStore';
 import { useQuery } from '@tanstack/react-query';
 import { publicGems } from '../src/lib/gems';
 import { colors, font, radius, spacing } from '../src/theme';
-import { REGIONS, isGovernorate, type Coords, type PlaceType, type Region } from '../src/types';
+import { type Coords, type PlaceType, type Region } from '../src/types';
 import { Photo } from '../src/components/Photo';
 import { PinTapLayer, usePinTap } from '../src/components/PinTapLayer';
 import { dirIcon, t, tJoin, tOpt } from '../src/i18n';
@@ -20,6 +20,8 @@ import { placeThumb } from '../src/lib/images';
 import { placeName } from '../src/lib/localized';
 import { useViewSource } from '../src/lib/viewSource';
 import { ZOOM, circlePolygon, useMapStyle } from '../src/lib/mapStyle';
+import { RegionPicker, townName } from '../src/components/RegionPicker';
+import type { PickedTown } from '../src/lib/towns';
 import { directionsUrl } from '../src/lib/photoMap';
 
 const LEBANON_CENTER: [number, number] = [35.86, 33.87];
@@ -94,9 +96,16 @@ export default function MapScreen() {
     })().catch(() => {});
   }, []);
 
-  const goToRegion = (r: Region | null) => {
+  // Owner (18 Dec 2026): a town or village can be picked too; the map flies to it.
+  const [townLabel, setTownLabel] = useState<string | null>(null);
+  const goToRegion = (r: Region | null, town: PickedTown | null = null) => {
     setRegion(r);
+    setTownLabel(town ? townName(town) : null);
     setSelected(null);
+    if (town) {
+      cameraRef.current?.flyTo({ center: [town.lng, town.lat], zoom: ZOOM.nearMe, duration: 600 });
+      return;
+    }
     const c = r ? REGION_CENTERS[r] : null;
     cameraRef.current?.flyTo({
       center: c ? [c.longitude, c.latitude] : LEBANON_CENTER,
@@ -210,7 +219,7 @@ export default function MapScreen() {
             style={{ flex: 1, height: 40, borderRadius: 20, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg, gap: spacing.sm }}
           >
             <Ionicons name="location-outline" size={18} color={colors.text} />
-            <Text style={font.label}>{region ? tOpt(region) : (hasLocation ? t('map.near_me') : t('map.all_of_lebanon'))}</Text>
+            <Text style={font.label}>{townLabel ?? (region ? tOpt(region) : (hasLocation ? t('map.near_me') : t('map.all_of_lebanon')))}</Text>
             <Ionicons name="chevron-down" size={16} color={colors.textMuted} style={{ marginStart: 'auto' }} />
           </Pressable>
           <IconButton icon="diamond-outline" label={t('gems.share_card')} bg={colors.white} onPress={() => router.push('/gems/new')} />
@@ -277,7 +286,7 @@ export default function MapScreen() {
         </SafeAreaView>
       ) : null}
 
-      <PickerSheet visible={picker} title={t('map.show_region')} options={REGIONS} isGroup={isGovernorate} onPick={goToRegion} onClose={() => setPicker(false)} />
+      <RegionPicker visible={picker} title={t('map.show_region')} onPick={goToRegion} onClose={() => setPicker(false)} />
     </View>
   );
 }

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-08
 
+
+### ✅ All towns and villages in "Choose a region" (18 Dec 2026)
+- Owner: "Baddy aseme deya3 kelaa ... be aleb rashaya fe kaza day3a" + "don't put Syria and Palestine".
+- src/data/towns.ts: 1,738 towns/villages in 26 districts, English + Arabic names, from OpenStreetMap (ODbL, credit shown in the list). Only places inside Lebanon's border (checked by test).
+- New official districts added: Minieh-Danniyeh, Hermel, Marjayoun, Hasbaya, Bint Jbeil.
+- New RegionPicker (src/components/RegionPicker.tsx): search box, "N villages ›" on each district opens its villages. Used in Explore (places within 6 km of the village), Map (flies to the village) and Photographers (pros covering that district).
+- Tests: src/lib/__tests__/towns.test.ts.
+- Note: Akkar / Minieh-Danniyeh border is approximate (map data had no line there).
+
 ## ✅ Done
 - **Studio offer video (owner's request 8 Dec 2026, end of PLAN.md)**: `marketing/offer-december-2026/offer-story.mp4`, a 12-second 1080x1920 Story/Reel made from the owner's $40 offer poster: parts appear one by one, the studio photo zooms into place, a light sweep crosses "$40", then it holds on the full poster. With original music made in code (`music.py`, 80 BPM, soft electric piano, pad, light drums, a bell on "$40"), so there are no copyright problems. `render.js` makes the picture again.
 - **Studio website design direction (owner's request 6 Dec 2026, end of PLAN.md)**: `studio-website/DESIGN_DIRECTION.md` — colours, type, spacing and motion rules; site map (Home, Portraits + 5 session pages, Commercial + Restaurants/Brands, Gallery, About, Contact); page-by-page layouts; copy tone for parents/couples vs businesses with sample lines; what to build in a website builder vs custom code; list of what the owner must supply. Not built yet: waiting for the owner's answers (motion OK?, keep custom site or move to a builder, About details).

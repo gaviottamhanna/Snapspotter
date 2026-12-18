@@ -6,7 +6,8 @@ import { CreatorCard, PhotographerCard, StudioCard } from '../../src/components/
 import { Chip, Empty, FilterButton, PickerSheet, Title } from '../../src/components/ui';
 import { MY_CREATOR_ID, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { CONTENT_TYPES, type ContentType, REGIONS, SPECIALTIES, isGovernorate, type Region, type Specialty, regionMatches } from '../../src/types';
+import { RegionPicker, townName } from '../../src/components/RegionPicker';
+import { CONTENT_TYPES, type ContentType, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t, tOpt } from '../../src/i18n';
 import { photosLast, proFirst, sortByRating, tickFirst } from '../../src/lib/rating';
@@ -36,6 +37,8 @@ export default function BookAPhotographer() {
   const serviceLabel = (o: Service) => t(o === 'sessions' ? 'c_cards.photo_sessions' : 'c_cards.space_rental');
   useViewSource('photographers', () => track({ kind: 'feature', source: 'photographers' }));
   const [region, setRegion] = useState<Region | null>(null);
+  // Owner (18 Dec 2026): a village can be picked; pros covering its district show.
+  const [townLabel, setTownLabel] = useState<string | null>(null);
   const [type, setType] = useState<Specialty | null>(null);
   const [price, setPrice] = useState<PriceF | null>(null);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
@@ -142,7 +145,7 @@ export default function BookAPhotographer() {
               })}
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-              <FilterButton label={t('tabs_photographers.region')} value={region && tOpt(region)} onPress={() => setOpen('region')} />
+              <FilterButton label={t('tabs_photographers.region')} value={townLabel ?? (region && tOpt(region))} onPress={() => setOpen('region')} />
               {isModels ? (
                 <>
                   <FilterButton label={t('model.types')} value={modelType && t(`model.type_${modelType}`)} onPress={() => setOpen('modelType')} />
@@ -190,7 +193,15 @@ export default function BookAPhotographer() {
           />
         }
       />
-      <PickerSheet visible={open === 'region'} title={t('tabs_photographers.region')} options={REGIONS} isGroup={isGovernorate} onPick={setRegion} onClose={() => setOpen(null)} />
+      <RegionPicker
+        visible={open === 'region'}
+        title={t('tabs_photographers.region')}
+        onPick={(r, tw) => {
+          setRegion(r);
+          setTownLabel(tw ? townName(tw) : null);
+        }}
+        onClose={() => setOpen(null)}
+      />
       <PickerSheet visible={open === 'type'} title={t('tabs_photographers.type_of_shoot')} allLabel={t('tabs_photographers.any')} options={SPECIALTIES} onPick={setType} onClose={() => setOpen(null)} />
       <PickerSheet visible={open === 'price'} title={t('tabs_photographers.price')} allLabel={t('tabs_photographers.any')} options={PRICE} onPick={setPrice} onClose={() => setOpen(null)} />
       <PickerSheet visible={open === 'content'} title={t('tabs_photographers.content')} allLabel={t('tabs_photographers.any')} options={CONTENT_TYPES} onPick={setContent} onClose={() => setOpen(null)} />

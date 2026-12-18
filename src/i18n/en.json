@@ -932,7 +932,12 @@
     "Apartments": "Apartments",
     "Yachts": "Yachts",
     "Film making": "Film making",
-    "Hidden Gems": "Hidden Gems"
+    "Hidden Gems": "Hidden Gems",
+    "Minieh-Danniyeh": "Minieh-Danniyeh",
+    "Hermel": "Hermel",
+    "Marjayoun": "Marjayoun",
+    "Hasbaya": "Hasbaya",
+    "Bint Jbeil": "Bint Jbeil"
   },
   "whatsapp": {
     "photographer": "Hi {{name}}, I found you on SnapSpotter and I'd like to book a photoshoot.",
@@ -2560,5 +2565,15 @@
   },
   "follow_us": {
     "title": "Follow us on Instagram"
+  },
+  "towns": {
+    "search": "Search a town or village",
+    "villages": "{{count}} villages",
+    "back": "Back to regions",
+    "all_district": "All of {{district}}",
+    "none": "No town or village with this name.",
+    "credit": "Town names: © OpenStreetMap contributors",
+    "near": "Near {{town}}",
+    "clear": "Clear"
   }
 }

@@ -968,7 +968,12 @@
     "Apartments": "الشقق",
     "Yachts": "اليخوت",
     "Film making": "صناعة الأفلام",
-    "Hidden Gems": "الجواهر المخفية"
+    "Hidden Gems": "الجواهر المخفية",
+    "Minieh-Danniyeh": "المنية - الضنية",
+    "Hermel": "الهرمل",
+    "Marjayoun": "مرجعيون",
+    "Hasbaya": "حاصبيا",
+    "Bint Jbeil": "بنت جبيل"
   },
   "whatsapp": {
     "photographer": "مرحباً {{name}}، وجدتك على SnapSpotter وأرغب بحجز جلسة تصوير.",
@@ -2699,5 +2704,15 @@
   },
   "follow_us": {
     "title": "تابعنا على إنستغرام"
+  },
+  "towns": {
+    "search": "ابحث عن مدينة أو قرية",
+    "villages": "{{count}} قرية",
+    "back": "العودة إلى المناطق",
+    "all_district": "كل {{district}}",
+    "none": "لا توجد مدينة أو قرية بهذا الاسم.",
+    "credit": "أسماء البلدات: © مساهمو OpenStreetMap",
+    "near": "بالقرب من {{town}}",
+    "clear": "مسح"
   }
 }
