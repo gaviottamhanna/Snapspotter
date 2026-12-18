@@ -653,10 +653,10 @@ select pg_temp.check((select credits = 0 from listing_credits where user_id = '0
 -- Hidden Gems: points and discount codes
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
-select pg_temp.expect_error($$insert into hidden_gems (title, location, description, photo_url, own_photo) values ('Secret cove', 'Batroun coast', 'A quiet cove with clear water', 'https://x.test/a.jpg', false)$$, 'own_photo');
-insert into hidden_gems (title, location, description, photo_url, own_photo) values ('Secret cove', 'Batroun coast', 'A quiet cove with clear water', 'https://x.test/a.jpg', true);
-insert into hidden_gems (title, location, description, photo_url, own_photo) values ('Old mill', 'Chouf', 'A stone mill by the river', 'https://x.test/b.jpg', true);
-select pg_temp.expect_error($$insert into hidden_gems (title, location, description, photo_url, own_photo, status) values ('Cheat', 'Chouf', 'Approving my own gem', 'https://x.test/c.jpg', true, 'approved')$$, 'row-level security');
+select pg_temp.expect_error($$insert into hidden_gems (title, location, description, photo_url, own_photo, how_to_get, best_time, entry) values ('Secret cove', 'Batroun coast', 'A quiet cove with clear water', 'https://x.test/a.jpg', false, 'Walk down from the old road', 'Sunset', 'free')$$, 'own_photo');
+insert into hidden_gems (title, location, description, photo_url, own_photo, how_to_get, best_time, entry) values ('Secret cove', 'Batroun coast', 'A quiet cove with clear water', 'https://x.test/a.jpg', true, 'Walk down from the old road', 'Sunset', 'free');
+insert into hidden_gems (title, location, description, photo_url, own_photo, how_to_get, best_time, entry) values ('Old mill', 'Chouf', 'A stone mill by the river', 'https://x.test/b.jpg', true, 'Follow the river path 10 min', 'Morning', 'free');
+select pg_temp.expect_error($$insert into hidden_gems (title, location, description, photo_url, own_photo, status, how_to_get, best_time, entry) values ('Cheat', 'Chouf', 'Approving my own gem', 'https://x.test/c.jpg', true, 'approved', 'Follow the river path 10 min', 'Morning', 'free')$$, 'row-level security');
 select pg_temp.expect_error($$update hidden_gems set status = 'approved'$$, 'permission denied');
 select pg_temp.expect_error($$select admin_review_gem((select id from hidden_gems where title = 'Old mill'), true)$$, 'NOT_ADMIN');
 select pg_temp.expect_error($$select redeem_points(100, 'photo_session')$$, 'NOT_ENOUGH_POINTS');

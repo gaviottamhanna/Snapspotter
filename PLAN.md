@@ -965,3 +965,7 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > ليك عم ببعتها لحدا هو ممكن يفوت مستثمر فيها انه يطلق لي اياها برا لبنان. Do the pitch in this way and put a price بالآخر. يعني ما بعرف انت قدرة قد ايه هيدي الابليكيشن بتكلف، put this
 
 (Deck: https://claude.ai/artifact/LepNCLuQTuaQGmNFXNgYux — the price slide is an estimate of what the app would cost to build, plus a suggested investment ask; the owner decides the final numbers.)
+
+### Owner, 18 Dec 2026: Hidden Gems as full places, and details required
+> Kif bady hidden ybayno as a places kamen that y3ne metel rauchee w + bady bs ynhattt place nsawy aano reasearsh eno nhotloo metel l place aade mnhtlo details aanoo w mnhot kif ta2s w hek fa bady yntalab mn le am yhot place eno yaatena details aanoo
+> + bady kamen sh5s fe yfout ytfaraj a soraa bs ykbos 3leha

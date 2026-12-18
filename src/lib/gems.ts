@@ -11,15 +11,25 @@ import { uploadPhoto } from './upload';
 
 export const GEM_POINTS = 50;
 
+/** What the sender tells about a gem (owner, 18 Dec 2026: details are required for new gems). */
+export type GemEntry = 'free' | 'paid' | 'unknown';
+export type GemParking = 'yes' | 'no' | 'unknown';
+export type GemDetails = { howToGet: string; bestTime: string; entry: GemEntry | null; entryFee: string; parking: GemParking | null; tips: string };
+type DetailRow = { how_to_get: string | null; best_time: string | null; entry: GemEntry | null; entry_fee: string | null; parking: GemParking | null; tips: string | null };
+const detailsOf = (r: DetailRow): GemDetails => ({
+  howToGet: r.how_to_get ?? '', bestTime: r.best_time ?? '', entry: r.entry, entryFee: r.entry_fee ?? '', parking: r.parking, tips: r.tips ?? '',
+});
+
 /** An approved Hidden Gem, shown to everyone in Explore with the sender's name (owner, 16 Dec 2026). */
-export type PublicGem = { id: string; title: string; region: string; location: string; description: string; photoUrl: string; creditName: string; coords: { latitude: number; longitude: number } | null };
+export type PublicGem = { id: string; title: string; region: string; location: string; description: string; photoUrl: string; creditName: string; coords: { latitude: number; longitude: number } | null } & GemDetails;
 
 export async function publicGems(): Promise<PublicGem[]> {
   const { data, error } = await sb().rpc('public_gems');
   if (error) throw error;
-  return ((data ?? []) as { id: string; title: string; region: string | null; location: string | null; description: string | null; photo_url: string; credit_name: string; lat: number | null; lng: number | null }[]).map((r) => ({
+  return ((data ?? []) as ({ id: string; title: string; region: string | null; location: string | null; description: string | null; photo_url: string; credit_name: string; lat: number | null; lng: number | null } & DetailRow)[]).map((r) => ({
     id: r.id, title: r.title, region: r.region ?? '', location: r.location ?? '', description: r.description ?? '', photoUrl: r.photo_url, creditName: r.credit_name,
     coords: r.lat != null && r.lng != null ? { latitude: r.lat, longitude: r.lng } : null,
+    ...detailsOf(r),
   }));
 }
 export const REDEEM_TIERS = [
@@ -52,12 +62,15 @@ const gemOf = (r: GemRow): Gem => ({
   photoUrl: r.photo_url, status: r.status, rejectReason: r.reject_reason, createdAt: ms(r.created_at)!,
 });
 
-export async function submitGem(uid: string, g: { title: string; region: string | null; location: string; description: string; photoUri: string; pin?: { latitude: number; longitude: number } | null }) {
+export async function submitGem(uid: string, g: { title: string; region: string | null; location: string; description: string; photoUri: string; pin?: { latitude: number; longitude: number } | null; details: GemDetails }) {
   const id = `gem-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
   const up = await uploadPhoto('places', uid, id, g.photoUri);
   check(await sb().from('hidden_gems').insert({
     title: g.title.trim(), region: g.region, location: g.location.trim(), description: g.description.trim(),
     photo_url: up.url, photo_path: up.path, own_photo: true,
+    how_to_get: g.details.howToGet.trim(), best_time: g.details.bestTime.trim(), entry: g.details.entry,
+    entry_fee: g.details.entry === 'paid' ? g.details.entryFee.trim() || null : null,
+    parking: g.details.parking, tips: g.details.tips.trim() || null,
     ...(g.pin ? { lat: g.pin.latitude, lng: g.pin.longitude } : {}),
   }));
 }
@@ -99,15 +112,35 @@ export async function redeem(points: number, appliesTo: AppliesTo): Promise<stri
 
 /* ------------------------------------------------------------- admin */
 
-export type AdminGem = Gem & { userName: string };
+export type AdminGem = Gem & GemDetails & { userName: string; coords: { latitude: number; longitude: number } | null; placeId: string | null };
 
-export async function adminGems(): Promise<AdminGem[]> {
-  const rows = check(await sb().rpc('admin_gems', { p_status: 'pending' }));
-  return (rows as (GemRow & { user_name: string })[]).map((r) => ({ ...gemOf({ ...r, reject_reason: null }), userName: r.user_name }));
+export async function adminGems(status: GemStatus = 'pending'): Promise<AdminGem[]> {
+  const rows = check(await sb().rpc('admin_gems', { p_status: status }));
+  return (rows as (GemRow & DetailRow & { user_name: string; lat: number | null; lng: number | null; place_id: string | null })[]).map((r) => ({
+    ...gemOf({ ...r, reject_reason: null }), ...detailsOf(r), userName: r.user_name,
+    coords: r.lat != null && r.lng != null ? { latitude: r.lat, longitude: r.lng } : null, placeId: r.place_id,
+  }));
 }
 
 export async function adminReviewGem(id: string, approve: boolean, reason?: string) {
   check(await sb().rpc('admin_review_gem', { p_gem: id, p_approve: approve, p_reason: reason ?? null }));
+}
+
+/** Owner (18 Dec 2026): an approved gem becomes a full live place (like Raouche), photo credited to the sender. */
+export type GemPlaceForm = {
+  name: string; nameAr: string; type: string; region: string; description: string; descriptionAr: string;
+  lat: number; lng: number; bestTime: string; bestTimeAr: string; hours: string;
+  entryStatus: 'free' | 'paid' | 'check'; entryFee: string; entryFeeAr: string; parking: boolean | null; warning: string; warningAr: string;
+};
+
+export async function adminGemToPlace(gemId: string, f: GemPlaceForm): Promise<string> {
+  return check(await sb().rpc('admin_gem_to_place', {
+    p_gem: gemId, p_name: f.name, p_name_ar: f.nameAr, p_type: f.type, p_region: f.region,
+    p_description: f.description, p_description_ar: f.descriptionAr, p_lat: f.lat, p_lng: f.lng,
+    p_best_time: f.bestTime, p_best_time_ar: f.bestTimeAr, p_hours: f.hours,
+    p_entry_status: f.entryStatus, p_entry_fee: f.entryFee, p_entry_fee_ar: f.entryFeeAr, p_parking: f.parking,
+    p_warning: f.warning, p_warning_ar: f.warningAr,
+  })) as string;
 }
 
 /* ------------------------------------------- photographers and studios */
@@ -134,7 +167,7 @@ export async function applyCode(kind: ProKind, uid: string, code: string, mark: 
 /** Database refusals → text keys in gems.*. */
 export function gemErrorKey(e: unknown): string {
   const m = e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e);
-  for (const k of ['GEM_QUEUE_FULL', 'NOT_ENOUGH_POINTS', 'CODE_NOT_FOUND', 'CODE_USED', 'CODE_OWN', 'CODE_WRONG_KIND', 'CODES_NOT_ACCEPTED', 'ACCOUNT_SUSPENDED'])
+  for (const k of ['GEM_DETAILS_NEEDED', 'LOCATION_NEEDED', 'GEM_ALREADY_PLACE', 'GEM_QUEUE_FULL', 'NOT_ENOUGH_POINTS', 'CODE_NOT_FOUND', 'CODE_USED', 'CODE_OWN', 'CODE_WRONG_KIND', 'CODES_NOT_ACCEPTED', 'ACCOUNT_SUSPENDED'])
     if (m.includes(k)) return `gems.err_${k.toLowerCase()}`;
   return '';
 }
