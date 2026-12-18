@@ -11,6 +11,21 @@ Last updated: 2026-12-08
 - Tests: src/lib/__tests__/towns.test.ts.
 - Note: Akkar / Minieh-Danniyeh border is approximate (map data had no line there).
 
+
+### ✅ Only real tourist places with good photos (18 Dec 2026)
+- Owner: "Ma bady matarh eno tari2 ... aya mahal msh hekk mnshelo w baaden nes btsyr tzidd".
+- Reviewed all 84 live places and their photos by eye. Nothing deleted (reversible):
+  - 23 places set to status 'paused': v-aley, p5, o-bhamdoun, o-broummana, v-hammana, o-teleferique, v-kfardebian, p1, p9, o-bentael, o-abbasiyeh-beach, o-aub-museum, o-hasbaya-citadel, o-chnaniir, o-deirharf, o-jaj, o-marjayoun, o-khan-saboun, o-minjez, o-palm-islands, o-sfireh, o-bsous, o-souk-khan.
+    (Bad/unrelated photos — roads, city blocks, crowds — or no photo at all.) Rentals (pl-r-*) kept.
+  - 23 photos set hidden=true (roads, parking, signs, strangers' faces, close-ups).
+  - To bring a place back: `update places set status='live' where id='...'`, or admin → places.
+- App: the public catalog never loads hidden photos, even for admins (src/lib/remote.ts).
+- 61 places live now.
+
+### 🔄 Tourist spots from the map (option 1 chosen by owner)
+- DB done and live: map_spots (394 spots, OSM/ODbL), admin_skip_spot, admin_spot_to_place (photo required). Test: supabase/tests/map_spots_test.sql passed.
+- Next: admin screens (list + "Add as place" form with photo upload and "I may use this photo" check).
+
 ## ✅ Done
 - **Studio offer video (owner's request 8 Dec 2026, end of PLAN.md)**: `marketing/offer-december-2026/offer-story.mp4`, a 12-second 1080x1920 Story/Reel made from the owner's $40 offer poster: parts appear one by one, the studio photo zooms into place, a light sweep crosses "$40", then it holds on the full poster. With original music made in code (`music.py`, 80 BPM, soft electric piano, pad, light drums, a bell on "$40"), so there are no copyright problems. `render.js` makes the picture again.
 - **Studio website design direction (owner's request 6 Dec 2026, end of PLAN.md)**: `studio-website/DESIGN_DIRECTION.md` — colours, type, spacing and motion rules; site map (Home, Portraits + 5 session pages, Commercial + Restaurants/Brands, Gallery, About, Contact); page-by-page layouts; copy tone for parents/couples vs businesses with sample lines; what to build in a website builder vs custom code; list of what the owner must supply. Not built yet: waiting for the owner's answers (motion OK?, keep custom site or move to a builder, About details).

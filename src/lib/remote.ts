@@ -205,7 +205,8 @@ export async function fetchCatalog(myUid?: string): Promise<Catalog> {
   const c = sb();
   const [places, placePhotos, phs, sts, crs, portfolio, contactFlags, blocks, verifiedRows, ratings, proRows, featuredRows, claimableRows] = await Promise.all([
     c.from('places_public').select('*').eq('status', 'live').then(check),
-    c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').then(check),
+    // Admins can read hidden photos too (RLS); the public catalog never shows them (owner, 18 Dec 2026).
+    c.from('place_photos').select('id,place_id,url,thumb_url,is_owner_upload,position,author,license,license_url,source_url,source').eq('hidden', false).then(check),
     c.from('photographers').select('*').eq('status', 'published').then(check),
     c.from('studios').select('*').eq('status', 'published').then(check),
     c.from('creators').select('*').eq('open_to_collab', true).then(check),

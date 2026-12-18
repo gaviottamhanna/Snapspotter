@@ -975,3 +975,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > Nooo don't put suria and palestine!!!
 (Only villages inside Lebanon.)
 > Fe shi matrah seya7ye be alba deya3 nzdion
+> (Screenshot: Hammana Valley place with a highway bridge photo) Ma habyt sowar le mahtoten eno haw sowar tari22
+> Ma bady matarh eno tari2 bady kel lmatarh le mahtotn ykonnnn anjad nes btzoron w heny maken seye7yy w sowar hek ykono aya mahal msh hekk mnshelo w baaden nes btsyr tzidd
