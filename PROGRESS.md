@@ -308,6 +308,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 18 Dec: Hidden Gems → full places (PLAN.md, owner 18 Dec). Migration `20261218000100_gem_places.sql` (live, test `supabase/tests/gem_places_test.sql` 8 checks pass): new gem details (how to get there, best time, entry + price, parking, tips); how-to-get/best-time/entry required for new gems (trigger, GEM_DETAILS_NEEDED); `admin_gem_to_place` makes an approved gem a live official place (hidden_gem, is_new, photo copied with the sender's credit, gem.place_id set so it leaves the shared list). App: share form asks the details; gem page shows them and opens the photo full screen on tap; Admin → Hidden Gems: after approving, "Make it a place" (also a list of approved gems waiting), new screen `app/admin-gem-place.tsx` prefilled from the gem, admin adds research, Google Maps link/pin required. Note: the full rules_test.sql stops at an old page_invites duplicate-key error (already there before this change).
 
+- ✅ TestFlight guide for the person uploading the iOS build: docs/TESTFLIGHT_GUIDE.md (+ PDF). Apple enrollment: new order on 20 Dec 2026 under Omar Mhanna's account (name matches the card), waiting for activation.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
