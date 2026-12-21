@@ -979,3 +979,6 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > Ma bady matarh eno tari2 bady kel lmatarh le mahtotn ykonnnn anjad nes btzoron w heny maken seye7yy w sowar hek ykono aya mahal msh hekk mnshelo w baaden nes btsyr tzidd
 > (21 Dec 2026, about Saeed's test Hidden Gems) Laa t3ol saeed bs ynzl app mnshelon laan ma bady ybayno ana bs bady ash5s yhoto sowaron as gems bady sowar w locationss anjad hlween w kharj tswyr
 (Keep the testers' Hidden Gems until launch, then hide them. Only real, beautiful, photo-worthy places with real photos become gems.)
+> (21 Dec 2026, villas) Tayb jebtlak villas with their locations
+> Bs s7abena yftaho mnaatehon access w bs nzl app mnbaatlon message zkrni
+(Villa owners get access to their pages; message them when the app launches. The owner then sent a list of 15 villas: AMANI Batroun, Maison Grès, Beit Colette, Noqta Private Villa, Villa Ivy, Beit Mona, Beit Trad, Villa Chamoun, Beit Noun, Bouyouti, Villa Clara, Scappa Resort, Villa Joie, LÀ Guesthouses, Beit El Hawr; top five: AMANI Batroun, Beit Trad, Maison Grès, Villa Chamoun, Beit Colette.)

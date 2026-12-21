@@ -87,6 +87,7 @@ Do each in **English and Arabic**, on an **iPhone** and an **Android phone**:
 - [ ] Admin: approve a page, Pages and invites, claim approval
 
 ## 8. Build and publish
+- [ ] On launch day: send the villa owners (the owner's friends) a WhatsApp message with their invite link from Admin → Pages and invites, so they get access to their villa page (owner, 21 Dec)
 - [ ] On launch day: hide the testers' Hidden Gems (Saeed's "Mount Hermon" and "Sawfar", 16 Dec): set them to `rejected` with reason "test before launch" (owner, 21 Dec: only new, real gems after launch)
 - [ ] After the app is live: put the App Store link in Supabase → `app_settings` → `store_urls` (README → Updates after launch)
 - [ ] `npx eas build --platform all --profile production`
