@@ -310,6 +310,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ TestFlight guide for the person uploading the iOS build: docs/TESTFLIGHT_GUIDE.md (+ PDF). Apple enrollment: new order on 20 Dec 2026 under Omar Mhanna's account (name matches the card), waiting for activation.
 
+- 21 Dec: push works on build 5 (an Android phone registered a token). Support WhatsApp number still empty (owner will get a business line; until then email only; set it in app_settings.support.whatsapp, no build needed). Testers' Hidden Gems stay until launch, then hidden (LAUNCH_CHECKLIST 8).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

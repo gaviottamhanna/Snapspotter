@@ -977,3 +977,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > Fe shi matrah seya7ye be alba deya3 nzdion
 > (Screenshot: Hammana Valley place with a highway bridge photo) Ma habyt sowar le mahtoten eno haw sowar tari22
 > Ma bady matarh eno tari2 bady kel lmatarh le mahtotn ykonnnn anjad nes btzoron w heny maken seye7yy w sowar hek ykono aya mahal msh hekk mnshelo w baaden nes btsyr tzidd
+> (21 Dec 2026, about Saeed's test Hidden Gems) Laa t3ol saeed bs ynzl app mnshelon laan ma bady ybayno ana bs bady ash5s yhoto sowaron as gems bady sowar w locationss anjad hlween w kharj tswyr
+(Keep the testers' Hidden Gems until launch, then hide them. Only real, beautiful, photo-worthy places with real photos become gems.)
