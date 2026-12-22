@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, Pressable, Text } from 'react-native';
 import { Button, Field, Screen, Title } from '../../src/components/ui';
 import { t } from '../../src/i18n';
 import { isReviewEmail } from '../../src/lib/review';
 import { PASSWORD_MIN, backendEnabled, useStore } from '../../src/store/AppStore';
+import { colors, font, spacing, weight } from '../../src/theme';
 
 /**
  * Forgot password, or first time with a password (owner, 21 Dec 2026): the person chooses a new
@@ -77,6 +78,9 @@ export default function Forgot() {
         error={touched ? errors.confirm : undefined}
       />
       <Button title={busy ? t('auth_login.sending_code') : t('auth_password.send_code')} disabled={busy} onPress={submit} />
+      <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/login'))} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
+        <Text style={[font.body, { color: colors.primary, ...weight('700') }]}>{t('auth_password.back_to_login')}</Text>
+      </Pressable>
     </Screen>
   );
 }

@@ -2590,6 +2590,7 @@
     "too_short": "Use at least {{n}} characters.",
     "no_match": "The passwords don't match.",
     "send_code": "Send code",
-    "review_account": "This account signs in with its password only."
+    "review_account": "This account signs in with its password only.",
+    "back_to_login": "Back to log in"
   }
 }

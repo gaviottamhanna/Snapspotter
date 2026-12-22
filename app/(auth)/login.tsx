@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
-import { CodeChannelPicker } from '../../src/components/CodeChannel';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 import { Button, Field, PickerSheet, Screen, Title, styles as ui } from '../../src/components/ui';
 import { t } from '../../src/i18n';
@@ -14,7 +13,7 @@ import { COUNTRY_CODES } from './signup';
 export default function Login() {
   const { logIn, logInWithPassword } = useStore();
   const [password, setPassword] = useState('');
-  const [channel, setChannel] = useState<CodeChannel>('email');
+  const [channel] = useState<CodeChannel>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('+961');
   const [phone, setPhone] = useState('');
@@ -42,7 +41,7 @@ export default function Login() {
     <Screen>
       <LanguageSwitch style={{ alignSelf: 'flex-end', marginBottom: spacing.md }} />
       <Title sub={channel === 'email' ? t('auth_login.with_password') : t('auth_login.we_ll_send_a_code_any')}>{t('auth_login.welcome_back')}</Title>
-      <CodeChannelPicker value={channel} onChange={setChannel} />
+      {/* Log in is by email and password now (owner, 22 Dec 2026); WhatsApp codes stay for sign-up. */}
       {channel === 'email' ? (
         <>
           <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" placeholder="you@example.com" />
