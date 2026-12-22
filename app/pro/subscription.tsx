@@ -141,6 +141,9 @@ export default function Subscription() {
         )}
       </Card>
 
+      {/* Owner (22 Dec 2026): all plans at the top, not at the bottom. */}
+      <OtherPlans />
+
       {sub.plan === 'trial' ? (
         <Section title={t('plans.sell_in_free_months', { price: SELL_UNLOCK_PRICE })}>
           {sub.sellingUnlocked ? (
@@ -252,7 +255,6 @@ export default function Subscription() {
 
       <Muted style={{ marginTop: spacing.md }}>{t('plans.basic_note', { count: planLimits(kind, 'basic').photos })}</Muted>
 
-      <OtherPlans />
 
       {storeSelling ? (
         <View style={{ marginTop: spacing.xl, gap: spacing.sm }}>
