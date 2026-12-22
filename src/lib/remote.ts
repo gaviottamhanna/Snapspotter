@@ -1192,7 +1192,7 @@ export async function adminDecideVerification(userId: string, approve: boolean, 
 
 /* ---------------------------------- reviews ---------------------------------- */
 
-export type ReviewPageKind = 'photographer' | 'studio' | 'creator' | 'place';
+export type ReviewPageKind = 'photographer' | 'studio' | 'creator' | 'place' | 'agency' | 'model';
 export type Review = {
   id: string;
   pageKind: ReviewPageKind;

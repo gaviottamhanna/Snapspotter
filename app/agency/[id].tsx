@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Linking, Text, View, useWindowDimensions } fr
 import { Photo } from '../../src/components/Photo';
 import { WhatsAppButton } from '../../src/components/contact';
 import { SafetyActions } from '../../src/components/Safety';
+import { ReviewsSection } from '../../src/components/Reviews';
 import { Avatar, Badge, Body, Button, Card, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { t, tOpt } from '../../src/i18n';
 import { agencyContact, agencyErrorKey, getAgency, packagePrice, reviewAgency } from '../../src/lib/agencies';
@@ -105,6 +106,8 @@ export default function AgencyPage() {
         </Section>
       ) : null}
 
+      {/* Owner (22 Dec 2026): stars for agencies too. */}
+      {a.status === 'published' ? <ReviewsSection kind="agency" id={a.id} name={a.name} isOwner={own} /> : null}
       {!own ? <SafetyActions target={{ kind: 'agency', id: a.id, name: a.name }} afterBlock={() => router.back()} /> : null}
     </Screen>
   );

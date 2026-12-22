@@ -10,7 +10,7 @@ import { RegionPicker, townName } from '../../src/components/RegionPicker';
 import { CONTENT_TYPES, type ContentType, SPECIALTIES, type Region, type Specialty, regionMatches } from '../../src/types';
 import { CatalogEmpty } from '../../src/components/CatalogState';
 import { t, tOpt } from '../../src/i18n';
-import { photosLast, proFirst, sortByRating, tickFirst } from '../../src/lib/rating';
+import { isTrusted, photosLast, proFirst, sortByRating, tickFirst } from '../../src/lib/rating';
 import { useViewSource } from '../../src/lib/viewSource';
 import { useQuery } from '@tanstack/react-query';
 import { AgencyCard } from '../../src/components/AgencyCard';
@@ -53,7 +53,7 @@ export default function BookAPhotographer() {
         if ((p.category === 'filmmaking') !== (mode === 'filmmakers')) return false;
         if (region && !p.regions.some((r) => regionMatches(region, r))) return false;
         if (type && !p.specialties.includes(type)) return false;
-        if (verifiedOnly && !p.verified) return false;
+        if (verifiedOnly && !isTrusted(p)) return false;
         if (fourUp && !((p.rating?.average ?? 0) >= 4)) return false;
         const sp = p.startingPrice;
         if (price === 'Ask for quote' && sp != null) return false;
@@ -79,7 +79,7 @@ export default function BookAPhotographer() {
         if (price === 'Under $150' && !(sp != null && sp < 150)) return false;
         if (price === '$150 – $500' && !(sp != null && sp >= 150 && sp <= 500)) return false;
         if (price === '$500+' && !(sp != null && sp > 500)) return false;
-        if (verifiedOnly && !s.verified) return false;
+        if (verifiedOnly && !isTrusted(s)) return false;
         if (fourUp && !((s.rating?.average ?? 0) >= 4)) return false;
         return true;
       })), (s) => s.images.length > 0),
@@ -91,7 +91,7 @@ export default function BookAPhotographer() {
         if (c.id === MY_CREATOR_ID) return false;
         if (region && !regionMatches(region, c.region)) return false;
         if (content && !c.contentTypes.includes(content)) return false;
-        if (verifiedOnly && !c.verified) return false;
+        if (verifiedOnly && !isTrusted(c)) return false;
         if (fourUp && !((c.rating?.average ?? 0) >= 4)) return false;
         return true;
       })), (c) => c.samples.length > 0 || !!c.avatar)),

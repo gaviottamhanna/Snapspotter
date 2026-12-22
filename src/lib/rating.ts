@@ -59,3 +59,9 @@ function hash(s: string) {
 export function dailyPick<T extends { id: string }>(xs: T[], day: string, count: number): T[] {
   return [...xs].sort((a, b) => hash(day + a.id) - hash(day + b.id) || a.id.localeCompare(b.id)).slice(0, count);
 }
+
+/**
+ * "Verified only" (owner, 22 Dec 2026): a page with a checked ID or a blue tick (Premium plan,
+ * influencer tick) counts as verified; before, a blue-ticked studio disappeared from the list.
+ */
+export const isTrusted = (x: { verified?: boolean; premium?: boolean; tick?: boolean }) => !!(x.verified || x.premium || x.tick);

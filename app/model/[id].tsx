@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Text, View, useWindowDimensions } from 'react
 import { Photo } from '../../src/components/Photo';
 import { WhatsAppButton } from '../../src/components/contact';
 import { SafetyActions } from '../../src/components/Safety';
+import { ReviewsSection } from '../../src/components/Reviews';
 import { Badge, Body, Button, Empty, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { t, tOpt } from '../../src/i18n';
 import { ageOf, getModel, modelContact, modelErrorKey, reviewModel } from '../../src/lib/models';
@@ -100,6 +101,8 @@ export default function ModelPage() {
         </Section>
       ) : null}
 
+      {/* Owner (22 Dec 2026): stars for models too. */}
+      {m.status === 'published' ? <ReviewsSection kind="model" id={m.id} name={m.name} isOwner={own} /> : null}
       {!own ? <SafetyActions target={{ kind: 'model', id: m.id, name: m.name }} afterBlock={() => router.back()} /> : null}
     </Screen>
   );

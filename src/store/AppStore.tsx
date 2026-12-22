@@ -868,7 +868,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
     const proOf = (kind: ProKind) => (kind === 'photographer' ? s.photographer : s.studio);
     /** The id the server knows a page by (my own pages have a local alias). */
-    const serverId = (_kind: ConversationTarget['kind'] | SavedKind, id: string) =>
+    const serverId = (_kind: ConversationTarget['kind'] | SavedKind | 'agency' | 'model', id: string) =>
       s.authUid && id === MY_PHOTOGRAPHER_ID
         ? remote.pageId('photographer', s.authUid)
         : s.authUid && id === MY_STUDIO_ID

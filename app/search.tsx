@@ -1,3 +1,4 @@
+import { isTrusted } from '../src/lib/rating';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -89,15 +90,16 @@ export default function Search() {
           matches(`${p.name} ${both([...p.regions, ...p.regions.map(governorateOf), ...p.specialties])} ${p.bio}`, q) &&
           (!region || p.regions.some((r) => regionMatches(region, r))) &&
           (!kind || p.specialties.includes(kind as never)) &&
-          (!verifiedOnly || !!p.verified) &&
+          (!verifiedOnly || isTrusted(p)) &&
           rated(p) &&
           (!price || (price === 'Ask for price' ? p.startingPrice == null : price === 'Paid' ? p.startingPrice != null : false)),
       );
     return studios.filter(
       (s) =>
-        matches(`${s.name} ${both([s.region, governorateOf(s.region)])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
+        matches(`${s.name} ${both([s.region, governorateOf(s.region), ...(s.specialties ?? [])])} ${s.address} ${s.equipment.join(' ')} ${s.backdrops.join(' ')}`, q) &&
+        (!kind || (s.specialties ?? []).includes(kind as never)) &&
         regionMatches(region, s.region) &&
-        (!verifiedOnly || !!s.verified) &&
+        (!verifiedOnly || isTrusted(s)) &&
         rated(s) &&
         (!price || price !== 'Free'),
     );
