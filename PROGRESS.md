@@ -314,6 +314,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - 21 Dec: 15 villas added to the admin-only map_spots queue (migration 20261221000100, live, kind 'villa', village-centre pins). They become places only with a usable photo (owner's permission or the owner's own) and a checked pin. Admin screens for map_spots still to build.
 
+- ✅ 22 Dec: log in with email + password (owner). Sign-up asks for a password (saved after the email code); "Forgot password?" (app/(auth)/forgot.tsx) sends an email code and saves the new password once the code is right; existing users use "Forgot password?" the first time. SMS/WhatsApp code login unchanged. Store review account still works with its password. Next: Google and Apple sign-in buttons (owner wants both shown).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

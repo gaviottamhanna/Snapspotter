@@ -982,3 +982,11 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (21 Dec 2026, villas) Tayb jebtlak villas with their locations
 > Bs s7abena yftaho mnaatehon access w bs nzl app mnbaatlon message zkrni
 (Villa owners get access to their pages; message them when the app launches. The owner then sent a list of 15 villas: AMANI Batroun, Maison Grès, Beit Colette, Noqta Private Villa, Villa Ivy, Beit Mona, Beit Trad, Villa Chamoun, Beit Noun, Bouyouti, Villa Clara, Scappa Resort, Villa Joie, LÀ Guesthouses, Beit El Hawr; top five: AMANI Batroun, Beit Trad, Maison Grès, Villa Chamoun, Beit Colette.)
+> (21 Dec 2026, log in) نحن باللوج ان دايما بنعمل انه الناس فيها تحط باسوردات، انه ليش كل ما بدي يعملوا لوج ان بده يوصلن على الايميل كود؟ انه هيك نحن عم نصرف من الكودات.
+> Ana br2ye ntot password ahlaaa w eza neseha mnbaatlo code yrj3 yjeb password
+> And do this also: "Sign in with Google" and "Sign in with Apple" … I prefer nes ybayn 3ndon w heny y5taro shu bdon
+(Log in with email + password; "Forgot password" sends an email code to choose a new one. Also show Google and Apple sign-in, people choose.)
+> (22 Dec 2026, locations) Categories for Locations: Apartments, Villas, Rooftops, Heritage Houses, Gardens, Studios, Hotels & Guesthouses, Chalets & Cabins, Cafés & Restaurants, Beach Locations, Nature & Outdoor, Unique Spaces. Filters: Style (Luxury, Vintage, Modern, Minimalist, Bohemian, Rustic), Environment (Indoor, Outdoor, Both), Suitable for (Bridal, Fashion, Product, Lifestyle, Reels, Music Videos), Price (Free, Hourly, Full Day), Features (Natural light, Pool, Sea view, Mountain view, Parking). Each location: name, area, price ($/hour), 5–10 photos, availability (booking calendar), capacity, facilities, booking (Book Now), directions (Google Maps). Separate Bookable Locations from Free Photography Spots. Inspiration: Peerspace (hourly rental of spaces for shoots).
+> I don't want Resturants
+> (Then a list of real locations by category to contact owners, launch target 100 locations: 30 nature/public, 20 apartments/villas, 15 studios, 15 hotels/chalets, 10 gardens/wedding venues, 10 rooftops/cafés.)
+

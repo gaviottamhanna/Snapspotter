@@ -63,6 +63,8 @@ export const MY_CREATOR_ID = 'me-creator';
 /** How a sign-in code is sent: the person chooses. */
 export type CodeChannel = 'email' | 'sms' | 'whatsapp';
 type PendingAuth = { channel: CodeChannel; to: string; signup: boolean; meta?: Record<string, string> };
+/** Shortest password the app accepts (owner, 21 Dec 2026: log in with a password). */
+export const PASSWORD_MIN = 8;
 
 export const photoLimit = (p: ProPage, kind: ProKind = 'photographer') => limitsOf(kind, p.subscription).photos;
 export const publishedCount = (p: ProPage) => p.photos.filter((x) => x.published).length;
@@ -242,6 +244,10 @@ type Store = State & {
   changeEmail: (email: string) => Promise<AuthResult>;
   /** Log in with an email address, or a phone number with the code by SMS or WhatsApp. */
   logIn: (target: string | { channel: 'sms' | 'whatsapp'; countryCode: string; phone: string }) => Promise<AuthResult>;
+  /** Log in with email and password (no code). */
+  logInWithPassword: (email: string, password: string) => Promise<AuthResult>;
+  /** Choose the password that is saved once the emailed code is confirmed (sign-up, forgot password). */
+  setPendingPassword: (password: string | null) => void;
   logOut: () => void;
   setRoles: (roles: Role[]) => void;
   addRole: (role: Role) => void;
@@ -397,6 +403,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   stateRef.current = state;
   /** The email waiting for its code (live mode), and whether it is a new sign-up. */
   const pendingAuth = useRef<PendingAuth | null>(null);
+  /** Password chosen at sign-up or on "Forgot password": saved on the account once the emailed code is confirmed. */
+  const pendingPassword = useRef<string | null>(null);
   /** The phone number being confirmed from the claim screen. */
   const phoneCheck = useRef<string | null>(null);
 
@@ -949,6 +957,12 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
             : p.channel === 'email' ? await supabase.auth.verifyOtp({ email: p.to, token, type: 'email' }) : await supabase.auth.verifyOtp({ phone: p.to, token, type: 'sms' });
         if (error || !data.user) return false;
         pendingAuth.current = null;
+        const pw = pendingPassword.current;
+        pendingPassword.current = null;
+        if (pw) {
+          const { error: pwError } = await supabase.auth.updateUser({ password: pw });
+          if (pwError) console.warn('password not saved', pwError.message);
+        }
         const authUid = data.user.id;
         stateRef.current = { ...stateRef.current, authUid };
         update((x) => ({ ...x, authUid }));
@@ -1033,6 +1047,30 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           }));
         }
         return res;
+      },
+      setPendingPassword: (password) => {
+        pendingPassword.current = password;
+      },
+      logInWithPassword: async (email, password) => {
+        const to = email.trim().toLowerCase();
+        if (!supabase) return { ok: false, error: t('store.enter_email_first') };
+        const { data, error } = await supabase.auth.signInWithPassword({ email: to, password });
+        if (error || !data.user) {
+          return { ok: false, error: /invalid login credentials/i.test(error?.message ?? '') ? t('auth_login.wrong_password') : error?.message ?? t('auth_login.wrong_password') };
+        }
+        pendingAuth.current = null;
+        const authUid = data.user.id;
+        stateRef.current = { ...stateRef.current, authUid };
+        update((x) => ({ ...x, authUid }));
+        await refreshMine();
+        update((x) => ({
+          ...x,
+          user: x.user
+            ? { ...x.user, verified: true }
+            : { fullName: '', email: to, countryCode: '+961', phone: '', verified: true, roles: [], language: appLanguage },
+        }));
+        void refreshCatalog();
+        return { ok: true };
       },
       logOut: () => {
         if (supabase) {

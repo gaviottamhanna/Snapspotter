@@ -37,9 +37,9 @@ function Gate() {
       void AsyncStorage.setItem(PENDING_CLAIM, params.code);
     }
     if (!user) {
-      if (!inAuth || (screen !== 'signup' && screen !== 'login')) router.replace('/signup');
+      if (!inAuth || (screen !== 'signup' && screen !== 'login' && screen !== 'forgot')) router.replace('/signup');
     } else if (!user.verified) {
-      if (!inAuth || (screen !== 'verify' && screen !== 'login' && screen !== 'signup')) router.replace('/verify');
+      if (!inAuth || (screen !== 'verify' && screen !== 'login' && screen !== 'signup' && screen !== 'forgot')) router.replace('/verify');
     } else if (user.roles.length === 0) {
       if (screen !== 'role') router.replace('/role');
     } else if (inAuth && screen !== 'role') {

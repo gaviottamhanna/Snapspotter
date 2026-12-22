@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Chip, Field, Muted, PickerSheet, Screen, styles as ui } from '../../src/components/ui';
-import { useStore } from '../../src/store/AppStore';
+import { PASSWORD_MIN, useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
@@ -17,7 +17,9 @@ export const COUNTRY_CODES = ['+961', '+1', '+33', '+44', '+49', '+61', '+966', 
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
 export default function SignUp() {
-  const { signUp } = useStore();
+  const { signUp, setPendingPassword } = useStore();
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState<string>('+961');
@@ -34,16 +36,22 @@ export default function SignUp() {
     email: !emailOk(email) ? t('auth_signup.enter_valid_email') : undefined,
     phone: phone.replace(/\D/g, '').length < 6 || !phoneE164(code, phone) ? t('auth_signup.enter_valid_phone') : undefined,
     roles: roles.length === 0 ? t('auth_signup.choose_role') : undefined,
+    password: password.length < PASSWORD_MIN ? t('auth_password.too_short', { n: PASSWORD_MIN }) : undefined,
+    confirm: confirm !== password ? t('auth_password.no_match') : undefined,
   };
-  const valid = !errors.fullName && !errors.email && !errors.phone && !errors.roles;
+  const valid = !errors.fullName && !errors.email && !errors.phone && !errors.roles && !errors.password && !errors.confirm;
 
   const submit = async () => {
     setTouched(true);
     if (!valid) return;
     setBusy(true);
+    setPendingPassword(password);
     const res = await signUp({ fullName: fullName.trim(), email: email.trim().toLowerCase(), countryCode: code, phone: phone.trim() }, channel);
     setBusy(false);
-    if (!res.ok) return Alert.alert(t('auth_signup.code_not_sent'), res.error);
+    if (!res.ok) {
+      setPendingPassword(null);
+      return Alert.alert(t('auth_signup.code_not_sent'), res.error);
+    }
     setSignupRoles(roles);
     router.replace('/verify');
   };
@@ -70,6 +78,28 @@ export default function SignUp() {
           autoComplete="email"
           placeholder="you@example.com"
           error={touched ? errors.email : undefined}
+        />
+
+        <Field
+          label={t('auth_login.password')}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoCapitalize="none"
+          autoComplete="new-password"
+          textContentType="newPassword"
+          hint={t('auth_password.hint', { n: PASSWORD_MIN })}
+          error={touched ? errors.password : undefined}
+        />
+        <Field
+          label={t('auth_password.confirm')}
+          value={confirm}
+          onChangeText={setConfirm}
+          secureTextEntry
+          autoCapitalize="none"
+          autoComplete="new-password"
+          textContentType="newPassword"
+          error={touched ? errors.confirm : undefined}
         />
 
         <Text style={[font.label, { marginBottom: 6 }]}>{t('auth_signup.phone_number')}</Text>

@@ -10,19 +10,27 @@ import { backendEnabled, useStore, type CodeChannel } from '../../src/store/AppS
 import { colors, font, radius, spacing, weight } from '../../src/theme';
 import { COUNTRY_CODES } from './signup';
 
-/** Log in with a code by email, SMS or WhatsApp (the person chooses). */
+/** Log in with email and password (owner, 21 Dec 2026), or with a code by SMS or WhatsApp. "Forgot password" sends an email code. */
 export default function Login() {
-  const { logIn } = useStore();
+  const { logIn, logInWithPassword } = useStore();
+  const [password, setPassword] = useState('');
   const [channel, setChannel] = useState<CodeChannel>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('+961');
   const [phone, setPhone] = useState('');
   const [picker, setPicker] = useState(false);
   const [busy, setBusy] = useState(false);
-  const ok = channel === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) : !!phoneE164(code, phone);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const ok = channel === 'email' ? emailOk && password.length > 0 : !!phoneE164(code, phone);
 
   const submit = async () => {
     setBusy(true);
+    if (channel === 'email' && backendEnabled) {
+      const res = await logInWithPassword(email, password);
+      setBusy(false);
+      if (!res.ok) return Alert.alert(t('auth_login.could_not_log_in'), res.error);
+      return;
+    }
     const res = await logIn(channel === 'email' ? email.trim().toLowerCase() : { channel, countryCode: code, phone: phone.trim() });
     setBusy(false);
     if (!res.ok) return Alert.alert(t('auth_login.could_not_log_in'), res.error);
@@ -33,10 +41,16 @@ export default function Login() {
   return (
     <Screen>
       <LanguageSwitch style={{ alignSelf: 'flex-end', marginBottom: spacing.md }} />
-      <Title sub={t('auth_login.we_ll_send_a_code_any')}>{t('auth_login.welcome_back')}</Title>
+      <Title sub={channel === 'email' ? t('auth_login.with_password') : t('auth_login.we_ll_send_a_code_any')}>{t('auth_login.welcome_back')}</Title>
       <CodeChannelPicker value={channel} onChange={setChannel} />
       {channel === 'email' ? (
-        <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" />
+        <>
+          <Field label={t('auth_login.email_address')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" placeholder="you@example.com" />
+          <Field label={t('auth_login.password')} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" />
+          <Pressable onPress={() => router.push({ pathname: '/forgot', params: { email: email.trim() } })} style={{ alignSelf: 'flex-end', marginTop: -spacing.xs, marginBottom: spacing.md }}>
+            <Text style={[font.label, { color: colors.primary }]}>{t('auth_login.forgot_password')}</Text>
+          </Pressable>
+        </>
       ) : (
         <>
           <Text style={[font.label, { marginBottom: 6 }]}>{t('auth_signup.phone_number')}</Text>
@@ -50,7 +64,7 @@ export default function Login() {
           </View>
         </>
       )}
-      <Button title={busy ? t('auth_login.sending_code') : t('auth_login.log_in')} disabled={!ok || busy} onPress={submit} />
+      <Button title={busy ? (channel === 'email' ? t('auth_login.logging_in') : t('auth_login.sending_code')) : t('auth_login.log_in')} disabled={!ok || busy} onPress={submit} />
       <Pressable onPress={() => router.replace('/signup')} style={{ marginTop: spacing.xl, alignItems: 'center' }}>
         <Text style={font.body}>
           {t('auth_login.new_to_snapspotter')}{' '}<Text style={{ color: colors.primary, ...weight('700') }}>{t('auth_login.create_account')}</Text>
