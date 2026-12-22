@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { t, tOpt } from '../i18n';
 import { startingPrice, type Agency } from '../lib/agencies';
 import { colors, font, radius, spacing } from '../theme';
-import { Avatar, Badge, Button, Carousel, Muted, Row } from './ui';
+import { Avatar, Badge, Button, Carousel, Muted, PremiumTick, Row } from './ui';
 
 /** An agency in the Agencies list (owner, 13 Dec 2026). */
 export function AgencyCard({ a }: { a: Agency }) {
@@ -22,7 +22,10 @@ export function AgencyCard({ a }: { a: Agency }) {
           <Row>
             <Avatar uri={a.logoUrl ?? undefined} name={a.name} size={44} />
             <View style={{ flex: 1 }}>
-              <Text style={font.h3} numberOfLines={1}>{a.name}</Text>
+              <Row style={{ gap: 4 }}>
+                <Text style={[font.h3, { flexShrink: 1 }]} numberOfLines={1}>{a.name}</Text>
+                {a.tick ? <PremiumTick size={16} /> : null}
+              </Row>
               <Muted>{a.region ? tOpt(a.region) : t('agency.badge')}</Muted>
             </View>
           </Row>

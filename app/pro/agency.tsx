@@ -21,7 +21,9 @@ import { phoneE164 } from '../../src/lib/contactFormat';
 import { pickImages } from '../../src/pickImages';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { REGIONS, type Region } from '../../src/types';
+import { REGIONS, type Region, type Subscription } from '../../src/types';
+import { agencyPhotoLimit, type Tier } from '../../src/lib/plans';
+import { sb } from '../../src/lib/supabase';
 
 type PkgDraft = { name: string; price: string; period: 'month' | 'once'; includes: string };
 const blankPkg = (): PkgDraft => ({ name: '', price: '', period: 'month', includes: '' });
@@ -44,6 +46,16 @@ export default function AgencySetup() {
   const [website, setWebsite] = useState('');
   const [whatsapp, setWhatsapp] = useState(myPhone ?? '');
   const [photos, setPhotos] = useState<string[]>([]);
+  // Owner (22 Dec 2026): work photos follow the agency's plan (6 without a plan; Premium no limit).
+  const subQ = useQuery({
+    queryKey: ['agency-sub', q.data?.id],
+    enabled: !!q.data?.id,
+    queryFn: async () => {
+      const { data } = await sb().from('subscriptions').select('plan,tier').eq('page_kind', 'agency').eq('page_id', q.data!.id).maybeSingle();
+      return data as { plan: Subscription['plan']; tier: Tier | 'house' | null } | null;
+    },
+  });
+  const maxPhotos = subQ.data ? agencyPhotoLimit(subQ.data.plan, subQ.data.tier) : AGENCY_MAX_PHOTOS;
   const [packages, setPackages] = useState<PkgDraft[]>([blankPkg()]);
   const [paused, setPaused] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -93,7 +105,7 @@ export default function AgencySetup() {
     if (missing) return Alert.alert(t('gear.check'), missing);
     setBusy(true);
     try {
-      await saveAgency({ name, about, services, region: region ?? '', instagram: insta, website: web, whatsapp: number!, packages: pkgs, paused, logo, photos }, a);
+      await saveAgency({ name, about, services, region: region ?? '', instagram: insta, website: web, whatsapp: number!, packages: pkgs, paused, logo, photos: photos.slice(0, maxPhotos) }, a);
       await q.refetch();
       void qc.invalidateQueries({ queryKey: ['agencies'] });
       Alert.alert(t('agency.saved'), a?.status === 'published' ? t('agency.saved_text') : t('agency.saved_pending'));
@@ -124,6 +136,7 @@ export default function AgencySetup() {
           {a.status === 'published' ? <Button title={t('agency.view_page')} small variant="secondary" onPress={() => router.push(`/agency/${a.id}`)} /> : null}
         </Row>
       ) : null}
+      {a ? <Button title={t('plans_all.my_plan')} icon="star-outline" small variant="secondary" style={{ marginBottom: spacing.md, alignSelf: 'flex-start' }} onPress={() => router.push('/pro/agency-plans')} /> : null}
       {a?.status === 'pending' ? <Muted style={{ marginBottom: spacing.md }}>{t('agency.pending_note')}</Muted> : null}
       {a?.status === 'declined' ? <Muted style={{ marginBottom: spacing.md }}>{t('agency.declined_note')}</Muted> : null}
 
@@ -181,16 +194,16 @@ export default function AgencySetup() {
             </Pressable>
           ))}
         </View>
-        {photos.length < AGENCY_MAX_PHOTOS ? (
+        {photos.length < maxPhotos ? (
           <Button
             title={t('pro_creator.add_examples')}
             icon="add"
             variant="secondary"
             style={{ marginTop: spacing.sm }}
-            onPress={async () => setPhotos([...photos, ...(await pickImages(true))].slice(0, AGENCY_MAX_PHOTOS))}
+            onPress={async () => setPhotos([...photos, ...(await pickImages(true))].slice(0, maxPhotos))}
           />
         ) : null}
-        <Muted style={{ marginTop: 4 }}>{t('agency.photos_hint', { max: AGENCY_MAX_PHOTOS })}</Muted>
+        <Muted style={{ marginTop: 4 }}>{t('agency.photos_hint', { max: maxPhotos >= 1000 ? '∞' : maxPhotos })}</Muted>
       </Section>
 
       <Section title={t('agency.contact_section')}>

@@ -1526,7 +1526,7 @@ export async function fetchListingCredits(uid: string): Promise<number> {
 }
 
 export type AdminPlanRow = {
-  pageKind: ProKind;
+  pageKind: ProKind | 'agency';
   pageId: string;
   name: string;
   ownerName: string | null;
@@ -1558,7 +1558,7 @@ export async function adminPlans(): Promise<AdminPlanRow[]> {
 }
 
 /** Paid outside the app: switch a plan level on for some months (0 ends the plan). */
-export async function adminSetPlan(kind: ProKind, id: string, tier: string, months: number) {
+export async function adminSetPlan(kind: ProKind | 'agency', id: string, tier: string, months: number) {
   check(await sb().rpc('admin_set_plan', { p_kind: kind, p_page: id, p_tier: tier, p_months: months }));
 }
 

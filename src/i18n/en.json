@@ -2681,6 +2681,20 @@
     "per_listing": "${{price}} per listing",
     "listing_l1": "Free to list: add as many places as you like",
     "listing_l2": "The owner sets the price and takes bookings on WhatsApp",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "filmmaker_l2": "Pick them on the Subscription screen of your film maker page",
+    "see_plans": "See plans",
+    "agency_need_page": "Create your agency page first, then choose a plan.",
+    "create_agency": "Create an agency page",
+    "current_plan": "Current plan",
+    "basic": "Basic",
+    "until": "until {{date}}",
+    "agency_intro": "Paid monthly. Your page gets 2 free months first.",
+    "unlimited_photos": "Unlimited work photos",
+    "agency_packages": "Your packages and services on your page",
+    "agency_top": "First in the Agencies list",
+    "agency_basic_note": "Without a plan after the free months, your page stays up with 6 work photos.",
+    "agency_plans": "Agency plans",
+    "my_plan": "My plan"
   }
 }

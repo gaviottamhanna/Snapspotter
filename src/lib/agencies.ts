@@ -33,6 +33,8 @@ export type Agency = {
   status: AgencyStatus;
   paused: boolean;
   createdAt: number;
+  /** On the Premium plan: blue tick and first in the Agencies list (owner, 16 Dec 2026). */
+  tick?: boolean;
 };
 
 const COLS = 'id,owner_id,name,logo_url,about,services,region,instagram,website,photos,packages,status,paused,created_at';
@@ -66,8 +68,13 @@ async function myUid(): Promise<string> {
 
 /** Published agencies, newest first. */
 export async function listAgencies(): Promise<Agency[]> {
-  const rows = check(await sb().from('agencies').select(COLS).eq('status', 'published').eq('paused', false).order('created_at', { ascending: false }).limit(300));
-  return (rows as unknown as Row[]).map(toAgency);
+  const [rows, pro] = await Promise.all([
+    sb().from('agencies').select(COLS).eq('status', 'published').eq('paused', false).order('created_at', { ascending: false }).limit(300).then(check),
+    sb().from('pro_pages').select('page_id').eq('page_kind', 'agency').eq('premium', true).then((r) => (r.error ? [] : r.data ?? [])),
+  ]);
+  const premium = new Set((pro as { page_id: string }[]).map((r) => r.page_id));
+  const list = (rows as unknown as Row[]).map((r) => ({ ...toAgency(r), tick: premium.has(r.id) }));
+  return [...list.filter((a) => a.tick), ...list.filter((a) => !a.tick)];
 }
 
 export async function getAgency(id: string): Promise<Agency | null> {
@@ -104,7 +111,8 @@ export async function saveAgency(a: AgencyInput, existing: Agency | null): Promi
   const stamp = Date.now().toString(36);
   const logo = a.logo == null ? null : isRemote(a.logo) ? a.logo : (await uploadPhoto('portfolio', uid, `agency-logo-${stamp}`, a.logo)).thumbUrl;
   const photos = await Promise.all(
-    a.photos.slice(0, AGENCY_MAX_PHOTOS).map(async (u, i) => (isRemote(u) ? u : (await uploadPhoto('portfolio', uid, `agency-${stamp}-${i}`, u)).url)),
+    // The plan's limit is applied by the caller and by the database (guard_agency_photos).
+    a.photos.map(async (u, i) => (isRemote(u) ? u : (await uploadPhoto('portfolio', uid, `agency-${stamp}-${i}`, u)).url)),
   );
   const row = {
     name: a.name.trim(), about: a.about.trim() || null, services: a.services, region: a.region || null,

@@ -6,7 +6,7 @@ import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { PayOutside, useAskSnapSpotter } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { config } from '../../src/lib/config';
-import { FREE_MONTHS, PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
+import { FREE_MONTHS, PLAN_PRICES, type PlanKind, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
 import * as IAP from '../../src/lib/purchases';
 import { ProKind, backendEnabled, purchasesEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
@@ -42,7 +42,10 @@ export default function Subscription() {
   const loadProducts = () => {
     if (!storeSelling) return;
     setLoadError(undefined);
-    const ids = (['photographer', 'studio'] as const).flatMap((k) => [...TIERS.map((tier) => productId.plan(k, tier)), productId.sellUnlock(k)]);
+    const ids = [
+      ...(['photographer', 'studio'] as const).flatMap((k) => [...TIERS.map((tier) => productId.plan(k, tier)), productId.sellUnlock(k)]),
+      ...TIERS.map((tier) => productId.plan('filmmaker', tier)),
+    ];
     IAP.getOffers(ids)
       .then(setOffers)
       .catch((e) => setLoadError(e instanceof Error ? e.message : String(e)));
@@ -96,6 +99,8 @@ export default function Subscription() {
 
   const planName = (tier?: Tier | 'house' | null) => t(`plans.tier_${tier ?? 'starter'}`);
   const planKind: ProKind = lookKind ?? kind;
+  // Owner (16 Dec 2026): a film maker's photographer page pays the studio prices, with its own store products.
+  const priceKind = (k: ProKind): PlanKind => (k === 'photographer' && store.photographer?.category === 'filmmaking' ? 'filmmaker' : k);
   const looking = planKind !== kind;
   const sellId = productId.sellUnlock(kind);
 
@@ -164,7 +169,7 @@ export default function Subscription() {
           {(['photographer', 'studio'] as const).map((k) => (
             <Chip
               key={k}
-              label={k === 'photographer' ? t('plans.photographer_plans') : t('plans.studio_plans')}
+              label={k === 'photographer' ? (priceKind('photographer') === 'filmmaker' ? t('plans_all.filmmaker_title') : t('plans.photographer_plans')) : t('plans.studio_plans')}
               selected={k === planKind}
               onPress={() => {
                 if (available.includes(k)) {
@@ -191,7 +196,7 @@ export default function Subscription() {
         )}
         {TIERS.map((tier) => {
           const lim = planLimits(planKind, 'paid', tier);
-          const id = productId.plan(planKind, tier);
+          const id = productId.plan(priceKind(planKind), tier);
           const current = !looking && sub.plan === 'paid' && (sub.tier ?? 'starter') === tier;
           const onPaidPlan = !looking && sub.plan === 'paid' && sub.tier !== 'house';
           return (
@@ -199,7 +204,7 @@ export default function Subscription() {
               <Row style={{ justifyContent: 'space-between' }}>
                 <Text style={font.h3}>{planName(tier)}</Text>
                 <Text style={[font.h3, { color: colors.primary }]}>
-                  {t('plans.per_month', { price: priceOf(id, PLAN_PRICES[planKind][tier]) })}
+                  {t('plans.per_month', { price: priceOf(id, PLAN_PRICES[priceKind(planKind)][tier]) })}
                 </Text>
               </Row>
               <View style={{ marginTop: spacing.sm }}>
@@ -231,7 +236,7 @@ export default function Subscription() {
                     ask(
                       t('plans.what_tier', {
                         plan: planName(tier),
-                        price: PLAN_PRICES[kind][tier],
+                        price: PLAN_PRICES[priceKind(kind)][tier],
                         kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page'),
                         name: kind === 'photographer' ? store.photographer?.displayName ?? '' : store.studio?.name ?? '',
                       }),
@@ -276,7 +281,7 @@ export default function Subscription() {
  * page sees them all. Each one is bought where it applies (influencer page, Add a location).
  */
 function OtherPlans() {
-  const items: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean }[] = [
+  const items: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean; href?: string }[] = [
     {
       icon: 'gift-outline',
       title: t('plans_all.free_title', { count: FREE_MONTHS }),
@@ -287,15 +292,14 @@ function OtherPlans() {
       icon: 'film-outline',
       title: t('plans_all.filmmaker_title'),
       price: t('plans_all.from_month', { price: PLAN_PRICES.studio.starter }),
-      lines: [t('plans_all.same_as_studio', { a: PLAN_PRICES.studio.starter, b: PLAN_PRICES.studio.plus, c: PLAN_PRICES.studio.premium })],
-      soon: true,
+      lines: [t('plans_all.same_as_studio', { a: PLAN_PRICES.studio.starter, b: PLAN_PRICES.studio.plus, c: PLAN_PRICES.studio.premium }), t('plans_all.filmmaker_l2')],
     },
     {
       icon: 'briefcase-outline',
       title: t('plans_all.agency_title'),
       price: t('plans_all.from_month', { price: PLAN_PRICES.studio.starter }),
       lines: [t('plans_all.same_as_studio', { a: PLAN_PRICES.studio.starter, b: PLAN_PRICES.studio.plus, c: PLAN_PRICES.studio.premium }), t('plans_all.agency_l2')],
-      soon: true,
+      href: '/pro/agency-plans',
     },
     {
       icon: 'checkmark-circle-outline',
@@ -327,6 +331,7 @@ function OtherPlans() {
             ))}
           </View>
           {it.soon ? <Badge label={t('plans_all.soon')} color={colors.goldText} /> : null}
+          {it.href ? <Button title={t('plans_all.see_plans')} small variant="secondary" style={{ marginTop: spacing.sm }} onPress={() => router.push(it.href as never)} /> : null}
         </Card>
       ))}
     </Section>

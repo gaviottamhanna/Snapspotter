@@ -92,11 +92,12 @@ export default function BookAPhotographer() {
   // Owner (13 Dec 2026): ad / social media agencies get their own section.
   const agencies = useQuery({ queryKey: ['agencies'], queryFn: listAgencies, enabled: mode === 'agencies' });
   const agencyData = useMemo(
-    () => photosLast((agencies.data ?? []).filter((a) => {
+    // Premium agencies first (owner, 16 Dec 2026), then pages with photos.
+    () => tickFirst(photosLast((agencies.data ?? []).filter((a) => {
       if (region && !regionMatches(region, a.region as Region)) return false;
       if (agencyService && !a.services.includes(agencyService)) return false;
       return true;
-    }), (a) => a.photos.length > 0 || !!a.logoUrl),
+    }), (a) => a.photos.length > 0 || !!a.logoUrl)),
     [agencies.data, region, agencyService],
   );
   // Owner (16 Dec 2026): models (18+) get their own section, with gender, age and type of modelling.

@@ -9,11 +9,23 @@ export type ProKind = 'photographer' | 'studio';
 export type Tier = 'starter' | 'plus' | 'premium';
 export const TIERS: Tier[] = ['starter', 'plus', 'premium'];
 
+/** Who a plan is for: film makers (a photographer page) and agencies pay studio prices (owner, 16 Dec 2026). */
+export type PlanKind = ProKind | 'filmmaker' | 'agency';
+
 /** Monthly price in USD. */
-export const PLAN_PRICES: Record<ProKind, Record<Tier, number>> = {
+export const PLAN_PRICES: Record<PlanKind, Record<Tier, number>> = {
   photographer: { starter: 15, plus: 25, premium: 40 },
   studio: { starter: 25, plus: 35, premium: 50 },
+  filmmaker: { starter: 25, plus: 35, premium: 50 },
+  agency: { starter: 25, plus: 35, premium: 50 },
 };
+
+/** Agency work photos by plan; Premium has no practical limit (same rule as public.guard_agency_photos). */
+export function agencyPhotoLimit(plan: Subscription['plan'], tier?: Tier | 'house' | null): number {
+  if (plan === 'paid' && (tier === 'premium' || tier === 'house')) return 1000;
+  if (plan === 'paid') return tier === 'plus' ? 25 : 15;
+  return 6;
+}
 
 export const FREE_MONTHS = 2;
 /** One-time price to sell photos during the free months. */
@@ -63,7 +75,7 @@ export function canSellNow(s: Subscription, now = Date.now()) {
 
 /** Store product ids. Create them in Google Play Console / App Store Connect with these names. */
 export const productId = {
-  plan: (kind: ProKind, tier: Tier) => `snapspotter_${kind}_${tier}`,
+  plan: (kind: PlanKind, tier: Tier) => `snapspotter_${kind}_${tier}`,
   // One-time products. "_once": the first ids (…_sell_unlock, …_listing_post) were made as subscriptions
   // by mistake in Play Console (12 Dec 2026) and Google never lets an id be used again.
   // The ids keep "sell_unlock" / "listing": the webhook and public.apply_store_purchase match on those.

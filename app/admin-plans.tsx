@@ -56,7 +56,7 @@ export default function AdminPlans() {
           <Card key={key} style={{ marginBottom: spacing.md, gap: 6 }}>
             <Row style={{ justifyContent: 'space-between' }}>
               <Text style={[font.h3, { flex: 1 }]}>{r.name}</Text>
-              <Badge label={r.pageKind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page')} color={colors.textMuted} />
+              <Badge label={r.pageKind === 'photographer' ? t('pro_subscription.photographer_page') : r.pageKind === 'agency' ? t('plans_all.agency_title') : t('pro_subscription.studio_page')} color={colors.textMuted} />
             </Row>
             {r.ownerName ? <Muted>{r.ownerName}</Muted> : null}
             <Text style={font.body}>{status(r)}</Text>
@@ -78,13 +78,13 @@ export default function AdminPlans() {
                 {r.plan === 'paid' ? (
                   <Button small variant="secondary" title={t('admin_plans.end_plan')} loading={busy === key + 'end'} onPress={() => run(key + 'end', () => remote.adminSetPlan(r.pageKind, r.pageId, tier, 0))} />
                 ) : null}
-                {r.plan === 'trial' ? (
+                {r.plan === 'trial' && r.pageKind !== 'agency' ? (
                   <Button
                     small
                     variant="secondary"
                     title={r.sellingUnlocked ? t('admin_plans.lock_selling') : t('admin_plans.unlock_selling')}
                     loading={busy === key + 'sell'}
-                    onPress={() => run(key + 'sell', () => remote.adminSetSelling(r.pageKind, r.pageId, !r.sellingUnlocked))}
+                    onPress={() => run(key + 'sell', () => remote.adminSetSelling(r.pageKind as 'photographer' | 'studio', r.pageId, !r.sellingUnlocked))}
                   />
                 ) : null}
               </>
