@@ -35,7 +35,8 @@ export default function ListLocation() {
   const existing = store.myLocations.find((l) => l.id === id);
   // Owner's rules (9 Dec 2026): each listing post costs $5 (one listing credit), used when it is sent for review.
   const qc = useQueryClient();
-  const needsCredit = backendEnabled && !store.isAdmin && !existing?.listingPaid;
+  // Owner (22 Dec 2026): posting a location is free ("bady shel prices an mahalet"); the old $5 box stays off.
+  const needsCredit: boolean = false;
   const credits = useQuery({ queryKey: ['listing-credits'], queryFn: () => remote.fetchListingCredits(store.authUid!), enabled: needsCredit && !!store.authUid });
   const [buying, setBuying] = useState(false);
   const buyListing = async () => {

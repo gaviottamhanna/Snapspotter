@@ -6,7 +6,7 @@ import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { PayOutside, useAskSnapSpotter } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { config } from '../../src/lib/config';
-import { FREE_MONTHS, LISTING_PRICE, PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
+import { FREE_MONTHS, PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
 import * as IAP from '../../src/lib/purchases';
 import { ProKind, backendEnabled, purchasesEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
@@ -306,7 +306,7 @@ function OtherPlans() {
     {
       icon: 'home-outline',
       title: t('plans_all.listing_title'),
-      price: t('plans_all.per_listing', { price: LISTING_PRICE }),
+      price: t('plans_all.free'),
       lines: [t('plans_all.listing_l1'), t('plans_all.listing_l2')],
     },
   ];
