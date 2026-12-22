@@ -5,7 +5,13 @@ import { SNAPSPOTTER_INSTAGRAM, openInstagram } from '../../src/lib/contact';
 import { Avatar, Badge, Button, PremiumTick, Card, Field, ListItem, Muted, Row, Screen, Section } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
-import { t } from '../../src/i18n';
+import { dirIcon, t } from '../../src/i18n';
+import { Ionicons } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
+import { Dot } from '../../src/components/Dot';
+import { useUnreadCount } from '../../src/lib/readState';
+import * as remote from '../../src/lib/remote';
+import { backendEnabled } from '../../src/store/AppStore';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
 import * as Application from 'expo-application';
 import { applyUpdateNow, versionLabel } from '../../src/lib/otaUpdate';
@@ -14,6 +20,8 @@ export default function Account() {
   const store = useStore();
 
   const { user, requests, conversations, photographer, studio, creator, myLocations, isAdmin } = store;
+  const unread = useUnreadCount(conversations);
+  const adminPending = useQuery({ queryKey: ['admin-pending'], queryFn: remote.adminPending, enabled: backendEnabled && !!isAdmin, refetchInterval: 60_000 });
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ fullName: user?.fullName ?? '', email: user?.email ?? '', phone: user?.phone ?? '' });
   if (!user) return null;
@@ -115,7 +123,13 @@ export default function Account() {
       </Section>
 
       <Section title={t('tabs_account.activity')}>
-        <ListItem icon="chatbubbles-outline" title={t('tabs_account.messages')} subtitle={t('tabs_account.conversations', { count: conversations.length })} onPress={() => router.push('/messages')} />
+        {/* Owner (22 Dec 2026): no count of conversations; a green dot when a new message arrives. */}
+        <ListItem
+          icon="chatbubbles-outline"
+          title={t('tabs_account.messages')}
+          onPress={() => router.push('/messages')}
+          right={unread ? <Row style={{ gap: spacing.sm }}><Dot /><Ionicons name={dirIcon('chevron-forward')} size={18} color={colors.textMuted} /></Row> : undefined}
+        />
         <ListItem
           icon="chatbox-ellipses-outline"
           title={t('tabs_account.my_requests')}
@@ -184,7 +198,12 @@ export default function Account() {
 
       {isAdmin && (
         <Section title={t('tabs_account.admin')}>
-          <ListItem icon="shield-checkmark-outline" title={t('tabs_account.admin_dashboard')} onPress={() => router.push('/admin')} />
+          <ListItem
+            icon="shield-checkmark-outline"
+            title={t('tabs_account.admin_dashboard')}
+            onPress={() => router.push('/admin')}
+            right={adminPending.data ? <Row style={{ gap: spacing.sm }}><Dot /><Ionicons name={dirIcon('chevron-forward')} size={18} color={colors.textMuted} /></Row> : undefined}
+          />
         </Section>
       )}
 

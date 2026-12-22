@@ -1600,8 +1600,9 @@ const ADMIN_PLACE_FIELDS =
   'name,name_ar,description,description_ar,region,type,hours,best_time,best_time_ar,warning,warning_ar,entry_status,entry_fee,entry_fee_ar,hidden_gem,hidden,is_rental,price_kind,price_amount,price_day,max_people,styles,environment,suitable_for,features,facilities,facilities_ar';
 
 /** Admin: places whose name (English or Arabic) contains the text; the latest first when empty. */
-export async function adminSearchPlaces(text: string): Promise<AdminPlaceRow[]> {
-  let q = sb().from('places').select('id,name,region,type,status,hidden').order('updated_at', { ascending: false }).limit(50);
+export async function adminSearchPlaces(text: string, hiddenOnly = false): Promise<AdminPlaceRow[]> {
+  let q = sb().from('places').select('id,name,region,type,status,hidden').order('updated_at', { ascending: false }).limit(hiddenOnly ? 300 : 50);
+  if (hiddenOnly) q = q.eq('hidden', true);
   const s = text.trim().replace(/[%,()]/g, ' ');
   if (s) q = q.or(`name.ilike.%${s}%,name_ar.ilike.%${s}%`);
   return check(await q) as AdminPlaceRow[];
@@ -1609,6 +1610,17 @@ export async function adminSearchPlaces(text: string): Promise<AdminPlaceRow[]> 
 
 export async function adminGetPlace(id: string): Promise<AdminPlaceEdit> {
   return check(await sb().from('places').select(ADMIN_PLACE_FIELDS).eq('id', id).single()) as unknown as AdminPlaceEdit;
+}
+
+/** Admin: how many things wait for an admin (green dot on Admin dashboard; owner, 22 Dec 2026). */
+export async function adminPending(): Promise<number> {
+  const { data, error } = await sb().rpc('admin_pending');
+  return error ? 0 : Number(data ?? 0);
+}
+
+/** Admin: delete a place for good (owner, 22 Dec 2026: "remove or display" hidden places). */
+export async function adminDeletePlace(id: string): Promise<void> {
+  check(await sb().from('places').delete().eq('id', id));
 }
 
 export async function adminUpdatePlace(id: string, patch: Partial<AdminPlaceEdit>): Promise<void> {

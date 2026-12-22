@@ -77,6 +77,7 @@ export default function Admin() {
       <ListItem icon="sparkles-outline" title={t('admin_featured.menu')} subtitle={t('admin_featured.menu_text')} onPress={() => router.push('/admin-featured')} />
       <ListItem icon="chatbox-ellipses-outline" title={t('admin_feedback.menu')} subtitle={t('admin_feedback.menu_text')} onPress={() => router.push('/admin-feedback')} />
       <ListItem icon="create-outline" title={t('admin_places.menu')} subtitle={t('admin_places.menu_text')} onPress={() => router.push('/admin-places')} />
+      <ListItem icon="eye-off-outline" title={t('admin_places.hidden_list')} subtitle={t('admin_places.hidden_menu_text')} onPress={() => router.push({ pathname: '/admin-places', params: { hidden: '1' } })} />
       <ListItem icon="megaphone-outline" title={t('agency.admin_title')} subtitle={t('agency.admin_menu_text')} onPress={() => router.push('/admin-agencies')} />
       <ListItem icon="person-outline" title={t('model.admin_title')} subtitle={t('model.admin_menu_text')} onPress={() => router.push('/admin-models')} />
       <ListItem icon="easel-outline" title={t('frames.admin_title')} subtitle={t('frames.admin_menu_text')} onPress={() => router.push('/admin-frames')} />

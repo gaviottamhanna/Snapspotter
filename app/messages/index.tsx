@@ -5,9 +5,12 @@ import { Avatar, Badge, Empty, Muted, Screen } from '../../src/components/ui';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 import { contextLabel, t } from '../../src/i18n';
+import { Dot } from '../../src/components/Dot';
+import { isUnread, useReadAt } from '../../src/lib/readState';
 
 export default function Messages() {
   const { conversations } = useStore();
+  const readAt = useReadAt();
   if (!conversations.length) return <Empty icon="chatbubbles-outline" title={t('messages_index.no_messages_yet')} text={t('messages_index.message_a_photographer_studio_or')} />;
   return (
     <Screen edges={[]}>
@@ -21,7 +24,10 @@ export default function Messages() {
           >
             <Avatar uri={c.withAvatar || undefined} name={c.withName} size={52} />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={font.h3}>{c.withName}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                <Text style={[font.h3, { flexShrink: 1 }]}>{c.withName}</Text>
+                {readAt && isUnread(c, readAt) ? <Dot /> : null}
+              </View>
               {c.isCollaboration ? <Badge label={t('messages_index.collaboration_inquiry')} color={colors.goldText} /> : <Muted>{contextLabel(c.context)}</Muted>}
               <Muted numberOfLines={1}>{last ? `${last.fromMe ? 'You: ' : ''}${last.text}` : t('messages_index.no_messages_yet')}</Muted>
             </View>

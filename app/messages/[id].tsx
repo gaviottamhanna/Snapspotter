@@ -1,6 +1,7 @@
+import { markRead } from '../../src/lib/readState';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge, Empty, Muted } from '../../src/components/ui';
@@ -17,6 +18,11 @@ export default function Thread() {
   const block = useBlock();
   const listRef = useRef<FlatList>(null);
   const c = conversations.find((x) => x.id === id);
+  // Opening (or getting a message while open) marks it read.
+  const lastAt = c?.messages[c.messages.length - 1]?.at ?? 0;
+  useEffect(() => {
+    if (c) markRead(c.id, Math.max(Date.now(), lastAt));
+  }, [c?.id, lastAt]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return <Empty icon="chatbubbles-outline" title={t('messages_id.conversation_not_found')} />;
   const request = requests.find((r) => r.conversationId === c.id);
 

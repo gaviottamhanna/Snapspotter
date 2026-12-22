@@ -2153,7 +2153,18 @@
     "hidden_now": "This place is hidden from everyone.",
     "photos_note": "To hide a bad photo, use Admin → Hidden photos.",
     "save": "Save changes",
-    "saved": "Saved. People see the changes the next time the app refreshes."
+    "saved": "Saved. People see the changes the next time the app refreshes.",
+    "show_again": "Show it again",
+    "hide_now": "Hide it",
+    "edit": "Edit",
+    "remove": "Remove",
+    "remove_q": "Remove {{name}}?",
+    "remove_text": "The place and its photos leave the app for good.",
+    "cancel": "Cancel",
+    "all": "All",
+    "hidden_list": "Hidden places",
+    "more": "More",
+    "hidden_menu_text": "Show a hidden place again or remove it (⋮)"
   },
   "gear_rent": {
     "intro": "Equipment people rent out by the day. You agree on the dates, the deposit and the handover with the owner on WhatsApp; SnapSpotter takes no part in the rental.",
