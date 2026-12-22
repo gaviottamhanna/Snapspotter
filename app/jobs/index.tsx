@@ -3,10 +3,12 @@ import React, { useState } from 'react';
 import { Alert, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { WhatsAppButton } from '../../src/components/contact';
-import { ReportSheet } from '../../src/components/Safety';
+import { ReportSheet, useBlock } from '../../src/components/Safety';
+import { MoreMenu, confirmDelete } from '../../src/components/MoreMenu';
+import { EditSheet } from '../../src/components/EditSheet';
 import { Badge, Button, Card, Empty, Muted, Row } from '../../src/components/ui';
 import { t } from '../../src/i18n';
-import { deleteJob, listJobs, listMyJobs, setJobStatus, type Job } from '../../src/lib/market';
+import { deleteJob, listJobs, listMyJobs, setJobStatus, updateJob, type Job } from '../../src/lib/market';
 import { useStore, type SafetyTarget } from '../../src/store/AppStore';
 import { colors, font, spacing } from '../../src/theme';
 
@@ -15,6 +17,8 @@ export default function Jobs() {
   const store = useStore();
   const qc = useQueryClient();
   const [reporting, setReporting] = useState<SafetyTarget | null>(null);
+  const [editing, setEditing] = useState<Job | null>(null);
+  const block = useBlock();
   const signedIn = !!store.user;
   const jobs = useQuery({ queryKey: ['jobs'], queryFn: listJobs });
   const mine = useQuery({ queryKey: ['my-jobs'], queryFn: listMyJobs, enabled: signedIn });
@@ -30,20 +34,29 @@ export default function Jobs() {
     void qc.invalidateQueries({ queryKey: ['my-jobs'] });
   };
 
-  const manage = (j: Job) =>
-    Alert.alert(j.title, undefined, [
-      { text: t('safety.cancel'), style: 'cancel' },
-      j.status === 'open'
-        ? { text: t('jobs.close'), onPress: () => void setJobStatus(j.id, 'closed').then(reload) }
-        : { text: t('jobs.reopen'), onPress: () => void setJobStatus(j.id, 'open').then(reload) },
-      { text: t('jobs.delete'), style: 'destructive', onPress: () => void deleteJob(j.id).then(reload) },
-    ]);
+  // Owner (22 Dec 2026): ⋮ on every post: the owner edits or deletes, others report.
+  const actionsFor = (j: Job, own: boolean) =>
+    own
+      ? [
+          { label: t('more_menu.edit'), onPress: () => setEditing(j) },
+          j.status === 'open'
+            ? { label: t('jobs.close'), onPress: () => void setJobStatus(j.id, 'closed').then(reload) }
+            : { label: t('jobs.reopen'), onPress: () => void setJobStatus(j.id, 'open').then(reload) },
+          { label: t('jobs.delete'), destructive: true, onPress: () => confirmDelete(j.title, () => void deleteJob(j.id).then(reload)) },
+        ]
+      : [
+          { label: t('more_menu.report'), onPress: () => setReporting({ kind: j.pageKind, id: j.pageId, name: pageName(j) }) },
+          { label: t('more_menu.block'), destructive: true, onPress: () => block({ kind: j.pageKind, id: j.pageId, name: pageName(j) }, [j.pageId], reload) },
+        ];
 
   const JobCard = ({ j, own }: { j: Job; own: boolean }) => (
     <Card style={{ marginBottom: spacing.md, gap: 6 }}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Badge label={t(`jobs.role_${j.role}`)} color={colors.primary} />
-        {j.status === 'closed' ? <Badge label={t('jobs.closed')} color={colors.textMuted} /> : null}
+        <Row style={{ gap: spacing.sm }}>
+          {j.status === 'closed' ? <Badge label={t('jobs.closed')} color={colors.textMuted} /> : null}
+          <MoreMenu title={j.title} actions={actionsFor(j, own)} size={20} />
+        </Row>
       </Row>
       <Text style={font.h3}>{j.title}</Text>
       <Pressable onPress={() => router.push(j.pageKind === 'studio' ? `/studio/${j.pageId}` : `/photographer/${j.pageId}`)}>
@@ -54,7 +67,7 @@ export default function Jobs() {
       ) : null}
       {j.details ? <Text style={font.body}>{j.details}</Text> : null}
       {own ? (
-        <Button title={t('jobs.manage')} variant="secondary" small icon="settings-outline" onPress={() => manage(j)} />
+        <Button title={t('more_menu.edit')} variant="secondary" small icon="create-outline" onPress={() => setEditing(j)} />
       ) : (
         <>
           <WhatsAppButton
@@ -98,6 +111,20 @@ export default function Jobs() {
         open.map((j) => <JobCard key={j.id} j={j} own={false} />)
       )}
       <ReportSheet target={reporting} onClose={() => setReporting(null)} />
+      <EditSheet
+        visible={!!editing}
+        title={t('more_menu.edit')}
+        fields={editing ? [
+          { key: 'title', label: t('more_menu.title'), value: editing.title },
+          { key: 'pay', label: t('more_menu.pay'), value: editing.pay ?? '' },
+          { key: 'details', label: t('gear.details'), value: editing.details ?? '', multiline: true },
+        ] : []}
+        onSave={async (v) => {
+          if (editing) await updateJob(editing.id, { title: v.title, details: v.details, pay: v.pay });
+          reload();
+        }}
+        onClose={() => setEditing(null)}
+      />
     </ScrollView>
   );
 }

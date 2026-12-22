@@ -122,6 +122,11 @@ export async function adminGems(status: GemStatus = 'pending'): Promise<AdminGem
   }));
 }
 
+/** Admin: remove a gem from Hidden Gems for good (owner, 22 Dec 2026). Points already given stay. */
+export async function adminDeleteGem(id: string) {
+  check(await sb().from('hidden_gems').delete().eq('id', id));
+}
+
 export async function adminReviewGem(id: string, approve: boolean, reason?: string) {
   check(await sb().rpc('admin_review_gem', { p_gem: id, p_approve: approve, p_reason: reason ?? null }));
 }

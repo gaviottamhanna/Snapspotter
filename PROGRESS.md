@@ -331,6 +331,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 22 Dec: owner created the 6 Play subscriptions (film maker and agency, starter/plus/premium, base plan monthly, all Active). RevenueCat (API): 6 products added, film maker ones attached to photographer_pro, new entitlement agency_pro with the agency ones, 6 packages in the default offering. In-app buying for film makers and agencies now works on Android. Still to do: snapspotter_creator_tick ($10) before mid-March.
 
+- ✅ 22 Dec (owner): ⋮ menu on equipment, photos for sale and jobs: the owner edits (title, price, details/pay), marks sold / closes, deletes (with a confirm); everyone else reports or blocks the person. Equipment and sale photos open full screen when tapped. Admin → Hidden Gems: ⋮ → Remove from Hidden Gems. Instagram link now @snap_spotter. All SnapSpotter plans moved to the top of Subscription. ⏳ Explore by Category real photos for empty categories (asked owner: her photos or Wikimedia).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec; Resend SMTP done 16 Dec, only the limit is left, owner asked 22 Dec to raise it to 200 in Authentication → Rate Limits) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

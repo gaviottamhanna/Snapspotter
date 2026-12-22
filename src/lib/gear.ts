@@ -113,6 +113,12 @@ export async function pendingFrames(): Promise<GearItem[]> {
   return (rows as unknown as Row[]).map(toItem);
 }
 
+/** The owner changes the words or the price of a posted item (owner, 22 Dec 2026). */
+export async function updateGear(id: string, f: { title: string; priceUsd: number | null; details: string }) {
+  if (f.title.trim().length < 2) throw new Error(t('gear.need_title'));
+  check(await sb().from('gear_items').update({ title: f.title.trim(), price_usd: f.priceUsd, details: f.details.trim() || null }).eq('id', id));
+}
+
 export async function setGearStatus(id: string, status: 'listed' | 'sold' | 'hidden') {
   check(await sb().from('gear_items').update({ status }).eq('id', id));
 }

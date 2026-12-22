@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import { Alert, Image, Text } from 'react-native';
 import { Button, Card, Field, Muted, Row, Screen, Section, formatDate, Empty } from '../src/components/ui';
 import { t } from '../src/i18n';
-import { GEM_POINTS, adminGems, adminReviewGem, type AdminGem } from '../src/lib/gems';
+import { GEM_POINTS, adminDeleteGem, adminGems, adminReviewGem, type AdminGem } from '../src/lib/gems';
+import { MoreMenu, confirmDelete } from '../src/components/MoreMenu';
 import { useStore } from '../src/store/AppStore';
 import { colors, font, radius, spacing } from '../src/theme';
 
@@ -62,6 +63,16 @@ export default function AdminGems() {
         {!toPlace.length && !approved.isLoading ? <Muted>{t('admin_gems.to_place_none')}</Muted> : null}
         {toPlace.map((g) => (
           <Card key={g.id} style={{ marginBottom: spacing.md, gap: 6 }}>
+            <Row style={{ justifyContent: 'flex-end', marginBottom: -spacing.sm }}>
+              {/* Owner (22 Dec 2026): remove a gem from Hidden Gems. */}
+              <MoreMenu
+                title={g.title}
+                actions={[{ label: t('admin_gems.remove'), destructive: true, onPress: () => confirmDelete(g.title, () => void adminDeleteGem(g.id).then(() => {
+                  void qc.invalidateQueries({ queryKey: ['admin-gems'] });
+                  void qc.invalidateQueries({ queryKey: ['public-gems'] });
+                }, (e) => Alert.alert(t('more_menu.not_saved'), String(e)))) }]}
+              />
+            </Row>
             <GemInfo g={g} />
             <Button title={t('admin_gems.make_place')} small icon="location" onPress={() => router.push({ pathname: '/admin-gem-place', params: { id: g.id } })} />
           </Card>

@@ -1019,3 +1019,10 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (22 Dec 2026) Bhes no2ta khadra lzm tkon la kel nes le eza byjeha eno conversation aw messages eno tbayn 3ndon
 > (22 Dec 2026) Be account msh lzm ykon fe matrah metel instagram for password reset and recovery
 > (22 Dec 2026) Ma habyt eno mahtoten taht ma fena nhoton fo2 had plans
+> (22 Dec 2026) W bady ttakad eno aya sh5s be nzl sora aw job aw equipments aya shi bhayn 3ndon 3 dashes eno they can edit or delete
+> W nes le am tfout tshuf equipments feha tkbos a sora w btft7 3ndaa
+> W anything they can report
+> A instagram follow us hayda link page bs baada private https://www.instagram.com/snap_spotter
+> Explore by category fena nghyron pp? Like badi real photos
+> W bady hawn ytl3li eno i can remove them from hidden gems (Admin → Hidden Gems, approved gems)
+> And i want options for the users that they can block users

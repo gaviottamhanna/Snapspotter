@@ -1922,7 +1922,8 @@
     "pin_needed": "Add the exact spot first (Google Maps link).",
     "place_needs": "Name, region and the exact spot are required.",
     "place_done_title": "Done",
-    "place_done_text": "It is now a full place in Explore, on the map and in Hidden Gems."
+    "place_done_text": "It is now a full place in Explore, on the map and in Hidden Gems.",
+    "remove": "Remove from Hidden Gems"
   },
   "pro_stories": {
     "your_story": "Your story",
@@ -2729,5 +2730,18 @@
     "not_confirmed": "Not confirmed",
     "no_phone": "No phone number added",
     "edit_hint": "To change your email or phone, tap Edit at the top of Account."
+  },
+  "more_menu": {
+    "label": "More options",
+    "edit": "Edit",
+    "report": "Report",
+    "delete": "Delete",
+    "delete_q": "Delete this for good?",
+    "save": "Save",
+    "not_saved": "Couldn't save",
+    "title": "Title",
+    "pay": "Pay",
+    "title_short": "Write a longer title.",
+    "block": "Block this person"
   }
 }

@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 /**
  * Photographer jobs and photos for sale (owner's decision, 9 Dec 2026, PLAN.md end).
  * Nothing is paid in the app: people reach each other on WhatsApp.
@@ -99,6 +100,12 @@ export async function postJob(j: NewJob): Promise<void> {
   );
 }
 
+/** The owner changes a posted job (owner, 22 Dec 2026). */
+export async function updateJob(id: string, f: { title: string; details: string; pay: string }) {
+  if (f.title.trim().length < 2) throw new Error(t('more_menu.title_short'));
+  check(await sb().from('job_posts').update({ title: f.title.trim(), details: f.details.trim() || null, pay: f.pay.trim() || null }).eq('id', id));
+}
+
 export async function setJobStatus(id: string, status: 'open' | 'closed') {
   check(await sb().from('job_posts').update({ status }).eq('id', id));
 }
@@ -156,6 +163,11 @@ export async function addSalePhoto(kind: ProKind, localUri: string, title: strin
   );
   const { error } = await sb().functions.invoke('make-sale-preview', { body: { photo_id: id } });
   if (error) throw new Error(error.message);
+}
+
+/** The owner changes a photo's title or price (owner, 22 Dec 2026). */
+export async function updateSalePhoto(id: string, f: { title: string; priceUsd: number | null }) {
+  check(await sb().from('sale_photos').update({ title: f.title.trim() || null, price_usd: f.priceUsd }).eq('id', id));
 }
 
 export async function setSaleStatus(id: string, status: 'listed' | 'hidden' | 'sold') {

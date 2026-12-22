@@ -17,7 +17,7 @@ export async function openWhatsApp(number: string, text: string) {
 }
 
 /** SnapSpotter's own Instagram page (owner, 16 Dec 2026). */
-export const SNAPSPOTTER_INSTAGRAM = 'snapspotter.app';
+export const SNAPSPOTTER_INSTAGRAM = 'snap_spotter';
 
 /** Opens the Instagram app on the profile, or instagram.com if the app is not installed. */
 export async function openInstagram(username: string) {
