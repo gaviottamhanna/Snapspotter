@@ -10,6 +10,12 @@ import { useStore } from '../store/AppStore';
 import { colors, font, radius, spacing } from '../theme';
 import { Photo } from './Photo';
 
+/** Owner (22 Dec 2026, "ma habyt fara8 abyad"): a full coloured tile until a category has a photo. */
+const TILE: Record<CategoryKey, string> = {
+  apartments: '#2F7F33', villas: '#B8862B', studios: '#1F2A30', rooftops: '#C2643A', gardens: '#4E8A3E',
+  heritage: '#8A6A1F', hotels: '#3E5C76', chalets: '#7A5236', beach: '#1E8A9E', vineyards: '#7B2D4B',
+  nature: '#24622A', unique: '#5B4B8A',
+};
 type Item = { key: CategoryKey; image?: string; count: number };
 /** With a photo first, then with something in it, then empty (stable, so the owner's order stays). */
 const rank = (x: Item) => (x.image ? 2 : x.count > 0 ? 1 : 0);
@@ -35,8 +41,8 @@ function Card({ item, size }: { item: Item; size: number }) {
       {item.image ? (
         <Photo uri={item.image} thumb style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface }} />
       ) : (
-        <View style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name={categoryOf(item.key).icon} size={size / 3} color={colors.primary} />
+        <View style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: TILE[item.key], alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={categoryOf(item.key).icon} size={size / 2.6} color="#FFFFFF" />
         </View>
       )}
       <Text style={[font.label, { marginTop: 6, textAlign: 'center' }]} numberOfLines={1}>
