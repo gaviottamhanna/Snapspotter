@@ -144,6 +144,7 @@ function Gate() {
       <Stack.Screen name="pro/stats" options={{ title: t('_layout.pro_stats') }} />
       <Stack.Screen name="blocked" options={{ title: t('_layout.blocked_people') }} />
       <Stack.Screen name="delete-account" options={{ title: t('_layout.delete_account') }} />
+      <Stack.Screen name="security" options={{ title: t('security.title') }} />
       <Stack.Screen name="legal/privacy" options={{ title: t('legal.privacy') }} />
       <Stack.Screen name="legal/terms" options={{ title: t('legal.terms') }} />
       <Stack.Screen name="jobs/index" options={{ title: t('_layout.jobs') }} />

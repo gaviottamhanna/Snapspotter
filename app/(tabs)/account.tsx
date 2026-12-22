@@ -208,6 +208,8 @@ export default function Account() {
       )}
 
       <Section title={t('delete_account.safety_section')}>
+        {/* Owner (22 Dec 2026): like Instagram, password reset and recovery from Account. */}
+        <ListItem icon="key-outline" title={t('security.menu')} subtitle={t('security.menu_text')} onPress={() => router.push('/security')} />
         <ListItem icon="ban-outline" title={t('safety.blocked_people')} onPress={() => router.push('/blocked')} />
         <ListItem icon="trash-outline" title={t('delete_account.menu')} onPress={() => router.push('/delete-account')} />
       </Section>

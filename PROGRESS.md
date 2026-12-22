@@ -327,6 +327,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 22 Dec (owner): Account screen: removed Find Influencers, Influencer section, Locations section (top button now opens "My locations (n)"), Jobs, Photos for sale, Equipment and the duplicate Photo guide; "Work and photos" renamed "Invite & earn". Studios: type of shoot (studios.specialties, migration 20261222000500 live) in the studio editor, and Book a Shoot → Studios filters by type of shoot and price. Admin: "Hidden places" list (Admin dashboard and Admin → Places) with a ⋮ menu: show again / hide / edit / remove. Green dots: Admin dashboard when something waits (RPC admin_pending, migration 20261222000600 live), Messages when a new message arrives (src/lib/readState.ts, remembered on the phone), no more conversation count.
 
+- ✅ 22 Dec (owner): Account → "Password & security" (app/security.tsx): change password while signed in, reset by emailed code, recovery email and phone with confirmed status. Green dot on the Account tab for everyone with a new message.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

@@ -2709,5 +2709,25 @@
     "agency_basic_note": "Without a plan after the free months, your page stays up with 6 work photos.",
     "agency_plans": "Agency plans",
     "my_plan": "My plan"
+  },
+  "security": {
+    "menu": "Password & security",
+    "menu_text": "Change password, reset and recovery",
+    "title": "Password & security",
+    "change_title": "Change password",
+    "save_password": "Save new password",
+    "changed": "Your new password is saved.",
+    "not_changed": "Password not changed",
+    "use_email": "For your safety, confirm with a code sent to your email.",
+    "reset_by_email": "Forgot password? Reset by email",
+    "reset_text": "We email you a 6-digit code to choose a new password",
+    "recovery_title": "Account recovery",
+    "recovery_text": "If you can't log in, we send a code to your email or phone.",
+    "recovery_email": "Recovery email",
+    "recovery_phone": "Recovery phone",
+    "confirmed": "Confirmed",
+    "not_confirmed": "Not confirmed",
+    "no_phone": "No phone number added",
+    "edit_hint": "To change your email or phone, tap Edit at the top of Account."
   }
 }

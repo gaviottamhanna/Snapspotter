@@ -244,6 +244,8 @@ type Store = State & {
   changeEmail: (email: string) => Promise<AuthResult>;
   /** Log in with an email address, or a phone number with the code by SMS or WhatsApp. */
   logIn: (target: string | { channel: 'sms' | 'whatsapp'; countryCode: string; phone: string }) => Promise<AuthResult>;
+  /** Signed in: choose a new password (Account → Password & security). */
+  changePassword: (password: string) => Promise<AuthResult>;
   /** Log in with email and password (no code). */
   logInWithPassword: (email: string, password: string) => Promise<AuthResult>;
   /** Choose the password that is saved once the emailed code is confirmed (sign-up, forgot password). */
@@ -1051,6 +1053,11 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       },
       setPendingPassword: (password) => {
         pendingPassword.current = password;
+      },
+      changePassword: async (password) => {
+        if (!supabase) return { ok: true };
+        const { error } = await supabase.auth.updateUser({ password });
+        return error ? { ok: false, error: error.message } : { ok: true };
       },
       logInWithPassword: async (email, password) => {
         const to = email.trim().toLowerCase();
