@@ -1006,3 +1006,13 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (22 Dec 2026) + br2yak hot a places eno ydf3o aw laa
 > (22 Dec 2026) Eh nazel bs bady shel prices an mahalet ana bady nes tzid placess
 (Posting a location is free.)
+> (22 Dec 2026) Bady nzbt 2 things bs app w ha nem
+> Be photographers hatet type ir shoot prices verified inly etc fa bady thotos b studios kamen
+> + be my admin bady matrah le bshuf fe hidden places ykon 3ndi access eno 3 dashes to reove or diplay this place
+> + bas ykon jyene any notification as me an admin bady ybayn mslan had admin dashboard eno dot green mslan w messages ma bady ybyn tahta kam conversation bs bady eza wasl message ybayn dotes
+> And remove from page account find influencer already fathnelon page khasa
+> Kamen locations ma nhna already fethinlon page access for this
+> Kamen photography job w photos for sale w equipments haw kamen fethinlon page
+> W photo guide hatena b safht account 2 times so shel le work and photos
+> Ghayr esm work and photos laan bs sar 3na invite a friend w hidden gems
+> + influners page kamen remove it mn hay safha

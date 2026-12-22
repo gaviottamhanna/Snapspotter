@@ -830,6 +830,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         offersSessions: st.offersSessions,
         rentalPricePerHour: st.rentalPricePerHour ? Number(st.rentalPricePerHour) : null,
         sessionPrice: st.sessionPrice ? Number(st.sessionPrice) : null,
+        specialties: st.specialties ?? [],
         photographerId: st.linkPhotographer && s.photographer?.status === 'published' ? MY_PHOTOGRAPHER_ID : undefined,
         coords: REGION_CENTERS[st.region!],
         whatsapp: st.whatsapp,

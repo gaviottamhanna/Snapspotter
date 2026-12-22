@@ -7,7 +7,7 @@ import { BillingIssueBanner, ProStatusBanner } from '../../src/components/ProSta
 import { Button, ChipSelect, Field, Muted, Row, Screen, Section, Toggle } from '../../src/components/ui';
 import { BASIC_PHOTO_LIMIT, MY_STUDIO_ID, photoLimit, publishedCount, useStore } from '../../src/store/AppStore';
 import { font, spacing } from '../../src/theme';
-import { REGIONS, type Region } from '../../src/types';
+import { REGIONS, SPECIALTIES, type Region, type Specialty } from '../../src/types';
 import { MapLocationEditor, mapsLinkError, type MapLocationValue } from '../../src/components/MapLocation';
 import { t } from '../../src/i18n';
 
@@ -24,6 +24,7 @@ export default function CreateStudioProfile() {
   const [offersSessions, setOffersSessions] = useState(s?.offersSessions ?? true);
   const [rentalPricePerHour, setRental] = useState(s?.rentalPricePerHour ?? '');
   const [sessionPrice, setSession] = useState(s?.sessionPrice ?? '');
+  const [specialties, setSpecialties] = useState<Specialty[]>(s?.specialties ?? []);
   const [linkPhotographer, setLink] = useState(s?.linkPhotographer ?? !!store.photographer);
   const [contact, setContact] = useState({ whatsapp: whatsappInput(s?.whatsapp), instagram: s?.instagram ?? '' });
   const checked = checkContact(contact);
@@ -31,7 +32,7 @@ export default function CreateStudioProfile() {
   const mapsError = mapsLinkError(loc);
 
   const save = () =>
-    store.saveStudio({ name, address, region, equipment, backdrops, hours, offersRental, offersSessions, rentalPricePerHour, sessionPrice, linkPhotographer, whatsapp: checked.whatsapp, instagram: checked.instagram, mapsUrl: mapsError ? s?.mapsUrl : loc.mapsUrl.trim() || undefined, pin: loc.pin });
+    store.saveStudio({ name, address, region, equipment, backdrops, hours, offersRental, offersSessions, rentalPricePerHour, sessionPrice, specialties, linkPhotographer, whatsapp: checked.whatsapp, instagram: checked.instagram, mapsUrl: mapsError ? s?.mapsUrl : loc.mapsUrl.trim() || undefined, pin: loc.pin });
 
   const missing = [
     !name.trim() && 'studio name',
@@ -59,6 +60,10 @@ export default function CreateStudioProfile() {
       <Field label={t('pro_studio.equipment')} value={equipment} onChangeText={setEquipment} placeholder={t('pro_studio.profoto_b10_softboxes_fog_machine')} hint={t('pro_studio.separate_with_commas')} />
       <Field label={t('pro_studio.backdrops')} value={backdrops} onChangeText={setBackdrops} placeholder={t('pro_studio.white_cyclorama_black_sand')} hint={t('pro_studio.separate_with_commas')} />
       <Field label={t('pro_studio.working_hours')} value={hours} onChangeText={setHours} placeholder={t('pro_studio.mon_sat_09_00_21')} />
+
+      <Text style={[font.label, { marginBottom: 6 }]}>{t('tabs_photographers.type_of_shoot')}</Text>
+      <ChipSelect multi options={SPECIALTIES} value={specialties} onChange={setSpecialties} />
+      <View style={{ height: spacing.lg }} />
 
       <Section title={t('pro_studio.services')}>
         <Toggle label={t('pro_studio.photography_sessions')} hint={t('pro_studio.your_team_photographs_the_client')} value={offersSessions} onChange={setOffersSessions} />

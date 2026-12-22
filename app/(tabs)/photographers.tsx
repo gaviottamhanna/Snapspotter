@@ -71,11 +71,19 @@ export default function BookAPhotographer() {
         if (region && !regionMatches(region, s.region)) return false;
         if (service === 'sessions' && !s.offersSessions) return false;
         if (service === 'rental' && !s.offersRental) return false;
+        // Owner (22 Dec 2026): studios filter by type of shoot and price like photographers.
+        if (type && !s.specialties?.includes(type)) return false;
+        const prices = [s.sessionPrice, s.rentalPricePerHour].filter((x): x is number => x != null);
+        const sp = prices.length ? Math.min(...prices) : null;
+        if (price === 'Ask for quote' && sp != null) return false;
+        if (price === 'Under $150' && !(sp != null && sp < 150)) return false;
+        if (price === '$150 – $500' && !(sp != null && sp >= 150 && sp <= 500)) return false;
+        if (price === '$500+' && !(sp != null && sp > 500)) return false;
         if (verifiedOnly && !s.verified) return false;
         if (fourUp && !((s.rating?.average ?? 0) >= 4)) return false;
         return true;
       })), (s) => s.images.length > 0),
-    [studios, region, service, verifiedOnly, fourUp, topRated],
+    [studios, region, service, type, price, verifiedOnly, fourUp, topRated],
   );
   const creatorData = useMemo(
     () =>
@@ -158,7 +166,11 @@ export default function BookAPhotographer() {
               ) : isCreators ? (
                 <FilterButton label={t('tabs_photographers.content')} value={content && tOpt(content)} onPress={() => setOpen('content')} />
               ) : isStudios ? (
-                <FilterButton label={t('tabs_photographers.service')} value={service && serviceLabel(service)} onPress={() => setOpen('service')} />
+                <>
+                  <FilterButton label={t('tabs_photographers.service')} value={service && serviceLabel(service)} onPress={() => setOpen('service')} />
+                  <FilterButton label={t('tabs_photographers.type_of_shoot')} value={type && tOpt(type)} onPress={() => setOpen('type')} />
+                  <FilterButton label={t('tabs_photographers.price')} value={price && tOpt(price)} onPress={() => setOpen('price')} />
+                </>
               ) : (
                 <>
                   <FilterButton label={t('tabs_photographers.type_of_shoot')} value={type && tOpt(type)} onPress={() => setOpen('type')} />

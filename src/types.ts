@@ -240,6 +240,8 @@ export type Studio = {
   offersSessions: boolean;
   rentalPricePerHour: number | null;
   sessionPrice: number | null;
+  /** Type of shoot (owner, 22 Dec 2026), same list as photographers. */
+  specialties?: Specialty[];
   photographerId?: string;
   coords: Coords;
   /** Google Maps link set by the studio. */
@@ -425,6 +427,7 @@ export type MyStudioProfile = ProPage & {
   offersSessions: boolean;
   rentalPricePerHour: string;
   sessionPrice: string;
+  specialties?: Specialty[];
   linkPhotographer: boolean;
   whatsapp?: string;
   instagram?: string;

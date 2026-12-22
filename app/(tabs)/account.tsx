@@ -83,11 +83,12 @@ export default function Account() {
             icon="business-outline"
             onPress={() => { store.addRole('studio'); router.push('/pro/studio'); }}
           />
+          {/* Owner (22 Dec 2026): the Locations section left this screen; this button opens My Locations once you have one. */}
           <Button
-            title={t('tabs_account.add_a_location_2')}
+            title={myLocations.length ? t('tabs_account.my_locations_count', { count: myLocations.length }) : t('tabs_account.add_a_location_2')}
             variant="secondary"
             icon="home-outline"
-            onPress={() => { store.addRole('location_owner'); router.push('/location/new'); }}
+            onPress={() => { store.addRole('location_owner'); router.push(myLocations.length ? '/location/mine' : '/location/new'); }}
           />
           {/* Owner (13 Dec 2026): agencies (ads, social media pages) get their own page. */}
           <Button
@@ -160,38 +161,13 @@ export default function Account() {
           <ListItem icon="calendar-outline" title={t('mini.title')} subtitle={t('mini.menu_sub')} onPress={() => router.push('/pro/mini-sessions')} />
           <ListItem icon="add-circle-outline" title={t('pro_stories.post_story')} subtitle={t('pro_stories.post_story_sub')} onPress={() => router.push('/story/new')} />
           <ListItem icon="star-outline" title={t('tabs_account.subscription_free_trial')} onPress={() => router.push('/pro/subscription')} />
-          <ListItem icon="people-outline" title={t('tabs_account.find_creators')} onPress={() => router.push('/pro/creators')} />
         </Section>
       )}
 
-      {has('creator') && (
-        <Section title={t('tabs_account.creator')}>
-          <ListItem
-            icon="sparkles-outline"
-            title={t('tabs_account.creator_page')}
-            subtitle={creator?.openToCollab ? t('tabs_account.open_to_collaborations') : t('tabs_account.not_visible_for_collaborations')}
-            onPress={() => router.push('/pro/creator')}
-          />
-          {!has('photographer') && !has('studio') ? (
-            <ListItem icon="add-circle-outline" title={t('pro_stories.post_story')} subtitle={t('pro_stories.post_story_sub')} onPress={() => router.push('/story/new')} />
-          ) : null}
-        </Section>
-      )}
-
-      {has('location_owner') && (
-        <Section title={t('tabs_account.locations')}>
-          <ListItem icon="home-outline" title={t('tabs_account.my_locations')} subtitle={t('tabs_account.listings', { count: myLocations.length })} onPress={() => router.push('/location/mine')} />
-          <ListItem icon="add-circle-outline" title={t('tabs_account.add_a_location')} onPress={() => router.push('/location/new')} />
-        </Section>
-      )}
-
-      <Section title={t('tabs_account.market')}>
-        <ListItem icon="book-outline" title={t('guide.title')} subtitle={t('guide.sub')} onPress={() => router.push('/guide')} />
+      {/* Owner (22 Dec 2026): influencer page, locations, jobs, photo sales, equipment and the photo guide have their own buttons elsewhere, so they left this screen. */}
+      <Section title={t('tabs_account.rewards')}>
         <ListItem icon="gift-outline" title={t('invite_friend.title')} subtitle={t('invite_friend.account_sub')} onPress={() => router.push('/invite')} />
         <ListItem icon="diamond-outline" title={t('gems.title')} subtitle={t('gems.account_sub')} onPress={() => router.push('/gems')} />
-        <ListItem icon="briefcase-outline" title={t('tabs_account.jobs')} subtitle={t('tabs_account.jobs_sub')} onPress={() => router.push('/jobs')} />
-        <ListItem icon="pricetag-outline" title={t('tabs_account.sales')} subtitle={t('tabs_account.sales_sub')} onPress={() => router.push('/sales')} />
-        <ListItem icon="camera-outline" title={t('tabs_account.gear')} subtitle={t('tabs_account.gear_sub')} onPress={() => router.push('/gear')} />
       </Section>
 
       <Section title={t('account_prices.title')}>
