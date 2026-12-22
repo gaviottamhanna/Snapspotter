@@ -991,3 +991,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (Then a list of real locations by category to contact owners, launch target 100 locations: 30 nature/public, 20 apartments/villas, 15 studios, 15 hotels/chalets, 10 gardens/wedding venues, 10 rooftops/cafés.)
 > (22 Dec 2026) Shil caffe w shu azdk b bridal fashion
 (No Cafés category.)
+> (22 Dec 2026) W trok prices ll nes shabena heny photo as3aron
+(Location owners set their own prices; SnapSpotter doesn't set them.)
