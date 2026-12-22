@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import React, { useMemo } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { t } from '../i18n';
 import { CATEGORIES, categoryOf, placesIn, type CategoryKey } from '../lib/categories';
 import { heroFirst } from '../lib/heroPlaces';
@@ -16,9 +16,18 @@ const TILE: Record<CategoryKey, string> = {
   heritage: '#8A6A1F', hotels: '#3E5C76', chalets: '#7A5236', beach: '#1E8A9E', vineyards: '#7B2D4B',
   nature: '#24622A', unique: '#5B4B8A',
 };
-type Item = { key: CategoryKey; image?: string; count: number };
+type Item = { key: CategoryKey; image?: string; cover?: number; count: number };
+
+/**
+ * Owner (22 Dec 2026, "badi real photos"): a picture for a category that has no place photo yet.
+ * Only pictures the owner made herself with ChatGPT image generation (no internet photos).
+ */
+const COVERS: Partial<Record<CategoryKey, number>> = {
+  apartments: require('../../assets/categories/apartments.jpg'),
+  gardens: require('../../assets/categories/gardens.jpg'),
+};
 /** With a photo first, then with something in it, then empty (stable, so the owner's order stays). */
-const rank = (x: Item) => (x.image ? 2 : x.count > 0 ? 1 : 0);
+const rank = (x: Item) => (x.image || x.cover ? 2 : x.count > 0 ? 1 : 0);
 
 /** Every category (owner's list), with a photo from one of its own places or studios; ones with something in them first. */
 function useCategoryItems(): Item[] {
@@ -30,7 +39,7 @@ function useCategoryItems(): Item[] {
         if (c.key === 'studios') return { key: c.key, image: studios.find((s) => s.images[0])?.images[0], count: studios.length };
         const list = heroFirst(placesIn(c.key, places));
         const withPhoto = list.find((p) => p.images[0]);
-        return { key: c.key, image: withPhoto ? placeThumb(withPhoto.images[0]) : undefined, count: list.length };
+        return { key: c.key, image: withPhoto ? placeThumb(withPhoto.images[0]) : undefined, cover: COVERS[c.key], count: list.length };
       }).sort((a, b) => rank(b) - rank(a)),
     [places, studios],
   );
@@ -41,6 +50,8 @@ function Card({ item, size }: { item: Item; size: number }) {
     <Pressable onPress={() => router.push(`/category/${item.key}`)} style={{ width: size }} accessibilityRole="button" accessibilityLabel={t(`categories.${item.key}`)}>
       {item.image ? (
         <Photo uri={item.image} thumb style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface }} />
+      ) : item.cover ? (
+        <Image source={item.cover} style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface }} />
       ) : (
         <View style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: TILE[item.key], alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name={categoryOf(item.key).icon} size={size / 2.6} color="#FFFFFF" />
