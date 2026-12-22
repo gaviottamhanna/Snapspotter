@@ -942,7 +942,11 @@
     "Hermel": "Hermel",
     "Marjayoun": "Marjayoun",
     "Hasbaya": "Hasbaya",
-    "Bint Jbeil": "Bint Jbeil"
+    "Bint Jbeil": "Bint Jbeil",
+    "Garden": "Garden",
+    "Hotel": "Hotel / Guesthouse",
+    "Chalet": "Chalet / Cabin",
+    "Vineyard": "Vineyard"
   },
   "whatsapp": {
     "photographer": "Hi {{name}}, I found you on SnapSpotter and I'd like to book a photoshoot.",
@@ -2592,5 +2596,27 @@
     "send_code": "Send code",
     "review_account": "This account signs in with its password only.",
     "back_to_login": "Back to log in"
+  },
+  "categories": {
+    "title": "Explore by Category",
+    "see_all": "See all",
+    "empty": "Nothing here yet.",
+    "apartments": "Apartments",
+    "villas": "Villas",
+    "studios": "Studios",
+    "rooftops": "Rooftops",
+    "heritage": "Heritage Houses",
+    "nature": "Nature",
+    "beach": "Beaches",
+    "unique": "Unique Spaces",
+    "gardens": "Gardens",
+    "hotels": "Hotels",
+    "chalets": "Chalets",
+    "cafes": "Cafés",
+    "vineyards": "Vineyards",
+    "show_on_map": "Show on map",
+    "book": "Book",
+    "open_hours": "Open: {{hours}}",
+    "available_ask": "Ask for availability"
   }
 }

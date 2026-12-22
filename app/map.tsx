@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { Camera, GeoJSONSource, Layer, Map, Marker, NativeUserLocation, type CameraRef } from '@maplibre/maplibre-react-native';
@@ -23,23 +23,20 @@ import { ZOOM, circlePolygon, useMapStyle } from '../src/lib/mapStyle';
 import { RegionPicker, townName } from '../src/components/RegionPicker';
 import type { PickedTown } from '../src/lib/towns';
 import { directionsUrl } from '../src/lib/photoMap';
+import { CATEGORIES, categoryOf, isCategoryKey, type CategoryKey } from '../src/lib/categories';
 
 const LEBANON_CENTER: [number, number] = [35.86, 33.87];
 
-/** Owner (12 Dec 2026): villas, apartments and yachts get their own buttons beside Studios. */
-type Layer = 'Places' | 'Hidden Gems' | 'Photographers' | 'Studios' | 'Villas' | 'Apartments' | 'Yachts';
-// Owner (16 Dec 2026): Hidden Gems from people get their own button, so they do not sit on top of places.
-const LAYERS: Layer[] = ['Places', 'Hidden Gems', 'Photographers', 'Studios', 'Villas', 'Apartments', 'Yachts'];
-const TYPE_OF: Partial<Record<Layer, PlaceType>> = { Villas: 'Villa', Apartments: 'Apartment', Yachts: 'Yacht' };
-const LAYER_ICON: Record<Layer, React.ComponentProps<typeof Ionicons>['name']> = {
-  Places: 'image-outline',
-  'Hidden Gems': 'diamond-outline',
-  Photographers: 'camera-outline',
-  Studios: 'business-outline',
-  Villas: 'home-outline',
-  Apartments: 'bed-outline',
-  Yachts: 'boat-outline',
-};
+/**
+ * Map filters. Owner (16 Dec 2026): Hidden Gems from people get their own button. Owner (22 Dec 2026):
+ * the "Explore by Category" categories are the map's filters too (Studios is one of them).
+ */
+type Layer = 'Places' | 'Hidden Gems' | 'Photographers' | CategoryKey;
+const LAYERS: Layer[] = ['Places', 'Hidden Gems', 'Photographers', ...CATEGORIES.map((c) => c.key)];
+const typesOf = (l: Layer): readonly PlaceType[] | undefined => (isCategoryKey(l) ? categoryOf(l).types : undefined);
+const layerIcon = (l: Layer): React.ComponentProps<typeof Ionicons>['name'] =>
+  l === 'Places' ? 'image-outline' : l === 'Hidden Gems' ? 'diamond-outline' : l === 'Photographers' ? 'camera-outline' : categoryOf(l).icon;
+const layerLabel = (l: Layer) => (isCategoryKey(l) ? t(`categories.${l}`) : tOpt(l));
 type Pin = {
   key: string;
   layer: Layer;
@@ -52,6 +49,8 @@ type Pin = {
   price: string;
   image?: string;
   href: string;
+  /** Opening hours or "ask for availability" (places; owner, 22 Dec 2026). */
+  availability?: string;
 };
 
 /** Private places that hide their address are shown at a rounded (~1 km) position. */
@@ -60,22 +59,16 @@ const blur = (c: Coords): Coords => ({
   longitude: Math.round(c.longitude * 100) / 100,
 });
 
-const PIN_COLORS: Record<Layer, string> = {
-  Places: colors.green,
-  'Hidden Gems': colors.gold,
-  Photographers: colors.gold,
-  Studios: colors.accent,
-  Villas: colors.green,
-  Apartments: colors.green,
-  Yachts: colors.green,
-};
+const pinColor = (l: Layer) => (l === 'Hidden Gems' || l === 'Photographers' ? colors.gold : l === 'studios' ? colors.accent : colors.green);
 
 export default function MapScreen() {
   const { places, photographers, studios, track } = useStore();
   useViewSource('map', () => track({ kind: 'feature', source: 'map' }));
   const cameraRef = useRef<CameraRef>(null);
   const mapStyle = useMapStyle(false);
-  const [layer, setLayer] = useState<Layer>('Places');
+  // A category page's "Show on map" opens the map with that category picked.
+  const params = useLocalSearchParams<{ category?: string }>();
+  const [layer, setLayer] = useState<Layer>(isCategoryKey(params.category) ? params.category : 'Places');
   const [selected, setSelected] = useState<Pin | null>(null);
   const tap = usePinTap<Pin>(setSelected);
   const [region, setRegion] = useState<Region | null>(null);
@@ -128,12 +121,13 @@ export default function MapScreen() {
       // Places the admin marked as Hidden Gems show here too.
       return [...placePins().filter((pin) => places.find((p) => p.id === pin.key)?.hiddenGem), ...gemPins];
     }
-    if (layer === 'Places' || TYPE_OF[layer]) return placePins();
+    if (layer === 'Places' || typesOf(layer)) return placePins();
     return otherPins();
   }, [layer, places, photographers, studios, sharedGems.data]);
 
   function placePins(): Pin[] {
-      return places.filter((p) => !TYPE_OF[layer] || p.type === TYPE_OF[layer]).map((p) => ({
+      const types = typesOf(layer);
+      return places.filter((p) => !types || types.includes(p.type)).map((p) => ({
         key: p.id,
         layer,
         coords: p.exactLocationVisible ? p.coords : blur(p.coords),
@@ -143,6 +137,7 @@ export default function MapScreen() {
         price: formatPrice(p.price),
         image: placeThumb(p.images[0]),
         href: `/place/${p.id}`,
+        availability: p.hours ? t('categories.open_hours', { hours: p.hours }) : p.isRental ? t('categories.available_ask') : undefined,
       }));
   }
 
@@ -190,8 +185,8 @@ export default function MapScreen() {
               id="approximate-area"
               data={circlePolygon(selected.coords.longitude, selected.coords.latitude, selected.layer === 'Photographers' ? 12000 : 1200)}
             >
-              <Layer type="fill" id="approximate-area-fill" style={{ fillColor: PIN_COLORS[selected.layer], fillOpacity: 0.13 }} />
-              <Layer type="line" id="approximate-area-line" style={{ lineColor: PIN_COLORS[selected.layer], lineWidth: 1.5 }} />
+              <Layer type="fill" id="approximate-area-fill" style={{ fillColor: pinColor(selected.layer), fillOpacity: 0.13 }} />
+              <Layer type="line" id="approximate-area-line" style={{ lineColor: pinColor(selected.layer), lineWidth: 1.5 }} />
             </GeoJSONSource>
           ) : null}
           <PinTapLayer
@@ -202,7 +197,7 @@ export default function MapScreen() {
           {pins.map((p) => (
             <Marker key={p.key} id={p.key} lngLat={[p.coords.longitude, p.coords.latitude]} anchor="bottom" onPress={(e) => tap.pick(p, e)}>
               <View accessibilityLabel={p.title} style={{ alignItems: 'center' }}>
-                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={PIN_COLORS[p.layer]} />
+                <Ionicons name="location" size={selected?.key === p.key ? 40 : 32} color={pinColor(p.layer)} />
               </View>
             </Marker>
           ))}
@@ -229,8 +224,8 @@ export default function MapScreen() {
           {LAYERS.map((l) => (
             <Chip
               key={l}
-              label={l}
-              icon={LAYER_ICON[l]}
+              label={layerLabel(l)}
+              icon={layerIcon(l)}
               selected={layer === l}
               onPress={() => {
                 setLayer(l);
@@ -265,24 +260,38 @@ export default function MapScreen() {
               </Text>
               <Muted>{selected.subtitle}</Muted>
               <Text style={[font.label, { marginTop: 4 }]}>{selected.price}</Text>
+              {selected.availability ? <Muted numberOfLines={1}>{selected.availability}</Muted> : null}
               {selected.approximate ? (
                 <Muted>{selected.key.startsWith('gem:') ? t('gems.map_approx') : selected.layer === 'Photographers' ? t('map.service_area') : t('map.approximate_area_exact_address_after')}</Muted>
               ) : null}
             </View>
             <Ionicons name={dirIcon('chevron-forward')} size={20} color={colors.textMuted} style={{ alignSelf: 'center' }} />
           </Pressable>
+          <View style={{ flexDirection: 'row', gap: spacing.sm, marginHorizontal: spacing.lg, marginTop: -spacing.sm, marginBottom: spacing.lg }}>
+          {/* Booking is on the page (Book on WhatsApp), never in the app (CLAUDE.md). */}
+          {selected.key.startsWith('gem:') ? null : (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push(selected.href as never)}
+              style={{ flex: 1, height: 44, borderRadius: 22, backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, elevation: 4, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8 }}
+            >
+              <Ionicons name="logo-whatsapp" size={18} color={colors.white} />
+              <Text style={[font.label, { color: colors.white }]}>{t('categories.book')}</Text>
+            </Pressable>
+          )}
           {selected.approximate && !selected.mapsUrl ? null : (
             <Pressable
               accessibilityRole="link"
               onPress={() =>
                 void Linking.openURL(selected.mapsUrl ?? directionsUrl({ id: selected.key, lat: selected.coords.latitude, lng: selected.coords.longitude, fixed: true }))
               }
-              style={{ marginHorizontal: spacing.lg, marginTop: -spacing.sm, marginBottom: spacing.lg, height: 44, borderRadius: 22, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, elevation: 4, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8 }}
+              style={{ flex: 1, height: 44, borderRadius: 22, backgroundColor: colors.white, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, elevation: 4, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8 }}
             >
               <Ionicons name="navigate-outline" size={18} color={colors.text} />
               <Text style={font.label}>{t('map.open_in_google_maps')}</Text>
             </Pressable>
           )}
+          </View>
         </SafeAreaView>
       ) : null}
 

@@ -316,6 +316,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 22 Dec: log in with email + password (owner). Sign-up asks for a password (saved after the email code); "Forgot password?" (app/(auth)/forgot.tsx) sends an email code and saves the new password once the code is right; existing users use "Forgot password?" the first time. SMS/WhatsApp code login unchanged. Store review account still works with its password. Next: Google and Apple sign-in buttons (owner wants both shown).
 
+- ✅ 22 Dec: Explore by Category (owner): row between Featured and Hidden Gems (src/components/Categories.tsx), 13 categories (Apartments, Villas, Studios, Rooftops, Gardens, Heritage Houses, Hotels, Chalets, Cafés, Beaches, Vineyards, Nature, Unique Spaces; no restaurants), each opens app/category/[key].tsx with "Show on map"; See all → app/categories.tsx. New place types Garden, Hotel, Chalet, Vineyard. Map filters are now these categories; the pin card shows photo, name, area, price/free, hours or "ask for availability", Book (opens the page → WhatsApp) and Google Maps. ⏳ Next (owner's location spec): bookable vs free spots, hourly/full-day price, capacity, facilities, style/environment/suitable-for/features filters.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

@@ -978,7 +978,11 @@
     "Hermel": "الهرمل",
     "Marjayoun": "مرجعيون",
     "Hasbaya": "حاصبيا",
-    "Bint Jbeil": "بنت جبيل"
+    "Bint Jbeil": "بنت جبيل",
+    "Garden": "حديقة",
+    "Hotel": "فندق / بيت ضيافة",
+    "Chalet": "شاليه / كوخ",
+    "Vineyard": "كرم عنب"
   },
   "whatsapp": {
     "photographer": "مرحباً {{name}}، وجدتك على SnapSpotter وأرغب بحجز جلسة تصوير.",
@@ -2731,5 +2735,27 @@
     "send_code": "إرسال الرمز",
     "review_account": "يسجّل هذا الحساب الدخول بكلمة المرور فقط.",
     "back_to_login": "العودة إلى تسجيل الدخول"
+  },
+  "categories": {
+    "title": "استكشف حسب الفئة",
+    "see_all": "عرض الكل",
+    "empty": "لا يوجد شيء هنا بعد.",
+    "apartments": "شقق",
+    "villas": "فلل",
+    "studios": "استوديوهات",
+    "rooftops": "أسطح",
+    "heritage": "بيوت تراثية",
+    "nature": "طبيعة",
+    "beach": "شواطئ",
+    "unique": "أماكن مميزة",
+    "gardens": "حدائق",
+    "hotels": "فنادق",
+    "chalets": "شاليهات",
+    "cafes": "مقاهٍ",
+    "vineyards": "كروم عنب",
+    "show_on_map": "عرض على الخريطة",
+    "book": "احجز",
+    "open_hours": "مفتوح: {{hours}}",
+    "available_ask": "اسأل عن التوفر"
   }
 }

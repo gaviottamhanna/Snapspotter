@@ -25,6 +25,7 @@ import { dailyPick, photosLast, proFirst } from '../../src/lib/rating';
 import { beirutDay } from '../../src/lib/sun';
 import { StoryCircles } from '../../src/components/StoriesBar';
 import { ExploreMiniSessions } from '@/components/MiniSessions';
+import { ExploreCategories } from '../../src/components/Categories';
 
 type Feed = 'For you' | 'New' | 'Free' | 'For rent';
 
@@ -124,6 +125,8 @@ export default function Explore() {
             <>
               <StoryCircles />
               {featured.length ? <Featured items={featured} /> : null}
+              {/* Owner (22 Dec 2026): Explore by Category, between Featured and Hidden Gems. */}
+              <ExploreCategories />
               <ExploreMiniSessions />
               <HiddenGems gems={gems} shared={sharedGems.data ?? []} />
             </>

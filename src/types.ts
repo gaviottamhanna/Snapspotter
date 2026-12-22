@@ -48,6 +48,11 @@ export const PLACE_TYPES = [
   'Villa',
   'Apartment',
   'Yacht',
+  // Owner (22 Dec 2026): more location categories.
+  'Garden',
+  'Hotel',
+  'Chalet',
+  'Vineyard',
 ] as const;
 export type PlaceType = (typeof PLACE_TYPES)[number];
 
