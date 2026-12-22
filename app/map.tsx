@@ -32,7 +32,10 @@ const LEBANON_CENTER: [number, number] = [35.86, 33.87];
  * the "Explore by Category" categories are the map's filters too (Studios is one of them).
  */
 type Layer = 'Places' | 'Hidden Gems' | 'Photographers' | CategoryKey;
-const LAYERS: Layer[] = ['Places', 'Hidden Gems', 'Photographers', ...CATEGORIES.map((c) => c.key)];
+/** Owner (22 Dec 2026): four buttons on top; "Places" opens a panel of place categories on the map. */
+const TOP: Layer[] = ['Places', 'Hidden Gems', 'Photographers', 'studios'];
+const PLACE_CATS = CATEGORIES.filter((c) => c.key !== 'studios').map((c) => c.key);
+const isPlaceLayer = (l: Layer) => l === 'Places' || (isCategoryKey(l) && l !== 'studios');
 const typesOf = (l: Layer): readonly PlaceType[] | undefined => (isCategoryKey(l) ? categoryOf(l).types : undefined);
 const layerIcon = (l: Layer): React.ComponentProps<typeof Ionicons>['name'] =>
   l === 'Places' ? 'image-outline' : l === 'Hidden Gems' ? 'diamond-outline' : l === 'Photographers' ? 'camera-outline' : categoryOf(l).icon;
@@ -69,6 +72,7 @@ export default function MapScreen() {
   // A category page's "Show on map" opens the map with that category picked.
   const params = useLocalSearchParams<{ category?: string }>();
   const [layer, setLayer] = useState<Layer>(isCategoryKey(params.category) ? params.category : 'Places');
+  const [catsOpen, setCatsOpen] = useState(false);
   const [selected, setSelected] = useState<Pin | null>(null);
   const tap = usePinTap<Pin>(setSelected);
   const [region, setRegion] = useState<Region | null>(null);
@@ -221,19 +225,80 @@ export default function MapScreen() {
           <IconButton icon="aperture-outline" label={t('photo_map.open')} bg={colors.white} onPress={() => router.push('/photo-map')} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.sm }}>
-          {LAYERS.map((l) => (
-            <Chip
-              key={l}
-              label={layerLabel(l)}
-              icon={layerIcon(l)}
-              selected={layer === l}
-              onPress={() => {
-                setLayer(l);
-                setSelected(null);
-              }}
-            />
-          ))}
+          {TOP.map((l) =>
+            l === 'Places' ? (
+              <Chip
+                key={l}
+                // A picked category shows its name on the Places button.
+                label={layer !== 'Places' && isPlaceLayer(layer) ? layerLabel(layer) : layerLabel('Places')}
+                icon={isPlaceLayer(layer) ? layerIcon(layer) : layerIcon('Places')}
+                selected={isPlaceLayer(layer)}
+                onPress={() => {
+                  setSelected(null);
+                  if (!isPlaceLayer(layer)) setLayer('Places');
+                  setCatsOpen(!catsOpen);
+                }}
+              />
+            ) : (
+              <Chip
+                key={l}
+                label={layerLabel(l)}
+                icon={layerIcon(l)}
+                selected={layer === l}
+                onPress={() => {
+                  setLayer(l);
+                  setSelected(null);
+                  setCatsOpen(false);
+                }}
+              />
+            ),
+          )}
         </ScrollView>
+        {catsOpen ? (
+          <View
+            style={{ marginHorizontal: spacing.lg, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.white, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 12, elevation: 6 }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: spacing.sm }}>
+              <Text style={font.h3}>{layerLabel('Places')}</Text>
+              <Pressable
+                onPress={() => {
+                  setLayer('Places');
+                  setCatsOpen(false);
+                }}
+                style={{ marginStart: 'auto' }}
+                hitSlop={8}
+              >
+                <Text style={[font.label, { color: layer === 'Places' ? colors.textMuted : colors.primary }]}>{t('location_details.all')}</Text>
+              </Pressable>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.sm }}>
+              {PLACE_CATS.map((k) => {
+                const on = layer === k;
+                return (
+                  <Pressable
+                    key={k}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: on }}
+                    onPress={() => {
+                      setLayer(k);
+                      setSelected(null);
+                      setCatsOpen(false);
+                    }}
+                    style={{
+                      width: '31.5%', minHeight: 74, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 6,
+                      borderColor: on ? colors.primary : colors.border, backgroundColor: on ? colors.primary : colors.white,
+                    }}
+                  >
+                    <Ionicons name={categoryOf(k).icon} size={24} color={on ? colors.white : colors.primary} />
+                    <Text style={[font.small, { color: on ? colors.white : colors.text, textAlign: 'center' }]} numberOfLines={2}>
+                      {layerLabel(k)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
       </SafeAreaView>
 
       {selected ? (

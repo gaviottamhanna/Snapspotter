@@ -320,6 +320,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 22 Dec: Cafés category removed (owner). Location details and filters (owner's spec; owners set their own prices): DB columns price_day, styles, environment, suitable_for, features, facilities(_ar) (migrations 20261222000100/0200, applied live, also in places_public). Add-location form has "Details and filters" (suitable for Bridal/Fashion/Product/Lifestyle/Reels/Music videos, style, indoor/outdoor, features, facilities, full-day price). Place page shows Bookable/Free spot badge, day price, chips, capacity, facilities. Category pages have a Filters sheet (bookable/free, price, suitable for, style, indoor/outdoor, features). Admin place edit can set all of these. Tests in src/lib/__tests__/categories.test.ts.
 
+- ✅ 22 Dec: Empty category tiles are full colour with a white icon. Map top row is now Places / Hidden Gems / Photographers / Studios; Places opens a 3-column panel of the place categories over the map (picked category shows on the Places button).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

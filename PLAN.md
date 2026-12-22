@@ -993,3 +993,6 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 (No Cafés category.)
 > (22 Dec 2026) W trok prices ll nes shabena heny photo as3aron
 (Location owners set their own prices; SnapSpotter doesn't set them.)
+> (22 Dec 2026) Ma habyt fara8 abyad
+> (22 Dec 2026) W ken azdy hon badal ma yzeh sh5s la yle2y l places eno bs ykbos a places btbayen hek example bs eno be eslob ne3m w helo msh hek tftah page w tsaker a map
+(Map: four buttons Places / Hidden Gems / Photographers / Studios; tapping Places opens a panel of place categories over the map.)
