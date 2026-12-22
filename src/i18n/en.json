@@ -2661,5 +2661,26 @@
     "price_hourly": "Per hour",
     "price_daily": "Full day",
     "bookable_hint": "Bookable locations are rented by their owner (price set by the owner). Off: a free photography spot."
+  },
+  "plans_all": {
+    "title": "All SnapSpotter plans",
+    "free_title": "First {{count}} months free",
+    "free": "Free",
+    "free_l1": "Every new page: 5 photos and 1 reel",
+    "free_l2": "Sell photos during the free months: ${{price}} one time (3 photos)",
+    "filmmaker_title": "Film makers",
+    "agency_title": "Agencies",
+    "from_month": "from ${{price}}/month",
+    "same_as_studio": "Same as studio plans: ${{a}} / ${{b}} / ${{c}} a month",
+    "agency_l2": "Premium agencies come first in the Agencies list",
+    "creator_title": "Influencer blue tick",
+    "per_month": "${{price}}/month",
+    "creator_l1": "3 months free, then $10 a month",
+    "creator_l2": "Blue tick and first in the Influencers list",
+    "listing_title": "Locations for rent",
+    "per_listing": "${{price}} per listing",
+    "listing_l1": "Houses, villas, apartments, boats and more",
+    "listing_l2": "The owner sets the price and takes bookings on WhatsApp",
+    "soon": "Coming soon"
   }
 }

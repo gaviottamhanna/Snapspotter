@@ -6,7 +6,7 @@ import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { PayOutside, useAskSnapSpotter } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
 import { config } from '../../src/lib/config';
-import { PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
+import { FREE_MONTHS, LISTING_PRICE, PLAN_PRICES, SELL_UNLOCK_PRICE, TIERS, planLimits, productId, tierSaleLimit, type Tier } from '../../src/lib/plans';
 import * as IAP from '../../src/lib/purchases';
 import { ProKind, backendEnabled, purchasesEnabled, useStore } from '../../src/store/AppStore';
 import { colors, font, spacing, weight } from '../../src/theme';
@@ -247,6 +247,8 @@ export default function Subscription() {
 
       <Muted style={{ marginTop: spacing.md }}>{t('plans.basic_note', { count: planLimits(kind, 'basic').photos })}</Muted>
 
+      <OtherPlans />
+
       {storeSelling ? (
         <View style={{ marginTop: spacing.xl, gap: spacing.sm }}>
           {loadError ? (
@@ -266,5 +268,67 @@ export default function Subscription() {
         </View>
       ) : null}
     </Screen>
+  );
+}
+
+/**
+ * Owner (22 Dec 2026, "msh lzm ybayno kel haw le hknehon"): every SnapSpotter plan on one screen, so a
+ * page sees them all. Each one is bought where it applies (influencer page, Add a location).
+ */
+function OtherPlans() {
+  const items: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean }[] = [
+    {
+      icon: 'gift-outline',
+      title: t('plans_all.free_title', { count: FREE_MONTHS }),
+      price: t('plans_all.free'),
+      lines: [t('plans_all.free_l1'), t('plans_all.free_l2', { price: SELL_UNLOCK_PRICE })],
+    },
+    {
+      icon: 'film-outline',
+      title: t('plans_all.filmmaker_title'),
+      price: t('plans_all.from_month', { price: PLAN_PRICES.studio.starter }),
+      lines: [t('plans_all.same_as_studio', { a: PLAN_PRICES.studio.starter, b: PLAN_PRICES.studio.plus, c: PLAN_PRICES.studio.premium })],
+      soon: true,
+    },
+    {
+      icon: 'briefcase-outline',
+      title: t('plans_all.agency_title'),
+      price: t('plans_all.from_month', { price: PLAN_PRICES.studio.starter }),
+      lines: [t('plans_all.same_as_studio', { a: PLAN_PRICES.studio.starter, b: PLAN_PRICES.studio.plus, c: PLAN_PRICES.studio.premium }), t('plans_all.agency_l2')],
+      soon: true,
+    },
+    {
+      icon: 'checkmark-circle-outline',
+      title: t('plans_all.creator_title'),
+      price: t('plans_all.per_month', { price: 10 }),
+      lines: [t('plans_all.creator_l1'), t('plans_all.creator_l2')],
+    },
+    {
+      icon: 'home-outline',
+      title: t('plans_all.listing_title'),
+      price: t('plans_all.per_listing', { price: LISTING_PRICE }),
+      lines: [t('plans_all.listing_l1'), t('plans_all.listing_l2')],
+    },
+  ];
+  return (
+    <Section title={t('plans_all.title')}>
+      {items.map((it) => (
+        <Card key={it.title} style={{ marginBottom: spacing.md }}>
+          <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <Row style={{ flex: 1, gap: spacing.sm }}>
+              <Ionicons name={it.icon} size={20} color={colors.primary} />
+              <Text style={[font.h3, { flex: 1 }]}>{it.title}</Text>
+            </Row>
+            <Text style={[font.label, { color: colors.primary }]}>{it.price}</Text>
+          </Row>
+          <View style={{ marginTop: spacing.sm }}>
+            {it.lines.map((l) => (
+              <Feature key={l} on text={l} />
+            ))}
+          </View>
+          {it.soon ? <Badge label={t('plans_all.soon')} color={colors.goldText} /> : null}
+        </Card>
+      ))}
+    </Section>
   );
 }
