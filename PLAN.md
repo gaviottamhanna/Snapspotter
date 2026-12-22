@@ -989,4 +989,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (22 Dec 2026, locations) Categories for Locations: Apartments, Villas, Rooftops, Heritage Houses, Gardens, Studios, Hotels & Guesthouses, Chalets & Cabins, Cafés & Restaurants, Beach Locations, Nature & Outdoor, Unique Spaces. Filters: Style (Luxury, Vintage, Modern, Minimalist, Bohemian, Rustic), Environment (Indoor, Outdoor, Both), Suitable for (Bridal, Fashion, Product, Lifestyle, Reels, Music Videos), Price (Free, Hourly, Full Day), Features (Natural light, Pool, Sea view, Mountain view, Parking). Each location: name, area, price ($/hour), 5–10 photos, availability (booking calendar), capacity, facilities, booking (Book Now), directions (Google Maps). Separate Bookable Locations from Free Photography Spots. Inspiration: Peerspace (hourly rental of spaces for shoots).
 > I don't want Resturants
 > (Then a list of real locations by category to contact owners, launch target 100 locations: 30 nature/public, 20 apartments/villas, 15 studios, 15 hotels/chalets, 10 gardens/wedding venues, 10 rooftops/cafés.)
-
+> (22 Dec 2026) Shil caffe w shu azdk b bridal fashion
+(No Cafés category.)
