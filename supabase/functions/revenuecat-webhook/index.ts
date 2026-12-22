@@ -31,10 +31,12 @@ type RcEvent = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Which page a product or entitlement belongs to. */
-function kindOf(e: RcEvent): 'photographer' | 'studio' | null {
+function kindOf(e: RcEvent): 'photographer' | 'studio' | 'agency' | null {
   const names = [...(e.entitlement_ids ?? []), e.new_product_id ?? '', e.product_id ?? ''].join(' ').toLowerCase();
   if (names.includes('studio')) return 'studio';
-  if (names.includes('photographer')) return 'photographer';
+  // Owner (22 Dec 2026): agencies have their own plans; film makers' plans are for their photographer page.
+  if (names.includes('agency')) return 'agency';
+  if (names.includes('photographer') || names.includes('filmmaker')) return 'photographer';
   return null;
 }
 
