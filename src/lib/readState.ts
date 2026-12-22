@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import type { Conversation } from '../types';
 
 const KEY = 'snapspotter.readAt';
+const SINCE = '__since';
 let readAt: Record<string, number> = {};
 let loaded = false;
 const listeners = new Set<() => void>();
@@ -16,6 +17,11 @@ const emit = () => listeners.forEach((f) => f());
 void AsyncStorage.getItem(KEY)
   .then((raw) => {
     if (raw) readAt = { ...JSON.parse(raw), ...readAt };
+    else {
+      // First time on this phone: older messages count as read, only new ones get a dot.
+      readAt = { [SINCE]: Date.now(), ...readAt };
+      void AsyncStorage.setItem(KEY, JSON.stringify(readAt)).catch(() => {});
+    }
   })
   .catch(() => {})
   .finally(() => {
@@ -32,7 +38,7 @@ export function markRead(conversationId: string, at = Date.now()) {
 /** True when the conversation has a message from the other person that came after I last opened it. */
 export function isUnread(c: Conversation, map: Record<string, number> = readAt): boolean {
   const last = c.messages[c.messages.length - 1];
-  return !!last && !last.fromMe && last.at > (map[c.id] ?? 0);
+  return !!last && !last.fromMe && last.at > Math.max(map[c.id] ?? 0, map[SINCE] ?? 0);
 }
 
 export function useReadAt(): Record<string, number> | null {

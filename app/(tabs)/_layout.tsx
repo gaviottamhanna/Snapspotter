@@ -5,8 +5,16 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { colors, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
+import { useQuery } from '@tanstack/react-query';
+import { useUnreadCount } from '../../src/lib/readState';
+import * as remote from '../../src/lib/remote';
+import { backendEnabled, useStore } from '../../src/store/AppStore';
 
 export default function TabsLayout() {
+  const { conversations, isAdmin } = useStore();
+  const unread = useUnreadCount(conversations);
+  const adminPending = useQuery({ queryKey: ['admin-pending'], queryFn: remote.adminPending, enabled: backendEnabled && !!isAdmin, refetchInterval: 60_000 });
+  const accountDot = unread > 0 || !!adminPending.data;
   // Room for the taller camera button and full labels, above the phone's home bar.
   const insets = useSafeAreaInsets();
   return (
@@ -60,7 +68,16 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="account"
-        options={{ title: t('tabs__layout.account'), tabBarIcon: ({ color, size }) => <Ionicons name="person-circle-outline" color={color as string} size={size} /> }}
+        options={{
+          title: t('tabs__layout.account'),
+          // Owner (22 Dec 2026): everyone sees a green dot when a new message arrives (admins also when something waits).
+          tabBarIcon: ({ color, size }) => (
+            <View>
+              <Ionicons name="person-circle-outline" color={color as string} size={size} />
+              {accountDot ? <View style={{ position: 'absolute', top: -1, end: -3, width: 10, height: 10, borderRadius: 5, backgroundColor: colors.success, borderWidth: 1.5, borderColor: colors.background }} /> : null}
+            </View>
+          ),
+        }}
       />
     </Tabs>
   );
