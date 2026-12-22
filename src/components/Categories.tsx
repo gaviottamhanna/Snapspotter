@@ -25,7 +25,8 @@ function useCategoryItems(): Item[] {
   const { places, studios } = useStore();
   return useMemo(
     () =>
-      CATEGORIES.map((c) => {
+      // Owner (22 Dec 2026): no Studios here, they have their own section.
+      CATEGORIES.filter((c) => c.key !== 'studios').map((c) => {
         if (c.key === 'studios') return { key: c.key, image: studios.find((s) => s.images[0])?.images[0], count: studios.length };
         const list = heroFirst(placesIn(c.key, places));
         const withPhoto = list.find((p) => p.images[0]);
