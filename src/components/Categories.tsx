@@ -25,6 +25,12 @@ type Item = { key: CategoryKey; image?: string; cover?: number; count: number };
 const COVERS: Partial<Record<CategoryKey, number>> = {
   apartments: require('../../assets/categories/apartments.jpg'),
   gardens: require('../../assets/categories/gardens.jpg'),
+  villas: require('../../assets/categories/villas.jpg'),
+  rooftops: require('../../assets/categories/rooftops.jpg'),
+  hotels: require('../../assets/categories/hotels.jpg'),
+  chalets: require('../../assets/categories/chalets.jpg'),
+  vineyards: require('../../assets/categories/vineyards.jpg'),
+  unique: require('../../assets/categories/unique.jpg'),
 };
 /** With a photo first, then with something in it, then empty (stable, so the owner's order stays). */
 const rank = (x: Item) => (x.image || x.cover ? 2 : x.count > 0 ? 1 : 0);
