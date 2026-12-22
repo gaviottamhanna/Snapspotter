@@ -273,7 +273,7 @@ export default function MapScreen() {
                 <Text style={[font.label, { color: layer === 'Places' ? colors.textMuted : colors.primary }]}>{t('location_details.all')}</Text>
               </Pressable>
             </View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.sm }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: '2.75%', rowGap: spacing.sm }}>
               {PLACE_CATS.map((k) => {
                 const on = layer === k;
                 return (
