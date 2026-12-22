@@ -235,11 +235,14 @@ export function Chip({
   selected,
   onPress,
   icon,
+  trailingIcon,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
   icon?: IconName;
+  /** A small icon after the label, e.g. an arrow that says the chip opens more choices. */
+  trailingIcon?: IconName;
 }) {
   return (
     <Pressable
@@ -251,6 +254,7 @@ export function Chip({
     >
       {icon ? <Ionicons name={icon} size={14} color={selected ? colors.white : colors.text} /> : null}
       <Text style={[font.label, { color: selected ? colors.white : colors.text }]}>{tOpt(label)}</Text>
+      {trailingIcon ? <Ionicons name={trailingIcon} size={14} color={selected ? colors.white : colors.text} /> : null}
     </Pressable>
   );
 }

@@ -233,6 +233,8 @@ export default function MapScreen() {
                 label={layer !== 'Places' && isPlaceLayer(layer) ? layerLabel(layer) : layerLabel('Places')}
                 icon={isPlaceLayer(layer) ? layerIcon(layer) : layerIcon('Places')}
                 selected={isPlaceLayer(layer)}
+                // Owner (22 Dec 2026): a small arrow so people know it opens the categories.
+                trailingIcon={catsOpen ? 'chevron-up' : 'chevron-down'}
                 onPress={() => {
                   setSelected(null);
                   if (!isPlaceLayer(layer)) setLayer('Places');
