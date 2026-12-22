@@ -9,7 +9,7 @@ import { newId } from '../../src/lib/ids';
 import { pickImages } from '../../src/pickImages';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
-import { REGIONS, type Coords, type Place, type PlaceType, type Region } from '../../src/types';
+import { LOCATION_ENVIRONMENTS, LOCATION_FEATURES, LOCATION_STYLES, LOCATION_USES, REGIONS, type Coords, type LocationEnvironment, type LocationFeature, type LocationStyle, type LocationUse, type Place, type PlaceType, type Region } from '../../src/types';
 import { Photo } from '../../src/components/Photo';
 import { t, tOpt } from '../../src/i18n';
 import { WarningPresets } from '../../src/components/WarningPresets';
@@ -22,7 +22,8 @@ import * as remote from '../../src/lib/remote';
 import { backendEnabled } from '../../src/lib/supabase';
 import { samePlaces } from '../../src/lib/samePlace';
 
-const RENTAL_TYPES = ['Villa', 'Apartment', 'Yacht', 'Rooftop', 'Café', 'Nature', 'Heritage'] as const satisfies readonly PlaceType[];
+// Owner (22 Dec 2026): the location categories (no cafés or restaurants).
+const RENTAL_TYPES = ['Villa', 'Apartment', 'Rooftop', 'Garden', 'Heritage', 'Hotel', 'Chalet', 'Vineyard', 'Nature', 'Yacht'] as const satisfies readonly PlaceType[];
 const ADDRESS_SHARE = ['Show exact location on map', 'Show approximate area only'] as const;
 
 /** Arabic fields are typed right to left even when the app is in English. */
@@ -67,6 +68,13 @@ export default function ListLocation() {
   const [maxPeople, setMaxPeople] = useState(String(existing?.maxPeople ?? 10));
   const [hours, setHours] = useState(existing?.hours ?? '');
   const [parking, setParking] = useState(existing?.parking ?? false);
+  // Owner (22 Dec 2026): details and filters; the owner sets the prices.
+  const [dayAmount, setDayAmount] = useState(existing?.priceDay ? String(existing.priceDay) : '');
+  const [styles, setStyles] = useState<LocationStyle[]>(existing?.styles ?? []);
+  const [environment, setEnvironment] = useState<LocationEnvironment | null>(existing?.environment ?? null);
+  const [uses, setUses] = useState<LocationUse[]>(existing?.suitableFor ?? []);
+  const [features, setFeatures] = useState<LocationFeature[]>(existing?.features ?? []);
+  const [facilities, setFacilities] = useState(existing?.facilities ?? '');
   const [rules, setRules] = useState(existing?.rules ?? '');
   const [ar, setAr] = useState({
     name: existing?.nameAr ?? '',
@@ -116,8 +124,14 @@ export default function ListLocation() {
     access: 'private',
     price: amount ? { kind: priceUnit, amount: Number(amount) } : { kind: 'ask' },
     hours: hours.trim() || undefined,
-    parking,
+    parking: parking || features.includes('parking'),
     maxPeople: Number(maxPeople) || undefined,
+    priceDay: priceUnit === 'hourly' && Number(dayAmount) > 0 ? Number(dayAmount) : undefined,
+    styles,
+    environment: environment ?? undefined,
+    suitableFor: uses,
+    features: parking && !features.includes('parking') ? [...features, 'parking'] : features,
+    facilities: facilities.trim() || undefined,
     rules: rules.trim() || undefined,
     nameAr: ar.name.trim() || undefined,
     descriptionAr: ar.description.trim() || undefined,
@@ -173,6 +187,9 @@ export default function ListLocation() {
           <Chip label={t('location_new.per_day')} selected={priceUnit === 'daily'} onPress={() => setPriceUnit('daily')} />
         </Row>
         <Field label={t('location_new.price_usd')} value={amount} onChangeText={setAmount} keyboardType="number-pad" hint={t('location_new.leave_empty_to_show_ask')} />
+        {priceUnit === 'hourly' ? (
+          <Field label={t('location_details.price_day')} value={dayAmount} onChangeText={setDayAmount} keyboardType="number-pad" hint={t('location_details.price_day_hint')} />
+        ) : null}
         <Row>
           <View style={{ flex: 1 }}>
             <Field label={t('location_new.minimum_booking_hours')} value={minHours} onChangeText={setMinHours} keyboardType="number-pad" />
@@ -183,6 +200,19 @@ export default function ListLocation() {
         </Row>
         <Field label={t('location_new.available_hours')} value={hours} onChangeText={setHours} placeholder={t('location_new.e_g_09_00_19')} />
         <Toggle label={t('location_new.parking_available')} value={parking} onChange={setParking} />
+      </Section>
+
+      <Section title={t('location_details.title')}>
+        <Text style={[font.label, { marginBottom: 6 }]}>{t('location_details.suitable_for')}</Text>
+        <ChipSelect multi options={LOCATION_USES} value={uses} onChange={setUses} labelOf={(o) => t(`location_details.use_${o}`)} />
+        <Text style={[font.label, { marginTop: spacing.lg, marginBottom: 6 }]}>{t('location_details.style')}</Text>
+        <ChipSelect multi options={LOCATION_STYLES} value={styles} onChange={setStyles} labelOf={(o) => t(`location_details.style_${o}`)} />
+        <Text style={[font.label, { marginTop: spacing.lg, marginBottom: 6 }]}>{t('location_details.environment')}</Text>
+        <ChipSelect options={LOCATION_ENVIRONMENTS} value={environment} onChange={setEnvironment} labelOf={(o) => t(`location_details.env_${o}`)} />
+        <Text style={[font.label, { marginTop: spacing.lg, marginBottom: 6 }]}>{t('location_details.features')}</Text>
+        <ChipSelect multi options={LOCATION_FEATURES} value={features} onChange={setFeatures} labelOf={(o) => t(`location_details.feature_${o}`)} />
+        <View style={{ height: spacing.lg }} />
+        <Field label={t('location_details.facilities')} value={facilities} onChangeText={setFacilities} placeholder={t('location_details.facilities_hint')} maxLength={300} />
       </Section>
 
       <Section title={t('location_new.conditions')}>

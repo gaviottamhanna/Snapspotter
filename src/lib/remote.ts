@@ -58,6 +58,8 @@ type PlaceRow = {
   name_ar?: string | null; description_ar?: string | null; rules_ar?: string | null; best_time_ar?: string | null;
   permit_note_ar?: string | null; warning?: string | null; warning_ar?: string | null;
   entry_status?: Place['entryStatus'] | null; entry_fee?: string | null; entry_fee_ar?: string | null;
+  price_day?: number | null; styles?: string[] | null; environment?: string | null; suitable_for?: string[] | null;
+  features?: string[] | null; facilities?: string | null; facilities_ar?: string | null;
 };
 type PlacePhotoRow = {
   id: string;
@@ -114,6 +116,13 @@ function placeFromRow(r: PlaceRow, photos: PlacePhotoRow[]): Place {
     hours: r.hours ?? undefined,
     parking: r.parking ?? undefined,
     maxPeople: r.max_people ?? undefined,
+    priceDay: r.price_day ?? undefined,
+    styles: (r.styles ?? []) as Place['styles'],
+    environment: (r.environment ?? undefined) as Place['environment'],
+    suitableFor: (r.suitable_for ?? []) as Place['suitableFor'],
+    features: (r.features ?? []) as Place['features'],
+    facilities: r.facilities ?? undefined,
+    facilitiesAr: r.facilities_ar ?? undefined,
     rules: r.rules ?? undefined,
     coords: { latitude: r.lat, longitude: r.lng },
     exactLocationVisible: r.exact_location_visible,
@@ -716,6 +725,13 @@ export async function upsertPlace(uid: string, place: Place): Promise<PlaceImage
       hours: place.hours ?? null,
       parking: place.parking ?? null,
       max_people: place.maxPeople ?? null,
+      price_day: place.priceDay ?? null,
+      styles: place.styles ?? [],
+      environment: place.environment ?? null,
+      suitable_for: place.suitableFor ?? [],
+      features: place.features ?? [],
+      facilities: place.facilities || null,
+      facilities_ar: place.facilitiesAr || null,
       rules: place.rules ?? null,
       lat: place.coords.latitude,
       lng: place.coords.longitude,
@@ -1573,9 +1589,12 @@ export type AdminPlaceEdit = {
   region: string | null; type: string | null; hours: string | null; best_time: string | null; best_time_ar: string | null;
   warning: string | null; warning_ar: string | null; entry_status: 'free' | 'paid' | 'check' | null;
   entry_fee: string | null; entry_fee_ar: string | null; hidden_gem: boolean | null; hidden: boolean | null;
+  is_rental?: boolean | null; price_kind?: string | null; price_amount?: number | null; price_day?: number | null; max_people?: number | null;
+  styles?: string[] | null; environment?: string | null; suitable_for?: string[] | null; features?: string[] | null;
+  facilities?: string | null; facilities_ar?: string | null;
 };
 const ADMIN_PLACE_FIELDS =
-  'name,name_ar,description,description_ar,region,type,hours,best_time,best_time_ar,warning,warning_ar,entry_status,entry_fee,entry_fee_ar,hidden_gem,hidden';
+  'name,name_ar,description,description_ar,region,type,hours,best_time,best_time_ar,warning,warning_ar,entry_status,entry_fee,entry_fee_ar,hidden_gem,hidden,is_rental,price_kind,price_amount,price_day,max_people,styles,environment,suitable_for,features,facilities,facilities_ar';
 
 /** Admin: places whose name (English or Arabic) contains the text; the latest first when empty. */
 export async function adminSearchPlaces(text: string): Promise<AdminPlaceRow[]> {

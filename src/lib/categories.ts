@@ -1,6 +1,6 @@
 import type { Ionicons } from '@expo/vector-icons';
 import type React from 'react';
-import type { Place, PlaceType } from '../types';
+import type { LocationEnvironment, LocationFeature, LocationStyle, LocationUse, Place, PlaceType } from '../types';
 
 /**
  * "Explore by Category" (owner, 22 Dec 2026): a row between Featured and Hidden Gems; each opens its
@@ -36,3 +36,33 @@ export function placesIn(key: CategoryKey, places: readonly Place[]): Place[] {
   const types = categoryOf(key).types;
   return types ? places.filter((p) => types.includes(p.type)) : [];
 }
+
+/** Location filters on a category page (owner, 22 Dec 2026). Empty fields don't filter. */
+export type LocationFilter = {
+  kind?: 'bookable' | 'free';
+  price?: 'free' | 'hourly' | 'daily';
+  use?: LocationUse;
+  style?: LocationStyle;
+  environment?: LocationEnvironment;
+  features?: LocationFeature[];
+};
+
+export function filterLocations(places: readonly Place[], f: LocationFilter): Place[] {
+  return places.filter((p) => {
+    if (f.kind === 'bookable' && !p.isRental) return false;
+    if (f.kind === 'free' && p.isRental) return false;
+    if (f.price === 'free' && p.price.kind !== 'free') return false;
+    if (f.price === 'hourly' && p.price.kind !== 'hourly') return false;
+    if (f.price === 'daily' && p.price.kind !== 'daily' && !p.priceDay) return false;
+    if (f.use && !p.suitableFor?.includes(f.use)) return false;
+    if (f.style && !p.styles?.includes(f.style)) return false;
+    // "Both" suits either choice.
+    if (f.environment && p.environment !== f.environment && p.environment !== 'both') return false;
+    const has = (x: LocationFeature) => p.features?.includes(x) || (x === 'parking' && p.parking);
+    if (f.features?.some((x) => !has(x))) return false;
+    return true;
+  });
+}
+
+export const filterCount = (f: LocationFilter) =>
+  [f.kind, f.price, f.use, f.style, f.environment].filter(Boolean).length + (f.features?.length ?? 0);

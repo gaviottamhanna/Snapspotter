@@ -95,11 +95,15 @@ export default function PlaceDetails() {
         <Row style={{ marginTop: spacing.md, flexWrap: 'wrap' }}>
           <Badge label={ACCESS[place.access].label} color={ACCESS[place.access].color} />
           {place.hiddenGem ? <Badge label={t('place_id.hidden_gem')} color={colors.goldText} /> : null}
+          {/* Owner (22 Dec 2026): bookable locations vs free photography spots. */}
+          <Badge label={place.isRental ? t('location_details.bookable') : t('location_details.free_spot')} color={place.isRental ? colors.primary : colors.success} />
         </Row>
 
         <Text style={[font.h2, { marginTop: spacing.lg, color: place.price.kind === 'free' ? colors.success : colors.text }]}>
           {formatPrice(place.price)}
         </Text>
+        {place.priceDay ? <Text style={[font.label, { marginTop: 2 }]}>{t('location_details.per_day', { amount: place.priceDay })}</Text> : null}
+        <LocationDetails place={place} />
 
         {placeText(place, 'warning') ? (
           <View
@@ -187,4 +191,29 @@ function entryText(place: Place): string | null {
   if (place.entryStatus === 'check') return fee ? `${fee} · ${t('place_id.entry_check')}` : t('place_id.entry_check');
   if (place.entryStatus === 'paid') return fee ? `${fee} · ${t('place_id.entry_paid_note')}` : null;
   return null;
+}
+
+/** Suitable for, style, indoor/outdoor, features and facilities (owner, 22 Dec 2026). */
+function LocationDetails({ place }: { place: Place }) {
+  const chips = [
+    ...(place.suitableFor ?? []).map((u) => t(`location_details.use_${u}`)),
+    ...(place.styles ?? []).map((x) => t(`location_details.style_${x}`)),
+    ...(place.environment ? [t(`location_details.env_${place.environment}`)] : []),
+    ...(place.features ?? []).map((f) => t(`location_details.feature_${f}`)),
+  ];
+  const facilities = placeText(place, 'facilities');
+  if (!chips.length && !facilities && !place.maxPeople) return null;
+  return (
+    <View style={{ marginTop: spacing.md, gap: spacing.sm }}>
+      {chips.length ? (
+        <Row style={{ flexWrap: 'wrap', gap: spacing.xs }}>
+          {chips.map((c) => (
+            <Badge key={c} label={c} color={colors.textMuted} />
+          ))}
+        </Row>
+      ) : null}
+      {place.maxPeople && place.isRental ? <Muted>{t('location_details.capacity', { count: place.maxPeople })}</Muted> : null}
+      {facilities ? <Muted>{t('location_details.facilities')}: {facilities}</Muted> : null}
+    </View>
+  );
 }

@@ -158,7 +158,24 @@ export type Place = {
   permitNoteAr?: string;
   warningAr?: string;
   rating?: Rating;
+  /** Owner (22 Dec 2026): location details and filters; owners set their own prices. */
+  priceDay?: number;
+  styles?: LocationStyle[];
+  environment?: LocationEnvironment;
+  suitableFor?: LocationUse[];
+  features?: LocationFeature[];
+  facilities?: string;
+  facilitiesAr?: string;
 };
+
+export const LOCATION_STYLES = ['luxury', 'vintage', 'modern', 'minimalist', 'bohemian', 'rustic'] as const;
+export type LocationStyle = (typeof LOCATION_STYLES)[number];
+export const LOCATION_ENVIRONMENTS = ['indoor', 'outdoor', 'both'] as const;
+export type LocationEnvironment = (typeof LOCATION_ENVIRONMENTS)[number];
+export const LOCATION_USES = ['bridal', 'fashion', 'product', 'lifestyle', 'reels', 'music_videos'] as const;
+export type LocationUse = (typeof LOCATION_USES)[number];
+export const LOCATION_FEATURES = ['natural_light', 'pool', 'sea_view', 'mountain_view', 'parking'] as const;
+export type LocationFeature = (typeof LOCATION_FEATURES)[number];
 
 export type Package = { name: string; price: number; duration: string; includes: string };
 
