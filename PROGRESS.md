@@ -347,7 +347,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 23 Dec: iOS 1.0 submitted to App Review by Mahmoud from the Nagham Ghanem Apple account (status Waiting for Review). Owner chose to keep it under their account ("I trust Mahmoud"). App Transfer stays possible later if wanted.
 
-- ✅ 23 Dec: Subscription → All SnapSpotter plans is now a row of buttons (Free months, Film makers, Agencies, Influencers, Listings); tapping one shows that plan (owner).
+- ✅ 23 Dec: Subscription: one row of plan buttons in Plans (Photographer, Studio, Film makers, Agencies, Influencers, Listings); the separate "All SnapSpotter plans" section on top was removed (owner).
 
 - ✅ 23 Dec: Sign up with an email or phone that already has a confirmed account now shows "You already have an account" with a Log in button (email filled in). Migration 20261223000100 account_exists (live). Unconfirmed sign-ups can still retry.
 

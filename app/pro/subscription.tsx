@@ -37,6 +37,8 @@ export default function Subscription() {
   const [busy, setBusy] = useState<string | null>(null);
   // Owner (12 Dec 2026): a studio can also look at the photographer plans (and the other way round).
   const [lookKind, setLookKind] = useState<ProKind | null>(null);
+  const [extra, setExtra] = useState<number | null>(null);
+  const otherPlans = useOtherPlans().filter((x) => x.tab !== t('plans_all.tab_free'));
   const { ask, canAsk } = useAskSnapSpotter();
 
   const loadProducts = () => {
@@ -142,7 +144,6 @@ export default function Subscription() {
       </Card>
 
       {/* Owner (22 Dec 2026): all plans at the top, not at the bottom. */}
-      <OtherPlans />
 
       {sub.plan === 'trial' ? (
         <Section title={t('plans.sell_in_free_months', { price: SELL_UNLOCK_PRICE })}>
@@ -168,13 +169,15 @@ export default function Subscription() {
       ) : null}
 
       <Section title={t('plans.choose_plan')}>
-        <Row style={{ marginBottom: spacing.sm }}>
+        {/* Owner (23 Dec 2026): every plan type in one row of buttons. */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
           {(['photographer', 'studio'] as const).map((k) => (
             <Chip
               key={k}
               label={k === 'photographer' ? (priceKind('photographer') === 'filmmaker' ? t('plans_all.filmmaker_title') : t('plans.photographer_plans')) : t('plans.studio_plans')}
-              selected={k === planKind}
+              selected={extra === null && k === planKind}
               onPress={() => {
+                setExtra(null);
                 if (available.includes(k)) {
                   setKind(k);
                   setLookKind(null);
@@ -182,7 +185,16 @@ export default function Subscription() {
               }}
             />
           ))}
-        </Row>
+          {otherPlans.map((it, i) =>
+            it.tab === t('plans_all.tab_filmmaker') && priceKind('photographer') === 'filmmaker' ? null : (
+              <Chip key={it.tab} label={it.tab} selected={extra === i} onPress={() => setExtra(i)} />
+            ),
+          )}
+        </ScrollView>
+        {extra !== null && otherPlans[extra] ? (
+          <OtherPlanCard it={otherPlans[extra]} />
+        ) : (
+        <>
         {looking ? (
           <Card style={{ marginBottom: spacing.md, backgroundColor: colors.surface, borderWidth: 0 }}>
             <Muted>{planKind === 'photographer' ? t('plans.need_photographer_page') : t('plans.need_studio_page')}</Muted>
@@ -251,6 +263,8 @@ export default function Subscription() {
           );
         })}
         {!storeSelling && backendEnabled && !looking ? <PayOutside what={t('plans.what_plan', { kind: kind === 'photographer' ? t('pro_subscription.photographer_page') : t('pro_subscription.studio_page') })} /> : null}
+        </>
+        )}
       </Section>
 
       <Muted style={{ marginTop: spacing.md }}>{t('plans.basic_note', { count: planLimits(kind, 'basic').photos })}</Muted>
@@ -282,7 +296,9 @@ export default function Subscription() {
  * Owner (22 Dec 2026, "msh lzm ybayno kel haw le hknehon"): every SnapSpotter plan on one screen, so a
  * page sees them all. Each one is bought where it applies (influencer page, Add a location).
  */
-function OtherPlans() {
+type OtherPlan = { tab: string; icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean; href?: string };
+
+function useOtherPlans(): OtherPlan[] {
   const items: { tab: string; icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean; href?: string }[] = [
     {
       tab: t('plans_all.tab_free'),
@@ -321,34 +337,27 @@ function OtherPlans() {
       lines: [t('plans_all.listing_l1'), t('plans_all.listing_l2')],
     },
   ];
-  // Owner (23 Dec 2026): pick a plan type from a row of buttons, like Photographer / Studio plans.
-  const [pick, setPick] = useState(0);
-  const it = items[pick] ?? items[0];
+  return items;
+}
+
+/** One plan type, shown when its button is picked (owner, 23 Dec 2026). */
+function OtherPlanCard({ it }: { it: OtherPlan }) {
   return (
-    <Section title={t('plans_all.title')}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
-        {items.map((x, i) => (
-          <Chip key={x.tab} label={x.tab} selected={i === pick} onPress={() => setPick(i)} />
+    <Card style={{ marginBottom: spacing.md }}>
+      <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <Row style={{ flex: 1, gap: spacing.sm }}>
+          <Ionicons name={it.icon} size={20} color={colors.primary} />
+          <Text style={[font.h3, { flex: 1 }]}>{it.title}</Text>
+        </Row>
+        <Text style={[font.label, { color: colors.primary }]}>{it.price}</Text>
+      </Row>
+      <View style={{ marginTop: spacing.sm }}>
+        {it.lines.map((l) => (
+          <Feature key={l} on text={l} />
         ))}
-      </ScrollView>
-      {[it].map((it) => (
-        <Card key={it.title} style={{ marginBottom: spacing.md }}>
-          <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <Row style={{ flex: 1, gap: spacing.sm }}>
-              <Ionicons name={it.icon} size={20} color={colors.primary} />
-              <Text style={[font.h3, { flex: 1 }]}>{it.title}</Text>
-            </Row>
-            <Text style={[font.label, { color: colors.primary }]}>{it.price}</Text>
-          </Row>
-          <View style={{ marginTop: spacing.sm }}>
-            {it.lines.map((l) => (
-              <Feature key={l} on text={l} />
-            ))}
-          </View>
-          {it.soon ? <Badge label={t('plans_all.soon')} color={colors.goldText} /> : null}
-          {it.href ? <Button title={t('plans_all.see_plans')} small variant="secondary" style={{ marginTop: spacing.sm }} onPress={() => router.push(it.href as never)} /> : null}
-        </Card>
-      ))}
-    </Section>
+      </View>
+      {it.soon ? <Badge label={t('plans_all.soon')} color={colors.goldText} /> : null}
+      {it.href ? <Button title={t('plans_all.see_plans')} small variant="secondary" style={{ marginTop: spacing.sm }} onPress={() => router.push(it.href as never)} /> : null}
+    </Card>
   );
 }
