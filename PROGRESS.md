@@ -343,6 +343,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 23 Dec: owner raised Supabase email rate limit 30 → 200/hour (Authentication → Rate Limits).
 
+- ✅ 23 Dec: iOS push works. The APNs key (Sandbox & Production) was added on Expo by Mahmoud. Apple receipt status ok for the owner's iPhone. Earlier errors: no APNs credentials, then BadEnvironmentKeyInToken (Sandbox-only key). The Supabase management token was replaced (Full access).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec; Resend SMTP done 16 Dec, only the limit is left, owner asked 22 Dec to raise it to 200 in Authentication → Rate Limits) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
