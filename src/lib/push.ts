@@ -73,3 +73,12 @@ export function handleNotificationTaps(): () => void {
   const sub = Notifications.addNotificationResponseReceivedListener(open);
   return () => sub.remove();
 }
+
+/**
+ * Owner (23 Dec 2026): the mark on the app icon is only for unread messages. Set it from the
+ * app's own count of unread conversations, and clear it once they are read.
+ */
+export function syncMessageBadge(unread: number): void {
+  if (!Device.isDevice || Platform.OS === 'web') return;
+  void Notifications.setBadgeCountAsync(unread > 0 ? unread : 0).catch(() => undefined);
+}

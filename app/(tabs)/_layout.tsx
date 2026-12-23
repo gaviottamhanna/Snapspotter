@@ -1,7 +1,8 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { syncMessageBadge } from '../../src/lib/push';
 import { Text, View } from 'react-native';
 import { colors, weight } from '../../src/theme';
 import { t } from '../../src/i18n';
@@ -13,6 +14,8 @@ import { backendEnabled, useStore } from '../../src/store/AppStore';
 export default function TabsLayout() {
   const { conversations, isAdmin } = useStore();
   const unread = useUnreadCount(conversations);
+  // Owner (23 Dec 2026): the app icon shows a mark only for unread messages.
+  useEffect(() => syncMessageBadge(unread), [unread]);
   const adminPending = useQuery({ queryKey: ['admin-pending'], queryFn: remote.adminPending, enabled: backendEnabled && !!isAdmin, refetchInterval: 60_000 });
   const accountDot = unread > 0 || !!adminPending.data;
   // Room for the taller camera button and full labels, above the phone's home bar.

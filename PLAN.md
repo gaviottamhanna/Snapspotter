@@ -1032,3 +1032,4 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (22 Dec 2026) [6 more category pictures made with ChatGPT: hotels, chalets, unique spaces, vineyards, rooftops, villas]
 > (23 Dec 2026) Jebt ra2m 70466736 [support WhatsApp]
 > (23 Dec 2026) W laaa ma tsawy hek [category covers must not be replaced by a real place photo]
+> (23 Dec 2026, iPhone screenshot with a yellow dot by the app name) ليك ليه على ايفون مبين حدا نقطة صفراء؟ انا ما بدي تبين من برا النقطة الصفراء، انا قصدي انه جوا حد اي مثلا messages required or geo notification يبين حد النوتيفيكيشن اللي جاي، اذا تبون حكيهم يبين هونيك النقطة من برا. انا ما بدي او والنوتيفيكيشنز بدنا نجربها اذا شغالة، بدي اشوف على الايفون اذا شغالة.

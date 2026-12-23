@@ -339,6 +339,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 23 Dec: owner created snapspotter_creator_tick ($10, monthly) in Play Console; RevenueCat: product + entitlement creator_tick + package in the default offering. Influencers can now pay for the blue tick on Android (webhook already handles it).
 
+- ✅ 23 Dec: app icon mark only for unread messages (app sets/clears the badge from its unread count, OTA). send-push adds badge 1 on message notifications: committed, deploy waits for the owner's OK. Yellow dot by the name on iPhone = TestFlight beta marker (iOS), not ours. Test push sent to the owner's iPhone (token registered 23 Dec), accepted by Expo.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec; Resend SMTP done 16 Dec, only the limit is left, owner asked 22 Dec to raise it to 200 in Authentication → Rate Limits) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
