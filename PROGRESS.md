@@ -335,6 +335,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 22 Dec (owner): "Verified only" now keeps pages with a blue tick (Premium or influencer tick) as well as ID-checked ones (src/lib/rating.ts isTrusted); Search finds studios by type of shoot. Stars for agencies and models (migration 20261222000700 live: reviews page_kind agency/model, page_owner model, can_review counts agency/model contacts); photographers, film makers, studios and influencers already had them. Types of shoot: photographers and film makers (specialties), studios (specialties, added today), agencies (services) already choose several. ⚠️ Category photos the owner sent look like internet/stock/AI pictures: asked where they come from before using them (CLAUDE.md photo rule).
 
+- ✅ 23 Dec: support WhatsApp set to +961 70 466 736 (app_settings.support.whatsapp, live; no update needed). Used by Account → Help and the "pay outside the app" boxes.
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec; Resend SMTP done 16 Dec, only the limit is left, owner asked 22 Dec to raise it to 200 in Authentication → Rate Limits) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.
