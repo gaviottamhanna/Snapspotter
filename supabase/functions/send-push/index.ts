@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
   for (const t of tokens ?? []) tokensOf.set(t.user_id, [...(tokensOf.get(t.user_id) ?? []), t.token]);
 
   // One Expo message per phone; remember which notification each belongs to.
-  const messages: { to: string; title: string; body: string; data: Record<string, string>; sound: 'default'; channelId: string; badge?: number }[] = [];
+  const messages: { to: string; title: string; body: string; data: Record<string, string>; sound: 'default'; channelId: string }[] = [];
   const owner: number[] = [];
   const noPhone: number[] = [];
   for (const r of rows as Row[]) {
@@ -133,8 +133,7 @@ Deno.serve(async (req) => {
     const text = TEXT[r.kind] ?? TEXT.admin;
     const [title, body] = text[langOf.get(r.user_id) ?? 'en'](r.data ?? {});
     for (const token of to) {
-      // Owner (23 Dec 2026): only a new message puts a mark on the app icon; the app clears it once read.
-      messages.push({ to: token, title, body, data: { url: r.data?.url ?? '/' }, sound: 'default', channelId: 'default', ...(r.kind === 'message' ? { badge: 1 } : {}) });
+      messages.push({ to: token, title, body, data: { url: r.data?.url ?? '/' }, sound: 'default', channelId: 'default' });
       owner.push(r.id);
     }
   }

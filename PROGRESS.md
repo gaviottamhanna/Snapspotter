@@ -339,7 +339,7 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 23 Dec: owner created snapspotter_creator_tick ($10, monthly) in Play Console; RevenueCat: product + entitlement creator_tick + package in the default offering. Influencers can now pay for the blue tick on Android (webhook already handles it).
 
-- ✅ 23 Dec: app icon mark only for unread messages (app sets/clears the badge from its unread count, OTA). send-push adds badge 1 on message notifications: committed, deploy waits for the owner's OK. Yellow dot by the name on iPhone = TestFlight beta marker (iOS), not ours. Test push sent to the owner's iPhone (token registered 23 Dec), accepted by Expo.
+- ✅ 23 Dec: app icon mark only for unread messages (app sets/clears the badge from its unread count, OTA). Owner declined the server-side badge ("Laa baleh"), so send-push stays unchanged. Yellow dot by the name on iPhone = TestFlight beta marker (iOS), not ours. Test push sent to the owner's iPhone (token registered 23 Dec), accepted by Expo.
 
 - ✅ 23 Dec: owner raised Supabase email rate limit 30 → 200/hour (Authentication → Rate Limits).
 

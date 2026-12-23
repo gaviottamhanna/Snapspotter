@@ -1034,3 +1034,4 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (23 Dec 2026) W laaa ma tsawy hek [category covers must not be replaced by a real place photo]
 > (23 Dec 2026, iPhone screenshot with a yellow dot by the app name) ليك ليه على ايفون مبين حدا نقطة صفراء؟ انا ما بدي تبين من برا النقطة الصفراء، انا قصدي انه جوا حد اي مثلا messages required or geo notification يبين حد النوتيفيكيشن اللي جاي، اذا تبون حكيهم يبين هونيك النقطة من برا. انا ما بدي او والنوتيفيكيشنز بدنا نجربها اذا شغالة، بدي اشوف على الايفون اذا شغالة.
 > (23 Dec 2026) Bady heritage and history be awal
+> (23 Dec 2026) [badge on icon when app closed?] Laa baleh
