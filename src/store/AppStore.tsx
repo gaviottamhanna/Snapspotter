@@ -220,7 +220,7 @@ const targetKindOf = (k: BookingRequest['kind']): ConversationTarget['kind'] =>
 
 /* --------------------------------- context -------------------------------- */
 
-export type AuthResult = { ok: true } | { ok: false; error: string };
+export type AuthResult = { ok: true } | { ok: false; error: string; exists?: 'email' | 'phone' };
 
 type Store = State & {
   ready: boolean;
@@ -939,6 +939,12 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         const meta = { full_name: u.fullName, country_code: u.countryCode, phone: u.phone, email: u.email };
         const phone = phoneE164(u.countryCode, u.phone);
         if (channel !== 'email' && !phone) return { ok: false, error: t('auth_signup.enter_valid_phone') };
+        // Owner (23 Dec 2026): an email or phone that already has an account goes to Log in.
+        if (supabase) {
+          const { data: exists } = await supabase.rpc('account_exists', { p_email: u.email, p_phone: phone ?? '' });
+          if (exists === 'email' || exists === 'phone')
+            return { ok: false, exists, error: exists === 'email' ? t('auth_signup.email_exists') : t('auth_signup.phone_exists') };
+        }
         const res = await sendCode({ channel, to: channel === 'email' ? u.email : phone!, signup: true, meta });
         if (res.ok) update((x) => ({ ...x, user: { ...u, verified: false, roles: [], language: x.user?.language ?? appLanguage } }));
         return res;

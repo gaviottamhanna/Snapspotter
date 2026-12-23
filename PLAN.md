@@ -1037,3 +1037,4 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (23 Dec 2026) [badge on icon when app closed?] Laa baleh
 > (23 Dec 2026, after iOS was submitted from the Nagham Ghanem account) It's okay i trust mahmoud
 > (23 Dec 2026, screenshot of the Photographer plans / Studio plans buttons) Lol kn bady heni hek hon eno had baad w l sh5s be na2y [All SnapSpotter plans as buttons]
+> (23 Dec 2026) + shghle abel ma ensa bs nes tsawy sign up eza st5dmo nafs email msh lzm ysawo sign up marten lzm yn2lon eno already existed w eno ysawo sign in sah?

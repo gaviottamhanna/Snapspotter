@@ -50,6 +50,11 @@ export default function SignUp() {
     setBusy(false);
     if (!res.ok) {
       setPendingPassword(null);
+      if (res.exists)
+        return Alert.alert(t('auth_signup.exists_title'), res.error, [
+          { text: t('safety.cancel'), style: 'cancel' },
+          { text: t('auth_signup.log_in'), onPress: () => router.replace({ pathname: '/login', params: { email: email.trim().toLowerCase() } }) },
+        ]);
       return Alert.alert(t('auth_signup.code_not_sent'), res.error);
     }
     setSignupRoles(roles);

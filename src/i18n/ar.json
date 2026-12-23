@@ -49,7 +49,10 @@
     "enter_valid_phone": "أدخل رقم هاتف صحيحاً",
     "i_am": "أنا… (اختر واحداً أو أكثر)",
     "role_explorer": "مستخدم عادي",
-    "choose_role": "اختر ما يناسبك"
+    "choose_role": "اختر ما يناسبك",
+    "exists_title": "لديك حساب بالفعل",
+    "email_exists": "هذا البريد الإلكتروني مرتبط بحساب في SnapSpotter. سجّل الدخول بدلاً من ذلك.",
+    "phone_exists": "رقم الهاتف هذا مرتبط بحساب في SnapSpotter. سجّل الدخول بدلاً من ذلك."
   },
   "auth_verify": {
     "verify_your_account": "تأكيد حسابك",

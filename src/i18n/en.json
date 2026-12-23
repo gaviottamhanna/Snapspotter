@@ -49,7 +49,10 @@
     "enter_valid_phone": "Enter a valid phone number",
     "i_am": "I'm a… (pick one or more)",
     "role_explorer": "Regular user",
-    "choose_role": "Choose what describes you"
+    "choose_role": "Choose what describes you",
+    "exists_title": "You already have an account",
+    "email_exists": "This email already has a SnapSpotter account. Log in instead.",
+    "phone_exists": "This phone number already has a SnapSpotter account. Log in instead."
   },
   "auth_verify": {
     "verify_your_account": "Verify your account",

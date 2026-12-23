@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { LanguageSwitch } from '../../src/components/LanguageSwitch';
@@ -14,7 +14,9 @@ export default function Login() {
   const { logIn, logInWithPassword } = useStore();
   const [password, setPassword] = useState('');
   const [channel] = useState<CodeChannel>('email');
-  const [email, setEmail] = useState('');
+  // Coming from Sign up with an email that already has an account (owner, 23 Dec 2026).
+  const params = useLocalSearchParams<{ email?: string }>();
+  const [email, setEmail] = useState(typeof params.email === 'string' ? params.email : '');
   const [code, setCode] = useState('+961');
   const [phone, setPhone] = useState('');
   const [picker, setPicker] = useState(false);
