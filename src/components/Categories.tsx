@@ -46,7 +46,8 @@ function useCategoryItems(): Item[] {
         const list = heroFirst(placesIn(c.key, places));
         const withPhoto = list.find((p) => p.images[0]);
         return { key: c.key, image: withPhoto ? placeThumb(withPhoto.images[0]) : undefined, cover: COVERS[c.key], count: list.length };
-      }).sort((a, b) => rank(b) - rank(a)),
+      // Owner (23 Dec 2026): Heritage & History comes first.
+      }).sort((a, b) => Number(b.key === 'heritage') - Number(a.key === 'heritage') || rank(b) - rank(a)),
     [places, studios],
   );
 }
