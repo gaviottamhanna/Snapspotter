@@ -1031,3 +1031,4 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > (22 Dec 2026) [category photos] Mn chat gbt
 > (22 Dec 2026) [6 more category pictures made with ChatGPT: hotels, chalets, unique spaces, vineyards, rooftops, villas]
 > (23 Dec 2026) Jebt ra2m 70466736 [support WhatsApp]
+> (23 Dec 2026) W laaa ma tsawy hek [category covers must not be replaced by a real place photo]

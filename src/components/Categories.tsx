@@ -19,7 +19,7 @@ const TILE: Record<CategoryKey, string> = {
 type Item = { key: CategoryKey; image?: string; cover?: number; count: number };
 
 /**
- * Owner (22 Dec 2026, "badi real photos"): a picture for a category that has no place photo yet.
+ * Owner (22 Dec 2026, "badi real photos"): the category's picture. It always stays (owner, 23 Dec 2026).
  * Only pictures the owner made herself with ChatGPT image generation (no internet photos).
  */
 const COVERS: Partial<Record<CategoryKey, number>> = {
@@ -54,10 +54,11 @@ function useCategoryItems(): Item[] {
 function Card({ item, size }: { item: Item; size: number }) {
   return (
     <Pressable onPress={() => router.push(`/category/${item.key}`)} style={{ width: size }} accessibilityRole="button" accessibilityLabel={t(`categories.${item.key}`)}>
-      {item.image ? (
-        <Photo uri={item.image} thumb style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface }} />
-      ) : item.cover ? (
+      {/* Owner (23 Dec 2026): the chosen cover always stays, even when places with photos are added. */}
+      {item.cover ? (
         <Image source={item.cover} style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface }} />
+      ) : item.image ? (
+        <Photo uri={item.image} thumb style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: colors.surface }} />
       ) : (
         <View style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: TILE[item.key], alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name={categoryOf(item.key).icon} size={size / 2.6} color="#FFFFFF" />
