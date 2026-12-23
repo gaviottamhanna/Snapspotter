@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, ScrollView, Text, View } from 'react-native';
 import { BillingIssueBanner } from '../../src/components/ProStatusBanner';
 import { PayOutside, useAskSnapSpotter } from '../../src/components/PayOutside';
 import { Badge, Body, Button, Card, Chip, Empty, Muted, Row, Screen, Section, formatDate } from '../../src/components/ui';
@@ -283,20 +283,23 @@ export default function Subscription() {
  * page sees them all. Each one is bought where it applies (influencer page, Add a location).
  */
 function OtherPlans() {
-  const items: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean; href?: string }[] = [
+  const items: { tab: string; icon: React.ComponentProps<typeof Ionicons>['name']; title: string; price: string; lines: string[]; soon?: boolean; href?: string }[] = [
     {
+      tab: t('plans_all.tab_free'),
       icon: 'gift-outline',
       title: t('plans_all.free_title', { count: FREE_MONTHS }),
       price: t('plans_all.free'),
       lines: [t('plans_all.free_l1'), t('plans_all.free_l2', { price: SELL_UNLOCK_PRICE })],
     },
     {
+      tab: t('plans_all.tab_filmmaker'),
       icon: 'film-outline',
       title: t('plans_all.filmmaker_title'),
       price: t('plans_all.from_month', { price: PLAN_PRICES.studio.starter }),
       lines: [t('plans_all.same_as_studio', { a: PLAN_PRICES.studio.starter, b: PLAN_PRICES.studio.plus, c: PLAN_PRICES.studio.premium }), t('plans_all.filmmaker_l2')],
     },
     {
+      tab: t('plans_all.tab_agency'),
       icon: 'briefcase-outline',
       title: t('plans_all.agency_title'),
       price: t('plans_all.from_month', { price: PLAN_PRICES.studio.starter }),
@@ -304,21 +307,31 @@ function OtherPlans() {
       href: '/pro/agency-plans',
     },
     {
+      tab: t('plans_all.tab_creator'),
       icon: 'checkmark-circle-outline',
       title: t('plans_all.creator_title'),
       price: t('plans_all.per_month', { price: 10 }),
       lines: [t('plans_all.creator_l1'), t('plans_all.creator_l2')],
     },
     {
+      tab: t('plans_all.tab_listing'),
       icon: 'home-outline',
       title: t('plans_all.listing_title'),
       price: t('plans_all.free'),
       lines: [t('plans_all.listing_l1'), t('plans_all.listing_l2')],
     },
   ];
+  // Owner (23 Dec 2026): pick a plan type from a row of buttons, like Photographer / Studio plans.
+  const [pick, setPick] = useState(0);
+  const it = items[pick] ?? items[0];
   return (
     <Section title={t('plans_all.title')}>
-      {items.map((it) => (
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
+        {items.map((x, i) => (
+          <Chip key={x.tab} label={x.tab} selected={i === pick} onPress={() => setPick(i)} />
+        ))}
+      </ScrollView>
+      {[it].map((it) => (
         <Card key={it.title} style={{ marginBottom: spacing.md }}>
           <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <Row style={{ flex: 1, gap: spacing.sm }}>

@@ -347,6 +347,8 @@ Order of work: Section 10 (owner's manual tasks) → Section 11 (full Arabic) �
 
 - ✅ 23 Dec: iOS 1.0 submitted to App Review by Mahmoud from the Nagham Ghanem Apple account (status Waiting for Review). Owner chose to keep it under their account ("I trust Mahmoud"). App Transfer stays possible later if wanted.
 
+- ✅ 23 Dec: Subscription → All SnapSpotter plans is now a row of buttons (Free months, Film makers, Agencies, Influencers, Listings); tapping one shows that plan (owner).
+
 ## Suggestions
 - (12 Dec, security) Captcha on sign-up: only if fake sign-ups appear (needs a free Cloudflare Turnstile key from the owner and a small WebView in the login screen).
 - ⚠️ (12 Dec; Resend SMTP done 16 Dec, only the limit is left, owner asked 22 Dec to raise it to 200 in Authentication → Rate Limits) Supabase sends at most 30 login emails per hour for the whole app (rate_limit_email_sent). Before launch, raise it to what the email provider allows, or real users will wait for their code.

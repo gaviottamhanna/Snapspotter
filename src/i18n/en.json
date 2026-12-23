@@ -2709,7 +2709,12 @@
     "agency_top": "First in the Agencies list",
     "agency_basic_note": "Without a plan after the free months, your page stays up with 6 work photos.",
     "agency_plans": "Agency plans",
-    "my_plan": "My plan"
+    "my_plan": "My plan",
+    "tab_free": "Free months",
+    "tab_filmmaker": "Film makers",
+    "tab_agency": "Agencies",
+    "tab_creator": "Influencers",
+    "tab_listing": "Listings"
   },
   "security": {
     "menu": "Password & security",
