@@ -53,6 +53,7 @@ supabase/.branches/
 # Your page lists and invite links hold people's phone numbers: keep them out of git
 /data/*.csv
 !/data/pages_template.csv
+/data/*.xlsx
 /backups/
 snapspotter-backup-*.json
 __pycache__/
