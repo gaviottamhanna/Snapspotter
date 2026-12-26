@@ -710,6 +710,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     // Admins see why a phone could not register for notifications (owner, 16 Dec 2026: no notifications arrived).
     if (signedInUid) registerForPush().catch(async (e) => {
       if (!state.serverAdmin) return;
+      // A short loss of internet is not a push problem: it tries again on the next start.
+      if (/network|fetch failed|offline/i.test(String(e?.message ?? e))) return;
       // Once per app build, so the admin is not asked again on every start.
       const key = `push-check-${Application.nativeBuildVersion ?? '?'}`;
       if (await AsyncStorage.getItem(key)) return;

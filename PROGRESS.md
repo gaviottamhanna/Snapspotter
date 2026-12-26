@@ -3,7 +3,9 @@
 Last updated: 2026-12-08
 
 
-### ✅ All towns and villages in "Choose a region" (18 Dec 2026)
+### ✅ 26 Dec 2026: iPhone black screen on Sell photos fixed: screen-capture blocking is now Android only (it blacked out and froze the whole app on iPhone); iPhone still tells the seller about screenshots. Admin push alert no longer shows for a short internet loss. OTA to production and preview.
+
+## ✅ All towns and villages in "Choose a region" (18 Dec 2026)
 - Owner: "Baddy aseme deya3 kelaa ... be aleb rashaya fe kaza day3a" + "don't put Syria and Palestine".
 - src/data/towns.ts: 1,738 towns/villages in 26 districts, English + Arabic names, from OpenStreetMap (ODbL, credit shown in the list). Only places inside Lebanon's border (checked by test).
 - New official districts added: Minieh-Danniyeh, Hermel, Marjayoun, Hasbaya, Bint Jbeil.
