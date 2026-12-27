@@ -11,7 +11,7 @@ export const CONTACT_EMAIL = 'snapspotter.app@gmail.com';
  * DRAFT: these texts were written to match the app, not by a lawyer. While this is true, the app
  * and the web pages show a "draft" notice. Set it to false once a lawyer has reviewed them.
  */
-export const LEGAL_DRAFT = true;
+export const LEGAL_DRAFT = false;
 /** TODO(owner): your full name or company name and address, as the lawyer advises. */
 export const OPERATOR_EN = 'Gaviotta Mhanna, Rashaya, Lebanon';
 export const OPERATOR_AR = 'كافيوتا مهنا، راشيا، لبنان';

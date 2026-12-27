@@ -1043,3 +1043,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 
 ### Owner, 26 Dec 2026
 "هيك كلود، كنت عم فوت على محل ما ناس بتعمل سيلف فوتوز على الايفون، عم تطلع شاشة سودا، عم بيعلق الابليكيشن. ليه؟"
+
+"Shell draft" (owner, 27 Dec 2026: approves the privacy policy and terms; remove the Draft notice)

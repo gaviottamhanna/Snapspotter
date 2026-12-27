@@ -3,7 +3,9 @@
 Last updated: 2026-12-08
 
 
-### ✅ 26 Dec 2026: iPhone black screen on Sell photos fixed: screen-capture blocking is now Android only (it blacked out and froze the whole app on iPhone); iPhone still tells the seller about screenshots. Admin push alert no longer shows for a short internet loss. OTA to production and preview.
+### ✅ 27 Dec 2026: owner approved the privacy policy and terms ("Shell draft"): LEGAL_DRAFT=false, draft notice removed from the app, public/*.html, the store copy and the Claude privacy page. OTA to production and preview. Applied for Google Play production access the same day.
+
+## ✅ 26 Dec 2026: iPhone black screen on Sell photos fixed: screen-capture blocking is now Android only (it blacked out and froze the whole app on iPhone); iPhone still tells the seller about screenshots. Admin push alert no longer shows for a short internet loss. OTA to production and preview.
 
 ## ✅ All towns and villages in "Choose a region" (18 Dec 2026)
 - Owner: "Baddy aseme deya3 kelaa ... be aleb rashaya fe kaza day3a" + "don't put Syria and Palestine".
