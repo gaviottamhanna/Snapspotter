@@ -1045,3 +1045,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 "هيك كلود، كنت عم فوت على محل ما ناس بتعمل سيلف فوتوز على الايفون، عم تطلع شاشة سودا، عم بيعلق الابليكيشن. ليه؟"
 
 "Shell draft" (owner, 27 Dec 2026: approves the privacy policy and terms; remove the Draft notice)
+
+"Am faker shel ra2m da3m mno eno khls ma nhna haten emailll w fe insta bady r2m ll codes" (owner, 28 Dec 2026: remove the support WhatsApp number; email + Instagram for support; the number is for login codes)
