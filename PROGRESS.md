@@ -3,7 +3,9 @@
 Last updated: 2026-12-08
 
 
-### ✅ 27 Dec 2026: owner approved the privacy policy and terms ("Shell draft"): LEGAL_DRAFT=false, draft notice removed from the app, public/*.html, the store copy and the Claude privacy page. OTA to production and preview. Applied for Google Play production access the same day.
+### 🎉 28 Dec 2026: SnapSpotter is LIVE on Google Play (production, 100%, 178 countries + rest of world), versionCode 3 (1.0.0) promoted from closed testing. Payout bank account added (holder name must be fixed to the owner's name to match Bank Audi). iOS still waiting for Apple review (auto release).
+
+## ✅ 27 Dec 2026: owner approved the privacy policy and terms ("Shell draft"): LEGAL_DRAFT=false, draft notice removed from the app, public/*.html, the store copy and the Claude privacy page. OTA to production and preview. Applied for Google Play production access the same day.
 
 ## ✅ 26 Dec 2026: iPhone black screen on Sell photos fixed: screen-capture blocking is now Android only (it blacked out and froze the whole app on iPhone); iPhone still tells the seller about screenshots. Admin push alert no longer shows for a short internet loss. OTA to production and preview.
 
