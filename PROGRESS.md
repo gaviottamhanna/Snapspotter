@@ -6,6 +6,7 @@ Last updated: 2026-12-08
 ### 28 Dec 2026 (evening)
 - versionCode 6 (1.0.0) uploaded to Play Production and sent for review (new category photos, faster loading, fixes).
 - Support WhatsApp number removed from app_settings.support (support is email + Instagram now). +961 70466736 is used only for WhatsApp login codes.
+- Play payout bank account re-added under the owner's own name (old "Snap Spotter" one removed), primary, in review.
 - Meta WhatsApp Cloud API: WhatsApp account "Snapspotter" (ID 1721819019475722) created, number +961 70466736 registered, Phone Number ID 1606574309195439, card added (account currency ARS by mistake, cannot be changed). Creating the `snapspotter_code` Authentication template is refused ("does not have permission"): retry 29 Dec; if still refused, business verification (Sole Proprietorship) needs an official document.
 
 ### 🎉 28 Dec 2026: SnapSpotter is LIVE on Google Play (production, 100%, 178 countries + rest of world), versionCode 3 (1.0.0) promoted from closed testing. Payout bank account added (holder name must be fixed to the owner's name to match Bank Audi). iOS still waiting for Apple review (auto release).
