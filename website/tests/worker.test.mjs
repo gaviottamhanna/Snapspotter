@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { afterEach, test } from 'node:test';
 import { renderPage } from '../../supabase/functions/public-page/render';
-import worker, { headOf } from '../server/worker.js';
+import worker, { headOf } from '../server/worker.mjs';
 
 const index = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 const real = globalThis.fetch;
