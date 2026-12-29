@@ -4,6 +4,7 @@ Last updated: 2026-12-08
 
 
 ### 29 Dec 2026
+- Google Play published versionCode 6 (1.0.0) on 29 Dec.
 - New Meta Business portfolio "Snapspotter" created (old restricted one left alone). Snapspotter Facebook Page added to it.
 - New WhatsApp account (ID 1426424296041424), status Approved. Number +961 70466736 added (display name Pending review). Payment card added.
 - Authentication template submitted for review (English, copy code). Next: once approved, make a system user token, then set up the Supabase SMS hook and secrets, and turn WhatsApp codes back on in the app.
