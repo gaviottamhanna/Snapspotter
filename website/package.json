@@ -8,6 +8,7 @@
     "build": "node scripts/build.mjs",
     "build:demo": "node scripts/build.mjs --demo",
     "typecheck": "node ../node_modules/typescript/bin/tsc --noEmit -p .",
+    "test": "node ../node_modules/tsx/dist/cli.mjs --test tests/*.test.mjs",
     "check-app": "node scripts/check_app_untouched.mjs"
   },
   "dependencies": {

@@ -6,3 +6,4 @@ expo-env.d.ts
 app/
 public/vendor/maplibre/maplibre-gl*
 public/preview
+dist-*/

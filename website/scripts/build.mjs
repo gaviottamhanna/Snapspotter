@@ -4,7 +4,7 @@
  *   npm run build:demo   sample data only, to look at the design
  */
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeRoutes } from './routes.mjs';
@@ -35,6 +35,25 @@ const vendor = join(site, 'public/vendor/maplibre');
 mkdirSync(vendor, { recursive: true });
 for (const f of ['maplibre-gl.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl.css']) cpSync(join(site, 'node_modules/maplibre-gl/dist', f), join(vendor, f));
 
-const r = spawnSync(process.execPath, [join(root, 'node_modules/expo/bin/cli'), 'export', '-p', 'web', '--output-dir', 'dist'], { cwd: site, env, stdio: 'inherit' });
-if (demo && r.status === 0) cpSync(join(root, 'public/preview'), join(site, 'dist/preview'), { recursive: true });
-process.exit(r.status ?? 1);
+const outAt = process.argv.indexOf('--out');
+const out = outAt > 0 ? process.argv[outAt + 1] : 'dist';
+const r = spawnSync(process.execPath, [join(root, 'node_modules/expo/bin/cli'), 'export', '-p', 'web', '--output-dir', out], { cwd: site, env, stdio: 'inherit' });
+if (r.status !== 0) process.exit(r.status ?? 1);
+
+const dist = join(site, out);
+for (const f of ['privacy.html', 'terms.html']) cpSync(join(root, 'public', f), join(dist, f));
+cpSync(join(root, 'assets/icon.png'), join(dist, 'icon.png'));
+if (demo) cpSync(join(root, 'public/preview'), join(dist, 'preview'), { recursive: true });
+else {
+  const url = env.EXPO_PUBLIC_SUPABASE_URL.replace(/\/$/, '');
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) throw new Error('EXPO_PUBLIC_SUPABASE_URL looks wrong');
+  // Last check before anything can go online: a key that opens the whole database must never be in the files.
+  const key = env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+  const role = key.startsWith('eyJ') ? JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString()).role : key.startsWith('sb_secret_') ? 'secret' : 'anon';
+  if (role !== 'anon') {
+    rmSync(dist, { recursive: true, force: true });
+    throw new Error('EXPO_PUBLIC_SUPABASE_ANON_KEY is a secret key. Use the public (anon / publishable) key.');
+  }
+  writeFileSync(join(dist, '_worker.js'), readFileSync(join(site, 'server/worker.js'), 'utf8').replace('__SUPABASE_URL__', url));
+}
+console.log(`Website ready in website/${out}${demo ? ' (sample data, not for publishing)' : ''}`);
