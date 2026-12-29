@@ -35,6 +35,12 @@ const vendor = join(site, 'public/vendor/maplibre');
 mkdirSync(vendor, { recursive: true });
 for (const f of ['maplibre-gl.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl.css']) cpSync(join(site, 'node_modules/maplibre-gl/dist', f), join(vendor, f));
 
+// Home page: its typeface (Latin + Arabic) and the owner's own category pictures.
+const home = join(site, 'public/vendor/home');
+mkdirSync(home, { recursive: true });
+for (const f of ['latin', 'arabic']) cpSync(join(site, `node_modules/@fontsource-variable/kufam/files/kufam-${f}-wght-normal.woff2`), join(home, `kufam-${f}.woff2`));
+cpSync(join(root, 'assets/categories'), join(home, 'categories'), { recursive: true });
+
 const outAt = process.argv.indexOf('--out');
 const out = outAt > 0 ? process.argv[outAt + 1] : 'dist';
 const r = spawnSync(process.execPath, [join(root, 'node_modules/expo/bin/cli'), 'export', '-p', 'web', '--output-dir', out], { cwd: site, env, stdio: 'inherit' });

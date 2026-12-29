@@ -21,11 +21,17 @@
       #root { display: flex; height: 100%; flex: 1; }
       :focus-visible { outline: 3px solid #2F7F33; outline-offset: 2px; }
       input:focus-visible, textarea:focus-visible { outline-width: 2px; outline-offset: 0; }
+      #iris { position: fixed; inset: 0; z-index: 1000; display: none; pointer-events: none; }
+      #iris svg { width: 100%; height: 100%; display: block; }
+      .page-in { animation: page-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1); }
+      @keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
       @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
     </style>
   </head>
   <body>
     <noscript>SnapSpotter needs JavaScript. Please turn it on in your browser and refresh this page.</noscript>
     <div id="root"></div>
+    <div id="iris" aria-hidden="true"></div>
+    <script src="/iris.js"></script>
   </body>
 </html>

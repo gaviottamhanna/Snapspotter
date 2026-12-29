@@ -12,6 +12,12 @@
     "check-app": "node scripts/check_app_untouched.mjs"
   },
   "dependencies": {
-    "maplibre-gl": "6.23.1"
+    "@fontsource-variable/kufam": "^6.0.1",
+    "gsap": "^3.15.1",
+    "maplibre-gl": "6.23.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0"
   }
 }

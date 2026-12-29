@@ -36,6 +36,13 @@ const en = {
   loading_places: 'Loading places…',
   page_missing: 'This page does not exist',
   go_home: 'Go to the home page',
+  fly_hint: 'Scroll to fly over Lebanon',
+  see_place: 'See this place',
+  all_title: '{n} places, one map',
+  all_text: 'Every light is a place you can shoot. Move over the mountains to light them up.',
+  kinds_title: 'Villas, rooftops, ruins, vineyards',
+  kinds_text: 'Drag to turn, then choose the kind of place you need.',
+  people_title: 'And the people who can shoot it',
 } as const;
 
 const ar: Record<keyof typeof en, string> = {
@@ -73,6 +80,13 @@ const ar: Record<keyof typeof en, string> = {
   loading_places: 'جارٍ تحميل الأماكن…',
   page_missing: 'هذه الصفحة غير موجودة',
   go_home: 'الصفحة الرئيسية',
+  fly_hint: 'مرّر لتحلّق فوق لبنان',
+  see_place: 'شاهد هذا المكان',
+  all_title: '{n} مكاناً على خريطة واحدة',
+  all_text: 'كل ضوء هو مكان يمكنك التصوير فيه. حرّك فوق الجبال لتضيئها.',
+  kinds_title: 'فلل وأسطح وآثار وكروم',
+  kinds_text: 'اسحب لتدوير الصور، ثم اختر نوع المكان الذي تحتاجه.',
+  people_title: 'والأشخاص الذين يصوّرونها',
 };
 
 export const say = (key: keyof typeof en, values: Record<string, string | number> = {}) =>

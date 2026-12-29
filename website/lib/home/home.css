@@ -1,0 +1,102 @@
+@font-face { font-family: 'Kufam'; src: url('/vendor/home/kufam-latin.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: 'Kufam'; src: url('/vendor/home/kufam-arabic.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+
+.home { --ink: #060e1a; --sand: #ffe3bd; --leaf: #2f7f33; --pad: clamp(20px, 4.6vw, 76px);
+  position: absolute; inset: 0; overflow: hidden auto; background: var(--ink); color: #fff; font-family: 'Kufam', system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.home h1, .home h2, .home p { margin: 0; }
+.home a { color: inherit; text-decoration: none; }
+.home h1, .home h2 { font-weight: 600; text-wrap: balance; }
+.home h1 { font-size: clamp(2.35rem, 5.5vw, 5.6rem); line-height: 1.06; max-width: 12.5em; }
+.home h2 { font-size: clamp(2rem, 4.5vw, 4.2rem); line-height: 1.12; }
+.home[dir='rtl'] h1 { line-height: 1.3; }
+.home[dir='rtl'] h2 { line-height: 1.38; }
+.home .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.08em 0.16em; margin-block: -0.08em -0.16em; }
+.home .w > span { display: inline-block; will-change: transform; }
+.home .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 27px; font: inherit; font-weight: 600; font-size: 16px; color: #fff; background: var(--leaf); border: 0; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.home .btn:hover { background: #3a963f; }
+.home .btn:active { transform: scale(0.97); }
+.home .btn.light { background: #fff; color: #10202e; }
+.home .btn.light:hover { background: var(--sand); }
+.home :focus-visible { outline: 3px solid var(--sand); outline-offset: 4px; }
+
+/* The flight over Lebanon: a tall track; the picture stays while the track moves. */
+.flight { position: relative; }
+.stage { position: sticky; top: 0; height: calc(100% / var(--n, 1)); overflow: hidden; background: linear-gradient(#24506f, #f3b27a 46%, #22404f 47%, #0b2130); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.7s; touch-action: pan-y; }
+.stage.on canvas { opacity: 1; }
+.stage .say { position: absolute; z-index: 1; inset: 0; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.35s, visibility 0s 0.35s; }
+.stage .say.now { visibility: visible; opacity: 1; transition: opacity 0.2s; }
+.stage .say .w > span { transform: translateY(112%); transition: transform 0.35s; }
+.stage .say.now .w > span { transform: none; transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 70ms + 80ms); }
+.stage .say .soft { opacity: 0; transform: translateY(16px); transition: opacity 0.3s, transform 0.3s; }
+.stage .say.now .soft { opacity: 1; transform: none; transition: opacity 0.8s 0.4s, transform 0.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.stage .say a, .stage .say button { pointer-events: auto; }
+.opening { padding: clamp(84px, 13vh, 150px) var(--pad) clamp(26px, 5vh, 52px); display: flex; flex-direction: column; justify-content: space-between; }
+.opening .do { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.opening .find { display: flex; gap: 10px; width: min(560px, 100%); }
+.opening .find .search { flex: 1; justify-content: flex-start; gap: 12px; background: #fff; color: #4c5966; font-weight: 500; padding: 0 22px; text-align: start; }
+.opening .find .search:hover { background: var(--sand); }
+.opening .hint { color: #fff; font-size: 15px; font-weight: 500; text-shadow: 0 1px 12px rgba(0, 10, 20, 0.8); }
+.stop { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; padding: 90px var(--pad) 40px; max-width: 54%; }
+.home[dir='ltr'] .stop { background: linear-gradient(to right, rgba(5, 12, 26, 0.6), rgba(5, 12, 26, 0)); }
+.home[dir='rtl'] .stop { background: linear-gradient(to left, rgba(5, 12, 26, 0.6), rgba(5, 12, 26, 0)); }
+.stop .about { font-size: 18px; max-width: 32em; }
+.stop .credit { font-size: 13px; opacity: 0.86; }
+.stop .btn { margin-top: 8px; }
+.night { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; padding: 0 var(--pad) clamp(36px, 9vh, 96px); background: linear-gradient(to top, rgba(4, 9, 18, 0.86), rgba(4, 9, 18, 0) 52%); }
+.night p { max-width: 30em; }
+.stage::after { content: ''; position: absolute; inset: auto 0 0; height: 18%; background: linear-gradient(to top, var(--ink), transparent); opacity: var(--end, 0); pointer-events: none; }
+
+/* Kinds of places: a ring of photos to turn by hand. */
+.kinds { padding: clamp(80px, 14vh, 160px) 0 clamp(60px, 9vh, 110px); overflow: hidden; }
+.kinds header { padding: 0 var(--pad); display: grid; gap: 14px; }
+.ring { --size: clamp(170px, 21vw, 340px); height: calc(var(--size) * 1.7); margin-top: 24px; perspective: 1300px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ring:active { cursor: grabbing; }
+.ring .drum { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.ring { position: relative; }
+.ring a { position: absolute; width: var(--size); height: calc(var(--size) * 1.28); left: calc(var(--size) / -2); top: calc(var(--size) * -0.64); border-radius: 16px; overflow: hidden; background: #16283a center / cover; backface-visibility: hidden; -webkit-user-drag: none; }
+.ring a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 10, 18, 0.82), rgba(4, 10, 18, 0) 46%), rgba(6, 14, 26, var(--dim, 0)); }
+.ring a span { position: absolute; z-index: 1; inset: auto 16px 13px; font-weight: 600; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.3; }
+
+/* People */
+.people { padding: clamp(60px, 11vh, 130px) var(--pad); }
+.people .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 6vh, 64px); }
+.people .head h2 { max-width: 12em; }
+.people .head a { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--sand); }
+.people .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(20px, 2.6vw, 44px); }
+.people .row > * { max-width: 460px; perspective: 900px; }
+.people .row > *:nth-child(even) { margin-top: clamp(0px, 5vw, 80px); }
+.people .shot { display: block; transform-style: preserve-3d; border-radius: 16px; overflow: hidden; background: #16283a; }
+.people .name { font-weight: 600; font-size: 20px; margin-top: 16px; }
+.people .what { opacity: 0.8; font-size: 15px; }
+
+/* Morning again: the page ends where the next shoot starts. */
+.dawn { padding: clamp(100px, 18vh, 200px) var(--pad) 0; background: linear-gradient(#060e1a, #16314e 32%, #7a5c78 62%, #e48f63 86%, #f6bd83); }
+.dawn .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(64px, 8vw, 120px); padding-bottom: clamp(110px, 22vh, 230px); }
+.dawn .two > div { display: grid; gap: 20px; justify-items: start; align-content: start; }
+.dawn h2 { font-size: clamp(1.8rem, 3.3vw, 3.1rem); }
+.dawn .two p { max-width: 30em; font-size: 18px; }
+.dawn footer { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 26px 0 30px; color: #1c1420; font-size: 15px; font-weight: 500; }
+.dawn footer small { font-size: 14px; margin-inline-end: auto; }
+.dawn footer a { padding: 8px 0; }
+.dawn footer a:hover { text-decoration: underline; }
+
+/* Without 3D (old device, or "reduce motion" switched on): the same places as a calm list. */
+.home.calm .stage { position: relative; height: auto; background: var(--ink); }
+.home.calm .stage canvas, .home.calm .hint, .home.calm .stage::after { display: none; }
+.home.calm .stage .say { position: relative; inset: auto; visibility: visible; opacity: 1; max-width: none; }
+.home.calm .stage .say .w > span, .home.calm .stage .say .soft { transform: none; opacity: 1; transition: none; }
+.home.calm .opening, .home.calm[dir] .stop { min-height: 74vh; background: linear-gradient(rgba(6, 14, 26, 0.35), rgba(6, 14, 26, 0.7)), var(--shot, none) center / cover; }
+.home.calm .stop { justify-content: flex-end; }
+.home.calm .night { padding-top: 100px; }
+
+@media (max-width: 899px) {
+  .home[dir] .stop { background: linear-gradient(to top, rgba(5, 11, 22, 0.88), rgba(5, 11, 22, 0) 52%); }
+  .home { font-size: 16px; }
+  .opening .find .map { padding: 0 20px; }
+  .home .stop { max-width: none; justify-content: flex-end; gap: 12px; padding: 0 var(--pad) 34px; }
+  .stop h2 { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  .stop .about { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ring { perspective: 900px; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .stop .about, .opening .hint { display: none; } .home h1 { font-size: 2.2rem; } .opening { padding-top: 70px; } }

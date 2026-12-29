@@ -38,6 +38,7 @@ config.resolver.resolveRequest = (context, name, platform) => {
   // Babel turns `import { FlatList } from 'react-native'` into this path for the web.
   const part = /^react-native-web\/dist\/exports\/(FlatList|Image)$/.exec(name);
   if (part && GRID.has(from)) return { type: 'sourceFile', filePath: path.join(site, 'lib/swaps', `${part[1]}.tsx`) };
+  if (name === 'react-native-web/dist/exports/useWindowDimensions' && from.startsWith(path.join(root, 'app'))) return { type: 'sourceFile', filePath: path.join(site, 'lib/swaps/useWindowDimensions.tsx') };
   if (name === 'react-native-safe-area-context' && from === path.join(root, 'app')) return { type: 'sourceFile', filePath: path.join(site, 'lib/swaps/safe-area.tsx') };
   const resolve = previous ?? context.resolveRequest;
   // The app's "@/..." means ../src/...

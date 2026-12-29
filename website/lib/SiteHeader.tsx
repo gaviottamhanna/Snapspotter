@@ -19,7 +19,9 @@ const LINKS = [
   { href: '/photo-sales', label: 'tabs__layout.sales' },
 ] as const;
 
-export function SiteHeader() {
+/** `over`: on the home page the menu lies on top of the picture, in white. */
+export function SiteHeader({ over = false }: { over?: boolean }) {
+  const ink = over ? colors.white : colors.text;
   const wide = useWide();
   const path = usePathname();
   const { user, conversations, photographer, creator } = useStore();
@@ -29,17 +31,17 @@ export function SiteHeader() {
 
   const languageButton = (
     <Pressable role="button" onPress={() => choose(language === 'ar' ? 'en' : 'ar')} style={{ paddingVertical: 8, paddingHorizontal: 6 }}>
-      <Text style={[font.label, { color: colors.textMuted }]}>{say('other_language')}</Text>
+      <Text style={[font.label, { color: over ? colors.white : colors.textMuted }]}>{say('other_language')}</Text>
     </Pressable>
   );
 
   return (
-    <View role="banner" style={{ backgroundColor: colors.background, borderBottomWidth: 1, borderBottomColor: colors.border, zIndex: 5 }}>
+    <View role="banner" style={over ? { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 5, backgroundImage: 'linear-gradient(to bottom, rgba(6,14,26,0.55), rgba(6,14,26,0))' } as object : { backgroundColor: colors.background, borderBottomWidth: 1, borderBottomColor: colors.border, zIndex: 5 }}>
       <View style={{ width: '100%', maxWidth: PAGE, alignSelf: 'center', height: wide ? 68 : 56, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', gap: wide ? spacing.xl : spacing.sm }}>
-        <Link href={signedIn ? '/explore' : '/'} aria-label="SnapSpotter" style={{ display: 'flex' }}>
+        <Link href="/" aria-label="SnapSpotter" style={{ display: 'flex' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
             <Image source={require('../../assets/logo.png')} style={{ width: 28, height: 34 }} resizeMode="contain" />
-            <Text style={{ fontSize: 18, color: colors.text, ...weight('800') }}>SnapSpotter</Text>
+            <Text style={{ fontSize: 18, color: ink, ...weight('800') }}>SnapSpotter</Text>
           </View>
         </Link>
         {wide ? (
@@ -47,7 +49,7 @@ export function SiteHeader() {
             {LINKS.map((l) => {
               const on = path === l.href;
               return (
-                <Link key={l.href} href={l.href} aria-current={on ? 'page' : undefined} style={[font.label, { fontSize: 15, paddingVertical: 8, color: on ? colors.primary : colors.text }]}>
+                <Link key={l.href} href={l.href} aria-current={on ? 'page' : undefined} style={[font.label, { fontSize: 15, paddingVertical: 8, color: on ? colors.primary : ink }]}>
                   {t(l.label)}
                 </Link>
               );
@@ -60,7 +62,7 @@ export function SiteHeader() {
         {signedIn ? (
           <>
             <Pressable role="link" accessibilityLabel={t('tabs_account.messages')} onPress={() => router.push('/messages')} style={{ padding: 8 }}>
-              <Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.text} />
+              <Ionicons name="chatbubble-ellipses-outline" size={22} color={ink} />
               {unread ? <View style={{ position: 'absolute', top: 6, end: 5, width: 10, height: 10, borderRadius: 5, backgroundColor: colors.success, borderWidth: 1.5, borderColor: colors.background }} /> : null}
             </Pressable>
             <Pressable role="link" accessibilityLabel={t('tabs__layout.account')} onPress={() => router.push('/account')}>
@@ -70,7 +72,7 @@ export function SiteHeader() {
         ) : (
           <>
             {wide ? (
-              <Link href="/login" style={[font.label, { fontSize: 15, padding: 8, color: colors.text }]}>
+              <Link href="/login" style={[font.label, { fontSize: 15, padding: 8, color: ink }]}>
                 {say('log_in')}
               </Link>
             ) : null}
