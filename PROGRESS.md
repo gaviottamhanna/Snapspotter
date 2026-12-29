@@ -5,8 +5,13 @@ Last updated: 2026-12-08
 
 ### 🔄 30 Dec 2026: website (full web app), in `website/`
 - Owner's rule: **the phone app must not change**. All work is in `website/` (see its README); `npm run check-app` there proves nothing else changed. No OTA, no store build, no database change.
-- ✅ Done: separate build that reuses the app's screens, home page, top menu, computer layouts, map in the browser, dialogs, photo viewer, visitors can browse without an account, log-in returns to the page they wanted, EN + AR.
-- ⏳ Next: hosting files (Cloudflare Pages), Google/WhatsApp link previews, tests against a pretend server, then the owner's approval before anything goes online.
+- ✅ Done: separate build that reuses the app's screens; top menu; computer layouts; map in the browser; dialogs; photo viewer; visitors browse without an account; log-in returns to the page they wanted; EN + AR.
+- ✅ Done: **3D home page** (owner's request, 30 Dec): shutter opening, Lebanon's real mountains and sea, floating photos over their places, scrolling flies from sunset to night, pointer/finger moves the light, photo ring to turn, shutter between pages. Simple list for old devices or "reduce motion".
+- ✅ Done: Cloudflare hosting files and link previews for Google/WhatsApp (`server/worker.mjs`, 6 tests).
+- ✅ Tested on a local copy of the database rules (not the real accounts): sign-up, log-in, photographer page, photo upload, submit for review, messages both ways, 47 pages on computer and phone without errors.
+- ⚠️ Not tested: real accounts and real photos, live message updates (needs refresh in the test), speed on a real phone, payments (plans stay in the phone app).
+- ⏳ Next, needs the owner: approve the look; free Cloudflare account; the two public Supabase settings; then a private preview link; then connect snapspotter.app.
+- ⏳ Suggestion: carry some of the movement into Explore and the place pages (now they only have the page transition).
 
 ### 29 Dec 2026
 - Google Play published versionCode 6 (1.0.0) on 29 Dec.
