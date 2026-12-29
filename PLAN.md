@@ -1055,4 +1055,11 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > بس بدي خبرك شي انه this work ما بدي اياه يأثر على الابليكيشن. نحن ما نجيب information من الابليكيشن بس ما بدي اغير شي بالاب.
 > Deal
 
+(30 Dec 2026)
+> I want a premium, immersive 3D interactive website with cinematic animations, floating images, scroll-triggered effects, parallax scrolling, interactive 3D elements, animated typography, and seamless transitions.
+>
+> Make the website feel alive, with elements reacting to scrolling, mouse movement, and touch. I don’t want a traditional static website. I want a visually stunning, modern, luxury digital experience that creates a WOW effect from the first second.
+>
+> Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, smooth, and fully mobile-responsive.
+
 (The website may read the app's code and data; it must never change the app.)
