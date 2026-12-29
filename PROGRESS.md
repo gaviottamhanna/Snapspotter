@@ -3,6 +3,11 @@
 Last updated: 2026-12-08
 
 
+### 🔄 30 Dec 2026: website (full web app), in `website/`
+- Owner's rule: **the phone app must not change**. All work is in `website/` (see its README); `npm run check-app` there proves nothing else changed. No OTA, no store build, no database change.
+- ✅ Done: separate build that reuses the app's screens, home page, top menu, computer layouts, map in the browser, dialogs, photo viewer, visitors can browse without an account, log-in returns to the page they wanted, EN + AR.
+- ⏳ Next: hosting files (Cloudflare Pages), Google/WhatsApp link previews, tests against a pretend server, then the owner's approval before anything goes online.
+
 ### 29 Dec 2026
 - Google Play published versionCode 6 (1.0.0) on 29 Dec.
 - New Meta Business portfolio "Snapspotter" created (old restricted one left alone). Snapspotter Facebook Page added to it.

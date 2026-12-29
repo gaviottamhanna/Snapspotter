@@ -1,0 +1,16 @@
+{
+  "name": "snapspotter-website",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "node ../node_modules/expo/bin/cli start --web",
+    "build": "node scripts/build.mjs",
+    "build:demo": "node scripts/build.mjs --demo",
+    "typecheck": "node ../node_modules/typescript/bin/tsc --noEmit -p .",
+    "check-app": "node scripts/check_app_untouched.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.23.1"
+  }
+}

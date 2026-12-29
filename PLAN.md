@@ -1047,3 +1047,12 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 "Shell draft" (owner, 27 Dec 2026: approves the privacy policy and terms; remove the Draft notice)
 
 "Am faker shel ra2m da3m mno eno khls ma nhna haten emailll w fe insta bady r2m ll codes" (owner, 28 Dec 2026: remove the support WhatsApp number; email + Instagram for support; the number is for login codes)
+
+
+## Owner's request (29-30 Dec 2026): website
+> What it will take to build it as a professional website
+> Full webb app
+> بس بدي خبرك شي انه this work ما بدي اياه يأثر على الابليكيشن. نحن ما نجيب information من الابليكيشن بس ما بدي اغير شي بالاب.
+> Deal
+
+(The website may read the app's code and data; it must never change the app.)
