@@ -42,6 +42,7 @@ const en = {
   all_text: 'Every light is a place you can shoot. Move over the mountains to light them up.',
   kinds_title: 'Villas, rooftops, ruins, vineyards',
   kinds_text: 'Drag to turn, then choose the kind of place you need.',
+  relief: 'Mountains from Terrain Tiles (SRTM, GMTED2010, ETOPO1)',
   people_title: 'And the people who can shoot it',
 } as const;
 
@@ -86,6 +87,7 @@ const ar: Record<keyof typeof en, string> = {
   all_text: 'كل ضوء هو مكان يمكنك التصوير فيه. حرّك فوق الجبال لتضيئها.',
   kinds_title: 'فلل وأسطح وآثار وكروم',
   kinds_text: 'اسحب لتدوير الصور، ثم اختر نوع المكان الذي تحتاجه.',
+  relief: 'بيانات الجبال: Terrain Tiles (SRTM, GMTED2010, ETOPO1)',
   people_title: 'والأشخاص الذين يصوّرونها',
 };
 

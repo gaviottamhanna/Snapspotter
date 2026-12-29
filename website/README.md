@@ -20,4 +20,13 @@ npm run typecheck
 npm run check-app      # fails if anything outside website/ changed since the website was started
 ```
 
+## The 3D home page
+
+- `overrides/app/index.tsx` is the page, `lib/home/scene.ts` the 3D picture (Three.js), `lib/home/motion.ts` the movement (GSAP), `public/iris.js` the shutter.
+- The mountains are Lebanon's real relief. `scripts/relief` made the two small pictures in `public/home` from the public
+  [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, GMTED2010, ETOPO1; credited in the page footer).
+- Photos and places come from the app's own data. The first five featured places are the stops.
+- The 3D code loads only on this page, stops when it is off screen, and lowers its resolution on slow phones.
+  Without 3D, or with "reduce motion" on, the same places show as a simple list.
+
 Plans are bought only in the phone app; the website shows a note about it.
