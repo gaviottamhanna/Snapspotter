@@ -79,7 +79,7 @@ export function Screen({
       {scroll ? (
         // iOS (owner, 30 Dec 2026): the header floats over the page, so without this the top of a page
         // (name, save button) stayed under the back button and bounced back there.
-        <ScrollView contentContainerStyle={inner} keyboardShouldPersistTaps="handled" contentInsetAdjustmentBehavior={underHeader ? 'never' : 'automatic'}>
+        <ScrollView contentContainerStyle={inner} keyboardShouldPersistTaps="handled" contentInsetAdjustmentBehavior="never">
           {children}
         </ScrollView>
       ) : (
