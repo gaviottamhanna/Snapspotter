@@ -806,7 +806,7 @@
     "instagram_invalid": "Enter your Instagram username, e.g. @yourname",
     "sign_in_required": "Sign in to see contact details.",
     "blocked": "This page is not available to you.",
-    "limit": "You've contacted many pages today. Try again tomorrow.",
+    "limit": "You've contacted many pages. Please try again later.",
     "offline": "You're offline. Connect to the internet and try again.",
     "failed": "Something went wrong. Please try again.",
     "not_available": "Contact not available",
