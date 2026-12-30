@@ -280,6 +280,9 @@ export type Creator = {
   instagram?: string;
   whatsapp?: string;
   tiktok?: string;
+  /** Owner (30 Dec 2026): followers as stated by the influencer. */
+  instagramFollowers?: number;
+  tiktokFollowers?: number;
   hasWhatsapp?: boolean;
   hasInstagram?: boolean;
   samples: string[];
@@ -444,6 +447,8 @@ export type MyCreatorProfile = {
   instagram: string;
   whatsapp?: string;
   tiktok: string;
+  instagramFollowers?: number;
+  tiktokFollowers?: number;
   bio: string;
   samples: string[];
   openToCollab: boolean;

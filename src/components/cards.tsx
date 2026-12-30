@@ -10,6 +10,7 @@ import { Avatar, Badge, Button, Carousel, Muted, Row, formatPrice, withLbp, Name
 import { Photo } from './Photo';
 import { t, tJoin, tOpt } from '../i18n';
 import { placeName } from '../lib/localized';
+import { shortCount } from '../lib/followers';
 
 export function SaveButton({ kind, id, light }: { kind: SavedKind; id: string; light?: boolean }) {
   const { isSaved, toggleSave } = useStore();
@@ -259,7 +260,12 @@ export function CreatorCard({ c }: { c: Creator }) {
           <Avatar uri={c.avatar} name={c.name} size={40} />
           <View style={{ flex: 1 }}>
             <NameLine name={c.name} verified={c.verified} premium={c.tick} style={font.h3} />
-            <Muted>{tOpt(c.region)}</Muted>
+            <Muted>
+              {tOpt(c.region)}
+              {c.instagramFollowers != null || c.tiktokFollowers != null
+                ? ` · ${t('creator_id.followers_n', { n: shortCount((c.instagramFollowers ?? 0) + (c.tiktokFollowers ?? 0)) })}`
+                : ''}
+            </Muted>
             <RatingLine rating={c.rating} />
           </View>
           <SaveButton kind="creator" id={c.id} />

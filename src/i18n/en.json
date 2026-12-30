@@ -256,7 +256,11 @@
     "chat_on_whatsapp": "Chat on WhatsApp",
     "invite_to_collaborate": "Invite to Collaborate",
     "social": "Social",
-    "work_examples": "Work examples"
+    "work_examples": "Work examples",
+    "instagram_followers": "Instagram followers",
+    "tiktok_followers": "TikTok followers",
+    "as_stated": "As stated by the influencer",
+    "followers_n": "{{n}} followers"
   },
   "location_mine": {
     "draft": "Draft",
@@ -445,8 +449,11 @@
     "your_creator_page_is_saved": "Your Influencer page is saved.",
     "view_page": "View page",
     "ok": "OK",
-    "add_your_region_a_content": "Add your region, a content type and Instagram or TikTok (and check the WhatsApp number).",
-    "number_private": "Your phone number stays private. Photographers and studios message you inside the app; share your number or Instagram in the chat if you want."
+    "add_your_region_a_content": "Add your region, a content type, Instagram or TikTok with your followers, and at least 3 photos (and check the WhatsApp number).",
+    "number_private": "Your phone number stays private. Photographers and studios message you inside the app; share your number or Instagram in the chat if you want.",
+    "instagram_followers": "Instagram followers",
+    "tiktok_followers": "TikTok followers",
+    "photos_needed": "Add {{min}} to {{max}} photos."
   },
   "pro_creators": {
     "region": "Region",

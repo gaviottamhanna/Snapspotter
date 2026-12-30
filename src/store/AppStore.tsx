@@ -860,6 +860,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         instagram: c.instagram,
         whatsapp: c.whatsapp,
         tiktok: c.tiktok,
+        instagramFollowers: c.instagramFollowers,
+        tiktokFollowers: c.tiktokFollowers,
         samples: c.samples,
         bio: c.bio,
         openToCollab: true,
