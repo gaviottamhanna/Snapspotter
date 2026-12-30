@@ -1072,3 +1072,6 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 - "كلاود بدي أول صورة بتفتح هي إنه تكون عن رشاية، يعني بالماب، عرفت كيف؟ إنه تكون رشاية وتكون إنه أنا أخذتها للصورة."
 - "كمان ما تحطوا لي برجاوي معي بالويب سايت، عرفت كيف؟ ما تحطوا يبين بالصفحة هيدي الأولى."
 - "وحسيت when they are scrolling يعني ما بلحق ألمس فيها للشاشة دغري بتقلب على the second one."
+- "خلص don't change anything بالاب. ما بحس يعني انه I want خلينا مثل ما هي. يلا finish التستينج on my phone. حبيته صراحة للويب سايت."
+- "أنا ما عم حب إنه بس عم نقرب مثلا عم ضل صورة المطرح مغبشة، عرفت كيف؟ ما بدي أضل مغبشة. ... بس عم تفتح الكاميرا بعدها شوي عم تعلق."
+- "W hide it laan bdna nes tfth pages" (the unclaimed pages without photos, on the website)

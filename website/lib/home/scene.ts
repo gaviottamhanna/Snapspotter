@@ -64,10 +64,11 @@ const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t 
 
 export async function createScene(o: SceneOptions): Promise<HomeScene> {
   const { canvas, phone } = o;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, // phones have small dots already; sharper pictures matter more
+    powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
-  let ratio = Math.min(window.devicePixelRatio || 1, phone ? 1.75 : 1.6);
+  let ratio = Math.min(window.devicePixelRatio || 1, 2);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 120);
@@ -211,18 +212,16 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
     lines.push(x, y, z, x, at.y - CH * 0.3, z);
     const mesh = new THREE.Mesh(plane, new THREE.ShaderMaterial({
       transparent: true, side: THREE.DoubleSide,
-      uniforms: { ...u, map: { value: null }, uShow: { value: 0 }, uBlur: { value: 0 }, uBend: { value: 0 }, uLift: { value: 0 } },
+      uniforms: { ...u, map: { value: null }, uShow: { value: 0 }, uBend: { value: 0 }, uLift: { value: 0 } },
       vertexShader: /* glsl */ `uniform float uBend, uTime; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position;
         p.z -= uBend * (p.y * p.y) * 1.3; p.z += sin(p.x * 3.0 + uTime * 0.9) * 0.012;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
-      fragmentShader: /* glsl */ `uniform sampler2D map; uniform float uShow, uBlur, uLift, uNight; varying vec2 vUv;
+      fragmentShader: /* glsl */ `uniform sampler2D map; uniform float uShow, uLift; varying vec2 vUv;
         void main(){
           vec2 q = (vUv - 0.5) * vec2(${CW.toFixed(1)}, ${CH.toFixed(1)}); vec2 b = abs(q) - vec2(${(CW / 2 - 0.045).toFixed(3)}, ${(CH / 2 - 0.045).toFixed(3)});
-          float edge = length(max(b, 0.0)) + min(max(b.x, b.y), 0.0) - 0.045; float w = fwidth(edge) + uBlur * 0.03;
+          float edge = length(max(b, 0.0)) + min(max(b.x, b.y), 0.0) - 0.045; float w = fwidth(edge);
           float a = 1.0 - smoothstep(-w, 0.0, edge);
-          vec3 c = vec3(0.0); float r = uBlur * 0.035;
-          for (int i = 0; i < 9; i++){ float k = float(i); float an = k * 2.399; c += texture2D(map, clamp(vUv + vec2(cos(an), sin(an)) * sqrt(k / 8.0) * r, 0.004, 0.996), uBlur * 3.6).rgb; }
-          c /= 9.0; c *= mix(1.0, 0.82, uNight * uBlur) * (1.0 + uLift * 0.12);
+          vec3 c = texture2D(map, vUv, -0.6).rgb * (1.0 + uLift * 0.12);
           gl_FragColor = vec4(c, a * uShow);
           #include <colorspace_fragment>
         }`,
@@ -268,7 +267,7 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
     const c = cards[i];
     if (!c || c.full) return;
     c.full = true;
-    void show(c, c.data.url, phone ? 800 : 1200).catch(() => {});
+    void show(c, c.data.url, 1200).catch(() => {});
   };
   // The first photo stands large in the opening view, so it gets its full picture at once.
   cards.forEach((c, i) => void show(c, c.data.thumb, 400).catch(() => show(c, c.data.url, 400)).catch(() => {}).then(() => { if (!i) sharpen(0); }));
@@ -296,7 +295,7 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
   let target = 0, now = 0, speed = 0;
   const aim = new THREE.Vector2(), eased = new THREE.Vector2();
   let hover: string | null = null;
-  const pos = new THREE.Vector3(), look = new THREE.Vector3(), right = new THREE.Vector3(), sun = new THREE.Vector3(), spot = new THREE.Vector3();
+  const pos = new THREE.Vector3(), look = new THREE.Vector3(), right = new THREE.Vector3(), sun = new THREE.Vector3();
   const ray = new THREE.Raycaster();
   let width = 1, height = 1;
 
@@ -368,14 +367,9 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
       if (c.mesh.visible) mu.uShow.value = Math.min(1, mu.uShow.value + dt * 1.1);
       // A photo we fly through, or one standing in front of the chosen one, fades away.
       const close = Math.max(smooth(main * 3), smooth((far - 0.9 - near * (back - 0.5)) / 0.9));
-      // While reading, no other photo stands behind the words.
-      let behind = 0;
-      if (near > 0.01 && !portrait) {
-        spot.copy(c.mesh.position).project(camera);
-        behind = near * (1 - smooth(main * 3)) * (1 - smooth((spot.x * (o.rtl ? -1 : 1) + 0.12) / 0.35));
-      }
+      // In front of a photo the others step away, so only sharp pictures are on screen.
+      const behind = near * (1 - smooth(main * 3));
       c.hover += ((hover === c.data.id ? 1 : 0) - c.hover) * Math.min(1, dt * 9);
-      mu.uBlur.value = near * (1 - main) * 0.95;
       mu.uBend.value = bend;
       mu.uLift.value = c.hover;
       c.mesh.scale.setScalar((1 + c.hover * 0.1) * (0.62 + 0.38 * Math.max(main, near) + (n ? 0 : 0.85 * (1 - smooth((now - 0.2) / 0.5)) * (1 - main))) * (0.7 + 0.3 * smooth(mu.uShow.value)));
@@ -399,8 +393,11 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
     slow += ms - then; count++;
     then = ms;
     clock += dt;
-    if (count === 45) {
-      if (slow / count > 24 && ratio > 0.7) { ratio = Math.max(0.7, ratio * 0.8); resize(); }
+    // The first second is loading, not the speed of the phone, so it does not count.
+    if (clock < 1.5) { slow = 0; count = 0; }
+    if (count === 60) {
+      const least = Math.min(1.4, window.devicePixelRatio || 1);
+      if (slow / count > 28 && ratio > least) { ratio = Math.max(least, ratio * 0.85); resize(); }
       slow = 0; count = 0;
     }
     draw(dt, clock);
@@ -419,8 +416,10 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
   return {
     setProgress: (x) => {
       target = x;
-      sharpen(Math.round(x) - 1);
-      if (x > 0.05) sharpen(Math.round(x));
+      // The photo we are flying to, and the one after it, are sharp before we get there.
+      const next = Math.max(0, Math.ceil(x - 0.3) - 1);
+      sharpen(next);
+      if (next + 1 < o.stops) sharpen(next + 1);
     },
     setPointer: (x, y) => aim.set(x, y),
     setHover: (id) => { hover = id; },

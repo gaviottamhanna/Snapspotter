@@ -50,9 +50,12 @@
     }
     frame = requestAnimationFrame(step);
   }
-  var opened = false;
+  var opened = false, clear;
+  var opening = new Promise(function (r) { clear = r; });
   var api = {
-    open: function () { if (opened) return; opened = true; glow.style.opacity = 0; if (calm) el.style.display = 'none'; else to(1, 1100); },
+    open: function () { if (opened) return; opened = true; glow.style.opacity = 0; if (calm) { el.style.display = 'none'; clear(); } else { to(1, 850, clear); setTimeout(clear, 1600); } },
+    /* Settles when the shutter is out of the way: heavy work waits for it, so it never sticks half-way. */
+    opening: opening,
     /* Shuts, runs `then` (the page change), and opens on the new page. */
     through: function (then) {
       if (calm) return then();
@@ -61,7 +64,7 @@
     },
   };
   window.__iris = api;
-  if (location.pathname !== '/' || calm) { opened = true; glow.style.opacity = 0; set(1); el.style.display = 'none'; return; }
+  if (location.pathname !== '/' || calm) { opened = true; clear(); glow.style.opacity = 0; set(1); el.style.display = 'none'; return; }
   set(0);
   to(0.09, 500);
   /* The 3D land starts downloading together with the rest of the site. */

@@ -34,6 +34,7 @@ export async function startHome(o: Options): Promise<HomeMotion> {
 
   try {
     const [{ gsap }, { ScrollTrigger }, { createScene }] = await parts();
+    await window.__iris?.opening;
     if (over) return motion;
     gsap.registerPlugin(ScrollTrigger);
     const stage = root.querySelector<HTMLElement>('.stage')!;

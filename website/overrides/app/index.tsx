@@ -21,7 +21,7 @@ import { say } from '../../lib/strings';
 
 declare global {
   interface Window {
-    __iris?: { open: () => void; through: (then: () => void) => void };
+    __iris?: { open: () => void; opening: Promise<void>; through: (then: () => void) => void };
   }
 }
 
