@@ -61,5 +61,6 @@ else {
     throw new Error('EXPO_PUBLIC_SUPABASE_ANON_KEY is a secret key. Use the public (anon / publishable) key.');
   }
   writeFileSync(join(dist, '_worker.js'), readFileSync(join(site, 'server/worker.mjs'), 'utf8').replace('__SUPABASE_URL__', url));
+  writeFileSync(join(dist, '.assetsignore'), '_worker.js\nmetadata.json\n'); // the server file itself is not a page
 }
 console.log(`Website ready in website/${out}${demo ? ' (sample data, not for publishing)' : ''}`);

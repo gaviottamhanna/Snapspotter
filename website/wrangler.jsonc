@@ -1,0 +1,8 @@
+// Tells Cloudflare how to serve the website (project name must be "snapspotter" there too).
+{
+  "name": "snapspotter",
+  "main": "dist/_worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": true },
+  "workers_dev": true
+}

@@ -30,3 +30,17 @@ npm run check-app      # fails if anything outside website/ changed since the we
   Without 3D, or with "reduce motion" on, the same places show as a simple list.
 
 Plans are bought only in the phone app; the website shows a note about it.
+
+## Cloudflare settings
+
+Workers & Pages → Create application → From Git repository → Snapspotter:
+
+| Setting | Value |
+|---|---|
+| Project name | `snapspotter` (same as in `wrangler.jsonc`) |
+| Root directory / Path | `website` |
+| Build command | `npm ci --prefix .. && npm ci && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (the public key only) |
+
+Every push to `main` publishes the website again.

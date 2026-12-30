@@ -8,3 +8,4 @@ public/vendor/maplibre/maplibre-gl*
 public/preview
 dist-*/
 public/vendor/home/
+.wrangler/
