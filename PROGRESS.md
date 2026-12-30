@@ -472,3 +472,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - ✅ **snapspotter.app is connected and live** (30 Dec, the owner did it in Cloudflare). Checked: home, map with pins, Studios on the map, privacy, terms, link previews. The owner still has to confirm log-in.
 - Website: a moving "Swipe up for more places" sign on the home page (mouse wheel on a computer); a tap on it goes to the next place.
 - ⏳ AI bot that watches photos, people and phone numbers and writes to the owner on WhatsApp: proposed, not started. Needs the Meta setup, an Anthropic key and the owner's yes.
+- Website: the swipe sign is now only the word "Swipe" with a soft rising arrow beside the photo; it appears by itself about a second after someone stops and goes when they swipe (owner, 30 Dec). On a computer: "Scroll", arrow down.
