@@ -1088,3 +1088,7 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 ## Owner, 30 Dec 2026: photographer and studio pages open right away
 "Keep the id bs eno ftah account bs mnsyr eno ybayn eno howi not verified account la yhot id"
 (Keep the ID check, but the page opens right away and shows it is a not verified account until they add their ID.)
+
+## Owner, 30 Dec 2026: keep what people typed
+"Please we should saveee haw osas ll nes ma terj3 t3iddd"
+(Save what people fill in, so if something goes wrong they don't have to type it all again.)

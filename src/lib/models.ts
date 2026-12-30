@@ -92,13 +92,15 @@ export type ModelInput = {
 const isRemote = (u: string) => /^https:\/\//.test(u);
 
 /** Creates or updates my model page. A new page (or new photos) waits for an admin. */
-export async function saveModel(m: ModelInput, existing: Model | null): Promise<void> {
+export async function saveModel(m: ModelInput, existing: Model | null, onUploaded?: (photo: string | null, photos: string[]) => void): Promise<void> {
   const uid = await myUid();
   const stamp = Date.now().toString(36);
   const photo = m.photo == null ? null : isRemote(m.photo) ? m.photo : (await uploadPhoto('portfolio', uid, `model-main-${stamp}`, m.photo)).url;
   const photos = await Promise.all(
     m.photos.slice(0, MODEL_MAX_PHOTOS).map(async (u, i) => (isRemote(u) ? u : (await uploadPhoto('portfolio', uid, `model-${stamp}-${i}`, u)).url)),
   );
+  // Owner (30 Dec 2026): uploaded photos are handed back, so they are kept even if the save below fails.
+  onUploaded?.(photo, photos);
   const row = {
     name: m.name.trim(), about: m.about.trim() || null, types: m.types, gender: m.gender, birth_year: m.birthYear,
     height_cm: m.heightCm, experience: m.experience, region: m.region || null,

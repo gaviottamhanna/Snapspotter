@@ -25,6 +25,7 @@ import {
 } from '../../src/lib/models';
 import { phoneE164 } from '../../src/lib/contactFormat';
 import { pickImages } from '../../src/pickImages';
+import { clearDraft, keepablePhoto, useFormDraft } from '../../src/lib/draft';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Region } from '../../src/types';
@@ -83,6 +84,20 @@ export default function ModelSetup() {
     modelContact(m.id).then((n) => setWhatsapp(`+${n}`), () => undefined);
   }, [m]);
 
+  // Owner (30 Dec 2026): keep what was typed, so a failed save or leaving the page loses nothing.
+  const draftKey = loaded && store.user ? `model:${store.user.email || store.user.phone}` : null;
+  useFormDraft(
+    draftKey,
+    { photo: keepablePhoto(photo) ? photo : null, name, gender, age, height, types, experience, region, about, rate, instagram, whatsapp, photos: photos.filter(keepablePhoto), adult, ownPhotos },
+    (d) => {
+      if (d.photo) setPhoto(d.photo);
+      setName(d.name ?? name); setGender(d.gender ?? gender); setAge(d.age ?? age); setHeight(d.height ?? height);
+      setTypes(d.types ?? types); setExperience(d.experience ?? experience); setRegion(d.region ?? region); setAbout(d.about ?? about);
+      setRate(d.rate ?? rate); setInstagram(d.instagram ?? instagram); if (d.whatsapp) setWhatsapp(d.whatsapp);
+      if (d.photos?.length) setPhotos(d.photos); setAdult(!!d.adult); setOwnPhotos(!!d.ownPhotos);
+    },
+  );
+
   if (!store.user) return <Screen><Muted>{t('c_contact.sign_in_required')}</Muted><Button title={t('agency.sign_in')} onPress={() => router.push('/login')} style={{ marginTop: spacing.md }} /></Screen>;
   if (q.isLoading) return <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} />;
 
@@ -111,7 +126,8 @@ export default function ModelSetup() {
       await saveModel({
         name, about, types, gender: gender!, birthYear: birthYearFor(ageN), heightCm: heightN, experience, region: region ?? '',
         instagram: insta, rateFromUsd: rateN, whatsapp: number!, paused, photo, photos,
-      }, m);
+      }, m, (up, ups) => { setPhoto(up); setPhotos(ups); });
+      if (draftKey) void clearDraft(draftKey);
       await q.refetch();
       void qc.invalidateQueries({ queryKey: ['models'] });
       Alert.alert(t('model.saved'), m?.status === 'published' ? t('model.saved_text') : t('model.saved_pending'));

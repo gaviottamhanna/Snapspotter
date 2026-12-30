@@ -24,6 +24,7 @@ import { pickImages } from '../../src/pickImages';
 import { useStore } from '../../src/store/AppStore';
 import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Region } from '../../src/types';
+import { clearDraft, keepablePhoto, useFormDraft } from '../../src/lib/draft';
 
 /** List an item of equipment for sale or for rent, and see your own items. */
 export default function NewGear() {
@@ -47,6 +48,14 @@ export default function NewGear() {
   const mine = useQuery({ queryKey: ['my-gear'], queryFn: listMyGear });
   const myItems = (mine.data ?? []).filter((g) => g.deal === deal);
 
+  // Owner (30 Dec 2026): keep what was typed, so a failed save or leaving the page loses nothing.
+  const draftKey = `gear:${deal}:${store.user?.email || store.user?.phone || 'guest'}`;
+  useFormDraft(draftKey, { photos: photos.filter(keepablePhoto), title, category, condition, price, region, details, whatsapp, size }, (d) => {
+    if (d.photos?.length) setPhotos(d.photos);
+    setTitle(d.title ?? ''); setCategory(d.category ?? null); if (d.condition) setCondition(d.condition);
+    setPrice(d.price ?? ''); setRegion(d.region ?? null); setDetails(d.details ?? ''); if (d.whatsapp) setWhatsapp(d.whatsapp); setSize(d.size ?? '');
+  });
+
   const addPhotos = async () => {
     const uris = await pickImages(true);
     setPhotos((p) => [...p, ...uris].slice(0, GEAR_MAX_PHOTOS));
@@ -68,6 +77,7 @@ export default function NewGear() {
     setBusy(true);
     try {
       await postGear({ title, category: category!, condition: condition!, priceUsd: amount, details, region: region ?? '', whatsapp: number!, photoUris: photos, deal, sizeText: frame ? size : undefined });
+      void clearDraft(draftKey);
       setSize('');
       setPhotos([]);
       setTitle('');

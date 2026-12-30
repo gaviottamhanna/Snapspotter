@@ -24,6 +24,7 @@ import { colors, font, radius, spacing } from '../../src/theme';
 import { REGIONS, type Region, type Subscription } from '../../src/types';
 import { agencyPhotoLimit, type Tier } from '../../src/lib/plans';
 import { sb } from '../../src/lib/supabase';
+import { clearDraft, keepablePhoto, useFormDraft } from '../../src/lib/draft';
 
 type PkgDraft = { name: string; price: string; period: 'month' | 'once'; includes: string };
 const blankPkg = (): PkgDraft => ({ name: '', price: '', period: 'month', includes: '' });
@@ -87,6 +88,15 @@ export default function AgencySetup() {
 
   const setPkg = (i: number, p: Partial<PkgDraft>) => setPackages((xs) => xs.map((x, j) => (j === i ? { ...x, ...p } : x)));
 
+  // Owner (30 Dec 2026): keep what was typed, so a failed save or leaving the page loses nothing.
+  const draftKey = loaded && store.user ? `agency:${store.user.email || store.user.phone}` : null;
+  useFormDraft(draftKey, { logo: keepablePhoto(logo) ? logo : null, name, about, services, region, instagram, website, whatsapp, photos: photos.filter(keepablePhoto), packages }, (d) => {
+    if (d.logo) setLogo(d.logo);
+    if (d.name) setName(d.name); setAbout(d.about ?? about); if (d.services) setServices(d.services); setRegion(d.region ?? region);
+    setInstagram(d.instagram ?? instagram); setWebsite(d.website ?? website); if (d.whatsapp) setWhatsapp(d.whatsapp);
+    if (d.photos?.length) setPhotos(d.photos); if (d.packages?.length) setPackages(d.packages);
+  });
+
   const save = async () => {
     const number = phoneE164('+961', whatsapp);
     const filled = packages.filter((p) => p.name.trim() || p.price.trim() || p.includes.trim());
@@ -106,6 +116,7 @@ export default function AgencySetup() {
     setBusy(true);
     try {
       await saveAgency({ name, about, services, region: region ?? '', instagram: insta, website: web, whatsapp: number!, packages: pkgs, paused, logo, photos: photos.slice(0, maxPhotos) }, a);
+      if (draftKey) void clearDraft(draftKey);
       await q.refetch();
       void qc.invalidateQueries({ queryKey: ['agencies'] });
       Alert.alert(t('agency.saved'), a?.status === 'published' ? t('agency.saved_text') : t('agency.saved_pending'));
