@@ -76,7 +76,7 @@ export default function StudioProfile() {
         {isPreview ? <Badge label={t('studio_id.preview_not_published_yet')} color={colors.goldText} /> : null}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginTop: spacing.sm }}>
           <View style={{ flex: 1 }}>
-            <NameLine name={studio.name} verified={studio.verified} pro={studio.pro} premium={studio.premium} style={font.h1} withLabel />
+            <NameLine name={studio.name} verified={studio.verified} pro={studio.pro} premium={studio.premium} style={font.h1} withLabel notVerified={!studio.verified} />
             <Muted>
               {studio.address} · {tOpt(studio.region)}
             </Muted>

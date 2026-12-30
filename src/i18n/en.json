@@ -516,7 +516,7 @@
     "your_draft_is_saved": "Your draft is saved.",
     "preview": "Preview",
     "submitted_for_review": "Submitted for review",
-    "submit_for_review": "Submit for review",
+    "submit_for_review": "Publish my page",
     "submitted": "Submitted",
     "we_will_review_your_page": "We will review your page and notify you when it is live.",
     "save_changes": "Save changes",
@@ -590,7 +590,7 @@
     "your_draft_is_saved": "Your draft is saved.",
     "preview": "Preview",
     "submitted_for_review": "Submitted for review",
-    "submit_for_review": "Submit for review",
+    "submit_for_review": "Publish my page",
     "submitted": "Submitted",
     "we_will_review_your_studio": "We will review your studio page and notify you when it is live.",
     "save_changes": "Save changes",
@@ -771,11 +771,11 @@
   },
   "c_ProStatusBanner": {
     "draft": "Draft",
-    "only_you_can_see_this": "Only you can see this page. Submit it for review when it is ready.",
+    "only_you_can_see_this": "Only you can see this page. Publish it when it is ready.",
     "under_review": "Under review",
     "our_team_is_reviewing_your": "Our team is reviewing your page. This usually takes less than 24 hours.",
     "published": "Published",
-    "your_page_is_live_and": "Your page is live and clients can send you requests.",
+    "your_page_is_live_and": "Your page is live and clients can send you requests. Verify your ID to remove the \"Not verified\" label.",
     "check_payment_method": "Check payment method"
   },
   "c_cards": {
@@ -1267,7 +1267,8 @@
   },
   "verified": {
     "label": "Verified",
-    "only": "Verified only"
+    "only": "Verified only",
+    "not_verified": "Not verified"
   },
   "reviews": {
     "title": "Reviews",

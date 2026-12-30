@@ -1084,3 +1084,7 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 ## Owner, 30 Dec 2026: model pages without waiting
 "Baaden leh models am tntor sawilon approve ana? Let their account yftah normal w baaden eza fe shi ghalat b account mnshilo"
 (Model pages show right away; if something is wrong with an account, the admin removes it.)
+
+## Owner, 30 Dec 2026: photographer and studio pages open right away
+"Keep the id bs eno ftah account bs mnsyr eno ybayn eno howi not verified account la yhot id"
+(Keep the ID check, but the page opens right away and shows it is a not verified account until they add their ID.)

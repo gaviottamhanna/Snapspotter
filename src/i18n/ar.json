@@ -532,7 +532,7 @@
     "your_draft_is_saved": "تم حفظ المسودة.",
     "preview": "معاينة",
     "submitted_for_review": "أُرسلت للمراجعة",
-    "submit_for_review": "إرسال للمراجعة",
+    "submit_for_review": "نشر صفحتي",
     "submitted": "تم الإرسال",
     "we_will_review_your_page": "سنراجع صفحتك ونبلغك عند نشرها.",
     "save_changes": "حفظ التغييرات",
@@ -614,7 +614,7 @@
     "your_draft_is_saved": "تم حفظ المسودة.",
     "preview": "معاينة",
     "submitted_for_review": "أُرسلت للمراجعة",
-    "submit_for_review": "إرسال للمراجعة",
+    "submit_for_review": "نشر صفحتي",
     "submitted": "تم الإرسال",
     "we_will_review_your_studio": "سنراجع صفحة الستوديو ونبلغك عند نشرها.",
     "save_changes": "حفظ التغييرات",
@@ -807,11 +807,11 @@
   },
   "c_ProStatusBanner": {
     "draft": "مسودة",
-    "only_you_can_see_this": "أنت فقط ترى هذه الصفحة. أرسلها للمراجعة عندما تكون جاهزة.",
+    "only_you_can_see_this": "أنت وحدك ترى هذه الصفحة. انشرها عندما تصبح جاهزة.",
     "under_review": "قيد المراجعة",
     "our_team_is_reviewing_your": "فريقنا يراجع صفحتك. يستغرق ذلك عادةً أقل من 24 ساعة.",
     "published": "منشورة",
-    "your_page_is_live_and": "صفحتك منشورة ويمكن للعملاء التواصل معك.",
+    "your_page_is_live_and": "صفحتك منشورة ويمكن للعملاء إرسال الطلبات إليك. وثّق هويتك لإزالة عبارة \"غير موثّق\".",
     "check_payment_method": "تحقق من طريقة الدفع"
   },
   "c_cards": {
@@ -1319,7 +1319,8 @@
   },
   "verified": {
     "label": "موثّق",
-    "only": "الموثّقون فقط"
+    "only": "الموثّقون فقط",
+    "not_verified": "غير موثّق"
   },
   "reviews": {
     "title": "التقييمات",

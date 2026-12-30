@@ -522,14 +522,24 @@ export function PremiumTick({ size = 17 }: { size?: number }) {
 }
 const PREMIUM_BLUE = '#1D9BF0';
 
-export function NameLine({ name, verified, pro, premium, style, withLabel }: { name: string; verified?: boolean; pro?: boolean; premium?: boolean; style: object; withLabel?: boolean }) {
+/** Owner (30 Dec 2026): pages open right away; until SnapSpotter checks the owner's ID they show "Not verified". */
+export function NotVerifiedBadge() {
+  return (
+    <View accessibilityLabel={t('verified.not_verified')} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+      <Ionicons name="shield-outline" size={15} color={colors.textMuted} />
+      <Text style={[font.small, { color: colors.textMuted, fontWeight: '600' }]}>{t('verified.not_verified')}</Text>
+    </View>
+  );
+}
+
+export function NameLine({ name, verified, pro, premium, style, withLabel, notVerified }: { name: string; verified?: boolean; pro?: boolean; premium?: boolean; style: object; withLabel?: boolean; notVerified?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, flexWrap: 'wrap' }}>
       <Text style={[style, { flexShrink: 1 }]} numberOfLines={2}>
         {name}
       </Text>
       {premium ? <PremiumTick /> : null}
-      {verified ? <VerifiedBadge withLabel={withLabel} /> : null}
+      {verified ? <VerifiedBadge withLabel={withLabel} /> : notVerified ? <NotVerifiedBadge /> : null}
       {pro ? <ProBadge /> : null}
     </View>
   );

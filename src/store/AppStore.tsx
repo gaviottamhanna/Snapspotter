@@ -1241,7 +1241,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         send('creator.save');
       },
       submitForReview: (kind) => {
-        updatePro(kind, (p) => ({ ...p, status: 'under_review' }));
+        updatePro(kind, (p) => ({ ...p, status: isLive ? 'published' : 'under_review' })); // owner, 30 Dec 2026: pages open right away
         send(`${kind}.save`);
         send('page.status', { kind, status: 'under_review' });
       },
