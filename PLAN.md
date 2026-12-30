@@ -1108,3 +1108,7 @@ Owner chose option 2: the 2 free months keep the Pro features (more photos etc.)
 
 ## Owner, 30 Dec 2026: clean place photos
 "Baad shi check all the places that we put them w remove aya sora mbayne ademe aw mana high quality"
+
+## Owner, 30 Dec 2026: heritage houses for shoots
+Owner sent a list of 10 heritage houses (Beit Douma; Beit Trad, Kfour; My Stone Cellar, Douma; Villa Paradiso, Batroun; Beit Jedde, Mtein; La Maison de Maria, Sahel Alma; Domaine des Oliviers, Mrah Chdid; Beit Naim, Batroun; Al Abou Guesthouse, Batroun; Beit Al Rahi, Bchaaleh) with phone numbers, and the idea: "تتواصلي مع أصحاب هالبيوت ليصير في إمكانية حجز البيت بالساعة للتصوير بدل حجز ليلة كاملة."
+"Nhna already fethen category" (they go in the existing Heritage category).
