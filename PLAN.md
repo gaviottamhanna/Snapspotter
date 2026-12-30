@@ -1096,3 +1096,7 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 ## Owner, 30 Dec 2026: model photos open full screen, no screenshots
 "Baad shi if people feto 3nd models eza kabaso a sowaron bady yehon yftaho yshufohon bs they can't secreen shot"
 (On model pages, tapping a photo opens it full screen to look at, but people can't take a screenshot.)
+
+## Owner, 30 Dec 2026: PRO badge and featured only for paid pages
+"Baad shi kif moudiz akhad l pro? Eno ma bady nes ybayno featured eza ana maa aatyton hay access bas awal shahren / If they want to get pro w hek they need to subscribe"
+Owner chose option 2: the 2 free months keep the Pro features (more photos etc.), but no PRO badge and no featured spot unless they pay or the owner turns it on.
