@@ -270,7 +270,8 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
     c.full = true;
     void show(c, c.data.url, phone ? 800 : 1200).catch(() => {});
   };
-  for (const c of cards) void show(c, c.data.thumb, 400).catch(() => show(c, c.data.url, 400).catch(() => {}));
+  // The first photo stands large in the opening view, so it gets its full picture at once.
+  cards.forEach((c, i) => void show(c, c.data.thumb, 400).catch(() => show(c, c.data.url, 400)).catch(() => {}).then(() => { if (!i) sharpen(0); }));
 
   /* The flight */
   /** focus: a photo fills the view. aside: how far the picture moves over to leave room for the words. */
@@ -281,7 +282,7 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
     portrait = camera.aspect < 0.9;
     back = portrait ? Math.min(3.6, 1.9 / Math.max(0.42, camera.aspect) * 0.86) : 2.25;
     views = [portrait
-      ? { pos: new THREE.Vector3(-0.9, 1.95, 9.4), look: new THREE.Vector3(-0.55, 1.05, 0), focus: 0, aside: 0 }
+      ? { pos: new THREE.Vector3(-0.9, 1.95, 9.4), look: new THREE.Vector3(0.08, 1.05, 0), focus: 0, aside: 0 }
       : { pos: new THREE.Vector3(-2.3, 1.75, 7.9), look: new THREE.Vector3(-1.15, 1.32, 0), focus: 0, aside: 0 }];
     cards.slice(0, o.stops).forEach((c, i) => {
       const side = i % 2 ? 0.5 : -0.42;
@@ -319,7 +320,7 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
     const last = views.length - 1;
     const i = Math.min(last - 1, Math.max(0, Math.floor(now)));
     const f = now - i;
-    const k = smooth((f - 0.12) / 0.76);
+    const k = smooth((f - 0.26) / 0.48); // each photo holds still for a good part of the scroll
     const a = views[i], b = views[i + 1];
     pos.lerpVectors(a.pos, b.pos, k);
     look.lerpVectors(a.look, b.look, k);
@@ -377,7 +378,7 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
       mu.uBlur.value = near * (1 - main) * 0.95;
       mu.uBend.value = bend;
       mu.uLift.value = c.hover;
-      c.mesh.scale.setScalar((1 + c.hover * 0.1) * (0.62 + 0.38 * Math.max(main, near)) * (0.7 + 0.3 * smooth(mu.uShow.value)));
+      c.mesh.scale.setScalar((1 + c.hover * 0.1) * (0.62 + 0.38 * Math.max(main, near) + (n ? 0 : 0.85 * (1 - smooth((now - 0.2) / 0.5)) * (1 - main))) * (0.7 + 0.3 * smooth(mu.uShow.value)));
       mu.uShow.value = Math.min(mu.uShow.value, close * (1 - behind));
       c.mesh.position.y = c.at.y + Math.sin(time * 0.7 + c.seed) * 0.035 + c.hover * 0.06;
       const want = Math.atan2(camera.position.x - c.at.x, camera.position.z - c.at.z);
@@ -385,7 +386,7 @@ export async function createScene(o: SceneOptions): Promise<HomeScene> {
       const lean = main > 0.02 || c.hover > 0.02 ? Math.max(main, c.hover) : 0.25;
       const tip = Math.atan2(camera.position.y - c.at.y, Math.hypot(camera.position.x - c.at.x, camera.position.z - c.at.z));
       c.mesh.rotation.set(-tip * 0.8 + eased.y * -0.16 * lean, c.yaw + eased.x * 0.3 * lean + Math.sin(time * 0.5 + c.seed) * 0.05, 0, 'YXZ');
-      c.mesh.renderOrder = Math.round(100 - far);
+      c.mesh.renderOrder = Math.round(100 - far) + (n || now > 0.6 ? 0 : 200); // the first photo stands in front
     });
     renderer.render(scene, camera);
   };

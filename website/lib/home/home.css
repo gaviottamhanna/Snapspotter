@@ -100,3 +100,4 @@
   .ring { perspective: 900px; }
 }
 @media (max-height: 520px) and (orientation: landscape) { .stop .about, .opening .hint { display: none; } .home h1 { font-size: 2.2rem; } .opening { padding-top: 70px; } }
+.home .hint small { display: block; margin-top: 6px; font-size: 13px; opacity: 0.85; }

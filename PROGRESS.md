@@ -464,3 +464,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Fixed: `.gitignore` had kept `website/overrides/app/` (home page, menu) out of git; icon fonts looped on Cloudflare because of "@" in the address; the opening shutter now opens at once instead of waiting for the 3D scene.
 - Map choices checked on computer and phone: same as the app.
 - Next: owner tests on a real phone with a real account.
+- Website front (30 Dec, owner): Rashaya with the owner's own snow photo stands large in the opening view and is the first stop; Berjewe Productions is not in Featured or on the home page (website only, `website/lib/front.ts`; still in the studio lists); each place holds longer while scrolling (1.8 screens per photo on phones).

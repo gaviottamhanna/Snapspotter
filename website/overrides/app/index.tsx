@@ -6,7 +6,7 @@ import { formatPrice } from '@/components/ui';
 import { isRTL, t, tJoin } from '@/i18n';
 import { CATEGORIES, placesIn } from '@/lib/categories';
 import { SNAPSPOTTER_INSTAGRAM, openInstagram } from '@/lib/contact';
-import { heroFirst } from '@/lib/heroPlaces';
+import { HERO_PLACES, heroFirst } from '@/lib/heroPlaces';
 import { placeThumb } from '@/lib/images';
 import { placeName, placeText } from '@/lib/localized';
 import { photosLast, proFirst } from '@/lib/rating';
@@ -14,6 +14,7 @@ import { useStore } from '@/store/AppStore';
 import type { Place } from '@/types';
 import '../../lib/home/home.css';
 import { startHome, warmHome, type HomeMotion } from '../../lib/home/motion';
+import { FIRST_PLACE, NOT_IN_FRONT } from '../../lib/front';
 import { PLAY_URL } from '../../lib/links';
 import { useWide } from '../../lib/layout';
 import { say } from '../../lib/strings';
@@ -64,9 +65,9 @@ export default function Home() {
   const motion = useRef<HomeMotion | null>(null);
   const [calm, setCalm] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  const shown = useMemo(() => heroFirst(places).filter((p) => p.images[0] && p.exactLocationVisible), [places]);
-  // Visited from south to north, so the flight moves in one direction.
-  const stops = useMemo(() => shown.slice(0, 5).sort((a, b) => a.coords.latitude - b.coords.latitude), [shown]);
+  const shown = useMemo(() => heroFirst(places, [FIRST_PLACE, ...HERO_PLACES.filter((id) => id !== FIRST_PLACE)]).filter((p) => p.images[0] && p.exactLocationVisible), [places]);
+  // The owner's place first; then from south to north, so the flight moves in one direction.
+  const stops = useMemo(() => [...shown.slice(0, 1), ...shown.slice(1, 5).sort((a, b) => a.coords.latitude - b.coords.latitude)], [shown]);
   const kinds = useMemo(
     () =>
       CATEGORIES.map((c) => {
@@ -77,13 +78,16 @@ export default function Home() {
     [places, studios],
   );
   const pros = useMemo(() => photosLast(proFirst(photographers), (p) => p.portfolio.length > 0).filter((p) => p.portfolio[0]).slice(0, 4), [photographers]);
-  const rooms = useMemo(() => proFirst(studios).filter((s) => s.images[0]).slice(0, pros.length ? 4 - Math.min(3, pros.length) : 3), [studios, pros.length]);
+  const rooms = useMemo(() => proFirst(studios).filter((s) => s.images[0] && !NOT_IN_FRONT.has(s.id)).slice(0, pros.length ? 4 - Math.min(3, pros.length) : 3), [studios, pros.length]);
 
   // The shutter opens at once on the evening sky and the title; the 3D land fades in behind them.
   useEffect(() => {
     window.__iris?.open();
     if (!calm) warmHome();
   }, [calm]);
+
+  // How many screens of scrolling the flight takes. A finger throws the page far, so phones get more room per photo.
+  const screens = 1 + (stops.length + 1) * (wide ? 1.4 : 1.8);
 
   const key = shown.map((p) => p.id).join();
   const ready = shown.length > 0;
@@ -128,7 +132,7 @@ export default function Home() {
 
   return (
     <div ref={root} className={calm ? 'home calm' : 'home'} dir={isRTL ? 'rtl' : 'ltr'} tabIndex={-1}>
-      <section className="flight" style={calm ? undefined : { height: `${(stops.length + 2) * 100}%`, '--n': stops.length + 2 } as React.CSSProperties}>
+      <section className="flight" style={calm ? undefined : { height: `${screens * 100}%`, '--n': screens } as React.CSSProperties}>
         <div className="stage">
           <canvas aria-hidden="true" />
           <div className="say opening now" style={shot(shown[0])}>
@@ -141,7 +145,10 @@ export default function Home() {
                 </Go>
                 <Go className="btn map" href="/map" shutter>{say('open_map')}</Go>
               </div>
-              <span className="hint">{say('fly_hint')}</span>
+              <span className="hint">
+                {say('fly_hint')}
+                {shown[0]?.images[0].author ? <small>{[tJoin([shown[0].region]), say('photo', { name: shown[0].images[0].author })].join(' · ')}</small> : null}
+              </span>
             </div>
           </div>
           {stops.map((p) => (
