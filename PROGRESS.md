@@ -6,6 +6,7 @@ Last updated: 2026-12-08
 ### 30 Dec 2026 (evening)
 - Model pages now show right away (owner's request, in PLAN.md): new pages are 'published'; the admin removes bad ones (Decline). A removed page that its owner changes goes back to the admin. Applied live (migration 20261230000200_models_publish_now.sql), tested. Texts updated (EN + AR), admin Models screen opens on Published.
 - Photographer and studio pages open right away (owner's request, in PLAN.md): sending a page publishes it; pages show "Not verified" beside the name until the owner's ID is checked; admins can approve without an ID and can still take a page down or hide it. Applied live (migration 20261230000300_pro_pages_publish_now.sql), tested. Moudiiz Hammoud's page approved at the owner's request.
+- iPhone: the top of screens was hidden under a see-through header (admin numbers, a photographer's name) and bounced back there. Fix: solid header for all screens (app/_layout.tsx) and pages start below the header (Screen in src/components/ui.tsx; place and studio pages keep their photo under the header). Sent as an update.
 - Website: a model's photo failed to upload from an iPhone ("Something went wrong"). Cause: the phone code draws the full-size photo first, which is too big for Safari. Fix only on the website: website/overrides/src/lib/upload.ts draws the photo straight at its final size. The phone app's upload is unchanged.
 
 ### 🔄 30 Dec 2026: website (full web app), in `website/`

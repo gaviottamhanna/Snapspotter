@@ -64,17 +64,22 @@ export function Screen({
   scroll = true,
   padded = true,
   edges = ['top'],
+  underHeader = false,
 }: {
   children: React.ReactNode;
   scroll?: boolean;
   padded?: boolean;
   edges?: ('top' | 'bottom')[];
+  /** The page's photo is meant to sit under a see-through header (place and studio pages). */
+  underHeader?: boolean;
 }) {
   const inner = padded ? { padding: spacing.lg, paddingBottom: spacing.xxl * 2 } : undefined;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={edges}>
       {scroll ? (
-        <ScrollView contentContainerStyle={inner} keyboardShouldPersistTaps="handled">
+        // iOS (owner, 30 Dec 2026): the header floats over the page, so without this the top of a page
+        // (name, save button) stayed under the back button and bounced back there.
+        <ScrollView contentContainerStyle={inner} keyboardShouldPersistTaps="handled" contentInsetAdjustmentBehavior={underHeader ? 'never' : 'automatic'}>
           {children}
         </ScrollView>
       ) : (

@@ -64,7 +64,7 @@ export default function StudioProfile() {
   const photographer = studio.photographerId ? store.photographers.find((p) => p.id === studio.photographerId) : undefined;
 
   return (
-    <Screen padded={false} edges={[]}>
+    <Screen padded={false} edges={[]} underHeader>
       {studio.images.length ? (
         <Carousel images={studio.images} height={380} rounded={false} watermark={watermarkText(studio.watermark, studio.name)} viewer />
       ) : id === MY_STUDIO_ID ? (

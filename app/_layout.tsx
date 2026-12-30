@@ -68,6 +68,9 @@ function Gate() {
       screenOptions={{
         headerTintColor: colors.text,
         headerShadowVisible: false,
+        // Owner, 30 Dec 2026 (iPhone): a see-through header let pages start under it, so the top of
+        // every screen (admin numbers, a photographer's name) was hidden. A solid header fixes all screens.
+        headerStyle: { backgroundColor: colors.background },
         headerBackButtonDisplayMode: 'minimal',
         contentStyle: { backgroundColor: colors.background },
       }}

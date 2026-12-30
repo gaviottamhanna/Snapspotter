@@ -70,7 +70,7 @@ export default function PlaceDetails() {
     .join('\n');
 
   return (
-    <Screen padded={false} edges={[]}>
+    <Screen padded={false} edges={[]} underHeader>
       <Carousel images={place.images.map((i) => i.url)} height={460} rounded={false} onIndexChange={setPhotoIndex} viewer />
       <PhotoCredit photo={place.images[photoIndex]} />
       {/* Owner (13 Dec 2026): anyone can add a photo; an admin accepts it and it shows with their name. */}
