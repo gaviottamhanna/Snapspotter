@@ -2588,7 +2588,8 @@
     "err_one_page": "You already have a model page.",
     "loading": "Loading models…",
     "none_match": "No models yet",
-    "none_match_text": "Try another region or type, or come back soon."
+    "none_match_text": "Try another region or type, or come back soon.",
+    "open_photo": "Open photo"
   },
   "follow_us": {
     "title": "Follow us on Instagram"

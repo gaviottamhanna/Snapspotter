@@ -1092,3 +1092,7 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 ## Owner, 30 Dec 2026: keep what people typed
 "Please we should saveee haw osas ll nes ma terj3 t3iddd"
 (Save what people fill in, so if something goes wrong they don't have to type it all again.)
+
+## Owner, 30 Dec 2026: model photos open full screen, no screenshots
+"Baad shi if people feto 3nd models eza kabaso a sowaron bady yehon yftaho yshufohon bs they can't secreen shot"
+(On model pages, tapping a photo opens it full screen to look at, but people can't take a screenshot.)

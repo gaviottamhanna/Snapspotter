@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
-import React from 'react';
-import { ActivityIndicator, Alert, Text, View, useWindowDimensions } from 'react-native';
+import React, { useState } from 'react';
+import { ActivityIndicator, Alert, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import * as ScreenCapture from 'expo-screen-capture';
+import { PhotoViewer } from '../../src/components/PhotoViewer';
 import { Photo } from '../../src/components/Photo';
 import { WhatsAppButton } from '../../src/components/contact';
 import { SafetyActions } from '../../src/components/Safety';
@@ -18,6 +20,7 @@ export default function ModelPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { authUid, isAdmin } = useStore();
   const { width } = useWindowDimensions();
+  const [viewing, setViewing] = useState<number | null>(null);
   const q = useQuery({ queryKey: ['model', id], queryFn: () => getModel(String(id)) });
   const m = q.data;
   if (q.isLoading) return <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} />;
@@ -31,6 +34,9 @@ export default function ModelPage() {
     });
   const review = (approve: boolean) =>
     reviewModel(m.id, approve).then(() => { void q.refetch(); }, (e) => Alert.alert(t('model.failed'), t(modelErrorKey(e))));
+  // Owner (30 Dec 2026): tap a photo to see it full screen, but no screenshots.
+  const gallery = [m.photoUrl, ...m.photos].filter((u): u is string => !!u);
+  const open = (uri: string) => setViewing(Math.max(0, gallery.indexOf(uri)));
   const facts: [string, string][] = [
     [t('model.gender'), t(`model.gender_${m.gender}`)],
     [t('model.age'), String(ageOf(m.birthYear))],
@@ -43,7 +49,12 @@ export default function ModelPage() {
   return (
     <Screen edges={[]}>
       <Stack.Screen options={{ title: m.name }} />
-      {m.photoUrl ? <Photo uri={m.photoUrl} style={{ width: '100%', height: width * 1.2, borderRadius: radius.lg, backgroundColor: colors.surface }} /> : null}
+      {Platform.OS === 'android' ? <NoScreenshots /> : null}
+      {m.photoUrl ? (
+        <Pressable onPress={() => open(m.photoUrl!)} accessibilityRole="imagebutton" accessibilityLabel={t('model.open_photo')}>
+          <Photo uri={m.photoUrl} style={{ width: '100%', height: width * 1.2, borderRadius: radius.lg, backgroundColor: colors.surface }} />
+        </Pressable>
+      ) : null}
       <View style={{ gap: 4, marginTop: spacing.md }}>
         <Text style={font.h2}>{m.name}</Text>
         <Muted>{t('model.badge')}</Muted>
@@ -95,7 +106,9 @@ export default function ModelPage() {
         <Section title={t('model.portfolio')}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
             {m.photos.map((uri, i) => (
-              <Photo key={uri + i} uri={uri} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+              <Pressable key={uri + i} onPress={() => open(uri)} accessibilityRole="imagebutton" accessibilityLabel={t('model.open_photo')}>
+                <Photo uri={uri} style={{ width: tile, height: tile * 1.25, borderRadius: radius.sm, backgroundColor: colors.surface }} />
+              </Pressable>
             ))}
           </View>
         </Section>
@@ -104,6 +117,17 @@ export default function ModelPage() {
       {/* Owner (22 Dec 2026): stars for models too. */}
       {m.status === 'published' ? <ReviewsSection kind="model" id={m.id} name={m.name} isOwner={own} /> : null}
       {!own ? <SafetyActions target={{ kind: 'model', id: m.id, name: m.name }} afterBlock={() => router.back()} /> : null}
+      {viewing !== null ? <PhotoViewer images={gallery} start={viewing} watermark="SnapSpotter" onClose={() => setViewing(null)} /> : null}
     </Screen>
   );
+}
+
+/**
+ * Android blocks screenshots and screen recording while a model's page is open (the capture comes out black).
+ * iPhone does not let apps block screenshots (and blocking recording froze the app, 26 Dec 2026), so there the
+ * full-screen photos carry a SnapSpotter watermark instead.
+ */
+function NoScreenshots() {
+  ScreenCapture.usePreventScreenCapture('model-photos');
+  return null;
 }
