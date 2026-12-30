@@ -2,15 +2,44 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { Carousel as PhoneCarousel, PickerSheet as PhonePicker, styles } from '../../../../src/components/ui';
+import { router } from 'expo-router';
+import { Button, Carousel as PhoneCarousel, Empty as PhoneEmpty, PickerSheet as PhonePicker, styles } from '../../../../src/components/ui';
 import { Photo, ProtectedPhoto } from '@/components/Photo';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { dirIcon, isRTL, t, tOpt } from '@/i18n';
 import { colors, font, radius, spacing } from '@/theme';
+import { useStore } from '@/store/AppStore';
 import { useWide } from '../../../lib/layout';
 import { say } from '../../../lib/strings';
 
 export * from '../../../../src/components/ui';
+
+/**
+ * Owner, 30 Dec 2026: a list nobody has joined yet invites people to make their page.
+ * When there are pages and only the filters leave nothing, the app's own message stays.
+ */
+export function Empty(props: React.ComponentProps<typeof PhoneEmpty>) {
+  const { user, photographers, studios, creators } = useStore();
+  const film = (p: { category?: string }) => p.category === 'filmmaking';
+  const lists = [
+    { title: t('tabs_photographers.no_photographers_match'), invite: say('first_photographer'), any: photographers.some((p) => !film(p)) },
+    { title: t('filmmaking.none_match'), invite: say('first_filmmaker'), any: photographers.some(film) },
+    { title: t('tabs_photographers.no_studios_match'), invite: say('first_studio'), any: studios.length > 0 },
+    { title: t('tabs_photographers.no_influencers_match'), invite: say('first_influencer'), any: creators.length > 0 },
+    { title: t('agency.none_match'), invite: say('first_agency'), any: false },
+    { title: t('model.none_match'), invite: say('first_model'), any: false },
+  ];
+  const list = lists.find((l) => l.title === props.title);
+  if (!list || list.any || props.action) return <PhoneEmpty {...props} />;
+  return (
+    <PhoneEmpty
+      icon={props.icon}
+      title={list.invite}
+      text={say('pro_text')}
+      action={<View style={{ marginTop: spacing.md }}><Button title={say('pro_button')} onPress={() => router.push(user?.verified ? '/account' : '/signup')} /></View>}
+    />
+  );
+}
 
 type CarouselProps = React.ComponentProps<typeof PhoneCarousel>;
 
