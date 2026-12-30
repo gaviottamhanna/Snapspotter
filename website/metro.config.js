@@ -55,4 +55,7 @@ config.resolver.resolveRequest = (context, name, platform) => {
   return { ...res, filePath: file };
 };
 
+// Cloudflare redirects addresses with an "@" forever, so fonts and icons from @scoped packages get plain ones.
+config.transformer.assetPlugins = [...(config.transformer.assetPlugins ?? []), path.join(site, 'scripts/plain-asset-path.js')];
+
 module.exports = config;

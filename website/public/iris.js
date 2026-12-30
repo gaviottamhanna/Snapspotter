@@ -50,8 +50,9 @@
     }
     frame = requestAnimationFrame(step);
   }
+  var opened = false;
   var api = {
-    open: function () { glow.style.opacity = 0; if (calm) el.style.display = 'none'; else to(1, 1500); },
+    open: function () { if (opened) return; opened = true; glow.style.opacity = 0; if (calm) el.style.display = 'none'; else to(1, 1100); },
     /* Shuts, runs `then` (the page change), and opens on the new page. */
     through: function (then) {
       if (calm) return then();
@@ -60,9 +61,11 @@
     },
   };
   window.__iris = api;
-  if (location.pathname !== '/' || calm) { glow.style.opacity = 0; set(1); el.style.display = 'none'; return; }
+  if (location.pathname !== '/' || calm) { opened = true; glow.style.opacity = 0; set(1); el.style.display = 'none'; return; }
   set(0);
-  to(0.09, 900);
+  to(0.09, 500);
+  /* The 3D land starts downloading together with the rest of the site. */
+  ['height', 'relief'].forEach(function (n) { var im = new Image(); im.crossOrigin = 'anonymous'; im.src = '/home/' + n + '.webp'; });
   /* If the site is slow or fails, never leave the shutter in the way. */
-  setTimeout(function () { if (k < 0.5) api.open(); }, 9000);
+  setTimeout(api.open, 5000);
 })();

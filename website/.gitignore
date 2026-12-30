@@ -3,7 +3,7 @@ dist/
 .expo/
 expo-env.d.ts
 .env
-app/
+/app/
 public/vendor/maplibre/maplibre-gl*
 public/preview
 dist-*/

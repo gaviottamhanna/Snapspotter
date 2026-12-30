@@ -10,9 +10,12 @@ type Options = {
   rtl: boolean;
   phone: boolean;
   onPlace: (id: string) => void;
-  onReady: () => void;
   onFail: () => void;
 };
+
+const parts = () => Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('./scene')]);
+/** Starts downloading the 3D code before the places have arrived. */
+export const warmHome = () => void parts().catch(() => {});
 
 export async function startHome(o: Options): Promise<HomeMotion> {
   const { root } = o;
@@ -30,7 +33,7 @@ export async function startHome(o: Options): Promise<HomeMotion> {
   };
 
   try {
-    const [{ gsap }, { ScrollTrigger }, { createScene }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('./scene')]);
+    const [{ gsap }, { ScrollTrigger }, { createScene }] = await parts();
     if (over) return motion;
     gsap.registerPlugin(ScrollTrigger);
     const stage = root.querySelector<HTMLElement>('.stage')!;
@@ -114,7 +117,6 @@ export async function startHome(o: Options): Promise<HomeMotion> {
     undo.push(() => stage.classList.remove('on'));
     update();
     ScrollTrigger.refresh();
-    o.onReady();
   } catch (e) {
     console.warn('3D home not available', e);
     if (!over) { motion.dispose(); o.onFail(); }

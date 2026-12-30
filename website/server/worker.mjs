@@ -82,7 +82,7 @@ export default {
       const res = await env.ASSETS.fetch(request);
       const missing = res.status === 404 || (/text\/html/.test(res.headers.get('Content-Type') ?? '') && !/\.html$/.test(path));
       if (missing) return new Response('Not found', { status: 404 });
-      return finish(res, path.startsWith('/_expo/static/') || path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : null);
+      return finish(res, res.status >= 300 && res.status !== 304 ? 'no-store' : path.startsWith('/_expo/static/') || path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : null);
     }
     if (path === '/privacy' || path === '/terms') return finish(await env.ASSETS.fetch(request));
     return app(request, env);
