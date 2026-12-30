@@ -2357,7 +2357,12 @@
     "role_studio": "استوديو",
     "role_creator": "مؤثّر",
     "role_location_owner": "صاحب مكان",
-    "title": "المستخدمون"
+    "title": "المستخدمون",
+    "role_agency": "وكالة",
+    "role_model": "عارض/عارضة",
+    "page_model": "صفحة العارض",
+    "page_creator": "صفحة المؤثّر",
+    "page_agency": "صفحة الوكالة"
   },
   "invite_friend": {
     "title": "ادعُ صديقاً",

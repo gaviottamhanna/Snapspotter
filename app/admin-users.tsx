@@ -10,6 +10,7 @@ import { t } from '../src/i18n';
 const ROLES = ['explorer', 'photographer', 'studio', 'creator', 'location_owner', 'agency', 'model'] as const;
 type Role = (typeof ROLES)[number];
 const roleLabel = (r: string) => (ROLES.includes(r as Role) ? t(`admin_users.role_${r}`) : r);
+const openPage = (p: { kind: string; id: string }) => router.push(`/${p.kind}/${p.id}` as never);
 const PLAN_LABEL = (plan: string | null, tier: string | null) =>
   plan === 'paid' ? (tier ? tier[0].toUpperCase() + tier.slice(1) : 'Paid') : plan === 'trial' ? t('admin_users.trial') : t('admin_users.free');
 
@@ -62,6 +63,8 @@ export default function AdminUsers() {
       }
       ListEmptyComponent={!loading && !error ? <Empty icon="people-outline" title={t('admin_users.none')} /> : undefined}
       renderItem={({ item: u }) => (
+        // Owner (30 Dec 2026): tap an account to see its page.
+        <Pressable disabled={!u.pages.length} onPress={() => u.pages[0] && openPage(u.pages[0])} accessibilityRole="button">
         <Card style={{ padding: spacing.md, gap: 6 }}>
           <Row style={{ justifyContent: 'space-between', gap: spacing.sm }}>
             <Text style={[font.h3, { flex: 1 }]} numberOfLines={1} selectable>
@@ -95,13 +98,15 @@ export default function AdminUsers() {
             {u.lastSignInAt ? t('admin_users.last_seen', { date: formatDate(new Date(u.lastSignInAt).getTime()) }) : t('admin_users.never_signed_in')}
           </Muted>
           {u.pages.map((p) => (
-            <Pressable key={`${p.kind}:${p.id}`} onPress={() => router.push(`/${p.kind}/${p.id}` as never)}>
+            <Pressable key={`${p.kind}:${p.id}`} onPress={() => openPage(p)}>
               <Text style={[font.label, { color: colors.primaryDark }]} numberOfLines={1}>
-                {t(`admin_users.page_${p.kind}`)}: {p.name || t('admin_users.no_name')} · {PLAN_LABEL(p.plan, p.tier)}
+                {t(`admin_users.page_${p.kind}`)}: {p.name || t('admin_users.no_name')}
+                {['photographer', 'studio', 'place'].includes(p.kind) ? ` · ${PLAN_LABEL(p.plan, p.tier)}` : ''} ›
               </Text>
             </Pressable>
           ))}
         </Card>
+        </Pressable>
       )}
     />
   );

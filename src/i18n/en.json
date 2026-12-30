@@ -2230,7 +2230,12 @@
     "role_studio": "Studio",
     "role_creator": "Influencer",
     "role_location_owner": "Location owner",
-    "title": "Users"
+    "title": "Users",
+    "role_agency": "Agency",
+    "role_model": "Model",
+    "page_model": "Model page",
+    "page_creator": "Influencer page",
+    "page_agency": "Agency page"
   },
   "invite_friend": {
     "title": "Invite a friend",
