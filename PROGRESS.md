@@ -3,6 +3,10 @@
 Last updated: 2026-12-08
 
 
+### 30 Dec 2026 (evening)
+- Model pages now show right away (owner's request, in PLAN.md): new pages are 'published'; the admin removes bad ones (Decline). A removed page that its owner changes goes back to the admin. Applied live (migration 20261230000200_models_publish_now.sql), tested. Texts updated (EN + AR), admin Models screen opens on Published.
+- Website: a model's photo failed to upload from an iPhone ("Something went wrong"). Cause: the phone code draws the full-size photo first, which is too big for Safari. Fix only on the website: website/overrides/src/lib/upload.ts draws the photo straight at its final size. The phone app's upload is unchanged.
+
 ### 🔄 30 Dec 2026: website (full web app), in `website/`
 - Owner's rule: **the phone app must not change**. All work is in `website/` (see its README); `npm run check-app` there proves nothing else changed. No OTA, no store build, no database change.
 - ✅ Done: separate build that reuses the app's screens; top menu; computer layouts; map in the browser; dialogs; photo viewer; visitors browse without an account; log-in returns to the page they wanted; EN + AR.

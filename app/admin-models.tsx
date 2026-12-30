@@ -8,10 +8,10 @@ import { adminModels, ageOf, type ModelStatus } from '../src/lib/models';
 import { useStore } from '../src/store/AppStore';
 import { spacing, font } from '../src/theme';
 
-/** Admin → Models (owner, 16 Dec 2026): new model pages (and new photos) wait here; tap one to check it. */
+/** Admin → Models (owner, 16 Dec 2026): model pages show right away (owner, 30 Dec); check them here and remove any that break the rules. */
 export default function AdminModels() {
   const store = useStore();
-  const [status, setStatus] = useState<ModelStatus>('pending');
+  const [status, setStatus] = useState<ModelStatus>('published');
   const q = useQuery({ queryKey: ['admin-models', status], queryFn: () => adminModels(status), enabled: store.isAdmin });
   if (!store.isAdmin) return <Empty icon="lock-closed-outline" title={t('admin.admins_only')} />;
   const items = q.data ?? [];
@@ -20,7 +20,7 @@ export default function AdminModels() {
       refreshControl={<RefreshControl refreshing={q.isFetching} onRefresh={() => void q.refetch()} />}>
       <Muted>{t('model.admin_intro')}</Muted>
       <Row style={{ flexWrap: 'wrap' }}>
-        {(['pending', 'published', 'declined'] as const).map((s) => (
+        {(['published', 'pending', 'declined'] as const).map((s) => (
           <Chip key={s} label={t(`model.status_${s}`)} selected={status === s} onPress={() => setStatus(s)} />
         ))}
       </Row>
