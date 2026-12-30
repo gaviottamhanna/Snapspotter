@@ -89,6 +89,16 @@ export default function Home() {
   // How many screens of scrolling the flight takes. A finger throws the page far, so phones get more room per photo.
   const screens = 1 + (stops.length + 1) * (wide ? 1.4 : 1.8);
 
+  // Owner, 30 Dec 2026: people must see that swiping up goes from place to place. A tap on the sign does it too.
+  const finger = useMemo(() => matchMedia('(pointer: coarse)').matches, []);
+  const next = () => {
+    const el = root.current;
+    if (!el) return;
+    const step = ((screens - 1) * el.clientHeight) / (stops.length + 1);
+    const to = Math.round(el.scrollTop / step) + 1;
+    el.scrollTo({ top: to > stops.length + 1 ? screens * el.clientHeight : to * step, behavior: 'smooth' });
+  };
+
   const key = shown.map((p) => p.id).join();
   const ready = shown.length > 0;
   useEffect(() => {
@@ -145,10 +155,7 @@ export default function Home() {
                 </Go>
                 <Go className="btn map" href="/map" shutter>{say('open_map')}</Go>
               </div>
-              <span className="hint">
-                {say('fly_hint')}
-                {shown[0]?.images[0].author ? <small>{[tJoin([shown[0].region]), say('photo', { name: shown[0].images[0].author })].join(' · ')}</small> : null}
-              </span>
+              {shown[0]?.images[0].author ? <span className="hint">{[tJoin([shown[0].region]), say('photo', { name: shown[0].images[0].author })].join(' · ')}</span> : null}
             </div>
           </div>
           {stops.map((p) => (
@@ -167,6 +174,16 @@ export default function Home() {
               <Go className="btn soft" href="/map" shutter>{say('open_map')}</Go>
             </div>
           ) : null}
+          {calm ? null : (
+            <button type="button" className={finger ? 'cue finger' : 'cue'} onClick={next}>
+              <i aria-hidden="true">
+                {finger ? (
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" stroke="#14202c" strokeWidth="1.3" strokeLinejoin="round"><path d="M9 11.6V4.7a1.7 1.7 0 0 1 3.4 0v5l5.2 1c1.2.3 2 1.3 1.9 2.5l-.6 4.6a4.4 4.4 0 0 1-4.4 3.9h-2.2c-1.4 0-2.7-.7-3.5-1.8l-3.6-5a1.6 1.6 0 0 1 2.4-2.1z" /></svg>
+                ) : null}
+              </i>
+              <span>{say(finger ? 'swipe_up' : 'scroll_down')}</span>
+            </button>
+          )}
         </div>
       </section>
 

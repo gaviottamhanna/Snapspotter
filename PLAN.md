@@ -1076,3 +1076,5 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 - "أنا ما عم حب إنه بس عم نقرب مثلا عم ضل صورة المطرح مغبشة، عرفت كيف؟ ما بدي أضل مغبشة. ... بس عم تفتح الكاميرا بعدها شوي عم تعلق."
 - "W hide it laan bdna nes tfth pages" (the unclaimed pages without photos, on the website)
 - "Fe create ur page" (an empty list on the website invites people to make their page)
+- "كلود بدي تعمل لي شيء إنه الناس تعرف إنه هي they can swipe up ... I want people to know إنه هني if they swipe up إنه هني بتقلب"
+- "Bady thotli ai bot ystlm website aani w ykon am yr2b sowar w nes w ar2am talephonet w ai bot ayaa shi b syr badoo my actions eno yhkini whatsapp" (asked 30 Dec; plan sent, waiting for the owner's yes: warns only, the owner decides)

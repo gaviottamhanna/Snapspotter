@@ -100,4 +100,18 @@
   .ring { perspective: 900px; }
 }
 @media (max-height: 520px) and (orientation: landscape) { .stop .about, .opening .hint { display: none; } .home h1 { font-size: 2.2rem; } .opening { padding-top: 70px; } }
-.home .hint small { display: block; margin-top: 6px; font-size: 13px; opacity: 0.85; }
+
+/* The sign that says how to go on: a finger that swipes up (or a mouse wheel on a computer). */
+.cue { position: absolute; z-index: 3; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 18px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 26px; background: rgba(8, 18, 32, 0.62); color: #fff; font: inherit; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.home[dir='rtl'] .cue { padding: 0 18px 0 22px; }
+.cue i { position: relative; flex: none; width: 22px; height: 34px; border: 2px solid #fff; border-radius: 12px; }
+.cue i::before { content: ''; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.8s ease-in-out infinite; }
+.cue.finger i { width: 30px; height: 44px; border: 0; }
+.cue.finger i::before { top: 4px; height: 30px; background: linear-gradient(rgba(255, 227, 189, 0), #ffe3bd); transform-origin: bottom; animation: trail 2.2s ease-in-out infinite; }
+.cue svg { position: absolute; left: 0; bottom: -4px; animation: swipe 2.2s ease-in-out infinite; }
+@keyframes wheel { 0% { transform: none; opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateY(11px); opacity: 0; } }
+@keyframes swipe { 0% { transform: translateY(6px); opacity: 0; } 18% { transform: translateY(6px); opacity: 1; } 62% { transform: translateY(-20px); opacity: 1; } 82%, 100% { transform: translateY(-24px); opacity: 0; } }
+@keyframes trail { 0%, 20% { transform: scaleY(0); opacity: 0; } 60% { transform: scaleY(1); opacity: 0.9; } 82%, 100% { transform: scaleY(1); opacity: 0; } }
+.home:not(.calm) .night { padding-bottom: 104px; }
+.home:not(.calm) .opening { padding-bottom: 92px; }
+@media (max-width: 899px) { .home:not(.calm) .stop { padding-bottom: 86px; } }
