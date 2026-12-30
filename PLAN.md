@@ -1105,3 +1105,6 @@ Owner chose option 2: the 2 free months keep the Pro features (more photos etc.)
 "Ma bthes influncers lzm nhot theirs information eno kam follow they have w link tiktok w lzm yhottoo kam photo eno metel models?"
 "Eno eh fehon yhoto kam follow they have"
 (Influencers enter how many followers they have, the TikTok link, and must add photos like models.)
+
+## Owner, 30 Dec 2026: clean place photos
+"Baad shi check all the places that we put them w remove aya sora mbayne ademe aw mana high quality"
