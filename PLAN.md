@@ -1063,3 +1063,9 @@ Owner (16 Dec 2026, models page fields): "Gender age l type of modeling... etc"
 > Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, smooth, and fully mobile-responsive.
 
 (The website may read the app's code and data; it must never change the app.)
+
+### Website: map choices and opening (owner's words, 30 Dec 2026)
+- "كتير قوي. بس عندي سؤال، الناس اللي بيطلعلن على الماب بيطلعلن انه يختاروا مثلا بدهم heritage places او بدهم studio او بدهم photography، صح؟"
+- "Bady yeha metel le b app eno nes bt5tar a shu bda tdawr"
+- "Hot sowar le mahtoten b app"
+- "اوكي، اول صفحة بس تفتح الكاميرا كتير بياخد وقت لتفتح."
