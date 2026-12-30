@@ -1,5 +1,5 @@
 /**
- * Runs on Cloudflare Pages in front of the website's files (copied to dist/_worker.js by the build).
+ * Runs on Cloudflare Workers in front of the website's files (copied to dist/_worker.js by the build).
  * - Every address opens the web app.
  * - /p/<name> and /place/<name> also get the title, text and photo that Google, WhatsApp and
  *   Instagram show. They come from the app's existing public-page function, which only gives out what
@@ -81,7 +81,7 @@ export default {
     if (/\.[a-z0-9]+$/i.test(path)) {
       const res = await env.ASSETS.fetch(request);
       const missing = res.status === 404 || (/text\/html/.test(res.headers.get('Content-Type') ?? '') && !/\.html$/.test(path));
-      if (missing) return new Response('Not found', { status: 404 });
+      if (missing) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
       return finish(res, res.status >= 300 && res.status !== 304 ? 'no-store' : path.startsWith('/_expo/static/') || path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : null);
     }
     if (path === '/privacy' || path === '/terms') return finish(await env.ASSETS.fetch(request));

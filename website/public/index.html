@@ -4,6 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      /* For a moment after an update some servers do not have the new files yet, and a page left open
+         asks for files that are gone. Then open the page again by itself, a few times at most. */
+      addEventListener('error', function (e) {
+        var src = e.target && (e.target.src || e.target.href);
+        if (!src || String(src).indexOf(location.origin + '/_expo/static/') !== 0 || window.__again || !navigator.onLine) return;
+        try {
+          var now = Date.now(), past = JSON.parse(sessionStorage.getItem('again') || '[]').filter(function (t) { return now - t < 180000; });
+          var wait = [1000, 2000, 4000, 8000, 15000, 15000, 15000][past.length];
+          if (!wait) return;
+          sessionStorage.setItem('again', JSON.stringify(past.concat(now)));
+          window.__again = setTimeout(function () { location.reload(); }, wait);
+        } catch (err) {}
+      }, true);
+    </script>
     <!--page-->
     <title>SnapSpotter: find where to shoot in Lebanon</title>
     <meta name="description" content="Places to shoot in Lebanon, and the photographers, film makers and studios who can make it happen." />

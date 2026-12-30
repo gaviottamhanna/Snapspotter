@@ -473,3 +473,4 @@ Confirm Haramoun Snack is OK with its ads being shown on the site.
 - Website: a moving "Swipe up for more places" sign on the home page (mouse wheel on a computer); a tap on it goes to the next place.
 - ⏳ AI bot that watches photos, people and phone numbers and writes to the owner on WhatsApp: proposed, not started. Needs the Meta setup, an Anthropic key and the owner's yes.
 - Website: the swipe sign is now only the word "Swipe" with a soft rising arrow beside the photo; it appears by itself about a second after someone stops and goes when they swipe (owner, 30 Dec). On a computer: "Scroll", arrow down.
+- Website: for a short time after each update some Cloudflare servers miss the new files (home page did not open, seen 30 Dec). The page now opens again by itself (script in `website/public/index.html`, at most 7 times in 3 minutes); "not found" answers are never stored.
