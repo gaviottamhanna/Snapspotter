@@ -18,6 +18,7 @@ import { t, tJoin, tOpt } from '../../src/i18n';
 import { placeName, placeText } from '../../src/lib/localized';
 import { placeLink } from '../../src/lib/shootDetails';
 import { ClaimThisPage } from '../../src/components/ClaimThisPage';
+import { hidePlacePhoto } from '../../src/lib/remote';
 
 const ACCESS = {
   public: { label: t('place_id.public_open_to_everyone'), color: colors.success },
@@ -27,7 +28,7 @@ const ACCESS = {
 
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { places, myLocations, track, isAdmin } = useStore();
+  const { places, myLocations, track, isAdmin, refresh } = useStore();
   // snapspotter.app/place/<slug> links open here too.
   const place = places.find((p) => p.id === id || p.slug === id) ?? myLocations.find((p) => p.id === id);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -71,7 +72,8 @@ export default function PlaceDetails() {
 
   return (
     <Screen padded={false} edges={[]} underHeader>
-      <Carousel images={place.images.map((i) => i.url)} height={460} rounded={false} onIndexChange={setPhotoIndex} viewer />
+      <Carousel images={place.images.map((i) => i.url)} height={460} rounded={false} onIndexChange={setPhotoIndex} viewer
+        onDelete={isAdmin ? async (i) => { await hidePlacePhoto(place.id, place.images[i].url); setPhotoIndex(0); await refresh(); } : undefined} />
       <PhotoCredit photo={place.images[photoIndex]} />
       {/* Owner (13 Dec 2026): anyone can add a photo; an admin accepts it and it shows with their name. */}
       {places.some((p) => p.id === place.id) ? (

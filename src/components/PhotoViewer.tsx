@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { FlatList, Modal, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, FlatList, Modal, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { t } from '../i18n';
 import { colors, font, spacing } from '../theme';
@@ -15,11 +15,14 @@ export function PhotoViewer({
   start,
   onClose,
   watermark,
+  onDelete,
 }: {
   images: string[];
   start: number;
   onClose: () => void;
   watermark?: string | null;
+  /** Owner (31 Dec 2026): admins remove a photo they don't like from the full-screen view. */
+  onDelete?: (index: number) => Promise<void>;
 }) {
   const { width, height } = useWindowDimensions();
   const [index, setIndex] = useState(start);
@@ -54,9 +57,42 @@ export function PhotoViewer({
             >
               <Ionicons name="close" size={24} color={colors.white} />
             </Pressable>
-            {images.length > 1 ? (
-              <Text style={[font.body, { color: colors.white, fontWeight: '600' }]}>{`${index + 1} / ${images.length}`}</Text>
-            ) : null}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              {images.length > 1 ? (
+                <Text style={[font.body, { color: colors.white, fontWeight: '600' }]}>{`${index + 1} / ${images.length}`}</Text>
+              ) : null}
+              {onDelete ? (
+                <Pressable
+                  onPress={() =>
+                    Alert.alert(t('photo_viewer.admin_title'), undefined, [
+                      {
+                        text: t('photo_viewer.remove'),
+                        style: 'destructive',
+                        onPress: () =>
+                          Alert.alert(t('photo_viewer.remove_confirm'), t('photo_viewer.remove_note'), [
+                            { text: t('photo_viewer.cancel'), style: 'cancel' },
+                            {
+                              text: t('photo_viewer.remove'),
+                              style: 'destructive',
+                              onPress: () =>
+                                onDelete(index)
+                                  .then(onClose)
+                                  .catch((e) => Alert.alert(t('photo_viewer.remove_failed'), e instanceof Error ? e.message : String(e))),
+                            },
+                          ]),
+                      },
+                      { text: t('photo_viewer.cancel'), style: 'cancel' },
+                    ])
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={t('photo_viewer.admin_title')}
+                  hitSlop={12}
+                  style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' }}
+                >
+                  <Ionicons name="ellipsis-horizontal" size={22} color={colors.white} />
+                </Pressable>
+              ) : null}
+            </View>
           </View>
         </SafeAreaView>
       </View>

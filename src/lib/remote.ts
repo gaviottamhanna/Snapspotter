@@ -1664,3 +1664,9 @@ export async function adminUsers(): Promise<AdminUser[]> {
     pages: r.pages ?? [],
   }));
 }
+
+/** Owner (31 Dec 2026): an admin removes a place photo from the full-screen view. Hidden, not deleted, so it can come back. */
+export async function hidePlacePhoto(placeId: string, url: string) {
+  const rows = check(await sb().from('place_photos').update({ hidden: true }).eq('place_id', placeId).eq('url', url).select('id')) as unknown[];
+  if (!rows?.length) throw new Error('Photo not found');
+}

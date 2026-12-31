@@ -2202,7 +2202,13 @@
   },
   "photo_viewer": {
     "open": "Open photo full screen",
-    "close": "Close"
+    "close": "Close",
+    "admin_title": "Admin",
+    "remove": "Remove photo",
+    "remove_confirm": "Remove this photo?",
+    "remove_note": "It will no longer show on this place. It is kept, so it can be brought back.",
+    "cancel": "Cancel",
+    "remove_failed": "Could not remove the photo"
   },
   "already_listed": {
     "title": "Is your place already on SnapSpotter?",

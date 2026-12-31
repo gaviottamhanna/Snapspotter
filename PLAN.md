@@ -1131,3 +1131,5 @@ Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, s
 ## Owner's request (31 Dec 2026, domains)
 
 انا بدي يبين gaviota.studios.com وهيداك gaviota agency. كيف
+## Owner, 31 Dec 2026: admin removes a photo from full screen
+"بدي أنا كأدمن إذا عم شوف مثلا لوكيشن وفتت على الصورة إنه إذا ما حبيت الصورة يطلع لي 3 داشز إنه أنا فيه to delete مثلا."
