@@ -270,7 +270,7 @@ window.FX = (() => {
       const d = parseFloat(p.dataset.depth || 1);
       const amp = mobile ? 40 : 140;
       gsap.fromTo(p, { y: amp * d }, { y: -amp * d, ease: "none", scrollTrigger: { trigger: p.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.from($(".ph", p), { clipPath: "inset(100% 0% 0% 0% round 8px)", duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 95%" } });
+      gsap.from($(".ph", p), { opacity: 0, scale: 0.86, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 95%" } });
     });
     if (fine && picks.length) {
       const sec = picks[0].closest("section");

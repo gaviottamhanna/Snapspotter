@@ -34,17 +34,13 @@ const head = (k, h, p, tag = "h2") => `<div class="head"><div><span class="kicke
 
 /* ---------- header and footer ---------- */
 function drawHeader(route) {
-  const biz = route === "commercial" || (route === "contact" && location.hash.includes("business"));
-  const book = biz
-    ? `<a class="btn solid hBook" href="#/contact/business">${t("quote")}</a>`
-    : `<a class="btn solid hBook" href="${waBook()}" rel="noopener" target="_blank">${t("bookShort")}</a>`;
+  const book = `<a class="btn solid hBook" href="${waBook()}" rel="noopener" target="_blank">${t("bookShort")}</a>`;
   const on = r => (route === r ? ' class="on" aria-current="page"' : "");
   $("#top").innerHTML = `<div class="bar">
     <a class="logo" href="#/" aria-label="${esc(t("home"))}"><img class="lgDay" src="logo.png" alt=""><img class="lgNight" src="logo-light.png" alt=""></a>
     <nav class="nav" aria-label="Main">
       <div class="dd"><button class="ddBtn${route === "portraits" ? " on" : ""}" type="button" aria-expanded="false" aria-controls="ddP">${t("portraits")}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="ddPanel" id="ddP" hidden>${SESSIONS.map(s => `<a href="#/portraits/${s.id}">${img(s.card, { alt: "" })}<b>${esc(sx(s).name)}</b><small>${esc(sx(s).line)}</small></a>`).join("")}<a class="ddAll" href="#/portraits">${t("allSessions")} ${arr}</a></div></div>
-      <a href="#/commercial"${on("commercial")}>${t("commercial")}</a>
       <a href="#/gallery"${on("gallery")}>${t("gallery")}</a>
       <a href="#/about"${on("about")}>${t("about")}</a>
       <a href="#/contact"${on("contact")}>${t("contact")}</a>
@@ -55,7 +51,6 @@ function drawHeader(route) {
   </div>
   <div class="sheet" id="sheet" hidden>
     <h3>${t("portraits")}</h3>${SESSIONS.map(s => `<a href="#/portraits/${s.id}">${esc(sx(s).name)}</a>`).join("")}<a href="#/portraits">${t("allSessions")}</a>
-    <h3>${t("commercial")}</h3><a href="#/commercial">${t("btnCommercial")}</a>
     <h3>Gaviotta Studios</h3><a href="#/gallery">${t("gallery")}</a><a href="#/about">${t("about")}</a><a href="#/contact">${t("contact")}</a>
     <div class="ctas">${btnWa()}</div>
   </div>`;
@@ -75,7 +70,7 @@ function drawFooter() {
   $("#foot").innerHTML = `<div class="band"><div class="wrap"><div class="fgrid">
     <div><img src="logo-light.png" alt="Gaviotta Studios"><p>${t("fLine")}</p></div>
     <div><h3>${t("portraits")}</h3>${SESSIONS.map(s => `<a href="#/portraits/${s.id}">${esc(sx(s).name)}</a>`).join("")}</div>
-    <div><h3>Gaviotta Studios</h3><a href="#/commercial">${t("commercial")}</a><a href="#/gallery">${t("gallery")}</a><a href="#/about">${t("about")}</a><a href="#/contact">${t("contact")}</a></div>
+    <div><h3>Gaviotta Studios</h3><a href="#/gallery">${t("gallery")}</a><a href="#/about">${t("about")}</a><a href="#/contact">${t("contact")}</a><a href="${FOOD_SITE}" rel="noopener" target="_blank">${t("foodK")} ↗</a></div>
     <div><h3>${t("contact")}</h3><a href="${waBook()}" rel="noopener" target="_blank">${t("kWa")}: <span class="ltr">${PHONE_SHOWN}</span></a><a href="tel:+${WHATSAPP}">${t("kCall")}: <span class="ltr">${PHONE_SHOWN}</span></a><a href="https://www.instagram.com/${INSTAGRAM}/" rel="noopener" target="_blank">${t("kIg")}: <span class="ltr">@${INSTAGRAM}</span></a><p>${t("where")}</p></div>
   </div><p class="fbase">© ${new Date().getFullYear()} Gaviotta Studios</p></div></div>`;
 }
@@ -83,17 +78,17 @@ function drawFooter() {
 /* ---------- shared blocks ---------- */
 const band = () => `<section class="band cta"><div class="wrap ctaGrid">
   <div><h2>${t("bandT")}</h2><p class="lead" style="margin-top:14px">${t("bandP")}</p><div class="ctas">${btnWa()}<a class="btn line" href="#/contact">${t("contact")}</a></div></div>
-  <div class="ctaBiz"><p>${t("bandBiz")}</p><a class="btn line" href="#/contact/business">${t("quote")}</a></div></div></section>`;
+  <div class="ctaBiz"><p>${t("foodSite")}</p><a class="btn line" href="${FOOD_SITE}" rel="noopener" target="_blank">${t("foodGo")}</a></div></div></section>`;
 const cards = (list, mini) => `<div class="cards${mini ? " mini" : ""}">${list.map(s => `<a class="card" href="#/portraits/${s.id}">${ph(s.card)}${mini ? "" : icon(s.id)}<h3>${esc(sx(s).name)}</h3>${mini ? "" : `<p class="soft">${esc(sx(s).line)}</p><span class="link">${t("see")} ${arr}</span>`}</a>`).join("")}</div>`;
 const steps = (keys, n) => `<ol class="steps" style="--n:${n}">${keys.map(k => `<li><h3>${t(k + "t")}</h3><p>${t(k + "p")}</p></li>`).join("")}</ol>`;
 
 /* ---------- pages ---------- */
 const PAGES = {
 home() {
-  const frames = [...SESSIONS.map(s => [s.card, sx(s).name, sx(s).line, "#/portraits/" + s.id]), ["hummus-table", t("btnCommercial"), t("d2p"), "#/commercial"]];
-  const words = [...SESSIONS.map(s => sx(s).name), catName("food") || t("commercial")];
+  const frames = [...SESSIONS.map(s => [s.card, sx(s).name, sx(s).line, "#/portraits/" + s.id])];
+  const words = SESSIONS.map(s => sx(s).name);
   const row = cls => `<div class="xRow xSkew ${cls}" aria-hidden="true"><div class="xRowIn">${[0, 1].map(() => `<span>${words.map(w => `<b>${esc(w)}</b><i>✦</i>`).join("")}</span>`).join("")}</div></div>`;
-  const floats = ["couple-3", "baby-2", "family-17", "grad-1", "hummus-table", "kids-13"];
+  const floats = ["couple-3", "baby-2", "family-17", "grad-1", "model-1", "kids-13"];
   const picks = PICKS.slice(0, 7), depth = [1.1, 0.5, 1.6, 0.8, 1.3, 0.6, 1.0];
   return [`<section class="xHero">
     <div class="xFloats" aria-hidden="true">${floats.map((f, i) => `<div class="xFl xFl${i}" data-speed="${[0.6, 1.2, 0.4, 0.9, 1.4, 0.7][i]}">${ph(f, { alt: "", eager: i < 3 })}</div>`).join("")}</div>
@@ -101,7 +96,7 @@ home() {
       <p class="xKick">${t("xKick")}</p>
       <h1 class="xTitle"><span class="xT1">${t("xT1")}</span> <em class="xT2">${t("xT2")}</em></h1>
       <p class="xSub">${t("xSub")}</p>
-      <div class="ctas"><a class="btn solid" href="#/portraits">${t("btnPortraits")}</a><a class="btn line" href="#/commercial">${t("btnCommercial")}</a></div>
+      <div class="ctas"><a class="btn solid" href="#/portraits">${t("btnPortraits")}</a><a class="btn line" href="#/gallery">${t("gallery")}</a></div>
     </div>
     <p class="xHint">${t("hint")}</p>
     <div class="xScroll" aria-hidden="true"><span>${t("scroll")}</span><i></i></div>
@@ -110,7 +105,7 @@ home() {
   <section class="xMarq">${row("")}${row("xAlt")}</section>
   <section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap doors">
     <a class="door" href="#/portraits">${ph("family-17")}<div class="txt"><span class="kicker">${t("d1k")}</span><h2>${t("d1t")}</h2><p class="soft">${t("d1p")}</p><span class="link">${t("d1a")} ${arr}</span></div></a>
-    <a class="door biz" href="#/commercial">${ph("stacked")}<div class="txt"><span class="kicker" style="color:var(--coral)">${t("d2k")}</span><h2>${t("d2t")}</h2><p class="soft">${t("d2p")}</p><span class="link">${t("d2a")} ${arr}</span></div></a>
+    <a class="door biz" href="#/gallery">${ph("couple-4")}<div class="txt"><span class="kicker" style="color:var(--coral)">${t("g2k")}</span><h2>${t("g2t")}</h2><p class="soft">${t("g2p")}</p><span class="link">${t("g2a")} ${arr}</span></div></a>
   </div></section>
   <section class="xTrack"><div class="xTrackHead wrap"><span class="kicker">${t("rangeK")}</span><h2>${t("rangeT")}</h2></div>
     <div class="xStrip">${frames.map(([f, n, l, h], i) => `<a class="xCard" href="${h}">${ph(f, { alt: "" })}<span class="xNo">${String(i + 1).padStart(2, "0")}</span><span class="xCardT"><b>${esc(n)}</b><small>${esc(l)}</small></span></a>`).join("")}</div>
@@ -143,29 +138,6 @@ session(id) {
   <section class="band"><div class="wrap">${head(esc(x.name), t("galT"))}${grid(files)}<a class="link" href="#/gallery/${s.cat}">${t("inGallery")} ${arr}</a></div></section>
   <section class="band tinted"><div class="wrap"><h2 style="margin-bottom:28px">${t("otherT")}</h2>${cards(SESSIONS.filter(o => o.id !== id), true)}</div></section>${band()}`;
 },
-commercial() {
-  const tiles = [["m1", "hummus-table"], ["m2", "mezze-served"], ["m3", "stacked"], ["m4", null]];
-  return [`<div class="dark">
-  <section class="band"><div class="wrap cHero"><div class="stack"><span class="kicker">${t("cK")}</span><h1>${t("cT")}</h1><p class="lead">${t("cP")}</p>
-    <div class="ctas"><a class="btn solid" href="#/contact/business">${t("quote")}</a><a class="btn line" href="#work">${t("seeWork")}</a></div></div>
-    ${ph("hummus-table", { thumb: false, eager: true })}</div></section>
-  <section class="band" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:32px">${t("makeT")}</h2><div class="make">${tiles.map(([k, f]) => `<article>${f ? ph(f) : `<div class="ph empty">${icon("food")}</div>`}<h3>${t(k + "t")}</h3><p>${t(k + "p")}</p></article>`).join("")}</div></div></section>
-  <section class="band" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:28px">${t("whyT")}</h2><ul class="why"><li>${t("w1")}</li><li>${t("w2")}</li><li>${t("w3")}</li></ul></div></section>
-  <section class="band" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:28px">${t("stepsT")}</h2>${steps(["st1", "st2", "st3", "st4"], 4)}</div></section>
-  <section class="band" id="work" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:24px">${t("workT")}</h2>
-    <div class="tabs" role="group"><button class="tab" type="button" data-c="food" aria-pressed="true">${t("tFood")}</button><button class="tab" type="button" data-c="ads" aria-pressed="false">${t("tAds")}</button></div>
-    <div id="cw">${grid(catFiles("food"))}</div><p class="note" id="cwNote" hidden>${t("foodNote")}</p></div></section>
-  <section class="band" style="padding-top:0"><div class="wrap split"><div><h2 style="margin-bottom:18px">${t("getT")}</h2><ul class="get"><li>${t("g1")}</li><li>${t("g2")}</li><li>${t("g3")}</li></ul></div>
-    <div class="stack"><h2>${t("bizT")}</h2><p class="lead">${t("bizP")}</p><div class="ctas"><a class="btn solid" href="#/contact/business">${t("quote")}</a><a class="btn line" href="${wa(t("hello") + " " + t("bizT"))}" rel="noopener" target="_blank">${waIco}<span>WhatsApp</span></a></div></div></div></section>
-  </div>`, el => {
-    $$(".tab", el).forEach(b => b.onclick = () => {
-      $$(".tab", el).forEach(o => o.setAttribute("aria-pressed", o === b));
-      swap($("#cw", el), grid(catFiles(b.dataset.c)));
-      $("#cwNote", el).hidden = b.dataset.c !== "ads";
-    });
-    $('a[href="#work"]', el).onclick = e => { e.preventDefault(); $("#work").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
-  }];
-},
 gallery(cat) {
   if (cat && !CATS.some(c => c.id === cat)) cat = "";
   const files = cat ? catFiles(cat) : allFiles();
@@ -181,7 +153,7 @@ about() {
     <div class="ctas" style="margin-top:0">${btnWa()}<a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Rashaya+al+Wadi+Lebanon" rel="noopener" target="_blank">${t("map")}</a></div></div></section>${band()}`;
 },
 contact(param) {
-  const biz = param === "business", pre = S(param) ? param : "";
+  const biz = false, pre = S(param) ? param : "";
   const opt = SESSIONS.map(s => `<option value="${s.id}"${s.id === pre ? " selected" : ""}>${esc(sx(s).name)}</option>`).join("");
   const fld = (id, label, input, opt) => `<div class="fld"><label for="${id}">${label}${opt ? ` <small>(${t("optional")})</small>` : ""}</label>${input}</div>`;
   return [`<section class="band"><div class="wrap contactGrid">
@@ -194,9 +166,7 @@ contact(param) {
         <div><span>${t("kWhere")}</span><span style="color:inherit">${t("where")}</span></div>
       </div></div>
     <form id="bk" novalidate>
-      <fieldset><legend>${t("fType")}</legend><div class="seg">
-        <label><input type="radio" name="kind" value="p"${biz ? "" : " checked"}>${t("optP")}</label>
-        <label><input type="radio" name="kind" value="b"${biz ? " checked" : ""}>${t("optB")}</label></div></fieldset>
+      <input type="radio" name="kind" value="p" checked hidden>
       ${fld("fName", t("fName"), `<input type="text" id="fName" autocomplete="name" required>`)}
       <div id="pF" class="stack"${biz ? " hidden" : ""}>
         <div class="f2">${fld("fSes", t("fSession"), `<select id="fSes">${opt}</select>`)}${fld("fDate", t("fDate"), `<input type="date" id="fDate">`, true)}</div>
@@ -370,7 +340,7 @@ let stop = null, first = true;
 function parse() {
   const p = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (p[0] === "portraits" && p[1]) return ["session", p[1], "portraits"];
-  if (["portraits", "commercial", "gallery", "about", "contact"].includes(p[0])) return [p[0], p[1], p[0]];
+  if (["portraits", "gallery", "about", "contact"].includes(p[0])) return [p[0], p[1], p[0]];
   return ["home", null, "home"];
 }
 function title(page, arg) {

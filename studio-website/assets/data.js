@@ -19,6 +19,8 @@ const SIZES = {"model-1":[427,640],"model-2":[427,640],"model-3":[427,640],"alki
 const WHATSAPP = "96179069485";
 const PHONE_SHOWN = "+961 79 069 485";
 const INSTAGRAM = "gaviotta_studios";
+// the separate food photography website (change to its own web address once it is hosted)
+const FOOD_SITE = "https://claude.ai/artifact/FOOD";
 
 /* Gallery categories: which photo lists go in each, and the name in English / Arabic. */
 const CATS = [
@@ -27,9 +29,7 @@ const CATS = [
   {id:"family",     keys:["family"],            en:"Family",              ar:"عيلة"},
   {id:"couples",    keys:["couples"],           en:"Couples",             ar:"ثنائي"},
   {id:"graduation", keys:["grad"],              en:"Graduation",          ar:"تخرّج"},
-  {id:"portrait",   keys:["studio","outdoor"],  en:"Portraits & fashion", ar:"بورتريه وأزياء"},
-  {id:"food",       keys:["food"],              en:"Food",                ar:"أكل"},
-  {id:"ads",        keys:["ads"],               en:"Restaurant & café ads",      ar:"إعلانات مطاعم وقهاوي"}
+  {id:"portrait",   keys:["studio","outdoor"],  en:"Portraits & fashion", ar:"بورتريه وأزياء"}
 ];
 
 /* Camera icons (drawn as lines) */
@@ -126,9 +126,9 @@ const SESSIONS = [
 ];
 
 /* Photos chosen for the home page */
-const PICKS = ["couple-3","kids-13","outdoor-4","family-17","grad-1","hummus-table","baby-2","stacked","studio-1"];
+const PICKS = ["couple-3","kids-13","outdoor-4","family-17","grad-1","baby-5","baby-2","model-1","studio-1"];
 /* The camera film at the top of the home page: photo, then category id */
-const FILM = [["model-1","portrait"],["baby-5","newborn"],["family-5","family"],["couple-4","couples"],["grad-2","graduation"],["made-to-savor","food"]];
+const FILM = [["model-1","portrait"],["baby-5","newborn"],["family-5","family"],["couple-4","couples"],["grad-2","graduation"],["kids-13","kids"]];
 
 /* All other texts: [English, Arabic] */
 const UI = {
@@ -136,17 +136,17 @@ const UI = {
   allSessions:["All portrait sessions","كل جلسات البورتريه"], book:["Book on WhatsApp","احجز عالواتساب"], bookShort:["Book","احجز"], quote:["Request a quote","اطلب عرض سعر"],
   menu:["Menu","القائمة"], close:["Close","سكّر"], lang:["العربية","English"], home:["Gaviotta Studios, home","Gaviotta Studios، الصفحة الرئيسية"],
   where:["Rashaya al Wadi, Bekaa, Lebanon","راشيا الوادي، البقاع، لبنان"],
-  heroTitle:["Portraits, families and food, photographed with care.","بورتريه، عيلة وأكل، متصوّرين بعناية."],
+  heroTitle:["Portraits, families and children, photographed with care.","بورتريه، عيلة وولاد، متصوّرين بعناية."],
   heroText:["A photo studio in Rashaya al Wadi, in the Bekaa. Come to the studio, or we come to you.","Gaviotta Studios استوديو تصوير براشيا الوادي، بالبقاع. تعا عالاستوديو، أو منجي لعندك."],
   btnPortraits:["Portrait sessions","جلسات البورتريه"], btnCommercial:["Restaurants, cafés & brands","مطاعم، قهاوي وشركات"],
   d1k:["Portraits","بورتريه"], d1t:["For the moments you want to keep.","للحظات اللي بدّك تحتفظ فيها."], d1p:["Newborns, kids, families, couples, graduates and portraits.","مواليد، أطفال، عيلة، ثنائي، تخرّج وبورتريه."], d1a:["Explore portrait sessions","شوف جلسات البورتريه"],
   d2k:["Commercial","تجاري"], d2t:["For restaurants and brands that want to be chosen.","للمطاعم والشركات اللي بدها تنختار."], d2p:["Menu and dish photos, social content and ready-to-post ads.","صور منيو وأطباق، محتوى سوشيال وإعلانات جاهزة للنشر."], d2a:["See commercial work","شوف الشغل التجاري"],
-  rangeK:["What we shoot","شو منصوّر"], rangeT:["Seven kinds of shoot, one studio.","سبع أنواع تصوير، استوديو واحد."],
+  rangeK:["What we shoot","شو منصوّر"], rangeT:["Six kinds of shoot, one studio.","ست أنواع تصوير، استوديو واحد."],
   selK:["Selected work","من شغلنا"], selT:["A few favourites","شوية من المفضّلين"], seeAll:["See the full gallery","شوف المعرض كلّو"],
   aboutK:["About the studio","عن الاستوديو"], aboutT:["A photo studio in Rashaya al Wadi.","استوديو تصوير براشيا الوادي."],
-  aboutP1:["We photograph the people and food of the Bekaa: newborns and birthdays, families and couples, graduates, and the restaurants that feed us all.","منصوّر ناس وأكل البقاع: مواليد وأعياد ميلاد، عيل وثنائي، متخرّجين، والمطاعم اللي بتطعمينا كلّنا."],
+  aboutP1:["We photograph the people of the Bekaa: newborns and birthdays, kids and families, couples, graduates and portraits.","منصوّر ناس البقاع: مواليد وأعياد ميلاد، ولاد وعيل، ثنائي، متخرّجين وبورتريه."],
   aboutP2:["In the studio we work with clean backdrops, soft light and props for every theme: balloons, cakes, flowers, confetti. Outside, we use the gardens, trees and golden light of Rashaya and the Bekaa.","بالاستوديو منشتغل مع خلفيات نضيفة، ضو ناعم وإكسسوارات لكل موضوع: بالونات، قوالب، ورد وقصاقيص. وبرّا، منستعمل جناين وشجر وضو راشيا والبقاع الدهبي."],
-  aboutP3:["We also come to you: your home, your garden, or your restaurant's kitchen.","ومنجي لعندك كمان: عالبيت، عالجنينة، أو لمطبخ مطعمك."],
+  aboutP3:["We also come to you: your home, your garden, or a place you love.","ومنجي لعندك كمان: عالبيت، عالجنينة، أو مطرح بتحبّو."],
   meet:["Meet the studio","تعرّف عالاستوديو"], whereT:["Where to find us","وين تلاقينا"], map:["Open in Google Maps","افتح بخرائط Google"],
   bandT:["Book your session","احجز جلستك"], bandP:["Tell us the kind of shoot and the date you want. We reply on WhatsApp.","قلّنا نوع التصوير والتاريخ اللي بدّك ياه. منردّ عالواتساب."],
   bandBiz:["Working on a menu or a campaign?","عندك منيو أو حملة إعلانية؟"],
@@ -192,12 +192,14 @@ const UI = {
   send:["Send on WhatsApp","ابعت عالواتساب"], formNote:["Nothing is stored on this website. Your message goes straight to our WhatsApp.","ما منحفظ شي عالموقع. رسالتك بتوصل عالواتساب تبعنا مباشرة."],
   needName:["Please write your name.","اكتب اسمك لو سمحت."],
   hello:["Hello Gaviotta Studios!","مرحبا Gaviotta Studios!"], waDefault:["I would like to book a shoot.","بدّي احجز جلسة تصوير."],
-  fLine:["Portraits, families and food, photographed with care in Rashaya al Wadi, Bekaa.","بورتريه، عيلة وأكل، متصوّرين بعناية براشيا الوادي، البقاع."],
+  fLine:["Portraits, families and children, photographed with care in Rashaya al Wadi, Bekaa.","بورتريه، عيلة وولاد، متصوّرين بعناية براشيا الوادي، البقاع."],
   film:["Short film: a photo for each kind of shoot","فيلم قصير: صورة لكل نوع تصوير"], pause:["Pause","إيقاف"], play:["Play","تشغيل"],
   prev:["Previous","السابقة"], next:["Next","التالية"],
+  g2k:["Gallery","المعرض"], g2t:["Every kind of shoot, in one place.","كل أنواع التصوير، بمحلّ واحد."], g2p:["Babies, kids, families, couples, graduates and portraits, by category.","مواليد، ولاد، عيل، ثنائي، تخرّج وبورتريه، حسب النوع."], g2a:["Open the gallery","افتح المعرض"],
+  foodK:["Restaurants, cafés & brands","مطاعم، قهاوي وشركات"], foodSite:["Food photography has its own website.","تصوير الأكل إلو موقع خاص."], foodGo:["Visit the food site","روح عموقع الأكل"],
   xKick:["Gaviotta Studios · Rashaya al Wadi, Bekaa","Gaviotta Studios · راشيا الوادي، البقاع"],
   xT1:["Moments,","لحظاتك،"], xT2:["made timeless.","محفوظة لدايماً."],
-  xSub:["Portraits, families and food, photographed with care, in the studio or wherever you love.","بورتريه، عيلة وأكل، متصوّرين بعناية، بالاستوديو أو وين ما بتحبّ."],
+  xSub:["Portraits, families and children, photographed with care, in the studio or wherever you love.","بورتريه، عيلة وولاد، متصوّرين بعناية، بالاستوديو أو وين ما بتحبّ."],
   scroll:["Scroll","انزل"], hint:["Move your mouse or finger to explore","حرّك الماوس أو إصبعك لتستكشف"], view:["View","شوف"],
   lensK:["Behind the lens","ورا العدسة"], lensT:["Light, patience and a good eye.","ضو، صبر، وعين حلوة."],
   workK:["Selected work","من شغلنا"], loadT:["Photographing your moments","عم نصوّر لحظاتك"]

@@ -461,7 +461,7 @@ body.has3d[data-page=home] #view>section:not(.xHero):not(.xLens):not(.xMarq):not
 .xPicks{position:relative;aspect-ratio:1/1.12}
 .xPick{position:absolute;padding:0;border:0;background:none;text-align:start;display:grid;gap:10px;color:inherit;cursor:pointer}
 .xPick .ph{aspect-ratio:2/3;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,.5);will-change:transform}
-.xPick .ph img{transition:scale 1s cubic-bezier(.2,.7,.2,1)}
+.xPick .ph img{width:100%;height:100%;object-fit:cover;transition:scale 1s cubic-bezier(.2,.7,.2,1)}
 .xPick:hover .ph img{scale:1.07}
 .xPick .cap{font-size:13px;color:rgba(242,238,234,.6);padding-inline:2px}
 .xP0{left:2%;top:3%;width:25%}.xP1{left:36%;top:0;width:19%}.xP2{right:3%;top:7%;width:27%}

@@ -1123,3 +1123,7 @@ I want a premium, immersive 3D interactive website with cinematic animations, fl
 Make the website feel alive, with elements reacting to scrolling, mouse movement, and touch. I don’t want a traditional static website. I want a visually stunning, modern, luxury digital experience that creates a WOW effect from the first second.
 
 Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, smooth, and fully mobile-responsive.
+
+## Owner's request (31 Dec 2026)
+
+عم فكر بدي شيل الأكل من هيك ويب سايت، يعني بعمل 2 ويب سايت، ويب سايت للاستوديو ويب سايت بس مخصص للأكل.
