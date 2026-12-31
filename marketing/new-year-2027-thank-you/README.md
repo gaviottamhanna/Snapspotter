@@ -29,3 +29,18 @@ Happy New Year! ✨
 ## Before posting
 - Clients' photos (children, families, couples, the graduate whose name shows on the sash) appear in the video. Post only photos the clients agreed to share; if anyone should stay private, tell me which photo and I'll take it out.
 - Post as a **Reel** and share it to your **Story** too. Pick a cover from the "Thank You" or the "Happy New Year!" frame.
+
+## Arabic Instagram caption for the 45 s campaign film (gaviotta-2026-campaign.mp4)
+
+2026… سنة مليانة ذكريات حلوة 🤍
+
+كل ضحكة، كل لحظة صغيرة، وكل قصة أمّنتوني إلتقطها.
+شكراً من كل قلبي لأنكن اخترتوني مصوّرتكن هالسنة.
+يا ريت السنة الجاية تكون مليانة ذكريات أحلى، ونكمّل نعملها سوا ✨
+
+سنة سعيدة 2027! كل عام وإنتو بخير 🎉
+
+📍 راشيا الوادي – البقاع
+📲 للحجز: واتساب +961 79 069 485
+
+#GaviottaStudios #غافيوتا_ستوديو #راشيا_الوادي #البقاع #لبنان #مصورة #تصوير_عائلي #تصوير_أطفال #سنة_سعيدة #2027 #HappyNewYear #Lebanon #Bekaa #FamilyPhotography
