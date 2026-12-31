@@ -210,13 +210,14 @@ window.FX = (() => {
     if (introDone || !$("#loader")) heroIn.play(); else document.addEventListener("fx:open", () => heroIn.play(), { once: true });
 
     // hero: pinned while the camera flies through the photos; the title grows and dissolves
-    gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=130%", pin: true, scrub: true,
+    const sts = {};
+    sts.hero = gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=130%", pin: true, scrub: true,
         onUpdate: s => { if (world) world.setHero(s.progress); },
         onLeave: () => document.body.classList.remove("onHero"), onEnterBack: () => document.body.classList.add("onHero") } })
       .to(".xHero .xTitle", { scale: 1.35, yPercent: -12, opacity: 0, filter: "blur(6px)", ease: "power2.in" }, 0)
       .to(".xHero .xKick, .xHero .xSub, .xHero .ctas, .xHero .xHint", { y: -60, opacity: 0, ease: "power1.in", stagger: 0.02 }, 0)
       .to(".xHero .xScroll", { opacity: 0, duration: 0.1 }, 0)
-      .to(".xHero .xVeil", { opacity: 1, ease: "power2.in" }, 0.75);
+      .to(".xHero .xVeil", { opacity: 1, ease: "power2.in" }, 0.75).scrollTrigger;
 
     // marquee rows: endless, faster and reversed with the scroll
     $$(".xRow", view).forEach((row, i) => {
@@ -252,20 +253,21 @@ window.FX = (() => {
     // lens: pinned while the 3D camera turns, flashes and we dive into the lens
     const lensSec = $(".xLens", view);
     if (lensSec) {
-      gsap.timeline({ scrollTrigger: { trigger: lensSec, start: "top top", end: "+=160%", pin: true, scrub: true, onUpdate: s => { if (world) world.setLens(s.progress); } } })
+      sts.lens = gsap.timeline({ scrollTrigger: { trigger: lensSec, start: "top top", end: "+=160%", pin: true, scrub: true, onUpdate: s => { if (world) world.setLens(s.progress); } } })
         .from(".xLens .xLensTxt > *", { y: 60, opacity: 0, stagger: 0.05, duration: 0.2 }, 0)
         .to(".xLens .xLensTxt", { opacity: 0, y: -40, duration: 0.15 }, 0.42)
         .to(".xLens .xFlash", { opacity: 0.85, duration: 0.02 }, 0.5)
-        .to(".xLens .xFlash", { opacity: 0, duration: 0.08 }, 0.52)
-        .to(".xLens .xIris", { opacity: 1, duration: 0.2 }, 0.8);
-      ScrollTrigger.create({ trigger: lensSec, start: "top bottom", end: "bottom top", onToggle: s => activeCheck() });
+        .to(".xLens .xFlash", { opacity: 0, duration: 0.035 }, 0.52)
+        .to(".xLens .xIris", { opacity: 1, duration: 0.2 }, 0.8).scrollTrigger;
+      sts.appr = ScrollTrigger.create({ trigger: lensSec, start: "top bottom", end: "top top", onUpdate: s => { if (world) world.setApproach(s.progress); } });
     }
 
     // selected work: photos float at different depths and lean toward the mouse
     const picks = $$(".xPick", view);
     picks.forEach((p, i) => {
       const d = parseFloat(p.dataset.depth || 1);
-      gsap.fromTo(p, { y: 140 * d }, { y: -140 * d, ease: "none", scrollTrigger: { trigger: p.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
+      const amp = mobile ? 40 : 140;
+      gsap.fromTo(p, { y: amp * d }, { y: -amp * d, ease: "none", scrollTrigger: { trigger: p.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
       gsap.from($(".ph", p), { clipPath: "inset(100% 0% 0% 0% round 8px)", duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 95%" } });
     });
     if (fine && picks.length) {
@@ -291,7 +293,9 @@ window.FX = (() => {
         if (!document.body.contains(cv)) return;
         world = m.create(cv, { files: window.FX_FILES || [], sizes: window.SIZES || {}, mobile });
         document.body.classList.add("has3d");
-        world.setHero(0);
+        world.setHero(sts.hero ? sts.hero.progress : 0);
+        if (sts.lens) world.setLens(sts.lens.progress);
+        if (sts.appr) world.setApproach(sts.appr.progress);
         if (!introDone && $("#loader")) {
           world.intro(0);
           document.addEventListener("fx:open", () => gsap.to({ p: 0 }, { p: 1, duration: 2.4, ease: "expo.out", onUpdate() { world && world.intro(this.targets()[0].p); } }), { once: true });

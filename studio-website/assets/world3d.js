@@ -71,8 +71,8 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 24, 24), mat);
     const a = i * 2.39996 + 0.6;                                    // golden-angle spiral: even spread, none in the exact centre
-    const r = (mobile ? 1.9 : 3.1) + ((i * 53) % 10) / 10 * (mobile ? 1.6 : 2.6);
-    m.userData = { file: f, base: new THREE.Vector3(Math.cos(a) * r * (mobile ? 0.8 : 1.35), Math.sin(a) * r * 0.62, -1 - i * (SPAN / files.length)),
+    const r = (mobile ? 2.1 : 3.5) + ((i * 53) % 10) / 10 * (mobile ? 1.6 : 2.6);
+    m.userData = { file: f, base: new THREE.Vector3(Math.cos(a) * r * (mobile ? 0.85 : 1.5), Math.sin(a) * r * 0.62, -1 - i * (SPAN / files.length)),
       ph: i * 1.7, hover: 0, rot: (((i * 29) % 10) / 10 - 0.5) * 0.25 };
     m.position.copy(m.userData.base);
     group.add(m); photos.push(m);
@@ -102,7 +102,7 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
   glow.position.set(0, -0.12, LZ - 0.6); scene.add(glow);
 
   // ---------- state ----------
-  let hero = 0, lens = 0, introT = 1, px = 0, py = 0, tx = 0, ty = 0, vel = 0, bend = 0, active = true, raf = 0, w = 0, h = 0, hovered = null;
+  let hero = 0, lens = 0, appr = 0, introT = 1, px = 0, py = 0, tx = 0, ty = 0, vel = 0, bend = 0, active = true, raf = 0, w = 0, h = 0, hovered = null;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), clock = new THREE.Clock();
   const look = new THREE.Vector3();
 
@@ -120,15 +120,15 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
     // camera path: hero flies through the photos; lens takes over when it has started
     const hz = lerp(6.5 + introT * 9, lastZ + 2, ease(hero));
     let cz, lx, ly, lz, fov = 50;
-    if (lens <= 0) {
+    if (lens <= 0 && appr <= 0) {
       cz = hz; lx = px * 0.6; ly = py * 0.35; lz = cz - 10;
       cam.position.set(px * 1.1, py * 0.6 - 0.1, cz);
     } else {
-      const dive = ease((lens - 0.55) / 0.45);
-      cz = lerp(LZ + 9, LZ + 2.2, dive);
+      const dive = ease((lens - 0.55) / 0.45), a = ease(appr);
+      cz = lerp(lerp(lastZ + 2, LZ + 9, a), LZ + 2.2, dive);
       fov = lerp(42, 24, dive);
       cam.position.set(px * 0.6 * (1 - dive), py * 0.4 * (1 - dive) + 0.15 * (1 - dive), cz);
-      lx = 0; ly = -0.12; lz = LZ;
+      lx = 0; ly = -0.12 + (mobile ? 0.9 : 0.55) * (1 - dive); lz = lerp(cz - 10, LZ, a);
     }
     if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
     look.set(lx, ly, lz); cam.lookAt(look);
@@ -143,21 +143,21 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
       const s = 1 + u.hover * 0.08; m.scale.set(s, s, 1);
       const un = m.material.uniforms;
       un.uTime.value = t; un.uBend.value = bend; un.uHover.value = u.hover;
-      un.uAlpha.value = lens > 0 ? 0 : 1;
+      un.uAlpha.value = 1 - clamp(appr * 2);
     }
-    group.visible = lens < 0.02;
+    group.visible = appr < 0.5 && lens <= 0;
     dust.rotation.y = t * 0.01;
     // camera model: turns with scroll, shutter press + flash halfway
-    const turn = ease(lens / 0.55);
+    const turn = ease(appr * 0.35 + clamp(lens / 0.55) * 0.65);
     rig.rotation.y = lerp(-2.4, 0, turn) + Math.sin(t * 0.6) * 0.03 * (1 - lens);
     rig.rotation.x = lerp(0.35, 0.06, turn) + py * 0.06;
     rig.position.y = Math.sin(t * 1.1) * 0.05;
     const ft = (lens - 0.5) / 0.06;
     shutter.position.y = 1.22 - (ft > -0.6 && ft < 0.3 ? 0.05 : 0);
-    flash.intensity = ft >= 0 && ft < 1 ? 160 * (1 - ft) : 0;
+    flash.intensity = ft >= 0 && ft < 1 ? 90 * (1 - ft) * (1 - ft) : 0;
     glow.material.opacity = clamp(lens * 3) * (1 - ease((lens - 0.55) / 0.3)) * 0.8;
     glow.scale.setScalar(1 + Math.sin(t * 1.5) * 0.02);
-    rig.visible = hero > 0.85 || lens > 0;
+    rig.visible = hero > 0.85 || appr > 0;
 
     renderer.render(scene, cam);
     raf = requestAnimationFrame(frame);
@@ -169,12 +169,13 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
     lastZ,
     setHero(p) { hero = clamp(p); },
     setLens(p) { lens = clamp(p); },
+    setApproach(p) { appr = clamp(p); },
     pointer(x, y) { tx = clamp(x, -1, 1); ty = clamp(y, -1, 1); },
     velocity(v) { vel = v; },
     intro(p) { introT = clamp(1 - p); },
     setActive(a) { active = a; if (a) { clock.getDelta(); go(); } },
     pick(clientX, clientY) {
-      if (!active || lens > 0) { hovered = null; return null; }
+      if (!active || appr > 0) { hovered = null; return null; }
       ndc.set(clientX / innerWidth * 2 - 1, -(clientY / innerHeight) * 2 + 1);
       ray.setFromCamera(ndc, cam);
       const hit = ray.intersectObjects(photos, false).find(x => x.distance < FAR * 0.7);

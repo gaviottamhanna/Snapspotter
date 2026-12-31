@@ -6,10 +6,19 @@
 <title>Gaviotta Studios</title>
 <meta name="description" content="Gaviotta Studios, Rashaya al Wadi, Bekaa, Lebanon. Newborn, kids, family, couples, graduation and portrait sessions, and food photography for restaurants and brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<script>/* first visit only: a short intro (skipped with "reduce motion") */
+(function(){var d=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("gsIntro"))d.classList.add("intro")}catch(e){}})();</script>
+<div id="loader" aria-hidden="true"><div class="lgTop"></div><div class="lgBot"></div>
+  <div class="lgInner"><div class="lgL"><span>G</span><span>A</span><span>V</span><span>I</span><span>O</span><span>T</span><span>T</span><span>A</span></div>
+  <div class="lgS">STUDIOS · RASHAYA AL WADI</div><div class="lgBar"><i></i></div><div class="lgN">000</div></div><div class="lgFlash"></div></div>
+<div id="curtain" aria-hidden="true"><div class="cu1"></div><div class="cu2"><span class="cuT"></span></div></div>
+<div id="cursor" aria-hidden="true"><div class="cRing"><span class="cLab"></span></div><div class="cDot"></div></div>
+<div id="prog" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#view">Skip to content</a>
 <header id="top"></header>
 <main id="view" tabindex="-1"><p class="band">Gaviotta Studios, Rashaya al Wadi, Bekaa. Portraits, families and food photography.</p></main>
@@ -25,7 +34,11 @@
         <button class="camPlay" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="camIcon" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       </div>
 </template>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/data.js" defer></script>
+<script src="assets/fx.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

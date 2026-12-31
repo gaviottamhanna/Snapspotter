@@ -90,26 +90,41 @@ const steps = (keys, n) => `<ol class="steps" style="--n:${n}">${keys.map(k => `
 /* ---------- pages ---------- */
 const PAGES = {
 home() {
-  const frames = [...SESSIONS.map(s => [s.card, sx(s).name, "#/portraits/" + s.id]), ["hummus-table", t("btnCommercial"), "#/commercial"]];
-  return [`<section class="band hero"><div class="wrap heroGrid">
-    <h1>${t("heroTitle")}</h1>
-    <div class="heroX"><p class="lead">${t("heroText")}</p>
+  const frames = [...SESSIONS.map(s => [s.card, sx(s).name, sx(s).line, "#/portraits/" + s.id]), ["hummus-table", t("btnCommercial"), t("d2p"), "#/commercial"]];
+  const words = [...SESSIONS.map(s => sx(s).name), catName("food") || t("commercial")];
+  const row = cls => `<div class="xRow xSkew ${cls}" aria-hidden="true"><div class="xRowIn">${[0, 1].map(() => `<span>${words.map(w => `<b>${esc(w)}</b><i>✦</i>`).join("")}</span>`).join("")}</div></div>`;
+  const floats = ["couple-3", "baby-2", "family-17", "grad-1", "hummus-table", "kids-13"];
+  const picks = PICKS.slice(0, 7), depth = [1.1, 0.5, 1.6, 0.8, 1.3, 0.6, 1.0];
+  return [`<section class="xHero">
+    <div class="xFloats" aria-hidden="true">${floats.map((f, i) => `<div class="xFl xFl${i}" data-speed="${[0.6, 1.2, 0.4, 0.9, 1.4, 0.7][i]}">${ph(f, { alt: "", eager: i < 3 })}</div>`).join("")}</div>
+    <div class="xHeroIn">
+      <p class="xKick">${t("xKick")}</p>
+      <h1 class="xTitle"><span class="xT1">${t("xT1")}</span> <em class="xT2">${t("xT2")}</em></h1>
+      <p class="xSub">${t("xSub")}</p>
       <div class="ctas"><a class="btn solid" href="#/portraits">${t("btnPortraits")}</a><a class="btn line" href="#/commercial">${t("btnCommercial")}</a></div>
-      <p class="where"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>${t("where")}</p></div>
-    <div id="filmSlot" style="grid-area:c;display:grid"></div>
-  </div></section>
-  <section class="band" style="padding-top:0"><div class="wrap doors">
+    </div>
+    <p class="xHint">${t("hint")}</p>
+    <div class="xScroll" aria-hidden="true"><span>${t("scroll")}</span><i></i></div>
+    <div class="xVeil"></div>
+  </section>
+  <section class="xMarq">${row("")}${row("xAlt")}</section>
+  <section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap doors">
     <a class="door" href="#/portraits">${ph("family-17")}<div class="txt"><span class="kicker">${t("d1k")}</span><h2>${t("d1t")}</h2><p class="soft">${t("d1p")}</p><span class="link">${t("d1a")} ${arr}</span></div></a>
     <a class="door biz" href="#/commercial">${ph("stacked")}<div class="txt"><span class="kicker" style="color:var(--coral)">${t("d2k")}</span><h2>${t("d2t")}</h2><p class="soft">${t("d2p")}</p><span class="link">${t("d2a")} ${arr}</span></div></a>
   </div></section>
-  <section class="band tinted"><div class="wrap">${head(t("rangeK"), t("rangeT"))}
-    <div class="film"><div class="strip">${frames.map(([f, n, h], i) => `<a class="frame" href="${h}">${ph(f, { alt: "" })}<span><i>${i + 1}</i>${esc(n)}</span></a>`).join("")}</div></div>
+  <section class="xTrack"><div class="xTrackHead wrap"><span class="kicker">${t("rangeK")}</span><h2>${t("rangeT")}</h2></div>
+    <div class="xStrip">${frames.map(([f, n, l, h], i) => `<a class="xCard" href="${h}">${ph(f, { alt: "" })}<span class="xNo">${String(i + 1).padStart(2, "0")}</span><span class="xCardT"><b>${esc(n)}</b><small>${esc(l)}</small></span></a>`).join("")}</div>
+    <div class="xTrackBar wrap" aria-hidden="true"><i></i></div>
+  </section>
+  <section class="band xState"><div class="wrap"><span class="kicker">${t("aboutK")}</span><p class="xWords">${t("aboutP1")}</p><a class="link" href="#/about">${t("meet")} ${arr}</a></div></section>
+  <section class="xLens"><div class="xLensTxt wrap"><span class="kicker">${t("lensK")}</span><h2 data-nofx>${t("lensT")}</h2></div><div class="xFlash"></div><div class="xIris"></div></section>
+  <section class="band xWork"><div class="wrap"><div class="xWorkHead"><span class="kicker">${t("workK")}</span><h2>${t("selT")}</h2><a class="link" href="#/gallery">${t("seeAll")} ${arr}</a></div>
+    <div class="xPicks" data-files="${picks.join(",")}">${picks.map((f, i) => `<button class="xPick xP${i}" type="button" data-i="${i}" data-depth="${depth[i]}"><span class="ph">${img(f)}</span><span class="cap">${esc(cap(f))}</span></button>`).join("")}</div>
   </div></section>
-  <section class="band"><div class="wrap">${head(t("selK"), t("selT"))}${grid(PICKS)}<a class="link" href="#/gallery">${t("seeAll")} ${arr}</a></div></section>
   <section class="band tinted"><div class="wrap split">
-    <div class="stack"><span class="kicker">${t("aboutK")}</span><h2>${t("aboutT")}</h2><p class="lead">${t("aboutP1")}</p><a class="link" href="#/about">${t("meet")} ${arr}</a></div>
+    <div class="stack"><span class="kicker">${t("aboutK")}</span><h2>${t("aboutT")}</h2><p class="lead">${t("aboutP2")}</p><a class="link" href="#/about">${t("meet")} ${arr}</a></div>
     ${ph("studio-11")}</div></section>
-  ${band()}`, el => mountFilm($("#filmSlot", el))];
+  ${band()}`, null];
 },
 portraits() {
   return `<section class="band"><div class="wrap">${head(t("phK"), t("phT"), t("phP"), "h1")}${cards(SESSIONS)}</div></section>
@@ -316,11 +331,16 @@ function lbShow(i, fade) {
   else set();
 }
 document.addEventListener("click", e => {
-  const s = e.target.closest(".shot"); if (!s) return;
-  lbList = s.closest(".grid").dataset.files.split(",");
-  $("#lbPrev").setAttribute("aria-label", t("prev")); $("#lbNext").setAttribute("aria-label", t("next")); $("#lbClose").setAttribute("aria-label", t("close"));
-  lbImg.classList.remove("dim"); lbShow(+s.dataset.i, false); lb.showModal();
+  const s = e.target.closest(".shot, .xPick"); if (!s) return;
+  openLb(s.closest("[data-files]").dataset.files.split(","), +s.dataset.i);
 });
+function openLb(list, i) {
+  lbList = list;
+  $("#lbPrev").setAttribute("aria-label", t("prev")); $("#lbNext").setAttribute("aria-label", t("next")); $("#lbClose").setAttribute("aria-label", t("close"));
+  lbImg.classList.remove("dim"); lbShow(i, false); lb.showModal();
+  FX.lock(true);
+}
+lb.addEventListener("close", () => FX.lock(false));
 $("#lbPrev").onclick = () => lbShow(lbI - 1, true);
 $("#lbNext").onclick = () => lbShow(lbI + 1, true);
 $("#lbClose").onclick = () => lb.close();
@@ -337,6 +357,13 @@ lb.addEventListener("touchend", e => {
   if (Math.abs(dx) > 50) lbShow(lbI + ((dx < 0) !== ar() ? 1 : -1), true);
 });
 
+/* ---------- photos that float in the 3D world (a mix of every kind of shoot) ---------- */
+window.FX_FILES = (() => {
+  const lists = CATS.map(c => catFiles(c.id)), out = [], max = Math.min(innerWidth, screen.width) < 760 ? 16 : 26;
+  for (let i = 0; out.length < max && i < 20; i++) lists.forEach(l => { if (l[i] && !out.includes(l[i]) && out.length < max) out.push(l[i]); });
+  return out;
+})();
+
 /* ---------- router ---------- */
 const view = $("#view");
 let stop = null, first = true;
@@ -352,6 +379,7 @@ function title(page, arg) {
 }
 function render(page, arg, route) {
   if (stop) { stop(); stop = null; }
+  FX.kill();
   closeMenus();
   document.documentElement.lang = lang;
   document.documentElement.dir = ar() ? "rtl" : "ltr";
@@ -361,17 +389,25 @@ function render(page, arg, route) {
   if (after) stop = after(view) || null;
   fadeIn(view);
   document.title = title(page, arg);
+  document.body.dataset.page = page;
+  const cur = $("#cursor"); if (cur) cur.dataset.view = t("view");
+  FX.init(view, page, { pick: f => openLb(window.FX_FILES, Math.max(0, window.FX_FILES.indexOf(f))) });
 }
 function route_(scroll = true) {
   if (/^#(?!\/)/.test(location.hash) && location.hash.length > 1) return; // in-page anchors
   const [page, arg, route] = parse();
-  if (first || reduce) { first = false; render(page, arg, route); return; }
-  view.classList.add("out");
-  setTimeout(() => {
+  if (first) {
+    first = false; render(page, arg, route);
+    if (document.documentElement.classList.contains("intro") && FX.ok) FX.intro(); else { const l = $("#loader"); if (l) l.remove(); }
+    return;
+  }
+  if (!FX.ok) { render(page, arg, route); if (scroll) { scrollTo(0, 0); view.focus({ preventScroll: true }); } return; }
+  const label = page === "home" ? "Gaviotta" : title(page, arg).split(" · ")[0];
+  FX.leave(label).then(() => {
     render(page, arg, route);
-    if (scroll) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
-    requestAnimationFrame(() => view.classList.remove("out"));
-  }, 130);
+    if (scroll) { FX.top(); view.focus({ preventScroll: true }); }
+    FX.enter();
+  });
 }
 addEventListener("hashchange", () => route_(true));
 route_();
