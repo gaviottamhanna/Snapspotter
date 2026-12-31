@@ -1152,3 +1152,5 @@ Badyyy video feho kel sowar le b3ttlakk henii eno bady to thank the people
 "أول شي سيف الصور عندك لأنه بنرجع نزيدهم بالويب سايت. شغلة تانية، عملي الفيديو بس غير الغنية، حط شي about love لأديل، وحطلي كل الصور اللي بعتلك اياهم بقلب الفيديو، وما تكرر الصور يعني خليهم one time يقطعوا يعني، بس أنا بدي إياه يكون كتير hurtful يعني فيديو هيك."
 
 "ليه حزينة؟ ما تعملها حزينة، حتى انه it's something beautiful يعني. هيدا انه عم حط لهم صورهم."
+
+"Bdy yeh asrs3 w professional aktarrr"
