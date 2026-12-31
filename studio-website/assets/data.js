@@ -20,7 +20,7 @@ const WHATSAPP = "96179069485";
 const PHONE_SHOWN = "+961 79 069 485";
 const INSTAGRAM = "gaviotta_studios";
 // the separate food photography website (change to its own web address once it is hosted)
-const FOOD_SITE = "https://claude.ai/artifact/FOOD";
+const FOOD_SITE = "https://claude.ai/artifact/PRtdy5Y8AYdw5wRR4rhDjE";
 
 /* Gallery categories: which photo lists go in each, and the name in English / Arabic. */
 const CATS = [
