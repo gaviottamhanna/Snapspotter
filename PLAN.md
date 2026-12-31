@@ -1142,3 +1142,13 @@ It has been a year filled with beautiful people, special moments and memories I'
 Happy New Year!
 
 Badyyy video feho kel sowar le b3ttlakk henii eno bady to thank the people
+
+## Owner's request (31 Dec 2026, New Year video with all the new photos)
+
+(Owner sent about 100 more studio photos in batches of 20.)
+
+"Rou2 bdy ebaatlak baad"
+
+"أول شي سيف الصور عندك لأنه بنرجع نزيدهم بالويب سايت. شغلة تانية، عملي الفيديو بس غير الغنية، حط شي about love لأديل، وحطلي كل الصور اللي بعتلك اياهم بقلب الفيديو، وما تكرر الصور يعني خليهم one time يقطعوا يعني، بس أنا بدي إياه يكون كتير hurtful يعني فيديو هيك."
+
+"ليه حزينة؟ ما تعملها حزينة، حتى انه it's something beautiful يعني. هيدا انه عم حط لهم صورهم."
