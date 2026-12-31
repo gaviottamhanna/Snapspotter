@@ -57,12 +57,14 @@ img{display:block;object-fit:cover}
 #open2{position:absolute;top:1040px;left:80px;right:80px;text-align:center;font:300 italic 66px/1.2 "Fraunces",serif;color:#efe4d8}
 /* 2 hero + triptych */
 #hero{position:absolute;inset:0;width:100%;height:100%}
-.tri{position:absolute;top:0;bottom:0;width:356px;overflow:hidden}
-.tri img{position:absolute;left:-30px;top:-40px;width:416px;height:2000px}
+.tri{position:absolute;top:0;bottom:0;width:1080px;overflow:hidden;background:#0d0b0a}
+.tri .bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(50px) brightness(.45)}
+.tri img{position:absolute;left:0;top:110px;width:1080px;height:1620px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#strip{position:absolute;top:0;bottom:0;left:0;width:3320px}
 /* 3 columns */
 #colstage{position:absolute;left:50%;top:50%;width:1400px;height:2600px;margin:-1300px 0 0 -700px;transform:rotate(-7deg)}
-.col{position:absolute;top:0;width:320px}
-.col img{width:320px;height:470px;margin-bottom:22px;border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.col{position:absolute;top:0;width:250px}
+.col img{width:250px;height:375px;margin-bottom:18px;border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
 /* 4 mosaic */
 #mos{position:absolute;left:50%;top:50%;width:1040px;height:1860px;margin:-930px 0 0 -520px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:12px}
 .tile{position:relative;overflow:hidden;border-radius:3px;opacity:0;background:#1b1715}
@@ -97,10 +99,10 @@ img{display:block;object-fit:cover}
   <div id="y2026">${'2026'.split('').map(c => `<span class="w">${c}</span>`).join('')}</div><div id="dash"></div>
   <p id="open2">${ws('A year of beautiful memories.')}</p></section>
 <section class="sc" id="s2">${im(HERO).replace('<img', '<img id="hero"')}
-  ${TRI.map((f, i) => `<div class="tri" id="tr${i}" style="left:${i * 362}px">${im(f)}</div>`).join('')}
+  <div id="strip">${TRI.map((f, i) => `<div class="tri" id="tr${i}" style="left:${i * 1120}px"><div class="bg" style="background-image:url('${src(f)}')"></div>${im(f)}</div>`).join('')}</div>
   <div class="band" style="bottom:0;background:linear-gradient(180deg,rgba(13,11,10,0),rgba(13,11,10,.7))"></div>
-  <p class="cap" id="c1" style="bottom:300px">${ws('Every smile.')}</p></section>
-<section class="sc" id="s3"><div id="colstage">${[0, 1, 2, 3].map(c => `<div class="col" id="col${c}" style="left:${c * 350}px">${COLS.slice(c * 10, c * 10 + 10).map(f => im(f)).join('')}</div>`).join('')}</div>
+  <p class="cap" id="c1" style="bottom:150px">${ws('Every smile.')}</p></section>
+<section class="sc" id="s3"><div id="colstage">${[0, 1, 2, 3].map(c => `<div class="col" id="col${c}" style="left:${170 + c * 270}px">${COLS.slice(c * 10, c * 10 + 10).map(f => im(f)).join('')}</div>`).join('')}</div>
   <div class="band" style="top:580px;height:760px;background:radial-gradient(60% 50% at 50% 50%,rgba(13,11,10,.72),rgba(13,11,10,0) 75%)"></div>
   <p class="cap" id="c2" style="top:870px">${ws('Every little moment.')}</p></section>
 <section class="sc" id="s4"><div id="mos">${[...Array(24)].map((_, i) => `<div class="tile" id="t${i}">${im(MOSAIC[i], 'a')}${im(MOSAIC[24 + i], 'b')}</div>`).join('')}</div>
@@ -138,14 +140,16 @@ window.seek=t=>{
     $('dash').style.transform='scaleX('+ease((b-1.7)/1.2)+')'; words($('open2'),b,2.2,0.22,1.3,22,8);
     $('glow').style.opacity=0.7+0.3*Math.sin(b*0.6)}
   // ---- 2 hero, then it parts into a triptych
-  if(b>5.5&&b<15){const k=(b-6)/8.4;$('hero').style.transform='scale('+(1.16-0.1*eio(clamp(k*1.4)))+')';
-    const sp=eio((b-9.6)/1.4);$('hero').style.opacity=1-sp*0.999;
-    for(let i=0;i<3;i++){const e=$('tr'+i),r=eio((b-9.4-i*0.18)/1.4),dirn=i===1?1:-1;e.style.transform='translateY('+(dirn*1920*(1-r))+'px)';e.style.opacity=r>0?1:0;
-      e.firstChild.style.transform='translateY('+(dirn*-30*clamp((b-9.4)/5))+'px) scale('+(1.06-0.04*clamp((b-9.4)/5))+')'}
+  if(b>5.5&&b<15){const k=(b-6)/8.4;
+    // the camera glides sideways from the hero photo to three photos, each shown whole, resting on each one
+    const x=lerp(0,1120,eio((b-8.9)/1.1))+lerp(0,1120,eio((b-10.6)/1.05))+lerp(0,1120,eio((b-12.2)/1.0));
+    $('hero').style.transform='translateX('+(-x)+'px) scale('+(1.14-0.08*eio(clamp(k*1.3)))+')';
+    $('strip').style.transform='translateX('+(1120-x)+'px)';
+    for(let i=0;i<3;i++){const st=8.9+[0,1.7,3.3][i];$('tr'+i).lastChild.style.transform='scale('+(1.0+0.035*clamp((b-st)/2.4))+')'}
     cap('c1',b,7,13.9,0.35)}
   // ---- 3 drifting columns
-  if(b>13&&b<23){const k=(b-13.6)/8.8;for(let c=0;c<4;c++){const up=c%2===0;const travel=10*492-2600;$('col'+c).style.transform='translateY('+(up?-travel*0.15-travel*0.75*k:-travel*0.9+travel*0.75*k)+'px)'}
-    $('colstage').style.transform='rotate(-7deg) scale('+(1.08-0.05*k)+')';cap('c2',b,15,22,0.3)}
+  if(b>13&&b<23){const k=(b-13.6)/8.8;for(let c=0;c<4;c++){const up=c%2===0;const T0=490,T1=2260-10*393-150;$('col'+c).style.transform='translateY('+(up?lerp(T0,T1,k):lerp(T1,T0,k))+'px)'}
+    $('colstage').style.transform='rotate(-7deg) scale('+(1.04-0.03*k)+')';cap('c2',b,15,22,0.3)}
   // ---- 4 mosaic that turns over
   if(b>21&&b<31){for(let i=0;i<24;i++){const c=i%4-1.5,r=Math.floor(i/4)-2.5,d=Math.hypot(c,r*0.8);const a=ease((b-21.8-d*0.32)/1.1);const tl=$('t'+i);tl.style.opacity=a;tl.style.transform='scale('+(0.88+0.12*a)+')';
       const sw=eio((b-25.4-d*0.3-rnd(i,3)*0.4)/1.0);const A=tl.children[0],Bi=tl.children[1];
@@ -159,12 +163,11 @@ window.seek=t=>{
   if(b>37&&b<45){for(let i=0;i<4;i++){const st=38+i*1.5,a=b-st;const o=sm((a+0.5)/0.6)*(i===3?1:1-sm((a-1.3)/0.6));const e=$('tm'+i);e.style.opacity=o;e.style.zIndex=i;
       e.firstChild.style.transform='scale('+(1.04+0.06*clamp((a+0.5)/2.6))+') translateX('+((i%2?1:-1)*1.2*clamp((a+0.5)/2.6))+'%)'}}
   // ---- 7 the wall, then the ending words
-  if(b>43){const z=eio((b-43.6)/4.2);$('wall').style.transform='scale('+lerp(2.6,0.94,z)+') translateY('+lerp(180,0,z)+'px)';
+  if(b>43){const z=eio((b-43.6)/3.2);$('wall').style.transform='scale('+lerp(1.5,0.94,z)+') translateY('+lerp(120,0,z)+'px)';
     Q($('wall'),'img').forEach((e,i)=>{const c=i%6-2.5,r=Math.floor(i/6)-3,d=Math.hypot(c,r);e.style.opacity=ease((b-43.6-d*0.25)/1)});
-    $('veil').style.opacity=0.78*sm((b-46.2)/1.4);
     const e1=$('e1');e1.style.opacity=b<46.6?0:1-sm((b-49.3)/0.6);words(e1,b,46.6,0.12,1.2,26,8);
     const e2=$('e2');e2.style.opacity=b<50?0:1-sm((b-52.2)/0.5);words(e2,b,50,0.14,1.2,26,8);
-    $('veil').style.opacity=Math.max(0.78*sm((b-46.2)/1.4),0.9*sm((b-52.2)/0.8));
+    $('veil').style.opacity=Math.max(0.74*sm((b-46.8)/1.2),0.9*sm((b-52.2)/0.8));
     const e3=$('e3');e3.style.opacity=b<52.6?0:1;Q(e3,'.w').forEach((w,j)=>{const r=ease((b-52.6-j*0.28)/1.4);w.style.opacity=r;w.style.transform='translateY('+(40*(1-r))+'px) scale('+(1.08-0.08*r)+')';w.style.filter='blur('+(12*(1-r))+'px)'});
     const br=$('brand');br.style.opacity=ease((b-54.8)/1.4);br.style.transform='translateY('+(20*(1-ease((b-54.8)/1.4)))+'px)';
     SPK.forEach((e,i)=>{const st=52.4+rnd(i,1)*3,a=(b-st)*B;if(a<0){e.style.opacity=0;return}const x=rnd(i,2)*1080+Math.sin(a*1.1+i)*40,y=-30+a*(110+rnd(i,5)*120);e.style.opacity=Math.min(1,a*1.5)*(0.45+0.55*Math.sin(a*3+i)**2)*(y>1950?0:1);e.style.transform='translate('+x+'px,'+y+'px)'})}
@@ -180,7 +183,7 @@ window.seek=t=>{
   await p.evaluate(async () => { await document.fonts.ready; for (const i of document.images) await i.decode(); layout(); });
   const snap = process.env.SNAP;
   if (snap) {
-    for (const bt of [2, 5, 8, 11, 13, 17, 20, 24, 27.5, 31, 34, 37.5, 39, 42, 45, 48, 51, 54, 57]) { await p.evaluate(t => seek(t), bt * B); await p.screenshot({ path: `${snap}/cmp-${String(bt).padStart(4, '0')}.png` }); }
+    for (const bt of [2, 5, 8, 10, 11.8, 13.5, 14.4, 18, 21.6, 24, 27.5, 31, 34, 37.5, 39, 42, 44.5, 46.5, 48, 51, 54, 57]) { await p.evaluate(t => seek(t), bt * B); await p.screenshot({ path: `${snap}/cmp-${String(bt).padStart(4, '0')}.png` }); }
     if (process.env.ONLYSNAP) { await br.close(); return; }
   }
   const music = path.join(dir, 'music_campaign.wav');

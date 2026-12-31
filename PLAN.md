@@ -1190,3 +1190,7 @@ Happy New Year 2027!
 GAVIOTTA STUDIOS
 
 Make the final result feel like a luxury photography brand campaign, not a traditional photo slideshow. Export it as a high-quality MP4 video if supported.
+
+"B video 45 sec hatyt kel sowar?"
+
+"W ma hbyt ha mashhd" (with a screenshot of the scene where three photos were cut into narrow vertical strips)
