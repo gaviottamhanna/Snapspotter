@@ -332,7 +332,7 @@ dialog#lb::backdrop{background:rgba(8,5,6,.92)}
 .intro body{overflow:hidden}
 
 .fx #curtain{display:block;position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none}
-.cu1,.cu2{position:absolute;inset:0;transform:translateY(100%)}
+.cu1,.cu2{position:absolute;inset:0}
 .cu1{background:var(--red)}
 .cu2{background:#0e0c0b;display:grid;place-items:center;overflow:hidden}
 .cuT{font:500 clamp(40px,8vw,120px)/1 "Fraunces",Georgia,serif;color:var(--nightInk);letter-spacing:-.02em;display:block}

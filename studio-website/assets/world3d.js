@@ -61,7 +61,7 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
   const group = new THREE.Group(); scene.add(group);
   files.forEach((f, i) => {
     const sz = sizes[f] || [427, 640], aspect = sz[0] / sz[1];
-    const h = (mobile ? 1.5 : 1.7) + ((i * 37) % 10) / 10 * 0.9, w = h * aspect;
+    const h = (mobile ? 1.25 : 1.7) + ((i * 37) % 10) / 10 * 0.9, w = h * aspect;
     const tex = loader.load('photos/thumbs/' + f + '.webp');
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const mat = new THREE.ShaderMaterial({
@@ -71,8 +71,8 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 24, 24), mat);
     const a = i * 2.39996 + 0.6;                                    // golden-angle spiral: even spread, none in the exact centre
-    const r = (mobile ? 2.1 : 3.5) + ((i * 53) % 10) / 10 * (mobile ? 1.6 : 2.6);
-    m.userData = { file: f, base: new THREE.Vector3(Math.cos(a) * r * (mobile ? 0.85 : 1.5), Math.sin(a) * r * 0.62, -1 - i * (SPAN / files.length)),
+    const r = (mobile ? 1.7 : 3.5) + ((i * 53) % 10) / 10 * (mobile ? 1.6 : 2.6);
+    m.userData = { file: f, base: new THREE.Vector3(Math.cos(a) * r * (mobile ? 0.62 : 1.5), Math.sin(a) * r * (mobile ? 1.05 : 0.62), -1 - i * (SPAN / files.length)),
       ph: i * 1.7, hover: 0, rot: (((i * 29) % 10) / 10 - 0.5) * 0.25 };
     m.position.copy(m.userData.base);
     group.add(m); photos.push(m);

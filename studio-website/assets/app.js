@@ -397,8 +397,11 @@ function route_(scroll = true) {
   if (/^#(?!\/)/.test(location.hash) && location.hash.length > 1) return; // in-page anchors
   const [page, arg, route] = parse();
   if (first) {
-    first = false; render(page, arg, route);
-    if (document.documentElement.classList.contains("intro") && FX.ok) FX.intro(); else { const l = $("#loader"); if (l) l.remove(); }
+    first = false;
+    const intro = document.documentElement.classList.contains("intro") && FX.ok;
+    if (!intro) { const l = $("#loader"); if (l) l.remove(); document.documentElement.classList.remove("intro"); }
+    render(page, arg, route);
+    if (intro) FX.intro();
     return;
   }
   if (!FX.ok) { render(page, arg, route); if (scroll) { scrollTo(0, 0); view.focus({ preventScroll: true }); } return; }

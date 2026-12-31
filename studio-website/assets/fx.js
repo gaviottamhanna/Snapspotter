@@ -57,6 +57,7 @@ window.FX = (() => {
     const dx = gsap.quickTo(dot, "x", { duration: 0.08 }), dy = gsap.quickTo(dot, "y", { duration: 0.08 });
     const rx = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" }), ry = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
     addEventListener("pointermove", e => {
+      if (cursor.classList.contains("gone")) { gsap.set([dot, ring], { x: e.clientX, y: e.clientY }); cursor.classList.remove("gone"); }
       dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
       const t = e.target, photo = t.closest && t.closest(".shot, .door, .card, .frame, .xCard, .xPick") || (world && world._hover);
       const link = !photo && t.closest && t.closest("a, button, label, select, input, textarea");
@@ -112,7 +113,7 @@ window.FX = (() => {
     if (!L) return Promise.resolve();
     return new Promise(res => {
       const letters = $$(".lgL span", L), num = $(".lgN", L), o = { n: 0 };
-      const tl = gsap.timeline({ onComplete: () => { L.remove(); introDone = true; res(); } });
+      const tl = gsap.timeline({ onComplete: () => { L.remove(); document.documentElement.classList.remove("intro"); introDone = true; res(); } });
       tl.from(letters, { yPercent: 120, rotate: 8, duration: 1, ease: "expo.out", stagger: 0.05 }, 0.1)
         .from(".lgS", { opacity: 0, letterSpacing: "1.2em", duration: 1.2, ease: "expo.out" }, 0.4)
         .to(o, { n: 100, duration: 1.5, ease: "power2.inOut", onUpdate: () => { num.textContent = String(Math.round(o.n)).padStart(3, "0"); } }, 0.2)
@@ -128,6 +129,7 @@ window.FX = (() => {
   }
 
   /* ---------- page transitions ---------- */
+  gsap.set([".cu1", ".cu2"], { yPercent: 100, y: 0 });
   function leave(label) {
     const c = $("#curtain");
     if (!c) return Promise.resolve();
@@ -186,7 +188,7 @@ window.FX = (() => {
       start: "top 94%", once: true,
       onEnter: els => gsap.fromTo(els, { y: 70, opacity: 0, rotate: () => gsap.utils.random(-3, 3) }, { y: 0, opacity: 1, rotate: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true })
     });
-    gsap.set($$(".shot", view), { opacity: 0 });
+    const shots = $$(".shot", view); if (shots.length) gsap.set(shots, { opacity: 0 });
     // anything marked with a speed floats at its own depth
     $$("[data-speed]", view).forEach(el => {
       const s = parseFloat(el.dataset.speed);
@@ -238,7 +240,7 @@ window.FX = (() => {
       $$(".xCard", strip).forEach(card => {
         const im = $("img", card);
         if (im) gsap.fromTo(im, { xPercent: rtl() ? 8 : -8 }, { xPercent: rtl() ? -8 : 8, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
-        gsap.from(card, { rotateY: rtl() ? -18 : 18, opacity: 0.2, scale: 0.92, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 100%", end: "left 60%", scrub: true } });
+        gsap.from(card, { rotateY: rtl() ? -18 : 18, opacity: 0.2, scale: 0.92, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: rtl() ? "right 0%" : "left 100%", end: rtl() ? "right 40%" : "left 60%", scrub: true } });
       });
       const bar = $(".xTrackBar i", view);
       if (bar) gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { trigger: track, start: "top top", end: () => "+=" + dist(), scrub: true } });
