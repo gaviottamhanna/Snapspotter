@@ -1154,3 +1154,39 @@ Badyyy video feho kel sowar le b3ttlakk henii eno bady to thank the people
 "ليه حزينة؟ ما تعملها حزينة، حتى انه it's something beautiful يعني. هيدا انه عم حط لهم صورهم."
 
 "Bdy yeh asrs3 w professional aktarrr"
+
+### Owner's brief (31 Dec 2026, end-of-year campaign film), word for word
+
+Create a professional, emotional, and cinematic end-of-year video for Gaviotta Studios using all the photos I upload.
+
+Editing direction:
+
+* Instagram Reel format (9:16, 1080 × 1920).
+* Duration: 30–45 seconds.
+* Elegant, luxurious, and emotional aesthetic.
+* Creative photo arrangements, animated collages, and smooth transitions.
+* Combine multiple photos in some scenes instead of displaying every photo individually.
+* Add subtle zoom-ins, camera movements, and sophisticated motion effects.
+* Synchronize transitions with emotional cinematic music.
+* Keep the original quality, faces, colors, and details of every photograph.
+* Do not recreate the photos using AI or modify anyone’s facial features.
+* Avoid repetitive transitions, overly fast cuts, and basic slideshow effects.
+
+Opening text:
+2026 — A year of beautiful memories.
+
+Throughout the video:
+Every smile.
+Every little moment.
+Every story you trusted me to capture.
+
+Ending text:
+Thank you for choosing me as your photographer this year.
+
+Here’s to more beautiful memories together.
+
+Happy New Year 2027!
+
+GAVIOTTA STUDIOS
+
+Make the final result feel like a luxury photography brand campaign, not a traditional photo slideshow. Export it as a high-quality MP4 video if supported.
