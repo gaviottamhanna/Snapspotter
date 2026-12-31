@@ -1131,3 +1131,12 @@ Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, s
 ## Owner's request (31 Dec 2026, domains)
 
 انا بدي يبين gaviota.studios.com وهيداك gaviota agency. كيف
+
+## Owner's request (31 Dec 2026, New Year video)
+
+Thank You
+for choosing me as your photographer this year.
+It has been a year filled with beautiful people, special moments and memories I'm truly grateful for.
+Happy New Year!
+
+Badyyy video feho kel sowar le b3ttlakk henii eno bady to thank the people
