@@ -2325,7 +2325,13 @@
   },
   "photo_viewer": {
     "open": "افتح الصورة بملء الشاشة",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "admin_title": "المشرف",
+    "remove": "إزالة الصورة",
+    "remove_confirm": "إزالة هذه الصورة؟",
+    "remove_note": "لن تظهر بعد الآن في هذا المكان. تبقى محفوظة ويمكن إعادتها.",
+    "cancel": "إلغاء",
+    "remove_failed": "تعذّرت إزالة الصورة"
   },
   "already_listed": {
     "title": "هل مكانك موجود مسبقاً على SnapSpotter؟",

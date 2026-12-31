@@ -435,9 +435,12 @@ export function Carousel({
   onIndexChange,
   watermark,
   viewer,
+  onDelete,
 }: {
   images: string[];
   height: number;
+  /** Admins only: remove a photo from the full-screen view. */
+  onDelete?: (index: number) => Promise<void>;
   /** Tapping a photo opens it full screen, to swipe through the photos. */
   viewer?: boolean;
   rounded?: boolean;
@@ -485,7 +488,7 @@ export function Carousel({
           );
         }}
       />
-      {viewer && open !== null ? <PhotoViewer images={images} start={open} watermark={watermark} onClose={() => setOpen(null)} /> : null}
+      {viewer && open !== null ? <PhotoViewer images={images} start={open} watermark={watermark} onDelete={onDelete} onClose={() => setOpen(null)} /> : null}
       {images.length > 1 ? (
         <View style={styles.dots}>
           {images.map((_, i) => (
