@@ -194,5 +194,11 @@ const UI = {
   hello:["Hello Gaviotta Studios!","مرحبا Gaviotta Studios!"], waDefault:["I would like to book a shoot.","بدّي احجز جلسة تصوير."],
   fLine:["Portraits, families and food, photographed with care in Rashaya al Wadi, Bekaa.","بورتريه، عيلة وأكل، متصوّرين بعناية براشيا الوادي، البقاع."],
   film:["Short film: a photo for each kind of shoot","فيلم قصير: صورة لكل نوع تصوير"], pause:["Pause","إيقاف"], play:["Play","تشغيل"],
-  prev:["Previous","السابقة"], next:["Next","التالية"]
+  prev:["Previous","السابقة"], next:["Next","التالية"],
+  xKick:["Gaviotta Studios · Rashaya al Wadi, Bekaa","Gaviotta Studios · راشيا الوادي، البقاع"],
+  xT1:["Moments,","لحظاتك،"], xT2:["made timeless.","محفوظة لدايماً."],
+  xSub:["Portraits, families and food, photographed with care, in the studio or wherever you love.","بورتريه، عيلة وأكل، متصوّرين بعناية، بالاستوديو أو وين ما بتحبّ."],
+  scroll:["Scroll","انزل"], hint:["Move your mouse or finger to explore","حرّك الماوس أو إصبعك لتستكشف"], view:["View","شوف"],
+  lensK:["Behind the lens","ورا العدسة"], lensT:["Light, patience and a good eye.","ضو، صبر، وعين حلوة."],
+  workK:["Selected work","من شغلنا"], loadT:["Photographing your moments","عم نصوّر لحظاتك"]
 };

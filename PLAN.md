@@ -1115,3 +1115,11 @@ Owner sent a list of 10 heritage houses (Beit Douma; Beit Trad, Kfour; My Stone 
 
 ## Owner, 30 Dec 2026: admin users open their accounts
 "Bas am fout a admin bady eno ana bs ekbos fye rouh shouf their accounts"
+
+## Owner's request (30 Dec 2026)
+
+I want a premium, immersive 3D interactive website with cinematic animations, floating images, scroll-triggered effects, parallax scrolling, interactive 3D elements, animated typography, and seamless transitions.
+
+Make the website feel alive, with elements reacting to scrolling, mouse movement, and touch. I don’t want a traditional static website. I want a visually stunning, modern, luxury digital experience that creates a WOW effect from the first second.
+
+Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, smooth, and fully mobile-responsive.

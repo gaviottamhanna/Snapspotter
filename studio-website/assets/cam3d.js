@@ -44,7 +44,7 @@ function blob() {
   return new THREE.CanvasTexture(c);
 }
 
-function buildCamera() {
+export function buildCamera() {
   const cam = new THREE.Group();
   const body = new THREE.MeshStandardMaterial({ color: 0x2b2725, roughness: 0.42, metalness: 0.15 });
   const leather = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.92, metalness: 0 });
