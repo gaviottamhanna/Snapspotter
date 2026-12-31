@@ -62,3 +62,4 @@ __pycache__/
 google-services.json
 data/review_login.txt
 deploy/
+marketing/**/music.wav
