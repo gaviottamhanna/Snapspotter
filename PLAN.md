@@ -1127,3 +1127,7 @@ Use GSAP, Three.js or WebGL where appropriate, while keeping the website fast, s
 ## Owner's request (31 Dec 2026)
 
 عم فكر بدي شيل الأكل من هيك ويب سايت، يعني بعمل 2 ويب سايت، ويب سايت للاستوديو ويب سايت بس مخصص للأكل.
+
+## Owner's request (31 Dec 2026, domains)
+
+انا بدي يبين gaviota.studios.com وهيداك gaviota agency. كيف

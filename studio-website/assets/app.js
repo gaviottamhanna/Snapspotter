@@ -148,7 +148,7 @@ gallery(cat) {
 },
 about() {
   return `<section class="band"><div class="wrap split"><div class="stack"><span class="kicker">${t("aboutK")}</span><h1>${t("aboutT")}</h1><p class="lead">${t("aboutP1")}</p><p class="lead">${t("aboutP2")}</p><p class="lead">${t("aboutP3")}</p></div>${ph("studio-5", { thumb: false, eager: true })}</div></section>
-  <section class="band" style="padding-top:0"><div class="wrap aboutPics">${ph("outdoor-6")}${ph("kids-15")}${ph("fattoush-table")}</div></section>
+  <section class="band" style="padding-top:0"><div class="wrap aboutPics">${ph("outdoor-6")}${ph("kids-15")}${ph("family-18")}</div></section>
   <section class="band tinted"><div class="wrap split" style="align-items:start"><div class="stack"><h2>${t("whereT")}</h2><p class="lead">${t("where")}</p><p class="lead">${t("aboutP3")}</p></div>
     <div class="ctas" style="margin-top:0">${btnWa()}<a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Rashaya+al+Wadi+Lebanon" rel="noopener" target="_blank">${t("map")}</a></div></div></section>${band()}`;
 },
