@@ -1194,3 +1194,7 @@ Make the final result feel like a luxury photography brand campaign, not a tradi
 "B video 45 sec hatyt kel sowar?"
 
 "W ma hbyt ha mashhd" (with a screenshot of the scene where three photos were cut into narrow vertical strips)
+
+"Bdy hay teny sora badak aayle le 23de a sofa w bady tshel hayda black bhl ma2ts3 bady sowar full  w bs aatini naskht 45 m3 music" (with a pink family photo and a screenshot of the letterboxed tender moment)
+
+"Hy sora lowla le baatli hye saby mghamed" (sent the right pink family photo: in the first one the boy's eyes were closed)

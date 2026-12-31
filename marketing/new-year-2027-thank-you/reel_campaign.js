@@ -17,7 +17,7 @@ const WIDE = ['family-7', 'family-9', 'kids-7', 'kids-9', 'family-27'];
 const all = fs.readdirSync(path.join(SITE, 'photos')).filter(f => f.endsWith('.webp') && CATS.includes(f.split('-')[0])).map(f => f.slice(0, -5)).filter(f => !SAME.includes(f));
 const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
-const HERO = 'couple-10', TRI = ['family-32', 'kids-26', 'couple-14'];
+const HERO = 'couple-10', TRI = ['family-33', 'kids-26', 'couple-14'];
 const TENDER = ['family-19', 'family-15', 'baby-15', 'family-16'];
 const fixed = [HERO, ...TRI, ...TENDER];
 const pool = {};
@@ -25,7 +25,7 @@ for (const f of all) if (!fixed.includes(f) && !WIDE.includes(f)) (pool[f.split(
 for (const c in pool) pool[c].sort((a, b) => rnd(+a.split('-')[1], c.length) - rnd(+b.split('-')[1], c.length));
 const mixed = [];
 while (Object.values(pool).some(a => a.length)) for (const c of Object.keys(pool).sort((a, b) => pool[b].length - pool[a].length)) if (pool[c].length) mixed.push(pool[c].shift());
-const COLS = mixed.splice(0, 40), MOSAIC = mixed.splice(0, 48), PRINTS = [...mixed.splice(0, 24 - WIDE.length), ...WIDE].sort((a, b) => rnd(a.length, 1) - rnd(b.length, 2)), WALL = mixed.splice(0);
+const COLS = mixed.splice(0, 40), MOSAIC = mixed.splice(0, 48), PRINTS = [...mixed.splice(0, 25 - WIDE.length), ...WIDE].sort((a, b) => rnd(a.length, 1) - rnd(b.length, 2)), WALL = mixed.splice(0);
 if (WALL.length !== 42) throw new Error('wall has ' + WALL.length);
 const used = [...fixed, ...COLS, ...MOSAIC, ...PRINTS, ...WALL];
 if (new Set(used).size !== all.length || used.length !== all.length) throw new Error('photo list mismatch');
@@ -56,7 +56,9 @@ img{display:block;object-fit:cover}
 #dash{position:absolute;top:985px;left:50%;width:140px;height:2px;margin-left:-70px;background:#d9b98f;transform:scaleX(0)}
 #open2{position:absolute;top:1040px;left:80px;right:80px;text-align:center;font:300 italic 66px/1.2 "Fraunces",serif;color:#efe4d8}
 /* 2 hero + triptych */
-#hero{position:absolute;inset:0;width:100%;height:100%}
+#herow{position:absolute;inset:0;overflow:hidden}
+.full .bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(50px) brightness(.45)}
+.full img{position:absolute;left:0;top:150px;width:1080px;height:1620px;object-fit:contain}
 .tri{position:absolute;top:0;bottom:0;width:1080px;overflow:hidden;background:#0d0b0a}
 .tri .bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(50px) brightness(.45)}
 .tri img{position:absolute;left:0;top:110px;width:1080px;height:1620px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -66,7 +68,7 @@ img{display:block;object-fit:cover}
 .col{position:absolute;top:0;width:250px}
 .col img{width:250px;height:375px;margin-bottom:18px;border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
 /* 4 mosaic */
-#mos{position:absolute;left:50%;top:50%;width:1040px;height:1860px;margin:-930px 0 0 -520px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:12px}
+#mos{position:absolute;left:50%;top:50%;width:1040px;height:2316px;margin:-1158px 0 0 -520px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:12px}
 .tile{position:relative;overflow:hidden;border-radius:3px;opacity:0;background:#1b1715}
 .tile img{position:absolute;inset:0;width:100%;height:100%}
 /* 5 prints */
@@ -76,8 +78,6 @@ img{display:block;object-fit:cover}
 .print img{width:100%;height:100%}
 /* 6 tender */
 .tm{position:absolute;inset:0;opacity:0}
-.tm img{position:absolute;inset:0;width:100%;height:100%}
-.bar{position:absolute;left:0;right:0;height:210px;background:#0d0b0a;z-index:5}
 /* 7 wall + ending */
 #wall{position:absolute;left:50%;top:50%;width:1060px;height:1833px;margin:-916px 0 0 -530px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(7,1fr);gap:8px}
 #wall img{width:100%;height:100%;border-radius:2px;opacity:0}
@@ -98,7 +98,7 @@ img{display:block;object-fit:cover}
 <section class="sc" id="s1"><div id="glow"></div>
   <div id="y2026">${'2026'.split('').map(c => `<span class="w">${c}</span>`).join('')}</div><div id="dash"></div>
   <p id="open2">${ws('A year of beautiful memories.')}</p></section>
-<section class="sc" id="s2">${im(HERO).replace('<img', '<img id="hero"')}
+<section class="sc" id="s2"><div id="herow" class="full"><div class="bg" style="background-image:url('${src(HERO)}')"></div>${im(HERO).replace('<img', '<img id="hero"')}</div>
   <div id="strip">${TRI.map((f, i) => `<div class="tri" id="tr${i}" style="left:${i * 1120}px"><div class="bg" style="background-image:url('${src(f)}')"></div>${im(f)}</div>`).join('')}</div>
   <div class="band" style="bottom:0;background:linear-gradient(180deg,rgba(13,11,10,0),rgba(13,11,10,.7))"></div>
   <p class="cap" id="c1" style="bottom:150px">${ws('Every smile.')}</p></section>
@@ -106,10 +106,10 @@ img{display:block;object-fit:cover}
   <div class="band" style="top:580px;height:760px;background:radial-gradient(60% 50% at 50% 50%,rgba(13,11,10,.72),rgba(13,11,10,0) 75%)"></div>
   <p class="cap" id="c2" style="top:870px">${ws('Every little moment.')}</p></section>
 <section class="sc" id="s4"><div id="mos">${[...Array(24)].map((_, i) => `<div class="tile" id="t${i}">${im(MOSAIC[i], 'a')}${im(MOSAIC[24 + i], 'b')}</div>`).join('')}</div>
-  <div class="band" style="bottom:0;height:900px;background:linear-gradient(180deg,rgba(13,11,10,0),rgba(13,11,10,.82) 55%,rgba(13,11,10,.9))"></div>
-  <p class="cap" id="c3" style="bottom:260px;font-size:82px">${ws('Every story you trusted me to capture.')}</p></section>
+  <div class="band" style="bottom:0;height:520px;background:linear-gradient(180deg,rgba(13,11,10,0),rgba(13,11,10,.8) 60%,rgba(13,11,10,.88))"></div>
+  <p class="cap" id="c3" style="bottom:120px;font-size:78px">${ws('Every story you trusted me to capture.')}</p></section>
 <section class="sc" id="s5"><div id="table"></div><div id="pstage">${PRINTS.map((f, i) => `<div class="print" id="pr${i}">${im(f)}</div>`).join('')}</div></section>
-<section class="sc" id="s6">${TENDER.map((f, i) => `<div class="tm" id="tm${i}">${im(f)}</div>`).join('')}<div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div></section>
+<section class="sc" id="s6">${TENDER.map((f, i) => `<div class="tm full" id="tm${i}"><div class="bg" style="background-image:url('${src(f)}')"></div>${im(f)}</div>`).join('')}</section>
 <section class="sc" id="s7"><div id="wall">${WALL.map(f => `<img src="${thumb(f)}" alt="">`).join('')}</div><div id="veil"></div>
   <p class="end" id="e1">${ws('Thank you for choosing me as your photographer this year.')}</p>
   <p class="end" id="e2">${ws("Here’s to more beautiful memories together.")}</p>
@@ -143,9 +143,9 @@ window.seek=t=>{
   if(b>5.5&&b<15){const k=(b-6)/8.4;
     // the camera glides sideways from the hero photo to three photos, each shown whole, resting on each one
     const x=lerp(0,1120,eio((b-8.9)/1.1))+lerp(0,1120,eio((b-10.6)/1.05))+lerp(0,1120,eio((b-12.2)/1.0));
-    $('hero').style.transform='translateX('+(-x)+'px) scale('+(1.14-0.08*eio(clamp(k*1.3)))+')';
+    $('herow').style.transform='translateX('+(-x)+'px)';$('hero').style.transform='scale('+(1.03-0.03*eio(clamp(k*1.3)))+')';
     $('strip').style.transform='translateX('+(1120-x)+'px)';
-    for(let i=0;i<3;i++){const st=8.9+[0,1.7,3.3][i];$('tr'+i).lastChild.style.transform='scale('+(1.0+0.035*clamp((b-st)/2.4))+')'}
+    for(let i=0;i<3;i++){const st=8.9+[0,1.7,3.3][i];$('tr'+i).lastChild.style.transform='scale('+(1.0+0.02*clamp((b-st)/2.4))+')'}
     cap('c1',b,7,13.9,0.35)}
   // ---- 3 drifting columns
   if(b>13&&b<23){const k=(b-13.6)/8.8;for(let c=0;c<4;c++){const up=c%2===0;const T0=490,T1=2260-10*393-150;$('col'+c).style.transform='translateY('+(up?lerp(T0,T1,k):lerp(T1,T0,k))+'px)'}
@@ -154,14 +154,14 @@ window.seek=t=>{
   if(b>21&&b<31){for(let i=0;i<24;i++){const c=i%4-1.5,r=Math.floor(i/4)-2.5,d=Math.hypot(c,r*0.8);const a=ease((b-21.8-d*0.32)/1.1);const tl=$('t'+i);tl.style.opacity=a;tl.style.transform='scale('+(0.88+0.12*a)+')';
       const sw=eio((b-25.4-d*0.3-rnd(i,3)*0.4)/1.0);const A=tl.children[0],Bi=tl.children[1];
       A.style.transform='translateY('+(-100*sw)+'%) scale('+(1.08-0.06*clamp((b-22)/4))+')';Bi.style.transform='translateY('+(100*(1-sw))+'%) scale('+(1.1-0.06*sw)+')'}
-    $('mos').style.transform='scale('+(1.0+0.07*eio((b-21.6)/8.8))+') translateY('+(-20*clamp((b-21.6)/8.8))+'px)';cap('c3',b,23.2,30.2,0.2)}
+    $('mos').style.transform='scale('+(0.81+0.03*eio((b-21.6)/8.8))+')';cap('c3',b,23.2,30.2,0.2)}
   // ---- 5 prints land one after another on a warm table
   if(b>29&&b<39){const k=(b-29.6)/8.8;$('pstage').style.transform='scale('+(1.14-0.12*eio(k))+') rotate('+(-2+3*k)+'deg)';
     PR.forEach(p=>{const a=b-30.0-p.i*0.3;if(a<0){p.el.style.opacity=0;return}const r=ease(a/0.55);p.el.style.opacity=Math.min(1,r*1.6);p.el.style.zIndex=p.i;
       p.el.style.transform='translate('+p.x+'px,'+(p.y-90*(1-r))+'px) rotate('+(p.r*(0.5+0.5*r)+(1-r)*8)+'deg) scale('+(1.25-0.25*r)+')';p.img.style.transform='scale('+(1.04-0.04*r)+')'})}
   // ---- 6 four tender moments, letterboxed, slow push
   if(b>37&&b<45){for(let i=0;i<4;i++){const st=38+i*1.5,a=b-st;const o=sm((a+0.5)/0.6)*(i===3?1:1-sm((a-1.3)/0.6));const e=$('tm'+i);e.style.opacity=o;e.style.zIndex=i;
-      e.firstChild.style.transform='scale('+(1.04+0.06*clamp((a+0.5)/2.6))+') translateX('+((i%2?1:-1)*1.2*clamp((a+0.5)/2.6))+'%)'}}
+      e.lastChild.style.transform='scale('+(1.0+0.025*clamp((a+0.5)/2.6))+')'}}
   // ---- 7 the wall, then the ending words
   if(b>43){const z=eio((b-43.6)/3.2);$('wall').style.transform='scale('+lerp(1.5,0.94,z)+') translateY('+lerp(120,0,z)+'px)';
     Q($('wall'),'img').forEach((e,i)=>{const c=i%6-2.5,r=Math.floor(i/6)-3,d=Math.hypot(c,r);e.style.opacity=ease((b-43.6-d*0.25)/1)});
