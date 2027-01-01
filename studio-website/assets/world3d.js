@@ -56,12 +56,12 @@ export function create(canvas, { files, sizes, mobile, onHover }) {
 
   // ---------- part 1: floating photos ----------
   const loader = new THREE.TextureLoader();
-  const SPAN = mobile ? 34 : 44, FAR = 26;
+  const SPAN = mobile ? 40 : 52, FAR = 26;
   const photos = [];
   const group = new THREE.Group(); scene.add(group);
   files.forEach((f, i) => {
     const sz = sizes[f] || [427, 640], aspect = sz[0] / sz[1];
-    const h = (mobile ? 1.25 : 1.7) + ((i * 37) % 10) / 10 * 0.9, w = h * aspect;
+    const h = (mobile ? 1.1 : 1.6) + ((i * 37) % 10) / 10 * (mobile ? 0.7 : 0.9), w = h * aspect;
     const tex = loader.load('photos/thumbs/' + f + '.webp');
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const mat = new THREE.ShaderMaterial({

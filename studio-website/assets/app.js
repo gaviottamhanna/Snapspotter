@@ -329,8 +329,8 @@ lb.addEventListener("touchend", e => {
 
 /* ---------- photos that float in the 3D world (a mix of every kind of shoot) ---------- */
 window.FX_FILES = (() => {
-  const lists = CATS.map(c => catFiles(c.id)), out = [], max = Math.min(innerWidth, screen.width) < 760 ? 16 : 26;
-  for (let i = 0; out.length < max && i < 20; i++) lists.forEach(l => { if (l[i] && !out.includes(l[i]) && out.length < max) out.push(l[i]); });
+  const lists = CATS.map(c => catFiles(c.id)), out = [], max = Math.min(innerWidth, screen.width) < 760 ? 44 : 64;
+  for (let i = 0; out.length < max && i < 60; i++) lists.forEach(l => { if (l[i] && !out.includes(l[i]) && out.length < max) out.push(l[i]); });
   return out;
 })();
 

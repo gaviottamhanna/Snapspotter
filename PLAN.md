@@ -1205,3 +1205,6 @@ Make the final result feel like a luxury photography brand campaign, not a tradi
 
 ## Owner, 1 Jan 2027: Google and Apple login
 "فينا نحط كمان continue with Google with Apple. هو القصص it's good نزيدهم يعني لنهون على الناس to log in"
+
+## Owner, 1 Jan 2027: more photos on the home page
+"كلود بدي هون ينحط أكتر من هود الصور." (screenshot of the floating 3D photos at the top of the home page)
