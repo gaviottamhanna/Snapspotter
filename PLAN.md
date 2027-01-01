@@ -1198,3 +1198,6 @@ Make the final result feel like a luxury photography brand campaign, not a tradi
 "Bdy hay teny sora badak aayle le 23de a sofa w bady tshel hayda black bhl ma2ts3 bady sowar full  w bs aatini naskht 45 m3 music" (with a pink family photo and a screenshot of the letterboxed tender moment)
 
 "Hy sora lowla le baatli hye saby mghamed" (sent the right pink family photo: in the first one the boy's eyes were closed)
+
+## Owner, 1 Jan 2027: Google and Apple login
+"فينا نحط كمان continue with Google with Apple. هو القصص it's good نزيدهم يعني لنهون على الناس to log in"
