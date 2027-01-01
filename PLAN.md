@@ -1202,3 +1202,6 @@ Make the final result feel like a luxury photography brand campaign, not a tradi
 "Bady caption b Araby la nzlo insta"
 
 "Zabtli website ykon 3leh kel sowar"
+
+## Owner, 1 Jan 2027: Google and Apple login
+"فينا نحط كمان continue with Google with Apple. هو القصص it's good نزيدهم يعني لنهون على الناس to log in"
