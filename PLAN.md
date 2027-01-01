@@ -1208,3 +1208,6 @@ Make the final result feel like a luxury photography brand campaign, not a tradi
 
 ## Owner, 1 Jan 2027: more photos on the home page
 "كلود بدي هون ينحط أكتر من هود الصور." (screenshot of the floating 3D photos at the top of the home page)
+
+## Owner, 1 Jan 2027: the public link
+"طيب هلأ كيف فينا نعمله رابط إنه الناس تفتحه؟" / "Ana already fetha domain" / "طب ليك ما انا مرة الماضي بس عملت لي اياه، ما فتحت له دومين ما بعرف وين بس" / "https://gaviottamhanna.github.io/Gaviotta-studios/"
